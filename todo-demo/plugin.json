@@ -1,0 +1,43 @@
+{
+  "id": "dev.vantaloom.todo-demo",
+  "version": "1.0.0",
+  "name": "待办清单",
+  "description": "示例插件：本地待办清单，演示插件私有存储（storage，无需任何文件权限）、声明式卡片表单（TextInput + 添加按钮）、forEach 列表渲染与逐行动作按钮（完成/撤销、删除），以及工具与卡片联动——agent 调 todo_add / todo_list 后同一张卡原位刷新。",
+  "author": "vantaloom",
+  "runtime": "js",
+  "entry": "index.js",
+  "permissions": {
+    "emitEvents": true
+  },
+  "tools": [
+    {
+      "name": "todo_add",
+      "description": "添加一条待办事项到待办清单，并在对话中推出/刷新可交互的待办卡片。",
+      "risk": "safe",
+      "parametersSchema": {
+        "type": "object",
+        "properties": {
+          "text": { "type": "string", "description": "待办内容" }
+        },
+        "required": ["text"]
+      }
+    },
+    {
+      "name": "todo_list",
+      "description": "列出当前全部待办事项，并在对话中推出可交互的待办卡片（可直接在卡上勾完成/删除/添加）。",
+      "risk": "safe",
+      "parametersSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ],
+  "cards": [
+    {
+      "id": "todos",
+      "title": "待办清单",
+      "surfaces": ["conversation", "pane"],
+      "spec": "cards/todos.json"
+    }
+  ]
+}

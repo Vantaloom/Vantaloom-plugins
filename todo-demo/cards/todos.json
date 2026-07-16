@@ -1,0 +1,34 @@
+{
+  "component": "CardPanel",
+  "children": [
+    { "component": "CardSectionTitle", "props": { "text": "待办清单" } },
+    { "if": "data.error", "component": "Alert", "props": { "tone": "warning", "text": "{{data.error}}" } },
+    {
+      "if": "data.total",
+      "component": "Row",
+      "children": [
+        { "component": "Progress", "props": { "value": "{{data.percent}}" } },
+        { "component": "Text", "props": { "text": "{{data.doneCount}}/{{data.total}} 已完成", "size": "sm", "tone": "muted" } }
+      ]
+    },
+    { "if": "data.empty", "component": "EmptyState", "props": { "text": "暂无待办事项，从下方输入框添加第一条。" } },
+    {
+      "forEach": "data.items",
+      "component": "Row",
+      "children": [
+        { "component": "Icon", "props": { "name": "{{item.icon}}" } },
+        { "component": "Text", "props": { "text": "{{item.text}}", "tone": "{{item.textTone}}" } },
+        { "component": "Button", "props": { "label": "{{item.toggleLabel}}", "tone": "ghost", "size": "sm" }, "on": { "click": { "action": "toggle", "args": { "id": "{{item.id}}" } } } },
+        { "component": "Button", "props": { "label": "删除", "tone": "danger", "size": "sm" }, "on": { "click": { "action": "remove", "args": { "id": "{{item.id}}" } } } }
+      ]
+    },
+    { "component": "Separator" },
+    {
+      "component": "Row",
+      "children": [
+        { "component": "TextInput", "props": { "bind": "newText", "placeholder": "新的待办事项…" } },
+        { "component": "Button", "props": { "label": "添加", "tone": "primary" }, "on": { "click": { "action": "add", "args": { "text": "{{state.newText}}" } } } }
+      ]
+    }
+  ]
+}

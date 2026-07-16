@@ -1,8 +1,8 @@
 {
   "id": "dev.vantaloom.hello-weather",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "name": "天气查询",
-  "description": "示例插件：通过 wttr.in 查询实时天气，演示 fetch / storage / config / 事件能力。",
+  "description": "示例插件：通过 wttr.in 查询实时天气，并推出声明式卡片——MetricCard 温度指标、Badge 天况、Sparkline 未来 24 小时逐 3 小时气温、Table 三日预报、卡面表单换城市。演示 fetch / storage / 卡片推送与动作回路（refresh、query、$init 自举）。",
   "author": "vantaloom",
   "runtime": "js",
   "entry": "index.js",
@@ -13,7 +13,7 @@
   "tools": [
     {
       "name": "weather_lookup",
-      "description": "查询一个城市的实时天气（温度/体感/天况/湿度/风）。city 用英文或拼音，如 beijing、shanghai、tokyo。",
+      "description": "查询一个城市的实时天气（温度/体感/天况/湿度/风），并同时在对话中推出可交互的天气卡片。city 用英文或拼音，如 beijing、shanghai、tokyo。",
       "risk": "safe",
       "parametersSchema": {
         "type": "object",
@@ -22,6 +22,14 @@
         },
         "required": ["city"]
       }
+    }
+  ],
+  "cards": [
+    {
+      "id": "weather",
+      "title": "天气",
+      "surfaces": ["conversation", "pane"],
+      "spec": "cards/weather.json"
     }
   ]
 }

@@ -1,0 +1,174 @@
+{
+  "component": "CardPanel",
+  "children": [
+    { "component": "CardSectionTitle", "props": { "text": "卡片原语画廊" } },
+    {
+      "component": "Row",
+      "children": [
+        { "component": "Badge", "props": { "text": "数据集 {{data.setName}}", "tone": "info" } },
+        { "component": "Text", "props": { "text": "{{data.setDesc}}", "size": "sm", "tone": "muted" } }
+      ]
+    },
+    {
+      "component": "Tabs",
+      "props": {
+        "tabs": [
+          {
+            "value": "layout",
+            "label": "布局与文本",
+            "children": [
+              { "component": "CardSectionTitle", "props": { "text": "Text 与色调" } },
+              { "component": "Text", "props": { "text": "默认正文文本（Text）。" } },
+              { "component": "Text", "props": { "text": "弱化说明文本（size: sm，tone: muted）。", "size": "sm", "tone": "muted" } },
+              { "component": "Text", "props": { "text": "mono 等宽文本 0x2F 1.618 42", "mono": true } },
+              { "component": "Separator" },
+              { "component": "CardSectionTitle", "props": { "text": "Markdown 与代码" } },
+              { "component": "Markdown", "props": { "text": "Markdown 原语支持 **加粗**、`行内代码` 与列表：\n\n- 第一项\n- 第二项\n\n```js\nconsole.log(\"来自 Markdown 的代码块\");\n```" } },
+              { "component": "CodeBlock", "props": { "text": "GET /v1/plugins\nAuthorization: Bearer <token>", "lang": "http" } },
+              { "component": "Link", "props": { "text": "Link 原语：访问 wttr.in", "href": "https://wttr.in" } },
+              { "component": "Separator" },
+              {
+                "component": "Collapsible",
+                "props": { "label": "折叠区（Collapsible）", "defaultOpen": false },
+                "children": [
+                  { "component": "Text", "props": { "text": "折叠区内容：展开/收起是卡片本地状态，不经过插件。", "size": "sm" } }
+                ]
+              }
+            ]
+          },
+          {
+            "value": "data",
+            "label": "数据",
+            "children": [
+              {
+                "component": "Row",
+                "children": [
+                  { "forEach": "data.metrics", "component": "MetricCard", "props": { "label": "{{item.label}}", "value": "{{item.value}}", "hint": "{{item.hint}}" } }
+                ]
+              },
+              {
+                "component": "Row",
+                "children": [
+                  { "component": "Badge", "props": { "text": "默认", "tone": "default" } },
+                  { "component": "Badge", "props": { "text": "信息", "tone": "info" } },
+                  { "component": "Badge", "props": { "text": "成功", "tone": "success" } },
+                  { "component": "Badge", "props": { "text": "警告", "tone": "warning" } },
+                  { "component": "Badge", "props": { "text": "危险", "tone": "danger" } }
+                ]
+              },
+              {
+                "component": "Stack",
+                "children": [
+                  { "component": "Text", "props": { "text": "{{data.progressLabel}}", "size": "sm", "tone": "muted" } },
+                  { "component": "Progress", "props": { "value": "{{data.progress}}" } }
+                ]
+              },
+              { "component": "Separator" },
+              { "component": "KeyValue", "props": { "items": "{{data.kv}}" } },
+              {
+                "component": "Table",
+                "props": {
+                  "columns": [
+                    { "key": "name", "label": "名称" },
+                    { "key": "value", "label": "数值" },
+                    { "key": "note", "label": "备注" }
+                  ],
+                  "rows": "{{data.rows}}"
+                }
+              },
+              { "component": "Text", "props": { "text": "{{data.sparkLabel}}", "size": "sm", "tone": "muted" } },
+              { "component": "Sparkline", "props": { "values": "{{data.spark}}", "labels": "{{data.sparkLabels}}" } },
+              { "component": "Text", "props": { "text": "{{data.barsLabel}}", "size": "sm", "tone": "muted" } },
+              { "component": "BarChart", "props": { "bars": "{{data.bars}}" } }
+            ]
+          },
+          {
+            "value": "feedback",
+            "label": "反馈与图标",
+            "children": [
+              { "component": "Alert", "props": { "tone": "info", "text": "info：普通提示信息。" } },
+              { "component": "Alert", "props": { "tone": "success", "text": "success：操作已成功。" } },
+              { "component": "Alert", "props": { "tone": "warning", "text": "warning：需要注意的情况。" } },
+              { "component": "Alert", "props": { "tone": "danger", "text": "danger：出错了。" } },
+              { "component": "Separator" },
+              { "component": "EmptyState", "props": { "text": "EmptyState：这里什么都没有。" } },
+              { "component": "Separator" },
+              {
+                "component": "Row",
+                "children": [
+                  { "component": "Icon", "props": { "name": "sun" } },
+                  { "component": "Icon", "props": { "name": "moon" } },
+                  { "component": "Icon", "props": { "name": "star" } },
+                  { "component": "Icon", "props": { "name": "heart" } },
+                  { "component": "Icon", "props": { "name": "check" } },
+                  { "component": "Icon", "props": { "name": "x" } },
+                  { "component": "Icon", "props": { "name": "info" } },
+                  { "component": "Icon", "props": { "name": "search" } },
+                  { "component": "Icon", "props": { "name": "settings" } },
+                  { "component": "Icon", "props": { "name": "clock" } }
+                ]
+              },
+              { "component": "Text", "props": { "text": "Icon：lucide 白名单子集，未知图标名会显示中性占位点。", "size": "sm", "tone": "muted" } },
+              { "component": "Separator" },
+              { "component": "Image", "props": { "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAcCAIAAAARGi3VAAABOklEQVR42u3QRVYCABQFUJaFhd0tJqKCitIpKR0Kcuzu7u46bus9hy7C6b9LuArlz6/ymwVfLPxk0QeL31nyRtUrVS8sfWbZE8sfWfHAyntW3bH6ltU3rLlm7RXrLll/wYZzNp6x6ZRNJ2w+ZssRWw/ZdsD2fXbsUb1L9Q47t9m1xe5N9mywd519a9SsUrPC/mVqlziwyMEFDs1TN0f9LPV5DM9gJIfRLAzTGJvCeAbGNIwpmJIwJ2CJwxqDLQp7BI4wHJNwhuAKwh2Ax48JH7xe+Cbg88DvRsCFoBMhBybtCNsQsSJiQdSMmAlxIxLjSI4hZUB6FOkRZIYxpce0Dtkh5AYxM4C8FgoJkiAJkiAJkiAJkiAJkiAJkiAJkiAJkiAJkiAJkiAJkiAJkiAJkiAJkiAJkqD/Bf0B3OrWMmE6PTIAAAAASUVORK5CYII=", "alt": "渐变示例图" } },
+              { "component": "Text", "props": { "text": "Image：只接受内嵌 data: URI（上限 512KB），外链图片被禁止。", "size": "sm", "tone": "muted" } }
+            ]
+          },
+          {
+            "value": "interact",
+            "label": "交互",
+            "children": [
+              { "component": "TextInput", "props": { "bind": "demoText", "placeholder": "TextInput：输入一段文字…" } },
+              { "component": "TextArea", "props": { "bind": "demoNote", "placeholder": "TextArea：多行输入…", "rows": 3 } },
+              {
+                "component": "Row",
+                "children": [
+                  {
+                    "component": "Select",
+                    "props": {
+                      "bind": "demoChoice",
+                      "default": "beta",
+                      "options": [
+                        { "value": "alpha", "label": "选项 Alpha" },
+                        { "value": "beta", "label": "选项 Beta" },
+                        { "value": "gamma", "label": "选项 Gamma" }
+                      ]
+                    }
+                  },
+                  { "component": "Checkbox", "props": { "bind": "demoCheck", "label": "Checkbox：勾选我" } }
+                ]
+              },
+              { "component": "Separator" },
+              { "component": "Text", "props": { "text": "Button 四种 tone（点击触发 toast 宿主动作，前端直接执行）：", "size": "sm", "tone": "muted" } },
+              {
+                "component": "Row",
+                "children": [
+                  { "component": "Button", "props": { "label": "默认" }, "on": { "click": { "host": "toast", "text": "你点了默认按钮" } } },
+                  { "component": "Button", "props": { "label": "主要", "tone": "primary" }, "on": { "click": { "host": "toast", "text": "你点了主要按钮" } } },
+                  { "component": "Button", "props": { "label": "幽灵", "tone": "ghost" }, "on": { "click": { "host": "toast", "text": "你点了幽灵按钮" } } },
+                  { "component": "Button", "props": { "label": "危险", "tone": "danger" }, "on": { "click": { "host": "toast", "text": "你点了危险按钮" } } }
+                ]
+              },
+              { "component": "Text", "props": { "text": "宿主动作还能引用卡片本地 state：", "size": "sm", "tone": "muted" } },
+              {
+                "component": "Row",
+                "children": [
+                  { "component": "Button", "props": { "label": "复制输入内容", "tone": "ghost" }, "on": { "click": { "host": "copy", "text": "{{state.demoText}}" } } },
+                  { "component": "Button", "props": { "label": "提示当前选择", "tone": "ghost" }, "on": { "click": { "host": "toast", "text": "当前选择：{{state.demoChoice}}" } } }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    { "component": "Separator" },
+    {
+      "component": "Row",
+      "children": [
+        { "component": "Button", "props": { "label": "换一组数据", "tone": "primary" }, "on": { "click": { "action": "shuffle" } } },
+        { "component": "Text", "props": { "text": "第 {{data.setIndex}}/3 组内置数据集（storage 记忆当前组，整卡原位刷新）", "size": "sm", "tone": "muted" } }
+      ]
+    }
+  ]
+}
