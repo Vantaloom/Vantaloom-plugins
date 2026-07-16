@@ -1,0 +1,27 @@
+{
+  "id": "dev.vantaloom.hello-weather",
+  "version": "1.0.0",
+  "name": "天气查询",
+  "description": "示例插件：通过 wttr.in 查询实时天气，演示 fetch / storage / config / 事件能力。",
+  "author": "vantaloom",
+  "runtime": "js",
+  "entry": "index.js",
+  "permissions": {
+    "network": ["wttr.in"],
+    "emitEvents": true
+  },
+  "tools": [
+    {
+      "name": "weather_lookup",
+      "description": "查询一个城市的实时天气（温度/体感/天况/湿度/风）。city 用英文或拼音，如 beijing、shanghai、tokyo。",
+      "risk": "safe",
+      "parametersSchema": {
+        "type": "object",
+        "properties": {
+          "city": { "type": "string", "description": "城市名（英文/拼音）" }
+        },
+        "required": ["city"]
+      }
+    }
+  ]
+}
