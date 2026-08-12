@@ -1,0 +1,19 @@
+{
+  "id": "external-channel",
+  "version": "1.0.0",
+  "name": "外部信道",
+  "description": "让外部智能体（Claude Code、脚本、任何编排器）通过本地 HTTP 接口向 Vantaloom 发消息：自动创建以 sessionId 命名的会话，内容作为 AI 回复入流；支持长轮询等待用户回复（文本+图片）。接口：POST /v1/plugin-serve/external-channel/send 与 /wait。",
+  "author": "Vantaloom",
+  "runtime": "js",
+  "entry": "index.js",
+  "permissions": {
+    "serve": [
+      { "method": "POST", "path": "/send" },
+      { "method": "POST", "path": "/wait" }
+    ],
+    "api": [
+      { "method": "POST", "path": "/v1/agent/external-channel/**" },
+      { "method": "GET", "path": "/v1/agent/external-channel/**" }
+    ]
+  }
+}
