@@ -1,0 +1,31 @@
+{
+  "id": "dev.vantaloom.vtl-gallery",
+  "version": "1.0.0",
+  "name": "VTL 标签画廊",
+  "description": "示例插件：一个视图分五页展示 VTL 的全部标签（结构/文本/数据/反馈折叠/媒体图标/交互），同时充当「每个标签都真的渲染得出来」的人肉验收样本。含三组内置数据集轮换（storage 记忆当前组，同 EventID 原位刷新）与一个把提交内容原样回显的表单。写视图时照着 index.js 抄 DSL 语法即可。",
+  "author": "vantaloom",
+  "runtime": "js",
+  "entry": "index.js",
+  "permissions": {
+    "emitEvents": true
+  },
+  "tools": [
+    {
+      "name": "show_gallery",
+      "description": "在对话中展示 VTL 标签画廊：一个演示全部 VTL 标签与交互能力的示例视图，无需任何参数。",
+      "risk": "safe",
+      "parametersSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ],
+  "views": [
+    {
+      "id": "gallery",
+      "title": "VTL 标签画廊",
+      "surfaces": ["conversation", "pane"],
+      "actions": ["shuffle", "echo"]
+    }
+  ]
+}
