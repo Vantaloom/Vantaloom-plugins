@@ -10,11 +10,13 @@
 //  - 工具联动：agent 调 todo_add / todo_list 后，同一个视图（同 EventID）原位刷新；
 //  - $init：pane 空态自举时直接渲染当前清单。
 //
-// ⚠️ 一个真实的表达力边界：**`clk:` 按钮不能携带参数**（VTL 的交互标签里没有
-// 隐藏字段，`btn` 也没有可用的参数属性）。所以「对第 3 条执行完成」这类**逐条**
-// 动作只能走表单：一个 `[input n:id]` + 一个 `[sel n:op]` 组成的「操作」表单，
-// 用户填编号选动作。别为了逐行按钮去发明协议——DSL 里表达不出来的东西，
-// 就该在 JS 里换一种表达。
+// 两条参数通道，本例各演一道：
+//  - **表单**：`[form sub:add]` 里每个 `n:` 命名的控件贡献一个字段，
+//    payload = {text: "…"}。需要多个字段时用它。
+//  - **按钮的 `arg`**：`[btn clk:toggle arg:"3"]` 只能带**一个**字符串，
+//    payload = {arg: "3"}。逐行按钮（完成/删除）靠它拿到那一行的身份——
+//    一个动作一个语义，而不是把「干什么」也编码进参数里。
+// 超过一个参数就用表单：VTL 里没有隐藏字段，也不需要自己发明一套编码协议。
 
 // —— VTL 文本小工具（属性加引号并转义；正文里的字面方括号要转义）——
 function q(value) {
@@ -67,18 +69,18 @@ function renderTodos(items, notice) {
   if (total === 0) {
     parts.push("[empty tx:\"还没有待办——用下面的表单添加一条。\"]");
   } else {
-    parts.push("[table stripe]");
-    parts.push("[tr hd][td 编号][td 状态][td 内容][/tr]");
     for (let i = 0; i < items.length; i++) {
       const item = items[i];
-      // 「已完成/未完成」两种形态的差异（图标名、文案）在 JS 里算好——
+      // 「已完成/未完成」两种形态的差异（图标、文案、色调）在 JS 里算好——
       // VTL 没有条件表达式，也不需要。
-      parts.push(
-        "[tr][td " + t(item.id) + "][td " + (item.done ? "已完成" : "进行中") +
-        "][td " + t(item.text) + "][/tr]"
-      );
+      parts.push("[row]");
+      parts.push("[icon n:" + (item.done ? "check v:ok" : "circle v:muted") + "]");
+      parts.push("[" + (item.done ? "muted " : "p ") + t(item.text) + "]");
+      // arg 给按钮带上这一行的身份；handler 里 payload.arg 就是它。
+      parts.push("[btn tx:" + (item.done ? "撤销" : "完成") + " clk:toggle arg:" + q(item.id) + " v:sm]");
+      parts.push("[btn tx:删除 clk:remove arg:" + q(item.id) + " v:\"danger,sm\"]");
+      parts.push("[/row]");
     }
-    parts.push("[/table]");
   }
 
   parts.push("[hr]");
@@ -87,15 +89,6 @@ function renderTodos(items, notice) {
   parts.push("[btn tx:添加 typ:submit v:primary]");
   parts.push("[/form]");
 
-  if (total > 0) {
-    parts.push("[sec tt:对某一条执行操作]");
-    parts.push("[form sub:apply]");
-    parts.push("[input n:id ph:编号 typ:number req]");
-    parts.push("[sel n:op opts:\"完成,撤销,删除\" val:完成]");
-    parts.push("[btn tx:执行 typ:submit]");
-    parts.push("[/form]");
-    parts.push("[/sec]");
-  }
   if (doneCount > 0) {
     parts.push("[btn tx:\"清除已完成\" clk:clear-done v:danger]");
   }
@@ -174,12 +167,11 @@ vantaloom.viewAction("todos", async (action, payload, ctx) => {
     return;
   }
 
-  if (action === "apply") {
-    // 表单值一律是字符串（Record<string,string>），按字符串比较编号。
-    const wanted = String((payload && payload.id) || "").trim();
-    const op = String((payload && payload.op) || "完成").trim();
+  if (action === "toggle" || action === "remove") {
+    // 按钮只能带一个参数，它就在 payload.arg 里（值一律是字符串）。
+    const wanted = String((payload && payload.arg) || "").trim();
     if (!wanted) {
-      pushView(instance, "请填写要操作的条目编号。");
+      pushView(instance, "这个按钮没有带上条目编号。");
       return;
     }
     const items = loadItems();
@@ -192,8 +184,8 @@ vantaloom.viewAction("todos", async (action, payload, ctx) => {
         continue;
       }
       found = true;
-      if (op === "删除") continue;
-      next.push({ id: item.id, text: item.text, done: op !== "撤销" });
+      if (action === "remove") continue;
+      next.push({ id: item.id, text: item.text, done: !item.done });
     }
     if (!found) {
       pushView(instance, "编号 " + wanted + " 不存在，可能已被删除。");

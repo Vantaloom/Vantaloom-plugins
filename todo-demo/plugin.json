@@ -2,7 +2,7 @@
   "id": "dev.vantaloom.todo-demo",
   "version": "2.0.0",
   "name": "待办清单",
-  "description": "示例插件：本地待办清单，演示插件私有存储（storage，无需任何文件权限）、VTL 表单（input + sel + 提交按钮）、table 列表渲染与无参动作按钮（清除已完成），以及工具与视图联动——agent 调 todo_add / todo_list 后同一个视图原位刷新。",
+  "description": "示例插件：本地待办清单，演示插件私有存储（storage，无需任何文件权限）、VTL 表单（多字段）与按钮 arg（单参数）两条参数通道、逐行动作按钮（完成/撤销/删除）与无参按钮（清除已完成），以及工具与视图联动——agent 调 todo_add / todo_list 后同一个视图原位刷新。",
   "author": "vantaloom",
   "runtime": "js",
   "entry": "index.js",
@@ -37,7 +37,7 @@
       "id": "todos",
       "title": "待办清单",
       "surfaces": ["conversation", "pane"],
-      "actions": ["add", "apply", "clear-done"]
+      "actions": ["add", "toggle", "remove", "clear-done"]
     }
   ]
 }

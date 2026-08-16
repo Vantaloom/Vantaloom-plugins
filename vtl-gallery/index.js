@@ -267,6 +267,12 @@ function interactiveTab(echo) {
   parts.push("[btn tx:禁用态 dis]");
   parts.push("[/row]");
   parts.push("[/form]");
+  // `clk:` 按钮只能带**一个**字符串参数，它经 arg 传，handler 里是 payload.arg。
+  // 要多个字段就用表单（上面那个）。
+  parts.push("[row]");
+  parts.push("[btn tx:\"带 arg 的按钮\" clk:echo arg:\"我来自按钮的 arg\"]");
+  parts.push("[muted 它触发的 payload 是 {arg: …}，在下面的回显表里看得到。]");
+  parts.push("[/row]");
   parts.push("[row]");
   parts.push("[btn tx:\"未声明的动作\" clk:not-declared v:danger]");
   parts.push("[muted 左边这个按钮的动作不在清单 actions 里，所以渲染成禁用态；就算绕过前端，服务端也会拒绝派发。]");
