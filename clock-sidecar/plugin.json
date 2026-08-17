@@ -36,7 +36,7 @@
     {
       "name": "clock_crash",
       "description": "让 sidecar 子进程以退出码 9 故意崩溃，用于验收崩溃重启、退避与端口回收。",
-      "risk": "caution",
+      "risk": "risky",
       "parametersSchema": { "type": "object", "properties": {} }
     }
   ]

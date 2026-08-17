@@ -36,7 +36,7 @@
     {
       "name": "sidecar_crash",
       "description": "让 sidecar 子进程以退出码 7 故意崩溃，用于验收崩溃重启与退避。宿主应当退避后自动重启它，重启次数与最近退出码会出现在工作台的进程面板里。",
-      "risk": "caution",
+      "risk": "risky",
       "parametersSchema": { "type": "object", "properties": {} }
     }
   ]
