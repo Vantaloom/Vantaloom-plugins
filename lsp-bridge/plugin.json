@@ -1,0 +1,129 @@
+{
+  "id": "lsp-bridge",
+  "version": "1.0.0",
+  "name": "语言服务器桥",
+  "description": "示例插件：把这台机器上**已经安装**的语言服务器（gopls / typescript-language-server / pyright / rust-analyzer / clangd …）接进 agent。三个面同时增强：① 工具——lsp_diagnostics 查诊断、lsp_definition/lsp_references/lsp_hover/lsp_symbols 做跳转与符号查询，全部基于编译器级语义而不是文本搜索；② 工具尾注——agent 用 vantaloom_edit / vantaloom_file 改完文件后，立刻在那条工具结果末尾追加一行「这些文件现在有几条错误」；③ 每轮上下文块——把当前工作区已检查文件的错误概览放进每一轮的动态上下文。⚠️ 语言服务器由用户自备：Vantaloom 不会自动下载或安装任何语言服务器，没装就如实说没装并给出安装命令。能力内化在主程序 lsp 引擎，本插件是薄壳（工具声明 + 调 /v1/lsp/* 端点）。",
+  "author": "vantaloom",
+  "minHostVersion": "0.16.3",
+  "runtime": "js",
+  "entry": "index.js",
+  "permissions": {
+    "api": [
+      { "method": "GET", "path": "/v1/lsp/servers" },
+      { "method": "POST", "path": "/v1/lsp/diagnostics" },
+      { "method": "POST", "path": "/v1/lsp/warm" },
+      { "method": "POST", "path": "/v1/lsp/definition" },
+      { "method": "POST", "path": "/v1/lsp/typeDefinition" },
+      { "method": "POST", "path": "/v1/lsp/implementation" },
+      { "method": "POST", "path": "/v1/lsp/references" },
+      { "method": "POST", "path": "/v1/lsp/hover" },
+      { "method": "POST", "path": "/v1/lsp/symbols" },
+      { "method": "POST", "path": "/v1/lsp/restart" }
+    ]
+  },
+  "contributes": {
+    "contextBlock": { "title": "代码诊断" },
+    "toolNote": { "tools": ["vantaloom_edit", "vantaloom_file"] }
+  },
+  "tools": [
+    {
+      "name": "lsp_diagnostics",
+      "description": "用语言服务器查一个或多个源文件的**编译器级**诊断（错误 / 警告 / 提示），比读文件靠眼睛找问题准得多。改完代码后用它自查是最主要的用途。【参数】paths：要检查的文件地址数组（会话作用域地址：工作区相对路径、machine://local/…、draft://、worktree://…），一次最多 32 个；workspace：为 true 时额外附带「当前已被语言服务器检查过的全部文件」的错误概览（这份概览只覆盖本会话里打开/改过的文件，不是全工程扫描）；waitMs：等待诊断推送的毫秒数，默认约 4 秒，冷启动的语言服务器首次可能需要更久。【返回】每个文件一条记录，带 status 字段，**务必先看 status**：ok=服务器检查过了（diagnostics 为空数组就是真的没问题）；no-report=服务器在窗口内没报这个文件，**不等于没问题**，可以加大 waitMs 重试；warming=语言服务器正在冷启动，本次没查到，稍后重试；not-installed=这台机器上没装对应语言的服务器（reason 里有安装命令，Vantaloom 不会替你装，需要用户自己装）；no-language=这个扩展名没有语言映射；no-server=语言认得但注册表里没有服务器条目；unsupported=服务器不提供该能力；disabled=用户关闭了 LSP；error=出错了，reason 里是真实原因（含服务器日志尾巴）。【失败怎么办】not-installed 时不要反复重试，直接告诉用户需要装什么；warming 时隔几秒再查一次；error 时把 reason 原样转述给用户。",
+      "risk": "safe",
+      "parametersSchema": {
+        "type": "object",
+        "properties": {
+          "paths": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "要检查的源文件地址（一次最多 32 个）。会话作用域地址：工作区相对路径、machine://local/…、draft://、temp://scratch/…、worktree://…"
+          },
+          "workspace": {
+            "type": "boolean",
+            "description": "为 true 时额外返回「已检查文件」的错误概览（口径：本会话里语言服务器打开过的文件，不是全工程扫描）"
+          },
+          "waitMs": {
+            "type": "number",
+            "description": "等待诊断推送的毫秒数（默认约 4000；冷启动的服务器首次分析可能需要 10000 以上）"
+          }
+        },
+        "required": ["paths"]
+      }
+    },
+    {
+      "name": "lsp_definition",
+      "description": "用语言服务器跳到某个符号的**定义**处（也可以查类型定义或接口实现）。它走的是编译器的语义索引，比 grep 准：能区分同名的局部变量与包级函数，能跨包跟到真正的定义。【参数】path：包含该符号的文件；symbol：符号名（推荐——插件会在文件里按独立词找第一次出现，返回值里的 resolvedLine/resolvedColumn 会告诉你实际查的是哪一行）；或者直接给 line（1 基行号）与 column（1 基列号）；kind：definition（默认，跳定义）| typeDefinition（跳这个表达式的类型定义）| implementation（跳接口/抽象方法的实现）。【返回】locations 数组，每条带 path、line、column 与该行原文；status 语义与 lsp_diagnostics 相同（尤其注意 unsupported 与 not-installed 都**不等于**「没找到」）。跨到非本机文件（如 jar 内部资源）时给的是 uri 而不是 path。",
+      "risk": "safe",
+      "parametersSchema": {
+        "type": "object",
+        "properties": {
+          "path": { "type": "string", "description": "包含该符号的源文件地址" },
+          "symbol": { "type": "string", "description": "符号名（按独立词在文件里找第一次出现；与 line/column 二选一，推荐用它）" },
+          "line": { "type": "number", "description": "1 基行号（不给 symbol 时必填）" },
+          "column": { "type": "number", "description": "1 基列号（默认 1）" },
+          "kind": {
+            "type": "string",
+            "enum": ["definition", "typeDefinition", "implementation"],
+            "description": "definition=定义（默认）；typeDefinition=类型定义；implementation=接口实现"
+          }
+        },
+        "required": ["path"]
+      }
+    },
+    {
+      "name": "lsp_references",
+      "description": "用语言服务器查一个符号的**全部引用**（谁在用它）。改签名、删函数、评估影响面之前用它——它是语义级的，不会像 grep 那样把注释、字符串里的同名词、以及别的包里的同名标识符一起算进来。【参数】path：包含该符号的文件；symbol：符号名（推荐）或 line/column；includeDeclaration：是否把声明处也算作一条引用（默认否）。【返回】locations 数组（每条带 path、line、column、该行原文）；结果超过 200 条会截断并置 truncated=true——那说明这是个高扇入符号，改它要格外小心。status 语义同 lsp_diagnostics。",
+      "risk": "safe",
+      "parametersSchema": {
+        "type": "object",
+        "properties": {
+          "path": { "type": "string", "description": "包含该符号的源文件地址" },
+          "symbol": { "type": "string", "description": "符号名（按独立词在文件里找第一次出现；与 line/column 二选一，推荐用它）" },
+          "line": { "type": "number", "description": "1 基行号（不给 symbol 时必填）" },
+          "column": { "type": "number", "description": "1 基列号（默认 1）" },
+          "includeDeclaration": { "type": "boolean", "description": "是否把声明处也算一条引用（默认否）" }
+        },
+        "required": ["path"]
+      }
+    },
+    {
+      "name": "lsp_hover",
+      "description": "用语言服务器查一个位置上的**类型签名与文档**（等价于编辑器里把鼠标悬停上去）。想知道某个函数的完整签名、某个变量推导出来的类型、某个 API 的文档注释时用它，比把整个文件读进来省得多。【参数】path + symbol（推荐）或 path + line/column。【返回】contents 是服务器给的 markdown 或纯文本（超过 8KB 会截断并注明）。status=ok 但 contents 为空 + reason 说明「该位置没有可显示的信息」= 服务器确实没东西可给，不是失败。",
+      "risk": "safe",
+      "parametersSchema": {
+        "type": "object",
+        "properties": {
+          "path": { "type": "string", "description": "源文件地址" },
+          "symbol": { "type": "string", "description": "符号名（按独立词在文件里找第一次出现；与 line/column 二选一）" },
+          "line": { "type": "number", "description": "1 基行号" },
+          "column": { "type": "number", "description": "1 基列号（默认 1）" }
+        },
+        "required": ["path"]
+      }
+    },
+    {
+      "name": "lsp_symbols",
+      "description": "用语言服务器列符号。两种形态：① 给 path = 这个文件的**大纲**（函数/类型/方法/字段，带嵌套层级与行号）——想快速摸清一个陌生文件的结构时，比整篇读进来省一个数量级的上下文；② 给 query = **全工程**按名字搜符号（需要再给 hintPath：该工程里的任意一个源文件，用来确定工程根与语言）——想知道「这个项目里叫 XxxService 的东西在哪」时用它。【返回】symbols 数组（name、kind、path、line、depth）；超过 500 条会截断并置 truncated=true。status 语义同 lsp_diagnostics。",
+      "risk": "safe",
+      "parametersSchema": {
+        "type": "object",
+        "properties": {
+          "path": { "type": "string", "description": "文件大纲形态：要列出符号的源文件地址" },
+          "query": { "type": "string", "description": "全工程搜索形态：符号名（可模糊）。用它时请同时给 hintPath" },
+          "hintPath": { "type": "string", "description": "全工程搜索时用来确定工程根与语言的样例文件（该工程里的任意一个源文件）" }
+        }
+      }
+    },
+    {
+      "name": "lsp_servers",
+      "description": "列出这台机器上语言服务器的**可用性**：哪些装了、哪些没装、没装的那些该怎么装、以及此刻有哪些实例在跑。当 lsp_diagnostics 等工具返回 not-installed，或者你想在动手前先确认这个工程的语言有没有语义支持时用它。【重要】Vantaloom **不会**自动下载或安装语言服务器。发现没装时正确的做法是把 installHint 里的安装命令转述给用户，请他自己装好（装完不需要重启，可以用 refresh:true 重新探测）；**不要**试图用 vantaloom_shell 替用户安装——那是用户机器上的软件安装决定，应当由他本人做。【参数】refresh：为 true 时重新探测 PATH（用户刚装完时用）。",
+      "risk": "safe",
+      "parametersSchema": {
+        "type": "object",
+        "properties": {
+          "refresh": { "type": "boolean", "description": "为 true 时清掉探测缓存重新查 PATH（用户刚装完语言服务器时用）" }
+        }
+      }
+    }
+  ]
+}
