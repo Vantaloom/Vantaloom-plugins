@@ -1,0 +1,29 @@
+{
+  "id": "dev.vantaloom.im-bridge",
+  "version": "1.0.0",
+  "name": "IM 接入示例",
+  "description": "示例插件：演示「外部渠道 → 会话投递 → agent 回答 → 回程发回渠道」的完整形状。不接任何真实 IM 平台——外部消息由本机 serve 路由 POST /v1/plugin-serve/dev.vantaloom.im-bridge/inbound 模拟送入，回程「发回去」写成日志。演示会话投递权限（sessions）、bindingKey 绑定、幂等键、以及 sessions.observe 回程。",
+  "author": "vantaloom",
+  "runtime": "js",
+  "entry": "index.js",
+  "permissions": {
+    "sessions": {
+      "reason": "把这个渠道收到的消息作为用户命令投进你指定的会话，并把 agent 的答复取回来发还给发信人。"
+    },
+    "serve": [
+      { "method": "POST", "path": "/inbound" },
+      { "method": "GET", "path": "/outbox" }
+    ]
+  },
+  "tools": [
+    {
+      "name": "im_bridge_outbox",
+      "description": "查看这个 IM 桥「发回渠道」的最近记录（本示例不接真实平台，回程内容写在插件存储里）。",
+      "risk": "safe",
+      "parametersSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "system-settings",
+  "version": "1.0.0",
+  "name": "系统设置",
+  "description": "示例插件：让 agent 按用户的口头要求直接改一小撮不敏感的 Vantaloom 系统设置（桌面通知、自动摘要、上下文压缩阈值、技能与记忆预算、搜索引擎与结果条数、提示词工程开关、图片保管库额度）。settings_list 列出可改项与当前值，settings_get 读单项，settings_set 写单项或批量。可改范围是宿主侧写死的字段级白名单，插件本身改不动它；白名单之外的一切——权限模式与审批梯子、模型路由与渠道凭据、云端同步、插件系统、Hub 账号与网络、安装路径、用户级系统提示词、计费闸——一律拒绝并说明原因和用户该去哪儿自己改。",
+  "author": "vantaloom",
+  "runtime": "js",
+  "entry": "index.js",
+  "permissions": {
+    "api": [
+      { "method": "GET", "path": "/v1/agent-settings/**" },
+      { "method": "POST", "path": "/v1/agent-settings/set" }
+    ]
+  },
+  "tools": [
+    {
+      "name": "settings_list",
+      "description": "列出 agent 可以自己修改的 Vantaloom 系统设置项：每一项给出键名、中文名、分组、类型、取值范围、当前值、出厂默认值和一句人话说明。同时返回「碰不到的设置」清单——哪些设置存在但 agent 改不了、为什么改不了、用户自己该去哪儿改。\n【什么时候用】用户口头说要改某个设置时，先用它确认这一项在不在可改范围内、键名叫什么、合法取值是什么，再调 settings_set。也可以在用户问「你能改哪些设置」时直接转述。\n【参数】query（可选）：按子串过滤键名/中文名/分组/说明，例如「通知」「记忆」「search」。不传则返回全部。\n【范围边界（重要，别对用户含糊其辞）】可改的只有：桌面通知三个开关、自动摘要两个开关、自动压缩触发阈值、技能与记忆的开关与令牌预算、兜底搜索引擎与结果条数、提示词工程五个开关、图片保管库的保留期/总量/回收开关。**改不了**：权限模式与审批梯子与安全护栏（agent 改自己的门就是自我提权）、模型路由与 API 密钥与云端同步、网络代理与传输伪装、遥测上报、用户级系统提示词与全局规则文档、插件系统本身、Hub 账号与机器身份、安装路径与数据目录、循环模式与工具调用上限这类计费闸、agent 自主压缩与联网搜索总开关。**还有一类是够不着而不是不给**：外观主题、界面布局、语言——它们只存在前端浏览器本地，运行时后端看不到；语言目前也只有简体中文一种，没有切换机制。用户要改这些，如实告诉他去设置里自己改，不要假装改了。",
+      "risk": "safe",
+      "parametersSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "可选：按子串过滤（匹配键名、中文名、分组、说明），如「通知」「记忆」「search」。"
+          }
+        }
+      }
+    },
+    {
+      "name": "settings_get",
+      "description": "读取一个系统设置项的当前值、出厂默认值、类型与取值范围。key 用 settings_list 给出的键名（形如 notifications.enabled、search.maxResults）。若这个键不在可改范围内，会明确回答它属于哪一类、为什么 agent 改不了、用户该去哪儿自己改——不会含糊带过。只读，不改任何东西。",
+      "risk": "safe",
+      "parametersSchema": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "设置项键名，形如 notifications.enabled / compression.autoThresholdPercent。先用 settings_list 查。"
+          }
+        },
+        "required": ["key"]
+      }
+    },
+    {
+      "name": "settings_set",
+      "description": "修改一项或多项系统设置，改完对 agent 的运行立刻生效（写入 agent-config.json）。\n【参数】两种写法二选一：① changes：一个 {键: 新值} 对象，可一次改多项；② key + value：只改一项。值的类型要对——布尔项给 true/false，数值项给整数，枚举项给 settings_list 列出的取值之一。\n【整批原子】一批里只要有任何一项不合法（键不存在、键在禁区、类型不对、超出取值范围），整批都不会落盘，返回结果会逐项说明每一项的成败与原因。修正后整批重发即可。绝不会出现「改了一半」的状态，也绝不会静默忽略某一项。\n【范围边界】能改的只有 settings_list 列出的那些。权限模式/审批梯子/安全护栏、模型路由与 API 密钥、云端同步、网络代理、遥测、系统提示词与全局规则、插件系统、Hub 账号、安装路径、循环模式与工具调用上限这些一律会被拒绝并附上理由——收到拒绝就照实转告用户「这一项我改不了，你去设置里的某某页自己改」，不要换个键名重试，也不要绕道去写配置文件。外观主题/界面布局/语言存在前端浏览器本地，后端根本看不到，同样改不了。\n【副作用与撤销】这是设置改动，不是文件改动，**不在会话回退范围内**——回退一次对话不会把设置退回去，要撤销就再调一次改回原值（结果里带每一项的 old 旧值，settings_list 里也带出厂 default）。本次调用会记进插件调用账本，在设置 → 扩展 → 工作台的「影响面」里能查到。\n【呈现给用户】改完把「哪一项从什么改成了什么」如实说清楚，不要只说「已完成」。另外设置页界面读的是 30 秒缓存，用户若正开着设置页可能要等一会儿或重开才看得到新值；用户此刻若在设置页点保存，会用界面上的旧值把这次改动覆盖回去——遇到这种情况如实说明，别当作没发生。",
+      "risk": "normal",
+      "parametersSchema": {
+        "type": "object",
+        "properties": {
+          "changes": {
+            "type": "object",
+            "description": "{设置键: 新值} 对象，可一次改多项。例：{\"notifications.enabled\": false, \"search.maxResults\": 12}",
+            "additionalProperties": true
+          },
+          "key": {
+            "type": "string",
+            "description": "只改一项时的设置键（与 value 配对使用）。"
+          },
+          "value": {
+            "description": "只改一项时的新值：布尔项给 true/false，数值项给整数，枚举项给合法取值之一。"
+          }
+        }
+      }
+    }
+  ]
+}

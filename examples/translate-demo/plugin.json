@@ -1,0 +1,36 @@
+{
+  "id": "dev.vantaloom.translate-demo",
+  "version": "2.0.0",
+  "name": "快译",
+  "description": "示例插件：调用授予的摘要模型做即时翻译，演示 model 权限（vantaloom.model.complete，modelRef 超出授权集会被宿主拒绝）、VTL 表单（ta + sel + 提交按钮）、tabs 分页展示译文/原文、md 原始块渲染译文与失败路径的 note。同一逻辑同时暴露为工具 translate_text（agent 可调）与视图动作 translate（用户直接交互）。",
+  "author": "vantaloom",
+  "runtime": "js",
+  "entry": "index.js",
+  "permissions": {
+    "model": ["summary"],
+    "emitEvents": true
+  },
+  "tools": [
+    {
+      "name": "translate_text",
+      "description": "把一段文字翻译成目标语言（中文/英文/日文，默认中文），结果同时推送到对话中的快译视图。",
+      "risk": "safe",
+      "parametersSchema": {
+        "type": "object",
+        "properties": {
+          "text": { "type": "string", "description": "要翻译的原文" },
+          "target": { "type": "string", "description": "目标语言：中文、英文 或 日文（默认中文）" }
+        },
+        "required": ["text"]
+      }
+    }
+  ],
+  "views": [
+    {
+      "id": "translate",
+      "title": "快译",
+      "surfaces": ["conversation", "pane"],
+      "actions": ["translate"]
+    }
+  ]
+}
