@@ -1,0 +1,38 @@
+{
+  "id": "official.acp-claude-code",
+  "name": "ACP 适配器 · Claude Code",
+  "publisher": "Vantaloom",
+  "official": true,
+  "license": "GPL-3.0-or-later",
+  "repositoryUrl": "https://github.com/Vantaloom/plugin-acp-claude-code.git",
+  "releaseTag": "v1.0.0",
+  "category": "expert",
+  "summary": "Anthropic Claude Code 独立 ACP 适配器（支持官方订阅与自定义网关双轨隔离）",
+  "description": "Anthropic Claude Code 独立 ACP 适配器（支持官方订阅与自定义网关双轨隔离）",
+  "hue": 24,
+  "version": "1.0.0",
+  "updatedAt": "2026-12-19T00:00:00Z",
+  "sizeKb": 5836,
+  "provides": [
+    "acp.adapter.claude-code"
+  ],
+  "permissions": [
+    "process",
+    "filesystem",
+    "network"
+  ],
+  "hasSettings": true,
+  "frontendEntry": "web/index.mjs",
+  "downloadUrl": "https://github.com/Vantaloom/plugin-acp-claude-code/releases/download/v1.0.0/plugin-acp-claude-code-v1.0.0-windows-amd64.vtlx",
+  "platformAssets": {
+    "windows-amd64": "https://github.com/Vantaloom/plugin-acp-claude-code/releases/download/v1.0.0/plugin-acp-claude-code-v1.0.0-windows-amd64.vtlx",
+    "linux-amd64": "https://github.com/Vantaloom/plugin-acp-claude-code/releases/download/v1.0.0/plugin-acp-claude-code-v1.0.0-linux-amd64.vtlx",
+    "darwin-arm64": "https://github.com/Vantaloom/plugin-acp-claude-code/releases/download/v1.0.0/plugin-acp-claude-code-v1.0.0-darwin-arm64.vtlx"
+  },
+  "platformSha256": {
+    "windows-amd64": "28eebd4979ae295f6577d51abb48428d657203dbb8436c67ebcf6339b3545911",
+    "linux-amd64": "66e227089cc540fb97e9afb71b6f9772145dac578fd8304cd35d3751bf1b6acb",
+    "darwin-arm64": "c2a061a75510add1bcf6329093768fe0e1210aa747f4482706fe4c2669f8fe78"
+  },
+  "sha256": "28eebd4979ae295f6577d51abb48428d657203dbb8436c67ebcf6339b3545911"
+}

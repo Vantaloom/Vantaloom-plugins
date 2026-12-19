@@ -1,0 +1,36 @@
+{
+  "id": "official.community",
+  "name": "社区与问题反馈",
+  "publisher": "Vantaloom",
+  "official": true,
+  "license": "GPL-3.0-or-later",
+  "repositoryUrl": "https://github.com/Vantaloom/plugin-community.git",
+  "releaseTag": "v1.0.0",
+  "category": "panel",
+  "summary": "在工作台内直接向 Vantaloom Hub 提交问题反馈、功能建议并追踪回复",
+  "description": "对接 Vantaloom Hub 社区反馈中心（Issues API）：支持一键提交问题报告与功能建议、查看历史工单状态及官方回复，全程复用本机已登录的 Hub 账号身份。",
+  "hue": 168,
+  "version": "1.0.0",
+  "updatedAt": "2026-12-19T00:00:00Z",
+  "sizeKb": 4358,
+  "provides": [
+    "official.community"
+  ],
+  "permissions": [
+    "network"
+  ],
+  "hasSettings": true,
+  "frontendEntry": "web/index.mjs",
+  "downloadUrl": "https://github.com/Vantaloom/plugin-community/releases/download/v1.0.0/plugin-community-v1.0.0-windows-amd64.vtlx",
+  "platformAssets": {
+    "windows-amd64": "https://github.com/Vantaloom/plugin-community/releases/download/v1.0.0/plugin-community-v1.0.0-windows-amd64.vtlx",
+    "linux-amd64": "https://github.com/Vantaloom/plugin-community/releases/download/v1.0.0/plugin-community-v1.0.0-linux-amd64.vtlx",
+    "darwin-arm64": "https://github.com/Vantaloom/plugin-community/releases/download/v1.0.0/plugin-community-v1.0.0-darwin-arm64.vtlx"
+  },
+  "platformSha256": {
+    "windows-amd64": "ce9d8c95aee2d13fa36916273f32f88f7c7b0de8b136325f34dd0b2fbb68b628",
+    "linux-amd64": "492c599826f8ca45442effd121bc3bf21de07ab8907341449840baac6a5e5ba5",
+    "darwin-arm64": "7ad7a6d6c70afeecb34c02238c2b792781612eb94c9ec3e689c6f4835c7eac0d"
+  },
+  "sha256": "ce9d8c95aee2d13fa36916273f32f88f7c7b0de8b136325f34dd0b2fbb68b628"
+}

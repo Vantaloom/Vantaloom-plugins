@@ -1,0 +1,37 @@
+{
+  "id": "official.vmh",
+  "name": "VMH 官方云端聚合包",
+  "publisher": "Vantaloom",
+  "official": true,
+  "license": "GPL-3.0-or-later",
+  "repositoryUrl": "https://github.com/Vantaloom/plugin-vmh.git",
+  "releaseTag": "v1.0.0",
+  "category": "channel",
+  "summary": "登录 Hub 后自动挂载 VMH 模型聚合渠道、云端联网搜索与 JEV 风险判官",
+  "description": "连接 Vantaloom Hub 官方订阅云端能力包：安装启用并登录 Hub 账号后，自动在模型网关注入 VMH 官方聚合渠道、在联网搜索注入 VMH 云端搜索、在 JEV 风险评估注入云端判官模型；停用、卸载或退出账号后立即撤下且绝不静默回退。",
+  "hue": 216,
+  "version": "1.0.0",
+  "updatedAt": "2026-12-19T00:00:00Z",
+  "sizeKb": 4375,
+  "provides": [
+    "vmh.cloud"
+  ],
+  "permissions": [
+    "network",
+    "model"
+  ],
+  "hasSettings": true,
+  "frontendEntry": "web/index.mjs",
+  "downloadUrl": "https://github.com/Vantaloom/plugin-vmh/releases/download/v1.0.0/plugin-vmh-v1.0.0-windows-amd64.vtlx",
+  "platformAssets": {
+    "windows-amd64": "https://github.com/Vantaloom/plugin-vmh/releases/download/v1.0.0/plugin-vmh-v1.0.0-windows-amd64.vtlx",
+    "linux-amd64": "https://github.com/Vantaloom/plugin-vmh/releases/download/v1.0.0/plugin-vmh-v1.0.0-linux-amd64.vtlx",
+    "darwin-arm64": "https://github.com/Vantaloom/plugin-vmh/releases/download/v1.0.0/plugin-vmh-v1.0.0-darwin-arm64.vtlx"
+  },
+  "platformSha256": {
+    "windows-amd64": "837e892e0284bb27dfcac93f36a3667aa821c7219562879beaf9cb2a91d6a6c0",
+    "linux-amd64": "509bb46a09aba1de388094ac85a6bb31d297ee496d62109fee690b4b1ebfa1ba",
+    "darwin-arm64": "80ca35805be562ade33553793383ad9c4454ca68d46152c22be2a013da54c1ac"
+  },
+  "sha256": "837e892e0284bb27dfcac93f36a3667aa821c7219562879beaf9cb2a91d6a6c0"
+}

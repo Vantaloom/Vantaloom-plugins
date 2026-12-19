@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "id": "official-vantaloom-plugins",
+  "name": "Vantaloom Official Plugin Registry",
+  "description": "Default GPL-3.0 open-source plugin index for Vantaloom 1.0.0+. Indexes standalone plugin repositories across GitHub, Codeberg, GitLab, Gitea, and self-hosted Git forges.",
+  "homepage": "https://hub.vantaloom.com/extensions",
+  "updatedAt": "2026-12-19T00:00:00Z"
+}
