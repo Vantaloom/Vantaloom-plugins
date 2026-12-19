@@ -11,8 +11,8 @@
   "description": "Google Antigravity 独立 ACP 适配器（支持三档子代理槽位与原生工具同化）",
   "hue": 262,
   "version": "1.0.0",
-  "updatedAt": "2026-12-19T05:00:00Z",
-  "sizeKb": 5815,
+  "updatedAt": "2026-12-19T10:00:00Z",
+  "sizeKb": 5808,
   "provides": [
     "acp.adapter.antigravity"
   ],
@@ -27,14 +27,14 @@
     "windows-amd64": "https://github.com/Vantaloom/plugin-acp-antigravity/releases/download/v1.0.0/plugin-acp-antigravity-v1.0.0-windows-amd64.vtlx",
     "linux-amd64": "https://github.com/Vantaloom/plugin-acp-antigravity/releases/download/v1.0.0/plugin-acp-antigravity-v1.0.0-linux-amd64.vtlx",
     "linux-arm64": "https://github.com/Vantaloom/plugin-acp-antigravity/releases/download/v1.0.0/plugin-acp-antigravity-v1.0.0-linux-arm64.vtlx",
-    "darwin-arm64": "https://github.com/Vantaloom/plugin-acp-antigravity/releases/download/v1.0.0/plugin-acp-antigravity-v1.0.0-darwin-arm64.vtlx",
-    "darwin-amd64": "https://github.com/Vantaloom/plugin-acp-antigravity/releases/download/v1.0.0/plugin-acp-antigravity-v1.0.0-darwin-amd64.vtlx"
+    "darwin-amd64": "https://github.com/Vantaloom/plugin-acp-antigravity/releases/download/v1.0.0/plugin-acp-antigravity-v1.0.0-darwin-amd64.vtlx",
+    "darwin-arm64": "https://github.com/Vantaloom/plugin-acp-antigravity/releases/download/v1.0.0/plugin-acp-antigravity-v1.0.0-darwin-arm64.vtlx"
   },
   "platformSha256": {
-    "windows-amd64": "157451ce4462facddd3c3054fbee815348e9210991f772f7b1241f62927f0512",
-    "linux-amd64": "41fecfb7d84eca10bc220f52d16c9b3dc0e6b54d3447452ca45729ccb35014e7",
-    "linux-arm64": "432396bfd696c412f3eaafcc63fc906820b472b279814997ea89127f8d3055aa",
-    "darwin-arm64": "9488213de8062b99c08e071daff0a6737d966d00efcfd496504f7e9177695338",
-    "darwin-amd64": "2f475c5895474d9ac52d522bdb416a500aebc3e04fa06a2de1e95ff36c44bf34"
+    "windows-amd64": "97a3f089325c14e95b18c4594ea323c6c268ad3b70ebc3cef246c91452ade1ae",
+    "linux-amd64": "cff1514e37b7bb6de3bd0f43bb98bbc404ed555a077f1fbb3d4f01f66d5e9a7e",
+    "linux-arm64": "a62e73d65ee2e1dfc1ffc8958464527e0d91c584212b53f2f31788fee2d23d8e",
+    "darwin-amd64": "dafd2ba30a02ebafc81c5fd4bc71b6f38e5641280718056d1417208be006a2e9",
+    "darwin-arm64": "53efbd2bc7061de691923544158f21f7e8b817b10b97dba59c6f687a3fa52105"
   }
 }

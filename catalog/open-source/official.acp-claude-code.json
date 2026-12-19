@@ -11,8 +11,8 @@
   "description": "Anthropic Claude Code 独立 ACP 适配器（支持官方订阅与自定义网关双轨隔离）",
   "hue": 24,
   "version": "1.0.0",
-  "updatedAt": "2026-12-19T05:00:00Z",
-  "sizeKb": 5863,
+  "updatedAt": "2026-12-19T10:00:00Z",
+  "sizeKb": 5859,
   "provides": [
     "acp.adapter.claude-code"
   ],
@@ -27,14 +27,14 @@
     "windows-amd64": "https://github.com/Vantaloom/plugin-acp-claude-code/releases/download/v1.0.0/plugin-acp-claude-code-v1.0.0-windows-amd64.vtlx",
     "linux-amd64": "https://github.com/Vantaloom/plugin-acp-claude-code/releases/download/v1.0.0/plugin-acp-claude-code-v1.0.0-linux-amd64.vtlx",
     "linux-arm64": "https://github.com/Vantaloom/plugin-acp-claude-code/releases/download/v1.0.0/plugin-acp-claude-code-v1.0.0-linux-arm64.vtlx",
-    "darwin-arm64": "https://github.com/Vantaloom/plugin-acp-claude-code/releases/download/v1.0.0/plugin-acp-claude-code-v1.0.0-darwin-arm64.vtlx",
-    "darwin-amd64": "https://github.com/Vantaloom/plugin-acp-claude-code/releases/download/v1.0.0/plugin-acp-claude-code-v1.0.0-darwin-amd64.vtlx"
+    "darwin-amd64": "https://github.com/Vantaloom/plugin-acp-claude-code/releases/download/v1.0.0/plugin-acp-claude-code-v1.0.0-darwin-amd64.vtlx",
+    "darwin-arm64": "https://github.com/Vantaloom/plugin-acp-claude-code/releases/download/v1.0.0/plugin-acp-claude-code-v1.0.0-darwin-arm64.vtlx"
   },
   "platformSha256": {
-    "windows-amd64": "4531d08a7117b4be9a00e20878944f917383e918340c553e8f6b59a91bf70120",
-    "linux-amd64": "d584bfe90e7d879938322a2a67dbffab8c8550b0128883df683697295fe2805a",
-    "linux-arm64": "abfc4b341f947f43b1e89d0c7cd7cd8f7a7101c62045a006b7395bbcd652cc4b",
-    "darwin-arm64": "1fec621d32fae2bfc781c3be3b0b86aeb84b6a96606a12e88c39d85b8aadbdf4",
-    "darwin-amd64": "c808f35ccc0b1faefaf3db940aa458bc9e5a4fbb346601a61f4d1050c323b486"
+    "windows-amd64": "93755f74f0cc19b440c43ddeeb1425d2bea380513a15397dd645723648c6c1ac",
+    "linux-amd64": "0b27dd15c9c9b2ed1bf8e5f28918512a112cf02f83b8ce92385716e13d35cf8a",
+    "linux-arm64": "ecbb8078b29310a3a42b49e5055f677a2de9c0d7f475a3b59bbb722a19880468",
+    "darwin-amd64": "e588b0d9e48e8d0606e5c4a08705292938ef3848e4a9a5169c5ddf87a65e6f25",
+    "darwin-arm64": "dd81a09f00571436dad3bbc51de726e4124821e74d19de3143ea7cfbbf7bc0db"
   }
 }
