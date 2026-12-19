@@ -2,7 +2,8 @@
   "schema": 1,
   "id": "official-vantaloom-plugins",
   "name": "Vantaloom Official Plugin Registry",
-  "description": "Default GPL-3.0 open-source plugin index for Vantaloom 1.0.0+. Indexes standalone plugin repositories across GitHub, Codeberg, GitLab, Gitea, and self-hosted Git forges.",
-  "homepage": "https://hub.vantaloom.com/extensions",
-  "updatedAt": "2026-12-19T00:00:00Z"
+  "description": "公共插件仓库地址簿。Hub 根据最新正式 GitHub Release 生成插件市场目录。",
+  "homepage": "https://hub.loomnets.com/#extensions",
+  "updatedAt": "2026-12-19T00:00:00Z",
+  "sources": "sources.json"
 }
