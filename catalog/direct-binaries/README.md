@@ -3,8 +3,8 @@
 By default, the official `Vantaloom-plugins` registry enforces **100% open-source transparency**:
 
 - `registry-policy.json` sets `"allowDirectBinaryChannel": false`.
-- All entries in `catalog/open-source/*.json` **must** declare a valid public `repositoryUrl` (any Git host: GitHub, Codeberg, GitLab, Gitea, etc.) and an OSI-approved open-source `license` (such as `GPL-3.0-or-later`).
-- While `"allowDirectBinaryChannel": false`, both the PR validator (`scripts/validate-registry.mjs`) and the Vantaloom runtime ignore JSON files placed in `catalog/direct-binaries/`.
+- Public plugins register their GitHub repository in `sources.json`. Hub imports the manifest and platform assets from each published release.
+- While `"allowDirectBinaryChannel": false`, CI rejects and the Vantaloom runtime ignores JSON files placed in `catalog/direct-binaries/`.
 
 ## Unlocking on Private / Enterprise Forks
 
