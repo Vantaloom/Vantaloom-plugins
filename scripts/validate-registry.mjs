@@ -49,4 +49,19 @@ if (fs.existsSync(direct)) {
     }
   }
 }
+if (process.argv.includes("--check-public")) {
+  const headers = { Accept: "application/vnd.github+json" }
+  if (process.env.GITHUB_TOKEN) headers.Authorization = "Bearer " + process.env.GITHUB_TOKEN
+  for (const url of sources) {
+    const repo = new URL(url).pathname
+    const res = await fetch("https://api.github.com/repos" + repo, {
+      headers, redirect: "error", signal: AbortSignal.timeout(15000),
+    })
+    if (!res.ok) throw new Error(url + " returned HTTP " + res.status)
+    const info = await res.json()
+    if (info.visibility !== "public" || info.html_url !== url) {
+      throw new Error("Expected the canonical URL of a public repository: " + url)
+    }
+  }
+}
 console.log("Verified %d repositories", sources.length)
