@@ -1,0 +1,40 @@
+{
+  "id": "official.acp-codex",
+  "name": "ACP 适配器 · OpenAI Codex",
+  "publisher": "Vantaloom",
+  "official": true,
+  "license": "GPL-3.0-or-later",
+  "repositoryUrl": "https://github.com/Vantaloom/plugin-acp-codex.git",
+  "releaseTag": "v1.0.0",
+  "category": "expert",
+  "summary": "OpenAI Codex CLI 独立 ACP 适配器（支持官方订阅、直连端点与网关模式）",
+  "description": "OpenAI Codex CLI 独立 ACP 适配器（支持官方订阅、直连端点与网关模式）",
+  "hue": 195,
+  "version": "1.0.0",
+  "updatedAt": "2026-12-19T05:00:00Z",
+  "sizeKb": 6080,
+  "provides": [
+    "acp.adapter.codex"
+  ],
+  "permissions": [
+    "process",
+    "filesystem",
+    "network"
+  ],
+  "hasSettings": true,
+  "frontendEntry": "web/index.mjs",
+  "platformAssets": {
+    "windows-amd64": "https://github.com/Vantaloom/plugin-acp-codex/releases/download/v1.0.0/plugin-acp-codex-v1.0.0-windows-amd64.vtlx",
+    "linux-amd64": "https://github.com/Vantaloom/plugin-acp-codex/releases/download/v1.0.0/plugin-acp-codex-v1.0.0-linux-amd64.vtlx",
+    "linux-arm64": "https://github.com/Vantaloom/plugin-acp-codex/releases/download/v1.0.0/plugin-acp-codex-v1.0.0-linux-arm64.vtlx",
+    "darwin-arm64": "https://github.com/Vantaloom/plugin-acp-codex/releases/download/v1.0.0/plugin-acp-codex-v1.0.0-darwin-arm64.vtlx",
+    "darwin-amd64": "https://github.com/Vantaloom/plugin-acp-codex/releases/download/v1.0.0/plugin-acp-codex-v1.0.0-darwin-amd64.vtlx"
+  },
+  "platformSha256": {
+    "windows-amd64": "1d79cf5cd0f8e8b2e1e0d935bac1231da460fb55831b7b8a176a4442f6bf1e75",
+    "linux-amd64": "07c9f143358f7980ed461b68e812e6dd45948e42512bc921bc80cc1aa25bb60d",
+    "linux-arm64": "880f4e42b250b8d46394ca40ff00db17e9e9b0573ce148890c269a4ea17d687c",
+    "darwin-arm64": "9ce3f42f05de15807bbbb324f9c428094602ca236c7bfb2a5f109ffa4ac035b0",
+    "darwin-amd64": "5e9b7a7a92166d8b0f92b93b2e12ded624cb3a02587ad22896810ac7b05ec76c"
+  }
+}

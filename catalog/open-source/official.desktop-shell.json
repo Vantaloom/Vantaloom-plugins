@@ -1,0 +1,39 @@
+{
+  "id": "official.desktop-shell",
+  "name": "独立桌面窗口壳",
+  "publisher": "Vantaloom",
+  "official": true,
+  "license": "GPL-3.0-or-later",
+  "repositoryUrl": "https://github.com/Vantaloom/plugin-desktop-shell.git",
+  "releaseTag": "v1.0.0",
+  "category": "panel",
+  "summary": "无边框桌面窗口壳，支持主进程未启动时独立冷启动并反向唤醒完整内核与常驻插件",
+  "description": "提供原生无边框桌面应用窗口体验，并在便携根目录自动生成独立桌面启动入口：即使 Vantaloom 主守护进程尚未运行，直接双击桌面壳也可自动反向拉起内核及所有常驻插件（如系统托盘、多机互联），就绪后无缝打开工作台。",
+  "hue": 232,
+  "version": "1.0.0",
+  "updatedAt": "2026-12-19T05:00:00Z",
+  "sizeKb": 4411,
+  "provides": [
+    "official.desktop-shell"
+  ],
+  "permissions": [
+    "process",
+    "filesystem"
+  ],
+  "hasSettings": true,
+  "frontendEntry": "web/index.mjs",
+  "platformAssets": {
+    "windows-amd64": "https://github.com/Vantaloom/plugin-desktop-shell/releases/download/v1.0.0/plugin-desktop-shell-v1.0.0-windows-amd64.vtlx",
+    "linux-amd64": "https://github.com/Vantaloom/plugin-desktop-shell/releases/download/v1.0.0/plugin-desktop-shell-v1.0.0-linux-amd64.vtlx",
+    "linux-arm64": "https://github.com/Vantaloom/plugin-desktop-shell/releases/download/v1.0.0/plugin-desktop-shell-v1.0.0-linux-arm64.vtlx",
+    "darwin-arm64": "https://github.com/Vantaloom/plugin-desktop-shell/releases/download/v1.0.0/plugin-desktop-shell-v1.0.0-darwin-arm64.vtlx",
+    "darwin-amd64": "https://github.com/Vantaloom/plugin-desktop-shell/releases/download/v1.0.0/plugin-desktop-shell-v1.0.0-darwin-amd64.vtlx"
+  },
+  "platformSha256": {
+    "windows-amd64": "9cc9207020afa949f6d6b9b2a2ba0351d52dd04b0a217a922b77e6b58c890c72",
+    "linux-amd64": "6cad7569e854d0aff3f6d80f748ff8ddeaba3483851d1eb37e49eae44b9913da",
+    "linux-arm64": "1fed3a37c26fbd027aeda53342fbf68648f9b2dbe1ef9392b44343efd4eb7748",
+    "darwin-arm64": "4198bd72da7f40654b81fb6b5eeb9198d974c669bc8de2065c872cbb4f3e4a9b",
+    "darwin-amd64": "8fdf177dea608d8d932bcfe735bf61a495033dc4ea5722aefeae6db09e506685"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "official.system-tray",
+  "name": "系统托盘常驻",
+  "publisher": "Vantaloom",
+  "official": true,
+  "license": "GPL-3.0-or-later",
+  "repositoryUrl": "https://github.com/Vantaloom/plugin-system-tray.git",
+  "releaseTag": "v1.0.0",
+  "category": "panel",
+  "summary": "跨平台零 CGO 原生系统托盘图标与快捷控制菜单（Windows / macOS / Linux）",
+  "description": "随内核后台启动自动常驻系统状态栏（Windows Win32 Shell_NotifyIconW、macOS Cocoa NSStatusItem + Dock 唤醒、Linux 纯 Go DBus StatusNotifierItem），提供一键打开工作台、定位便携存储目录、重启与安全退出。",
+  "hue": 156,
+  "version": "1.0.0",
+  "updatedAt": "2026-12-19T05:00:00Z",
+  "sizeKb": 4423,
+  "provides": [
+    "official.system-tray"
+  ],
+  "permissions": [
+    "process"
+  ],
+  "hasSettings": true,
+  "frontendEntry": "web/index.mjs",
+  "platformAssets": {
+    "windows-amd64": "https://github.com/Vantaloom/plugin-system-tray/releases/download/v1.0.0/plugin-system-tray-v1.0.0-windows-amd64.vtlx",
+    "linux-amd64": "https://github.com/Vantaloom/plugin-system-tray/releases/download/v1.0.0/plugin-system-tray-v1.0.0-linux-amd64.vtlx",
+    "linux-arm64": "https://github.com/Vantaloom/plugin-system-tray/releases/download/v1.0.0/plugin-system-tray-v1.0.0-linux-arm64.vtlx",
+    "darwin-arm64": "https://github.com/Vantaloom/plugin-system-tray/releases/download/v1.0.0/plugin-system-tray-v1.0.0-darwin-arm64.vtlx",
+    "darwin-amd64": "https://github.com/Vantaloom/plugin-system-tray/releases/download/v1.0.0/plugin-system-tray-v1.0.0-darwin-amd64.vtlx"
+  },
+  "platformSha256": {
+    "windows-amd64": "aa262687e5af5e98cab59e950d22f3de112294092d4cc0f0936b5a156da16a01",
+    "linux-amd64": "b2f24665fc2ae7fbaa29d2a32a251e93db72c68f871361bafdd338e3b5922cfe",
+    "linux-arm64": "44d1d95f092e145c00b1ee9ccc23807ce3a9341e811664628be6467bb5784faa",
+    "darwin-arm64": "835e9c6de1a45ba287f6f4d645393974665602f45463a86ccd883cdb2464bd5e",
+    "darwin-amd64": "b765bf66b5dde15bd8a311a632d5f9ea4c87aff25a4da2161b83015bd1929bbb"
+  }
+}
