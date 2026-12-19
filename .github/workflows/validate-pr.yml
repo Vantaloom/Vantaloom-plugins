@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -12,4 +15,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: node scripts/validate-registry.mjs
+      - run: node scripts/validate-registry.mjs --check-public
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
