@@ -8,8 +8,10 @@ const VALID_CATEGORIES = new Set(["channel", "expert", "tool", "bot", "panel", "
 const REPO_URL_RE = /^(https?:\/\/|git@|ssh:\/\/|git:\/\/)\S+/i
 const SEMVER_RE = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/
 const SHA256_RE = /^[a-f0-9]{64}$/i
+const PLATFORM_SPECIFIC_URL_RE = /-(windows|linux|darwin)-(amd64|arm64)\.vtlx$/i
 
 const errors = []
+const seenIds = new Set()
 
 const policyPath = path.join(ROOT, "registry-policy.json")
 if (!fs.existsSync(policyPath)) {
@@ -20,7 +22,6 @@ const policy = fs.existsSync(policyPath) ? JSON.parse(fs.readFileSync(policyPath
 function validateDir(dirPath, requireOpenSource) {
   if (!fs.existsSync(dirPath)) return 0
   const files = fs.readdirSync(dirPath).filter((f) => f.endsWith(".json"))
-  const seenIds = new Set()
   for (const file of files) {
     const full = path.join(dirPath, file)
     let item
@@ -31,20 +32,43 @@ function validateDir(dirPath, requireOpenSource) {
       continue
     }
     if (!item.id || typeof item.id !== "string") errors.push(`${file}: missing string 'id'`)
-    if (seenIds.has(item.id)) errors.push(`${file}: duplicate plugin id '${item.id}'`)
+    if (seenIds.has(item.id)) errors.push(`${file}: duplicate plugin id '${item.id}' across catalog`)
     seenIds.add(item.id)
     if (!item.name) errors.push(`${file}: missing 'name'`)
     if (!item.version || !SEMVER_RE.test(item.version)) errors.push(`${file}: invalid semver '${item.version}'`)
     if (!VALID_CATEGORIES.has(item.category)) errors.push(`${file}: invalid category '${item.category}'`)
-    if (!item.downloadUrl && (!item.platformAssets || Object.keys(item.platformAssets).length === 0)) {
-      errors.push(`${file}: requires 'downloadUrl' or 'platformAssets'`)
+
+    const assetKeys = item.platformAssets && typeof item.platformAssets === "object"
+      ? Object.keys(item.platformAssets)
+      : []
+    const shaMap = item.platformSha256 && typeof item.platformSha256 === "object"
+      ? item.platformSha256
+      : null
+
+    if (!item.downloadUrl && assetKeys.length === 0) {
+      errors.push(`${file}: requires 'downloadUrl' or non-empty 'platformAssets'`)
     }
-    const hasSha =
-      (item.sha256 && SHA256_RE.test(item.sha256)) ||
-      (item.platformSha256 && Object.values(item.platformSha256).every((v) => SHA256_RE.test(String(v))))
-    if (!hasSha) {
-      errors.push(`${file}: requires valid 64-hex 'sha256' or 'platformSha256'`)
+    if (assetKeys.length > 0 && item.downloadUrl && PLATFORM_SPECIFIC_URL_RE.test(String(item.downloadUrl))) {
+      errors.push(`${file}: omit platform-specific top-level 'downloadUrl' when 'platformAssets' is defined`)
     }
+
+    if (assetKeys.length > 0) {
+      if (!shaMap || Object.keys(shaMap).length === 0) {
+        errors.push(`${file}: 'platformAssets' requires matching non-empty 'platformSha256'`)
+      } else {
+        for (const k of assetKeys) {
+          if (!item.platformAssets[k] || typeof item.platformAssets[k] !== "string") {
+            errors.push(`${file}: empty asset URL for platform '${k}'`)
+          }
+          if (!shaMap[k] || !SHA256_RE.test(String(shaMap[k]))) {
+            errors.push(`${file}: missing or invalid 64-hex 'platformSha256.${k}'`)
+          }
+        }
+      }
+    } else if (!item.sha256 || !SHA256_RE.test(String(item.sha256))) {
+      errors.push(`${file}: universal 'downloadUrl' requires valid 64-hex 'sha256'`)
+    }
+
     if (requireOpenSource) {
       if (!item.repositoryUrl || !REPO_URL_RE.test(item.repositoryUrl)) {
         errors.push(`${file}: open-source channel requires a valid 'repositoryUrl'`)

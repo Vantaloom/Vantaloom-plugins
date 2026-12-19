@@ -11,8 +11,8 @@
   "description": "pi 智能体独立 ACP 适配器（全模型池支持与 Vantaloom 原生子代理编排）",
   "hue": 142,
   "version": "1.0.0",
-  "updatedAt": "2026-12-19T00:00:00Z",
-  "sizeKb": 5704,
+  "updatedAt": "2026-12-19T05:00:00Z",
+  "sizeKb": 5728,
   "provides": [
     "acp.adapter.pi"
   ],
@@ -23,16 +23,18 @@
   ],
   "hasSettings": true,
   "frontendEntry": "web/index.mjs",
-  "downloadUrl": "https://github.com/Vantaloom/plugin-acp-pi/releases/download/v1.0.0/plugin-acp-pi-v1.0.0-windows-amd64.vtlx",
   "platformAssets": {
     "windows-amd64": "https://github.com/Vantaloom/plugin-acp-pi/releases/download/v1.0.0/plugin-acp-pi-v1.0.0-windows-amd64.vtlx",
     "linux-amd64": "https://github.com/Vantaloom/plugin-acp-pi/releases/download/v1.0.0/plugin-acp-pi-v1.0.0-linux-amd64.vtlx",
-    "darwin-arm64": "https://github.com/Vantaloom/plugin-acp-pi/releases/download/v1.0.0/plugin-acp-pi-v1.0.0-darwin-arm64.vtlx"
+    "linux-arm64": "https://github.com/Vantaloom/plugin-acp-pi/releases/download/v1.0.0/plugin-acp-pi-v1.0.0-linux-arm64.vtlx",
+    "darwin-arm64": "https://github.com/Vantaloom/plugin-acp-pi/releases/download/v1.0.0/plugin-acp-pi-v1.0.0-darwin-arm64.vtlx",
+    "darwin-amd64": "https://github.com/Vantaloom/plugin-acp-pi/releases/download/v1.0.0/plugin-acp-pi-v1.0.0-darwin-amd64.vtlx"
   },
   "platformSha256": {
-    "windows-amd64": "2c88f308f12731dc788fab5bfa3e3315690d67202117548376c7613db56b9c5d",
-    "linux-amd64": "79e7d8c759a544ad06b1b3ea06a32cbf58ec5e61d9cc18de696e97c8e612e984",
-    "darwin-arm64": "c04a8dcbdd13ebcdece8fde75d0b0302b40622f7830c7390473bdde0f0815bc4"
-  },
-  "sha256": "2c88f308f12731dc788fab5bfa3e3315690d67202117548376c7613db56b9c5d"
+    "windows-amd64": "068797f98b206047bd4e094844ee2dbda0902af2f19607cb122db123a986ccc0",
+    "linux-amd64": "055b66dd951c34292ae29e81cd2006861d7f011c90129404a6d0819c21569994",
+    "linux-arm64": "1306f0147b4c7a09a17075e683d66f4d1687a5812dd3ca948befd576fcce16ad",
+    "darwin-arm64": "9a7aad44b8eecb0ec8effb1a368ba40c3e9799f08fbc0b13e340164cc02ba173",
+    "darwin-amd64": "95b43899c2c09df418ccd738a6da704abf7c3352423a358e9d5a05d22b064dfc"
+  }
 }
