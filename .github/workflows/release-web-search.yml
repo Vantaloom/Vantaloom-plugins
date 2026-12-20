@@ -1,0 +1,157 @@
+name: Release web-search plugin (6 platforms)
+
+on:
+  push:
+    tags:
+      - "web-search-v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. web-search-v3.0.1)"
+        required: true
+        default: "web-search-v3.0.1"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux-amd64
+            runner: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+            ext: ""
+          - platform: linux-arm64
+            runner: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+            ext: ""
+          - platform: darwin-arm64
+            runner: macos-14
+            target: aarch64-apple-darwin
+            ext: ""
+          - platform: darwin-amd64
+            runner: macos-14
+            target: x86_64-apple-darwin
+            ext: ""
+          - platform: windows-amd64
+            runner: windows-latest
+            target: x86_64-pc-windows-msvc
+            ext: ".exe"
+          - platform: windows-arm64
+            runner: windows-11-arm
+            target: aarch64-pc-windows-msvc
+            ext: ".exe"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Run unit tests (native runners)
+        if: matrix.platform == 'linux-amd64' || matrix.platform == 'darwin-arm64' || matrix.platform == 'windows-amd64'
+        working-directory: plugins/web-search
+        run: cargo test --locked || cargo test
+
+      - name: Build release binary
+        working-directory: plugins/web-search
+        run: cargo build --release --target ${{ matrix.target }}
+
+      - name: Package content-addressed artifact
+        shell: bash
+        env:
+          PLATFORM: ${{ matrix.platform }}
+          TARGET: ${{ matrix.target }}
+          EXT: ${{ matrix.ext }}
+        run: |
+          set -euo pipefail
+          VER=$(node -e "console.log(JSON.parse(require('fs').readFileSync('plugins/web-search/plugin.json','utf8')).version)")
+          SRC="plugins/web-search/target/${TARGET}/release/vantaloom-builtin-web-search${EXT}"
+          mkdir -p dist-out
+          SHA=$(node -e "const fs=require('fs'),c=require('crypto');console.log(c.createHash('sha256').update(fs.readFileSync(process.argv[1])).digest('hex'))" "$SRC")
+          SIZE=$(node -e "console.log(require('fs').statSync(process.argv[1]).size)" "$SRC")
+          ASSET="${PLATFORM}-vantaloom-builtin-web-search-${VER}-${SHA:0:12}${EXT}"
+          cp "$SRC" "dist-out/${ASSET}"
+          node -e "
+            const fs = require('fs');
+            fs.writeFileSync('dist-out/${PLATFORM}.meta.json', JSON.stringify({
+              platform: '${PLATFORM}',
+              name: 'vantaloom-builtin-web-search${EXT}',
+              assetName: '${ASSET}',
+              sha256: '${SHA}',
+              sizeBytes: Number('${SIZE}')
+            }, null, 2));
+          "
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-search-${{ matrix.platform }}
+          path: dist-out/*
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download all platform artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: all-artifacts
+          merge-multiple: true
+
+      - name: Assemble release manifest & checksums
+        shell: bash
+        env:
+          TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          mkdir -p release-files
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const pluginJson = JSON.parse(fs.readFileSync("plugins/web-search/plugin.json", "utf8"));
+            const tag = process.env.TAG;
+            const targets = {};
+            const sums = [];
+            for (const f of fs.readdirSync("all-artifacts").sort()) {
+              if (!f.endsWith(".meta.json")) continue;
+              const meta = JSON.parse(fs.readFileSync(path.join("all-artifacts", f), "utf8"));
+              targets[meta.platform] = {
+                name: meta.name,
+                assetName: meta.assetName,
+                sha256: meta.sha256,
+                sizeBytes: meta.sizeBytes
+              };
+              fs.copyFileSync(path.join("all-artifacts", meta.assetName), path.join("release-files", meta.assetName));
+              sums.push(`${meta.sha256}  ${meta.assetName}`);
+            }
+            const manifest = {
+              pluginId: pluginJson.id,
+              dirName: "web-search",
+              version: pluginJson.version,
+              artifactRepo: process.env.GITHUB_REPOSITORY,
+              artifactReleaseTag: tag,
+              pluginJson,
+              targets
+            };
+            fs.writeFileSync("release-files/web-search-release-manifest.json", JSON.stringify(manifest, null, 2) + "\n");
+            fs.writeFileSync("release-files/SHA256SUMS.txt", sums.join("\n") + "\n");
+          '
+          ls -lh release-files
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+          name: "web-search ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}"
+          files: release-files/*
+          generate_release_notes: true
