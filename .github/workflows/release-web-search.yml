@@ -31,11 +31,11 @@ jobs:
             target: aarch64-unknown-linux-gnu
             ext: ""
           - platform: darwin-arm64
-            runner: macos-14
+            runner: macos-latest
             target: aarch64-apple-darwin
             ext: ""
           - platform: darwin-amd64
-            runner: macos-14
+            runner: macos-latest
             target: x86_64-apple-darwin
             ext: ""
           - platform: windows-amd64
