@@ -1,0 +1,88 @@
+{
+  "alwaysSkippedDirs": [".git", ".hg", ".svn", ".bzr", "_darcs", ".jj", ".vantaloom"],
+  "builtinExcludes": [
+    {
+      "group": "javascript-typescript",
+      "patterns": [
+        "node_modules/", "bower_components/", "jspm_packages/", ".pnpm/", ".pnpm-store/",
+        "**/.yarn/cache/", "**/.yarn/unplugged/", "**/.yarn/install-state.gz", ".npm/",
+        ".next/", ".nuxt/", ".output/", ".svelte-kit/", ".astro/", ".angular/", ".turbo/",
+        ".parcel-cache/", ".vite/", ".vercel/", ".netlify/", ".expo/", ".docusaurus/",
+        "storybook-static/", ".nyc_output/", ".eslintcache", ".stylelintcache", "*.tsbuildinfo",
+        ".sass-cache/", ".webpack/", ".rollup.cache/", ".wrangler/", ".vinxi/"
+      ]
+    },
+    {
+      "group": "build-output",
+      "patterns": ["dist/", "build/", "out/", "vendor/", "coverage/", ".cache/"]
+    },
+    {
+      "group": "python",
+      "patterns": [
+        "__pycache__/", "*.py[cod]", ".pytest_cache/", ".mypy_cache/", ".ruff_cache/",
+        ".pytype/", ".pyre/", ".tox/", ".nox/", ".venv/", ".hypothesis/", ".ipynb_checkpoints/",
+        "*.egg-info/", ".eggs/", "__pypackages__/", ".pdm-build/", "htmlcov/", ".coverage",
+        "site-packages/"
+      ]
+    },
+    {
+      "group": "jvm",
+      "patterns": [
+        ".gradle/", ".kotlin/", "target/", "**/.m2/repository/", "*.class", ".cxx/",
+        ".externalNativeBuild/", ".bloop/", ".metals/", ".bsp/", ".scala-build/"
+      ]
+    },
+    {
+      "group": "rust-go-zig-nim",
+      "patterns": [".zig-cache/", "zig-cache/", "zig-out/", "nimcache/"]
+    },
+    {
+      "group": "c-cpp-cmake",
+      "patterns": [
+        "CMakeFiles/", "cmake-build-*/", ".ccls-cache/", ".clangd/", "*.o", "*.obj",
+        "*.lo", "*.la", "*.ko", "*.pch", "*.gch"
+      ]
+    },
+    {
+      "group": "dotnet",
+      "patterns": [".vs/", "*.nupkg"]
+    },
+    {
+      "group": "swift-apple-flutter-dart",
+      "patterns": [
+        "DerivedData/", ".build/", ".swiftpm/", "**/Carthage/Build/", ".dart_tool/", ".pub-cache/",
+        ".flutter-plugins", ".flutter-plugins-dependencies"
+      ]
+    },
+    {
+      "group": "haskell-elixir-erlang-ocaml-clojure-elm",
+      "patterns": [
+        ".stack-work/", "dist-newstyle/", "_build/", ".elixir_ls/", "*.beam", ".cpcache/",
+        ".shadow-cljs/", "elm-stuff/", "*.hi", "*.dyn_o", "*.dyn_hi"
+      ]
+    },
+    {
+      "group": "ruby-php",
+      "patterns": [".bundle/", ".phpunit.cache/", ".php-cs-fixer.cache"]
+    },
+    {
+      "group": "infra-cloud",
+      "patterns": [".terraform/", ".serverless/", ".aws-sam/", ".pulumi/"]
+    },
+    {
+      "group": "game-engines",
+      "patterns": [".godot/"]
+    },
+    {
+      "group": "env-editor-temp",
+      "patterns": [".direnv/", ".devenv/", ".DS_Store", "Thumbs.db", "*.swp", "*.swo", "*~", "*.elc"]
+    }
+  ],
+  "settings": {
+    "useBuiltin": true,
+    "useGitignore": true,
+    "extraExcludes": [],
+    "keepPatterns": [],
+    "maxFileMB": 8
+  }
+}

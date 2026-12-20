@@ -242,6 +242,7 @@ func startDetachedPlatform(spec Spec) (int, error) {
 	cmd := exec.Command(spec.Path, spec.Args...)
 	cmd.Dir = spec.Dir
 	cmd.Env = spec.Env
+	cmd.Stdout, cmd.Stderr = spec.Stdout, spec.Stderr
 	cmd.SysProcAttr = &syscall.SysProcAttr{
 		HideWindow: true,
 		CreationFlags: windows.CREATE_NO_WINDOW |
@@ -255,6 +256,7 @@ func startDetachedPlatform(spec Spec) (int, error) {
 		cmd2 := exec.Command(spec.Path, spec.Args...)
 		cmd2.Dir = spec.Dir
 		cmd2.Env = spec.Env
+		cmd2.Stdout, cmd2.Stderr = spec.Stdout, spec.Stderr
 		cmd2.SysProcAttr = &syscall.SysProcAttr{
 			HideWindow: true,
 			CreationFlags: windows.CREATE_NO_WINDOW |
@@ -263,7 +265,7 @@ func startDetachedPlatform(spec Spec) (int, error) {
 				windows.DETACHED_PROCESS,
 		}
 		if err2 := cmd2.Start(); err2 != nil {
-			return 0, err
+			return 0, err2
 		}
 		pid := cmd2.Process.Pid
 		_ = cmd2.Process.Release()

@@ -195,6 +195,7 @@ func startDetachedPlatform(spec Spec) (int, error) {
 		return 0, err
 	}
 	pid := cmd.Process.Pid
-	_ = cmd.Process.Release()
+	// Reap exited children while this parent is running. Setsid still lets the child outlive it.
+	go func() { _ = cmd.Wait() }()
 	return pid, nil
 }

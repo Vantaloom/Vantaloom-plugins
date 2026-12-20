@@ -282,10 +282,12 @@ func ServePlugin(ctx context.Context, rwc io.ReadWriteCloser, handler http.Handl
 	}
 }
 
-// ClientConn wraps a multiplexed client connection to an out-of-process Go plugin.
+// ClientConn wraps a client connection to an out-of-process plugin (stdio-yamux or loopback-http).
 type ClientConn struct {
-	session    *yamux.Session
-	httpClient *http.Client
+	session      *yamux.Session
+	loopbackAddr string
+	httpClient   *http.Client
+	closeFn      func() error
 }
 
 // DialPlugin establishes a multiplexed ConnectRPC (`h2c`) + `RawStream` client over rwc.
@@ -325,13 +327,22 @@ func (c *ClientConn) HTTPClient() connect.HTTPClient {
 	return c.httpClient
 }
 
-// OpenRawTCPStream opens a raw Yamux stream for HTTP/1.1 WebSocket upgrade splicing.
+// OpenRawTCPStream opens a raw stream for HTTP/1.1 WebSocket upgrade splicing.
 func (c *ClientConn) OpenRawTCPStream() (net.Conn, error) {
-	return c.session.OpenStream()
+	if c.session != nil {
+		return c.session.OpenStream()
+	}
+	if c.loopbackAddr != "" {
+		return net.DialTimeout("tcp", c.loopbackAddr, 5*time.Second)
+	}
+	return nil, net.ErrClosed
 }
 
 // OpenRawChannel opens a dedicated 16-byte `RawStream` fast-lane channel with its own 4-tier QoS outbound scheduler.
 func (c *ClientConn) OpenRawChannel() (reader io.ReadCloser, sched *rawstream.PriorityScheduler, closeFn func() error, err error) {
+	if c.session == nil {
+		return nil, nil, nil, errRawChannelRequiresYamux
+	}
 	st, err := c.session.OpenStream()
 	if err != nil {
 		return nil, nil, nil, err
@@ -362,7 +373,13 @@ func (c *ClientConn) OpenRawChannel() (reader io.ReadCloser, sched *rawstream.Pr
 }
 
 func (c *ClientConn) Close() error {
-	return c.session.Close()
+	if c.closeFn != nil {
+		return c.closeFn()
+	}
+	if c.session != nil {
+		return c.session.Close()
+	}
+	return nil
 }
 
 // InProcessHTTPClient dispatches unary & streaming ConnectRPC calls directly to handler in memory without OS sockets.
