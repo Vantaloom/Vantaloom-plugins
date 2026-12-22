@@ -172,7 +172,7 @@ func (ps *ProcessSupervisor) Start(parentCtx context.Context, spec ExecSpec) (Ex
 		env = append(env, spec.Env...)
 	}
 	if len(spec.ExtraEnv) > 0 {
-		env = append(env, spec.ExtraEnv...)
+		env = proc.MergeLaunchEnv(env, spec.ExtraEnv)
 	}
 	if dir := strings.TrimSpace(spec.PrependPathDir); dir != "" {
 		env = proc.PrependPathEnv(env, dir)

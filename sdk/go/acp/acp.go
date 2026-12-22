@@ -80,6 +80,7 @@ const (
 	MethodSessionSteer     = "session/steer"
 	MethodSessionCancel    = "session/cancel"
 	MethodSessionCompact   = "session/compact"
+	MethodSessionRollback  = "session/rollback"
 	MethodSessionQuota     = "session/quota"
 	MethodSessionUpdate    = "session/update"
 

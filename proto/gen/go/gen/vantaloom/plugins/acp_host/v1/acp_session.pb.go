@@ -14,6 +14,7 @@ import (
 	unsafe "unsafe"
 	v1 "vantaloom.dev/proto/gen/vantaloom/common/v1"
 	v11 "vantaloom.dev/proto/gen/vantaloom/harness/v1"
+	v12 "vantaloom.dev/proto/gen/vantaloom/plugins/session_files/v1"
 )
 
 const (
@@ -1428,8 +1429,16 @@ type RollbackContextRequest struct {
 	ConversationId string                 `protobuf:"bytes,2,opt,name=conversation_id,json=conversationId,proto3" json:"conversation_id,omitempty"`
 	RoundId        string                 `protobuf:"bytes,3,opt,name=round_id,json=roundId,proto3" json:"round_id,omitempty"`
 	Inclusive      bool                   `protobuf:"varint,4,opt,name=inclusive,proto3" json:"inclusive,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// Empty preserves the original context-only RPC for automatic retries.
+	Action        string                   `protobuf:"bytes,5,opt,name=action,proto3" json:"action,omitempty"`
+	PlanDigest    string                   `protobuf:"bytes,6,opt,name=plan_digest,json=planDigest,proto3" json:"plan_digest,omitempty"`
+	Choices       []*v12.RollbackSelection `protobuf:"bytes,7,rep,name=choices,proto3" json:"choices,omitempty"`
+	OperationId   string                   `protobuf:"bytes,8,opt,name=operation_id,json=operationId,proto3" json:"operation_id,omitempty"`
+	Offset        uint32                   `protobuf:"varint,9,opt,name=offset,proto3" json:"offset,omitempty"`
+	Query         string                   `protobuf:"bytes,10,opt,name=query,proto3" json:"query,omitempty"`
+	Sort          string                   `protobuf:"bytes,11,opt,name=sort,proto3" json:"sort,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *RollbackContextRequest) Reset() {
@@ -1490,10 +1499,64 @@ func (x *RollbackContextRequest) GetInclusive() bool {
 	return false
 }
 
+func (x *RollbackContextRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *RollbackContextRequest) GetPlanDigest() string {
+	if x != nil {
+		return x.PlanDigest
+	}
+	return ""
+}
+
+func (x *RollbackContextRequest) GetChoices() []*v12.RollbackSelection {
+	if x != nil {
+		return x.Choices
+	}
+	return nil
+}
+
+func (x *RollbackContextRequest) GetOperationId() string {
+	if x != nil {
+		return x.OperationId
+	}
+	return ""
+}
+
+func (x *RollbackContextRequest) GetOffset() uint32 {
+	if x != nil {
+		return x.Offset
+	}
+	return 0
+}
+
+func (x *RollbackContextRequest) GetQuery() string {
+	if x != nil {
+		return x.Query
+	}
+	return ""
+}
+
+func (x *RollbackContextRequest) GetSort() string {
+	if x != nil {
+		return x.Sort
+	}
+	return ""
+}
+
 type RollbackContextResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 结束了一个正在用的智能体进程（没有就是 false：下一轮本来就会新拉起）。
-	SessionClosed bool `protobuf:"varint,1,opt,name=session_closed,json=sessionClosed,proto3" json:"session_closed,omitempty"`
+	SessionClosed bool                    `protobuf:"varint,1,opt,name=session_closed,json=sessionClosed,proto3" json:"session_closed,omitempty"`
+	Report        *v12.FileRollbackReport `protobuf:"bytes,2,opt,name=report,proto3" json:"report,omitempty"`
+	DroppedRounds uint32                  `protobuf:"varint,3,opt,name=dropped_rounds,json=droppedRounds,proto3" json:"dropped_rounds,omitempty"`
+	DroppedEvents uint64                  `protobuf:"varint,4,opt,name=dropped_events,json=droppedEvents,proto3" json:"dropped_events,omitempty"`
+	CanUndo       bool                    `protobuf:"varint,5,opt,name=can_undo,json=canUndo,proto3" json:"can_undo,omitempty"`
+	Matches       uint32                  `protobuf:"varint,6,opt,name=matches,proto3" json:"matches,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1533,6 +1596,41 @@ func (x *RollbackContextResponse) GetSessionClosed() bool {
 		return x.SessionClosed
 	}
 	return false
+}
+
+func (x *RollbackContextResponse) GetReport() *v12.FileRollbackReport {
+	if x != nil {
+		return x.Report
+	}
+	return nil
+}
+
+func (x *RollbackContextResponse) GetDroppedRounds() uint32 {
+	if x != nil {
+		return x.DroppedRounds
+	}
+	return 0
+}
+
+func (x *RollbackContextResponse) GetDroppedEvents() uint64 {
+	if x != nil {
+		return x.DroppedEvents
+	}
+	return 0
+}
+
+func (x *RollbackContextResponse) GetCanUndo() bool {
+	if x != nil {
+		return x.CanUndo
+	}
+	return false
+}
+
+func (x *RollbackContextResponse) GetMatches() uint32 {
+	if x != nil {
+		return x.Matches
+	}
+	return 0
 }
 
 // 智能体自己的斜杠命令（ACP available_commands_update 报上来的）：输入框「/」菜单列出来，选中后以「/名字 参数」作为
@@ -3487,7 +3585,7 @@ var File_vantaloom_plugins_acp_host_v1_acp_session_proto protoreflect.FileDescri
 
 const file_vantaloom_plugins_acp_host_v1_acp_session_proto_rawDesc = "" +
 	"\n" +
-	"/vantaloom/plugins/acp_host/v1/acp_session.proto\x12\x1dvantaloom.plugins.acp_host.v1\x1a vantaloom/common/v1/common.proto\x1a\"vantaloom/harness/v1/harness.proto\x1a-vantaloom/plugins/acp_host/v1/acp_types.proto\"x\n" +
+	"/vantaloom/plugins/acp_host/v1/acp_session.proto\x12\x1dvantaloom.plugins.acp_host.v1\x1a vantaloom/common/v1/common.proto\x1a\"vantaloom/harness/v1/harness.proto\x1a5vantaloom/plugins/session_files/v1/file_history.proto\x1a-vantaloom/plugins/acp_host/v1/acp_types.proto\"x\n" +
 	"\x18ListAgentRuntimesRequest\x127\n" +
 	"\x06target\x18\x01 \x01(\v2\x1f.vantaloom.common.v1.NodeTargetR\x06target\x12#\n" +
 	"\rforce_refresh\x18\x02 \x01(\bR\fforceRefresh\"\xd7\x01\n" +
@@ -3604,14 +3702,28 @@ const file_vantaloom_plugins_acp_host_v1_acp_session_proto_rawDesc = "" +
 	"\x06source\x18\x03 \x01(\tR\x06source\x12!\n" +
 	"\fsource_label\x18\x04 \x01(\tR\vsourceLabel\x12\x12\n" +
 	"\x04text\x18\x05 \x01(\tR\x04text\x12\x12\n" +
-	"\x04hold\x18\x06 \x01(\bR\x04hold\"\xb0\x01\n" +
+	"\x04hold\x18\x06 \x01(\bR\x04hold\"\x9f\x03\n" +
 	"\x16RollbackContextRequest\x124\n" +
 	"\x04meta\x18\x01 \x01(\v2 .vantaloom.common.v1.CommandMetaR\x04meta\x12'\n" +
 	"\x0fconversation_id\x18\x02 \x01(\tR\x0econversationId\x12\x19\n" +
 	"\bround_id\x18\x03 \x01(\tR\aroundId\x12\x1c\n" +
-	"\tinclusive\x18\x04 \x01(\bR\tinclusive\"@\n" +
+	"\tinclusive\x18\x04 \x01(\bR\tinclusive\x12\x16\n" +
+	"\x06action\x18\x05 \x01(\tR\x06action\x12\x1f\n" +
+	"\vplan_digest\x18\x06 \x01(\tR\n" +
+	"planDigest\x12O\n" +
+	"\achoices\x18\a \x03(\v25.vantaloom.plugins.session_files.v1.RollbackSelectionR\achoices\x12!\n" +
+	"\foperation_id\x18\b \x01(\tR\voperationId\x12\x16\n" +
+	"\x06offset\x18\t \x01(\rR\x06offset\x12\x14\n" +
+	"\x05query\x18\n" +
+	" \x01(\tR\x05query\x12\x12\n" +
+	"\x04sort\x18\v \x01(\tR\x04sort\"\x93\x02\n" +
 	"\x17RollbackContextResponse\x12%\n" +
-	"\x0esession_closed\x18\x01 \x01(\bR\rsessionClosed\"c\n" +
+	"\x0esession_closed\x18\x01 \x01(\bR\rsessionClosed\x12N\n" +
+	"\x06report\x18\x02 \x01(\v26.vantaloom.plugins.session_files.v1.FileRollbackReportR\x06report\x12%\n" +
+	"\x0edropped_rounds\x18\x03 \x01(\rR\rdroppedRounds\x12%\n" +
+	"\x0edropped_events\x18\x04 \x01(\x04R\rdroppedEvents\x12\x19\n" +
+	"\bcan_undo\x18\x05 \x01(\bR\acanUndo\x12\x18\n" +
+	"\amatches\x18\x06 \x01(\rR\amatches\"c\n" +
 	"\fAgentCommand\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12 \n" +
 	"\vdescription\x18\x02 \x01(\tR\vdescription\x12\x1d\n" +
@@ -3823,8 +3935,10 @@ var file_vantaloom_plugins_acp_host_v1_acp_session_proto_goTypes = []any{
 	(*v1.ResourceMeta)(nil),                 // 62: vantaloom.common.v1.ResourceMeta
 	(*RuntimeOverrideConfig)(nil),           // 63: vantaloom.plugins.acp_host.v1.RuntimeOverrideConfig
 	(v11.ApprovalDecisionKind)(0),           // 64: vantaloom.harness.v1.ApprovalDecisionKind
-	(*AgentContextSource)(nil),              // 65: vantaloom.plugins.acp_host.v1.AgentContextSource
-	(*v11.PendingUserInput)(nil),            // 66: vantaloom.harness.v1.PendingUserInput
+	(*v12.RollbackSelection)(nil),           // 65: vantaloom.plugins.session_files.v1.RollbackSelection
+	(*v12.FileRollbackReport)(nil),          // 66: vantaloom.plugins.session_files.v1.FileRollbackReport
+	(*AgentContextSource)(nil),              // 67: vantaloom.plugins.acp_host.v1.AgentContextSource
+	(*v11.PendingUserInput)(nil),            // 68: vantaloom.harness.v1.PendingUserInput
 }
 var file_vantaloom_plugins_acp_host_v1_acp_session_proto_depIdxs = []int32{
 	56, // 0: vantaloom.plugins.acp_host.v1.ListAgentRuntimesRequest.target:type_name -> vantaloom.common.v1.NodeTarget
@@ -3853,34 +3967,36 @@ var file_vantaloom_plugins_acp_host_v1_acp_session_proto_depIdxs = []int32{
 	64, // 23: vantaloom.plugins.acp_host.v1.DecideAcpApprovalRequest.decision:type_name -> vantaloom.harness.v1.ApprovalDecisionKind
 	59, // 24: vantaloom.plugins.acp_host.v1.WakeConversationRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	59, // 25: vantaloom.plugins.acp_host.v1.RollbackContextRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	59, // 26: vantaloom.plugins.acp_host.v1.ReadAgentTaskOutputRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	59, // 27: vantaloom.plugins.acp_host.v1.ListAgentTasksRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	23, // 28: vantaloom.plugins.acp_host.v1.ListAgentTasksResponse.tasks:type_name -> vantaloom.plugins.acp_host.v1.AgentTask
-	59, // 29: vantaloom.plugins.acp_host.v1.StopAgentTaskRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	59, // 30: vantaloom.plugins.acp_host.v1.ListAgentCommandsRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	22, // 31: vantaloom.plugins.acp_host.v1.ListAgentCommandsResponse.commands:type_name -> vantaloom.plugins.acp_host.v1.AgentCommand
-	59, // 32: vantaloom.plugins.acp_host.v1.InspectSessionRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	32, // 33: vantaloom.plugins.acp_host.v1.InspectSessionResponse.prompt:type_name -> vantaloom.plugins.acp_host.v1.SessionPromptPart
-	33, // 34: vantaloom.plugins.acp_host.v1.InspectSessionResponse.tools:type_name -> vantaloom.plugins.acp_host.v1.SessionTool
-	37, // 35: vantaloom.plugins.acp_host.v1.InspectSessionResponse.skills:type_name -> vantaloom.plugins.acp_host.v1.SessionContextList
-	37, // 36: vantaloom.plugins.acp_host.v1.InspectSessionResponse.memory:type_name -> vantaloom.plugins.acp_host.v1.SessionContextList
-	35, // 37: vantaloom.plugins.acp_host.v1.InspectSessionResponse.mcp_servers:type_name -> vantaloom.plugins.acp_host.v1.SessionMcpServerStatus
-	65, // 38: vantaloom.plugins.acp_host.v1.SessionContextList.items:type_name -> vantaloom.plugins.acp_host.v1.AgentContextSource
-	59, // 39: vantaloom.plugins.acp_host.v1.ListAgentContextSourcesRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	65, // 40: vantaloom.plugins.acp_host.v1.AgentContextSources.sources:type_name -> vantaloom.plugins.acp_host.v1.AgentContextSource
-	39, // 41: vantaloom.plugins.acp_host.v1.ListAgentContextSourcesResponse.agents:type_name -> vantaloom.plugins.acp_host.v1.AgentContextSources
-	59, // 42: vantaloom.plugins.acp_host.v1.SetSessionToolEnabledRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	59, // 43: vantaloom.plugins.acp_host.v1.RefreshInboxRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	59, // 44: vantaloom.plugins.acp_host.v1.AnswerElicitationRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	59, // 45: vantaloom.plugins.acp_host.v1.TouchElicitationRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	56, // 46: vantaloom.plugins.acp_host.v1.ListPendingInputsRequest.target:type_name -> vantaloom.common.v1.NodeTarget
-	66, // 47: vantaloom.plugins.acp_host.v1.ListPendingInputsResponse.inputs:type_name -> vantaloom.harness.v1.PendingUserInput
-	59, // 48: vantaloom.plugins.acp_host.v1.SetNextTurnSettingsRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	49, // [49:49] is the sub-list for method output_type
-	49, // [49:49] is the sub-list for method input_type
-	49, // [49:49] is the sub-list for extension type_name
-	49, // [49:49] is the sub-list for extension extendee
-	0,  // [0:49] is the sub-list for field type_name
+	65, // 26: vantaloom.plugins.acp_host.v1.RollbackContextRequest.choices:type_name -> vantaloom.plugins.session_files.v1.RollbackSelection
+	66, // 27: vantaloom.plugins.acp_host.v1.RollbackContextResponse.report:type_name -> vantaloom.plugins.session_files.v1.FileRollbackReport
+	59, // 28: vantaloom.plugins.acp_host.v1.ReadAgentTaskOutputRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	59, // 29: vantaloom.plugins.acp_host.v1.ListAgentTasksRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	23, // 30: vantaloom.plugins.acp_host.v1.ListAgentTasksResponse.tasks:type_name -> vantaloom.plugins.acp_host.v1.AgentTask
+	59, // 31: vantaloom.plugins.acp_host.v1.StopAgentTaskRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	59, // 32: vantaloom.plugins.acp_host.v1.ListAgentCommandsRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	22, // 33: vantaloom.plugins.acp_host.v1.ListAgentCommandsResponse.commands:type_name -> vantaloom.plugins.acp_host.v1.AgentCommand
+	59, // 34: vantaloom.plugins.acp_host.v1.InspectSessionRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	32, // 35: vantaloom.plugins.acp_host.v1.InspectSessionResponse.prompt:type_name -> vantaloom.plugins.acp_host.v1.SessionPromptPart
+	33, // 36: vantaloom.plugins.acp_host.v1.InspectSessionResponse.tools:type_name -> vantaloom.plugins.acp_host.v1.SessionTool
+	37, // 37: vantaloom.plugins.acp_host.v1.InspectSessionResponse.skills:type_name -> vantaloom.plugins.acp_host.v1.SessionContextList
+	37, // 38: vantaloom.plugins.acp_host.v1.InspectSessionResponse.memory:type_name -> vantaloom.plugins.acp_host.v1.SessionContextList
+	35, // 39: vantaloom.plugins.acp_host.v1.InspectSessionResponse.mcp_servers:type_name -> vantaloom.plugins.acp_host.v1.SessionMcpServerStatus
+	67, // 40: vantaloom.plugins.acp_host.v1.SessionContextList.items:type_name -> vantaloom.plugins.acp_host.v1.AgentContextSource
+	59, // 41: vantaloom.plugins.acp_host.v1.ListAgentContextSourcesRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	67, // 42: vantaloom.plugins.acp_host.v1.AgentContextSources.sources:type_name -> vantaloom.plugins.acp_host.v1.AgentContextSource
+	39, // 43: vantaloom.plugins.acp_host.v1.ListAgentContextSourcesResponse.agents:type_name -> vantaloom.plugins.acp_host.v1.AgentContextSources
+	59, // 44: vantaloom.plugins.acp_host.v1.SetSessionToolEnabledRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	59, // 45: vantaloom.plugins.acp_host.v1.RefreshInboxRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	59, // 46: vantaloom.plugins.acp_host.v1.AnswerElicitationRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	59, // 47: vantaloom.plugins.acp_host.v1.TouchElicitationRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	56, // 48: vantaloom.plugins.acp_host.v1.ListPendingInputsRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	68, // 49: vantaloom.plugins.acp_host.v1.ListPendingInputsResponse.inputs:type_name -> vantaloom.harness.v1.PendingUserInput
+	59, // 50: vantaloom.plugins.acp_host.v1.SetNextTurnSettingsRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	51, // [51:51] is the sub-list for method output_type
+	51, // [51:51] is the sub-list for method input_type
+	51, // [51:51] is the sub-list for extension type_name
+	51, // [51:51] is the sub-list for extension extendee
+	0,  // [0:51] is the sub-list for field type_name
 }
 
 func init() { file_vantaloom_plugins_acp_host_v1_acp_session_proto_init() }

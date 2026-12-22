@@ -33,6 +33,27 @@ const (
 // reflection-formatted method names, remove the leading slash and convert the remaining slash to a
 // period.
 const (
+	// FileHistoryServiceBeginRunSnapshotProcedure is the fully-qualified name of the
+	// FileHistoryService's BeginRunSnapshot RPC.
+	FileHistoryServiceBeginRunSnapshotProcedure = "/vantaloom.plugins.session_files.v1.FileHistoryService/BeginRunSnapshot"
+	// FileHistoryServiceFinishRunSnapshotProcedure is the fully-qualified name of the
+	// FileHistoryService's FinishRunSnapshot RPC.
+	FileHistoryServiceFinishRunSnapshotProcedure = "/vantaloom.plugins.session_files.v1.FileHistoryService/FinishRunSnapshot"
+	// FileHistoryServiceCancelRunSnapshotProcedure is the fully-qualified name of the
+	// FileHistoryService's CancelRunSnapshot RPC.
+	FileHistoryServiceCancelRunSnapshotProcedure = "/vantaloom.plugins.session_files.v1.FileHistoryService/CancelRunSnapshot"
+	// FileHistoryServicePlanFileRollbackProcedure is the fully-qualified name of the
+	// FileHistoryService's PlanFileRollback RPC.
+	FileHistoryServicePlanFileRollbackProcedure = "/vantaloom.plugins.session_files.v1.FileHistoryService/PlanFileRollback"
+	// FileHistoryServiceApplyFileRollbackProcedure is the fully-qualified name of the
+	// FileHistoryService's ApplyFileRollback RPC.
+	FileHistoryServiceApplyFileRollbackProcedure = "/vantaloom.plugins.session_files.v1.FileHistoryService/ApplyFileRollback"
+	// FileHistoryServiceUndoFileRollbackProcedure is the fully-qualified name of the
+	// FileHistoryService's UndoFileRollback RPC.
+	FileHistoryServiceUndoFileRollbackProcedure = "/vantaloom.plugins.session_files.v1.FileHistoryService/UndoFileRollback"
+	// FileHistoryServiceGetFileRollbackProgressProcedure is the fully-qualified name of the
+	// FileHistoryService's GetFileRollbackProgress RPC.
+	FileHistoryServiceGetFileRollbackProgressProcedure = "/vantaloom.plugins.session_files.v1.FileHistoryService/GetFileRollbackProgress"
 	// FileHistoryServiceRecordFileWriteProcedure is the fully-qualified name of the
 	// FileHistoryService's RecordFileWrite RPC.
 	FileHistoryServiceRecordFileWriteProcedure = "/vantaloom.plugins.session_files.v1.FileHistoryService/RecordFileWrite"
@@ -65,6 +86,13 @@ const (
 // FileHistoryServiceClient is a client for the
 // vantaloom.plugins.session_files.v1.FileHistoryService service.
 type FileHistoryServiceClient interface {
+	BeginRunSnapshot(context.Context, *connect.Request[v1.BeginRunSnapshotRequest]) (*connect.Response[v1.BeginRunSnapshotResponse], error)
+	FinishRunSnapshot(context.Context, *connect.Request[v1.FinishRunSnapshotRequest]) (*connect.Response[v1.FinishRunSnapshotResponse], error)
+	CancelRunSnapshot(context.Context, *connect.Request[v1.CancelRunSnapshotRequest]) (*connect.Response[v1.CancelRunSnapshotResponse], error)
+	PlanFileRollback(context.Context, *connect.Request[v1.PlanFileRollbackRequest]) (*connect.Response[v1.PlanFileRollbackResponse], error)
+	ApplyFileRollback(context.Context, *connect.Request[v1.ApplyFileRollbackRequest]) (*connect.Response[v1.ApplyFileRollbackResponse], error)
+	UndoFileRollback(context.Context, *connect.Request[v1.UndoFileRollbackRequest]) (*connect.Response[v1.UndoFileRollbackResponse], error)
+	GetFileRollbackProgress(context.Context, *connect.Request[v1.GetFileRollbackProgressRequest]) (*connect.Response[v1.GetFileRollbackProgressResponse], error)
 	RecordFileWrite(context.Context, *connect.Request[v1.RecordFileWriteRequest]) (*connect.Response[v1.RecordFileWriteResponse], error)
 	BeginCommandSnapshot(context.Context, *connect.Request[v1.BeginCommandSnapshotRequest]) (*connect.Response[v1.BeginCommandSnapshotResponse], error)
 	FinishCommandSnapshot(context.Context, *connect.Request[v1.FinishCommandSnapshotRequest]) (*connect.Response[v1.FinishCommandSnapshotResponse], error)
@@ -88,6 +116,48 @@ func NewFileHistoryServiceClient(httpClient connect.HTTPClient, baseURL string, 
 	baseURL = strings.TrimRight(baseURL, "/")
 	fileHistoryServiceMethods := v1.File_vantaloom_plugins_session_files_v1_file_history_proto.Services().ByName("FileHistoryService").Methods()
 	return &fileHistoryServiceClient{
+		beginRunSnapshot: connect.NewClient[v1.BeginRunSnapshotRequest, v1.BeginRunSnapshotResponse](
+			httpClient,
+			baseURL+FileHistoryServiceBeginRunSnapshotProcedure,
+			connect.WithSchema(fileHistoryServiceMethods.ByName("BeginRunSnapshot")),
+			connect.WithClientOptions(opts...),
+		),
+		finishRunSnapshot: connect.NewClient[v1.FinishRunSnapshotRequest, v1.FinishRunSnapshotResponse](
+			httpClient,
+			baseURL+FileHistoryServiceFinishRunSnapshotProcedure,
+			connect.WithSchema(fileHistoryServiceMethods.ByName("FinishRunSnapshot")),
+			connect.WithClientOptions(opts...),
+		),
+		cancelRunSnapshot: connect.NewClient[v1.CancelRunSnapshotRequest, v1.CancelRunSnapshotResponse](
+			httpClient,
+			baseURL+FileHistoryServiceCancelRunSnapshotProcedure,
+			connect.WithSchema(fileHistoryServiceMethods.ByName("CancelRunSnapshot")),
+			connect.WithClientOptions(opts...),
+		),
+		planFileRollback: connect.NewClient[v1.PlanFileRollbackRequest, v1.PlanFileRollbackResponse](
+			httpClient,
+			baseURL+FileHistoryServicePlanFileRollbackProcedure,
+			connect.WithSchema(fileHistoryServiceMethods.ByName("PlanFileRollback")),
+			connect.WithClientOptions(opts...),
+		),
+		applyFileRollback: connect.NewClient[v1.ApplyFileRollbackRequest, v1.ApplyFileRollbackResponse](
+			httpClient,
+			baseURL+FileHistoryServiceApplyFileRollbackProcedure,
+			connect.WithSchema(fileHistoryServiceMethods.ByName("ApplyFileRollback")),
+			connect.WithClientOptions(opts...),
+		),
+		undoFileRollback: connect.NewClient[v1.UndoFileRollbackRequest, v1.UndoFileRollbackResponse](
+			httpClient,
+			baseURL+FileHistoryServiceUndoFileRollbackProcedure,
+			connect.WithSchema(fileHistoryServiceMethods.ByName("UndoFileRollback")),
+			connect.WithClientOptions(opts...),
+		),
+		getFileRollbackProgress: connect.NewClient[v1.GetFileRollbackProgressRequest, v1.GetFileRollbackProgressResponse](
+			httpClient,
+			baseURL+FileHistoryServiceGetFileRollbackProgressProcedure,
+			connect.WithSchema(fileHistoryServiceMethods.ByName("GetFileRollbackProgress")),
+			connect.WithClientOptions(opts...),
+		),
 		recordFileWrite: connect.NewClient[v1.RecordFileWriteRequest, v1.RecordFileWriteResponse](
 			httpClient,
 			baseURL+FileHistoryServiceRecordFileWriteProcedure,
@@ -147,15 +217,58 @@ func NewFileHistoryServiceClient(httpClient connect.HTTPClient, baseURL string, 
 
 // fileHistoryServiceClient implements FileHistoryServiceClient.
 type fileHistoryServiceClient struct {
-	recordFileWrite       *connect.Client[v1.RecordFileWriteRequest, v1.RecordFileWriteResponse]
-	beginCommandSnapshot  *connect.Client[v1.BeginCommandSnapshotRequest, v1.BeginCommandSnapshotResponse]
-	finishCommandSnapshot *connect.Client[v1.FinishCommandSnapshotRequest, v1.FinishCommandSnapshotResponse]
-	cancelCommandSnapshot *connect.Client[v1.CancelCommandSnapshotRequest, v1.CancelCommandSnapshotResponse]
-	listFileVersions      *connect.Client[v1.ListFileVersionsRequest, v1.ListFileVersionsResponse]
-	readFileVersion       *connect.Client[v1.ReadFileVersionRequest, v1.ReadFileVersionResponse]
-	listMutations         *connect.Client[v1.ListMutationsRequest, v1.ListMutationsResponse]
-	getSnapshotRules      *connect.Client[v1.GetSnapshotRulesRequest, v1.GetSnapshotRulesResponse]
-	saveSnapshotRules     *connect.Client[v1.SaveSnapshotRulesRequest, v1.SaveSnapshotRulesResponse]
+	beginRunSnapshot        *connect.Client[v1.BeginRunSnapshotRequest, v1.BeginRunSnapshotResponse]
+	finishRunSnapshot       *connect.Client[v1.FinishRunSnapshotRequest, v1.FinishRunSnapshotResponse]
+	cancelRunSnapshot       *connect.Client[v1.CancelRunSnapshotRequest, v1.CancelRunSnapshotResponse]
+	planFileRollback        *connect.Client[v1.PlanFileRollbackRequest, v1.PlanFileRollbackResponse]
+	applyFileRollback       *connect.Client[v1.ApplyFileRollbackRequest, v1.ApplyFileRollbackResponse]
+	undoFileRollback        *connect.Client[v1.UndoFileRollbackRequest, v1.UndoFileRollbackResponse]
+	getFileRollbackProgress *connect.Client[v1.GetFileRollbackProgressRequest, v1.GetFileRollbackProgressResponse]
+	recordFileWrite         *connect.Client[v1.RecordFileWriteRequest, v1.RecordFileWriteResponse]
+	beginCommandSnapshot    *connect.Client[v1.BeginCommandSnapshotRequest, v1.BeginCommandSnapshotResponse]
+	finishCommandSnapshot   *connect.Client[v1.FinishCommandSnapshotRequest, v1.FinishCommandSnapshotResponse]
+	cancelCommandSnapshot   *connect.Client[v1.CancelCommandSnapshotRequest, v1.CancelCommandSnapshotResponse]
+	listFileVersions        *connect.Client[v1.ListFileVersionsRequest, v1.ListFileVersionsResponse]
+	readFileVersion         *connect.Client[v1.ReadFileVersionRequest, v1.ReadFileVersionResponse]
+	listMutations           *connect.Client[v1.ListMutationsRequest, v1.ListMutationsResponse]
+	getSnapshotRules        *connect.Client[v1.GetSnapshotRulesRequest, v1.GetSnapshotRulesResponse]
+	saveSnapshotRules       *connect.Client[v1.SaveSnapshotRulesRequest, v1.SaveSnapshotRulesResponse]
+}
+
+// BeginRunSnapshot calls vantaloom.plugins.session_files.v1.FileHistoryService.BeginRunSnapshot.
+func (c *fileHistoryServiceClient) BeginRunSnapshot(ctx context.Context, req *connect.Request[v1.BeginRunSnapshotRequest]) (*connect.Response[v1.BeginRunSnapshotResponse], error) {
+	return c.beginRunSnapshot.CallUnary(ctx, req)
+}
+
+// FinishRunSnapshot calls vantaloom.plugins.session_files.v1.FileHistoryService.FinishRunSnapshot.
+func (c *fileHistoryServiceClient) FinishRunSnapshot(ctx context.Context, req *connect.Request[v1.FinishRunSnapshotRequest]) (*connect.Response[v1.FinishRunSnapshotResponse], error) {
+	return c.finishRunSnapshot.CallUnary(ctx, req)
+}
+
+// CancelRunSnapshot calls vantaloom.plugins.session_files.v1.FileHistoryService.CancelRunSnapshot.
+func (c *fileHistoryServiceClient) CancelRunSnapshot(ctx context.Context, req *connect.Request[v1.CancelRunSnapshotRequest]) (*connect.Response[v1.CancelRunSnapshotResponse], error) {
+	return c.cancelRunSnapshot.CallUnary(ctx, req)
+}
+
+// PlanFileRollback calls vantaloom.plugins.session_files.v1.FileHistoryService.PlanFileRollback.
+func (c *fileHistoryServiceClient) PlanFileRollback(ctx context.Context, req *connect.Request[v1.PlanFileRollbackRequest]) (*connect.Response[v1.PlanFileRollbackResponse], error) {
+	return c.planFileRollback.CallUnary(ctx, req)
+}
+
+// ApplyFileRollback calls vantaloom.plugins.session_files.v1.FileHistoryService.ApplyFileRollback.
+func (c *fileHistoryServiceClient) ApplyFileRollback(ctx context.Context, req *connect.Request[v1.ApplyFileRollbackRequest]) (*connect.Response[v1.ApplyFileRollbackResponse], error) {
+	return c.applyFileRollback.CallUnary(ctx, req)
+}
+
+// UndoFileRollback calls vantaloom.plugins.session_files.v1.FileHistoryService.UndoFileRollback.
+func (c *fileHistoryServiceClient) UndoFileRollback(ctx context.Context, req *connect.Request[v1.UndoFileRollbackRequest]) (*connect.Response[v1.UndoFileRollbackResponse], error) {
+	return c.undoFileRollback.CallUnary(ctx, req)
+}
+
+// GetFileRollbackProgress calls
+// vantaloom.plugins.session_files.v1.FileHistoryService.GetFileRollbackProgress.
+func (c *fileHistoryServiceClient) GetFileRollbackProgress(ctx context.Context, req *connect.Request[v1.GetFileRollbackProgressRequest]) (*connect.Response[v1.GetFileRollbackProgressResponse], error) {
+	return c.getFileRollbackProgress.CallUnary(ctx, req)
 }
 
 // RecordFileWrite calls vantaloom.plugins.session_files.v1.FileHistoryService.RecordFileWrite.
@@ -209,6 +322,13 @@ func (c *fileHistoryServiceClient) SaveSnapshotRules(ctx context.Context, req *c
 // FileHistoryServiceHandler is an implementation of the
 // vantaloom.plugins.session_files.v1.FileHistoryService service.
 type FileHistoryServiceHandler interface {
+	BeginRunSnapshot(context.Context, *connect.Request[v1.BeginRunSnapshotRequest]) (*connect.Response[v1.BeginRunSnapshotResponse], error)
+	FinishRunSnapshot(context.Context, *connect.Request[v1.FinishRunSnapshotRequest]) (*connect.Response[v1.FinishRunSnapshotResponse], error)
+	CancelRunSnapshot(context.Context, *connect.Request[v1.CancelRunSnapshotRequest]) (*connect.Response[v1.CancelRunSnapshotResponse], error)
+	PlanFileRollback(context.Context, *connect.Request[v1.PlanFileRollbackRequest]) (*connect.Response[v1.PlanFileRollbackResponse], error)
+	ApplyFileRollback(context.Context, *connect.Request[v1.ApplyFileRollbackRequest]) (*connect.Response[v1.ApplyFileRollbackResponse], error)
+	UndoFileRollback(context.Context, *connect.Request[v1.UndoFileRollbackRequest]) (*connect.Response[v1.UndoFileRollbackResponse], error)
+	GetFileRollbackProgress(context.Context, *connect.Request[v1.GetFileRollbackProgressRequest]) (*connect.Response[v1.GetFileRollbackProgressResponse], error)
 	RecordFileWrite(context.Context, *connect.Request[v1.RecordFileWriteRequest]) (*connect.Response[v1.RecordFileWriteResponse], error)
 	BeginCommandSnapshot(context.Context, *connect.Request[v1.BeginCommandSnapshotRequest]) (*connect.Response[v1.BeginCommandSnapshotResponse], error)
 	FinishCommandSnapshot(context.Context, *connect.Request[v1.FinishCommandSnapshotRequest]) (*connect.Response[v1.FinishCommandSnapshotResponse], error)
@@ -227,6 +347,48 @@ type FileHistoryServiceHandler interface {
 // and JSON codecs. They also support gzip compression.
 func NewFileHistoryServiceHandler(svc FileHistoryServiceHandler, opts ...connect.HandlerOption) (string, http.Handler) {
 	fileHistoryServiceMethods := v1.File_vantaloom_plugins_session_files_v1_file_history_proto.Services().ByName("FileHistoryService").Methods()
+	fileHistoryServiceBeginRunSnapshotHandler := connect.NewUnaryHandler(
+		FileHistoryServiceBeginRunSnapshotProcedure,
+		svc.BeginRunSnapshot,
+		connect.WithSchema(fileHistoryServiceMethods.ByName("BeginRunSnapshot")),
+		connect.WithHandlerOptions(opts...),
+	)
+	fileHistoryServiceFinishRunSnapshotHandler := connect.NewUnaryHandler(
+		FileHistoryServiceFinishRunSnapshotProcedure,
+		svc.FinishRunSnapshot,
+		connect.WithSchema(fileHistoryServiceMethods.ByName("FinishRunSnapshot")),
+		connect.WithHandlerOptions(opts...),
+	)
+	fileHistoryServiceCancelRunSnapshotHandler := connect.NewUnaryHandler(
+		FileHistoryServiceCancelRunSnapshotProcedure,
+		svc.CancelRunSnapshot,
+		connect.WithSchema(fileHistoryServiceMethods.ByName("CancelRunSnapshot")),
+		connect.WithHandlerOptions(opts...),
+	)
+	fileHistoryServicePlanFileRollbackHandler := connect.NewUnaryHandler(
+		FileHistoryServicePlanFileRollbackProcedure,
+		svc.PlanFileRollback,
+		connect.WithSchema(fileHistoryServiceMethods.ByName("PlanFileRollback")),
+		connect.WithHandlerOptions(opts...),
+	)
+	fileHistoryServiceApplyFileRollbackHandler := connect.NewUnaryHandler(
+		FileHistoryServiceApplyFileRollbackProcedure,
+		svc.ApplyFileRollback,
+		connect.WithSchema(fileHistoryServiceMethods.ByName("ApplyFileRollback")),
+		connect.WithHandlerOptions(opts...),
+	)
+	fileHistoryServiceUndoFileRollbackHandler := connect.NewUnaryHandler(
+		FileHistoryServiceUndoFileRollbackProcedure,
+		svc.UndoFileRollback,
+		connect.WithSchema(fileHistoryServiceMethods.ByName("UndoFileRollback")),
+		connect.WithHandlerOptions(opts...),
+	)
+	fileHistoryServiceGetFileRollbackProgressHandler := connect.NewUnaryHandler(
+		FileHistoryServiceGetFileRollbackProgressProcedure,
+		svc.GetFileRollbackProgress,
+		connect.WithSchema(fileHistoryServiceMethods.ByName("GetFileRollbackProgress")),
+		connect.WithHandlerOptions(opts...),
+	)
 	fileHistoryServiceRecordFileWriteHandler := connect.NewUnaryHandler(
 		FileHistoryServiceRecordFileWriteProcedure,
 		svc.RecordFileWrite,
@@ -283,6 +445,20 @@ func NewFileHistoryServiceHandler(svc FileHistoryServiceHandler, opts ...connect
 	)
 	return "/vantaloom.plugins.session_files.v1.FileHistoryService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
+		case FileHistoryServiceBeginRunSnapshotProcedure:
+			fileHistoryServiceBeginRunSnapshotHandler.ServeHTTP(w, r)
+		case FileHistoryServiceFinishRunSnapshotProcedure:
+			fileHistoryServiceFinishRunSnapshotHandler.ServeHTTP(w, r)
+		case FileHistoryServiceCancelRunSnapshotProcedure:
+			fileHistoryServiceCancelRunSnapshotHandler.ServeHTTP(w, r)
+		case FileHistoryServicePlanFileRollbackProcedure:
+			fileHistoryServicePlanFileRollbackHandler.ServeHTTP(w, r)
+		case FileHistoryServiceApplyFileRollbackProcedure:
+			fileHistoryServiceApplyFileRollbackHandler.ServeHTTP(w, r)
+		case FileHistoryServiceUndoFileRollbackProcedure:
+			fileHistoryServiceUndoFileRollbackHandler.ServeHTTP(w, r)
+		case FileHistoryServiceGetFileRollbackProgressProcedure:
+			fileHistoryServiceGetFileRollbackProgressHandler.ServeHTTP(w, r)
 		case FileHistoryServiceRecordFileWriteProcedure:
 			fileHistoryServiceRecordFileWriteHandler.ServeHTTP(w, r)
 		case FileHistoryServiceBeginCommandSnapshotProcedure:
@@ -309,6 +485,34 @@ func NewFileHistoryServiceHandler(svc FileHistoryServiceHandler, opts ...connect
 
 // UnimplementedFileHistoryServiceHandler returns CodeUnimplemented from all methods.
 type UnimplementedFileHistoryServiceHandler struct{}
+
+func (UnimplementedFileHistoryServiceHandler) BeginRunSnapshot(context.Context, *connect.Request[v1.BeginRunSnapshotRequest]) (*connect.Response[v1.BeginRunSnapshotResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("vantaloom.plugins.session_files.v1.FileHistoryService.BeginRunSnapshot is not implemented"))
+}
+
+func (UnimplementedFileHistoryServiceHandler) FinishRunSnapshot(context.Context, *connect.Request[v1.FinishRunSnapshotRequest]) (*connect.Response[v1.FinishRunSnapshotResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("vantaloom.plugins.session_files.v1.FileHistoryService.FinishRunSnapshot is not implemented"))
+}
+
+func (UnimplementedFileHistoryServiceHandler) CancelRunSnapshot(context.Context, *connect.Request[v1.CancelRunSnapshotRequest]) (*connect.Response[v1.CancelRunSnapshotResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("vantaloom.plugins.session_files.v1.FileHistoryService.CancelRunSnapshot is not implemented"))
+}
+
+func (UnimplementedFileHistoryServiceHandler) PlanFileRollback(context.Context, *connect.Request[v1.PlanFileRollbackRequest]) (*connect.Response[v1.PlanFileRollbackResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("vantaloom.plugins.session_files.v1.FileHistoryService.PlanFileRollback is not implemented"))
+}
+
+func (UnimplementedFileHistoryServiceHandler) ApplyFileRollback(context.Context, *connect.Request[v1.ApplyFileRollbackRequest]) (*connect.Response[v1.ApplyFileRollbackResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("vantaloom.plugins.session_files.v1.FileHistoryService.ApplyFileRollback is not implemented"))
+}
+
+func (UnimplementedFileHistoryServiceHandler) UndoFileRollback(context.Context, *connect.Request[v1.UndoFileRollbackRequest]) (*connect.Response[v1.UndoFileRollbackResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("vantaloom.plugins.session_files.v1.FileHistoryService.UndoFileRollback is not implemented"))
+}
+
+func (UnimplementedFileHistoryServiceHandler) GetFileRollbackProgress(context.Context, *connect.Request[v1.GetFileRollbackProgressRequest]) (*connect.Response[v1.GetFileRollbackProgressResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("vantaloom.plugins.session_files.v1.FileHistoryService.GetFileRollbackProgress is not implemented"))
+}
 
 func (UnimplementedFileHistoryServiceHandler) RecordFileWrite(context.Context, *connect.Request[v1.RecordFileWriteRequest]) (*connect.Response[v1.RecordFileWriteResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("vantaloom.plugins.session_files.v1.FileHistoryService.RecordFileWrite is not implemented"))

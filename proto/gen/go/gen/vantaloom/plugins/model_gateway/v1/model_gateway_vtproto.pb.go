@@ -2435,6 +2435,10 @@ func (m *ChannelUsableModel) CloneVT() *ChannelUsableModel {
 	r.EnableNativeWebSearch = m.EnableNativeWebSearch
 	r.EnableNativeImageGen = m.EnableNativeImageGen
 	r.DisableStreaming = m.DisableStreaming
+	r.JevLongContext = m.JevLongContext
+	r.JevAllowImages = m.JevAllowImages
+	r.JevPreferMultipart = m.JevPreferMultipart
+	r.JevCompressZstd = m.JevCompressZstd
 	if rhs := m.ReasoningEffortLevels; rhs != nil {
 		tmpContainer := make([]string, len(rhs))
 		copy(tmpContainer, rhs)
@@ -6785,6 +6789,18 @@ func (this *ChannelUsableModel) EqualVT(that *ChannelUsableModel) bool {
 		return false
 	}
 	if this.DisableStreaming != that.DisableStreaming {
+		return false
+	}
+	if this.JevLongContext != that.JevLongContext {
+		return false
+	}
+	if this.JevAllowImages != that.JevAllowImages {
+		return false
+	}
+	if this.JevPreferMultipart != that.JevPreferMultipart {
+		return false
+	}
+	if this.JevCompressZstd != that.JevCompressZstd {
 		return false
 	}
 	return string(this.unknownFields) == string(that.unknownFields)
@@ -15311,6 +15327,54 @@ func (m *ChannelUsableModel) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 		i -= len(m.unknownFields)
 		copy(dAtA[i:], m.unknownFields)
 	}
+	if m.JevCompressZstd {
+		i--
+		if m.JevCompressZstd {
+			dAtA[i] = 1
+		} else {
+			dAtA[i] = 0
+		}
+		i--
+		dAtA[i] = 0x1
+		i--
+		dAtA[i] = 0xf8
+	}
+	if m.JevPreferMultipart {
+		i--
+		if m.JevPreferMultipart {
+			dAtA[i] = 1
+		} else {
+			dAtA[i] = 0
+		}
+		i--
+		dAtA[i] = 0x1
+		i--
+		dAtA[i] = 0xf0
+	}
+	if m.JevAllowImages {
+		i--
+		if m.JevAllowImages {
+			dAtA[i] = 1
+		} else {
+			dAtA[i] = 0
+		}
+		i--
+		dAtA[i] = 0x1
+		i--
+		dAtA[i] = 0xe8
+	}
+	if m.JevLongContext {
+		i--
+		if m.JevLongContext {
+			dAtA[i] = 1
+		} else {
+			dAtA[i] = 0
+		}
+		i--
+		dAtA[i] = 0x1
+		i--
+		dAtA[i] = 0xe0
+	}
 	if m.DisableStreaming {
 		i--
 		if m.DisableStreaming {
@@ -20796,6 +20860,18 @@ func (m *ChannelUsableModel) SizeVT() (n int) {
 		n += 3
 	}
 	if m.DisableStreaming {
+		n += 3
+	}
+	if m.JevLongContext {
+		n += 3
+	}
+	if m.JevAllowImages {
+		n += 3
+	}
+	if m.JevPreferMultipart {
+		n += 3
+	}
+	if m.JevCompressZstd {
 		n += 3
 	}
 	n += len(m.unknownFields)
@@ -42108,6 +42184,86 @@ func (m *ChannelUsableModel) UnmarshalVT(dAtA []byte) error {
 				}
 			}
 			m.DisableStreaming = bool(v != 0)
+		case 28:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field JevLongContext", wireType)
+			}
+			var v int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				v |= int(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			m.JevLongContext = bool(v != 0)
+		case 29:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field JevAllowImages", wireType)
+			}
+			var v int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				v |= int(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			m.JevAllowImages = bool(v != 0)
+		case 30:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field JevPreferMultipart", wireType)
+			}
+			var v int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				v |= int(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			m.JevPreferMultipart = bool(v != 0)
+		case 31:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field JevCompressZstd", wireType)
+			}
+			var v int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				v |= int(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			m.JevCompressZstd = bool(v != 0)
 		default:
 			iNdEx = preIndex
 			skippy, err := protohelpers.Skip(dAtA[iNdEx:])

@@ -244,7 +244,7 @@ func startDetachedPlatform(spec Spec) (int, error) {
 	cmd.Env = spec.Env
 	cmd.Stdout, cmd.Stderr = spec.Stdout, spec.Stderr
 	cmd.SysProcAttr = &syscall.SysProcAttr{
-		HideWindow: true,
+		HideWindow: !spec.ShowWindow,
 		CreationFlags: windows.CREATE_NO_WINDOW |
 			windows.CREATE_UNICODE_ENVIRONMENT |
 			windows.CREATE_NEW_PROCESS_GROUP |
@@ -258,7 +258,7 @@ func startDetachedPlatform(spec Spec) (int, error) {
 		cmd2.Env = spec.Env
 		cmd2.Stdout, cmd2.Stderr = spec.Stdout, spec.Stderr
 		cmd2.SysProcAttr = &syscall.SysProcAttr{
-			HideWindow: true,
+			HideWindow: !spec.ShowWindow,
 			CreationFlags: windows.CREATE_NO_WINDOW |
 				windows.CREATE_UNICODE_ENVIRONMENT |
 				windows.CREATE_NEW_PROCESS_GROUP |

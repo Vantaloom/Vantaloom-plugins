@@ -38,6 +38,9 @@ const (
 	// AgentTurnContextServiceProvideTurnContextProcedure is the fully-qualified name of the
 	// AgentTurnContextService's ProvideTurnContext RPC.
 	AgentTurnContextServiceProvideTurnContextProcedure = "/vantaloom.plugins.acp_host.v1.AgentTurnContextService/ProvideTurnContext"
+	// AcpHostServiceManageRollbackProcedure is the fully-qualified name of the AcpHostService's
+	// ManageRollback RPC.
+	AcpHostServiceManageRollbackProcedure = "/vantaloom.plugins.acp_host.v1.AcpHostService/ManageRollback"
 	// AcpHostServiceListAgentRuntimesProcedure is the fully-qualified name of the AcpHostService's
 	// ListAgentRuntimes RPC.
 	AcpHostServiceListAgentRuntimesProcedure = "/vantaloom.plugins.acp_host.v1.AcpHostService/ListAgentRuntimes"
@@ -230,6 +233,7 @@ func (UnimplementedAgentTurnContextServiceHandler) ProvideTurnContext(context.Co
 
 // AcpHostServiceClient is a client for the vantaloom.plugins.acp_host.v1.AcpHostService service.
 type AcpHostServiceClient interface {
+	ManageRollback(context.Context, *connect.Request[v1.ManageRollbackRequest]) (*connect.Response[v1.ManageRollbackResponse], error)
 	ListAgentRuntimes(context.Context, *connect.Request[v1.ListAgentRuntimesRequest]) (*connect.Response[v1.ListAgentRuntimesResponse], error)
 	ProbeRuntimeModels(context.Context, *connect.Request[v1.ProbeRuntimeModelsRequest]) (*connect.Response[v1.ProbeRuntimeModelsResponse], error)
 	ResolveRuntimeDownload(context.Context, *connect.Request[v1.ResolveRuntimeDownloadRequest]) (*connect.Response[v1.ResolveRuntimeDownloadResponse], error)
@@ -290,6 +294,12 @@ func NewAcpHostServiceClient(httpClient connect.HTTPClient, baseURL string, opts
 	baseURL = strings.TrimRight(baseURL, "/")
 	acpHostServiceMethods := v1.File_vantaloom_plugins_acp_host_v1_acp_host_proto.Services().ByName("AcpHostService").Methods()
 	return &acpHostServiceClient{
+		manageRollback: connect.NewClient[v1.ManageRollbackRequest, v1.ManageRollbackResponse](
+			httpClient,
+			baseURL+AcpHostServiceManageRollbackProcedure,
+			connect.WithSchema(acpHostServiceMethods.ByName("ManageRollback")),
+			connect.WithClientOptions(opts...),
+		),
 		listAgentRuntimes: connect.NewClient[v1.ListAgentRuntimesRequest, v1.ListAgentRuntimesResponse](
 			httpClient,
 			baseURL+AcpHostServiceListAgentRuntimesProcedure,
@@ -523,6 +533,7 @@ func NewAcpHostServiceClient(httpClient connect.HTTPClient, baseURL string, opts
 
 // acpHostServiceClient implements AcpHostServiceClient.
 type acpHostServiceClient struct {
+	manageRollback           *connect.Client[v1.ManageRollbackRequest, v1.ManageRollbackResponse]
 	listAgentRuntimes        *connect.Client[v1.ListAgentRuntimesRequest, v1.ListAgentRuntimesResponse]
 	probeRuntimeModels       *connect.Client[v1.ProbeRuntimeModelsRequest, v1.ProbeRuntimeModelsResponse]
 	resolveRuntimeDownload   *connect.Client[v1.ResolveRuntimeDownloadRequest, v1.ResolveRuntimeDownloadResponse]
@@ -561,6 +572,11 @@ type acpHostServiceClient struct {
 	exportExternalSession    *connect.Client[v1.ExportExternalSessionRequest, v1.ExportExternalSessionResponse]
 	askPendingCallReflection *connect.Client[v1.AskPendingCallReflectionRequest, v1.AskPendingCallReflectionResponse]
 	markToolCallPhase        *connect.Client[v1.MarkToolCallPhaseRequest, v1.MarkToolCallPhaseResponse]
+}
+
+// ManageRollback calls vantaloom.plugins.acp_host.v1.AcpHostService.ManageRollback.
+func (c *acpHostServiceClient) ManageRollback(ctx context.Context, req *connect.Request[v1.ManageRollbackRequest]) (*connect.Response[v1.ManageRollbackResponse], error) {
+	return c.manageRollback.CallUnary(ctx, req)
 }
 
 // ListAgentRuntimes calls vantaloom.plugins.acp_host.v1.AcpHostService.ListAgentRuntimes.
@@ -759,6 +775,7 @@ func (c *acpHostServiceClient) MarkToolCallPhase(ctx context.Context, req *conne
 // AcpHostServiceHandler is an implementation of the vantaloom.plugins.acp_host.v1.AcpHostService
 // service.
 type AcpHostServiceHandler interface {
+	ManageRollback(context.Context, *connect.Request[v1.ManageRollbackRequest]) (*connect.Response[v1.ManageRollbackResponse], error)
 	ListAgentRuntimes(context.Context, *connect.Request[v1.ListAgentRuntimesRequest]) (*connect.Response[v1.ListAgentRuntimesResponse], error)
 	ProbeRuntimeModels(context.Context, *connect.Request[v1.ProbeRuntimeModelsRequest]) (*connect.Response[v1.ProbeRuntimeModelsResponse], error)
 	ResolveRuntimeDownload(context.Context, *connect.Request[v1.ResolveRuntimeDownloadRequest]) (*connect.Response[v1.ResolveRuntimeDownloadResponse], error)
@@ -815,6 +832,12 @@ type AcpHostServiceHandler interface {
 // and JSON codecs. They also support gzip compression.
 func NewAcpHostServiceHandler(svc AcpHostServiceHandler, opts ...connect.HandlerOption) (string, http.Handler) {
 	acpHostServiceMethods := v1.File_vantaloom_plugins_acp_host_v1_acp_host_proto.Services().ByName("AcpHostService").Methods()
+	acpHostServiceManageRollbackHandler := connect.NewUnaryHandler(
+		AcpHostServiceManageRollbackProcedure,
+		svc.ManageRollback,
+		connect.WithSchema(acpHostServiceMethods.ByName("ManageRollback")),
+		connect.WithHandlerOptions(opts...),
+	)
 	acpHostServiceListAgentRuntimesHandler := connect.NewUnaryHandler(
 		AcpHostServiceListAgentRuntimesProcedure,
 		svc.ListAgentRuntimes,
@@ -1045,6 +1068,8 @@ func NewAcpHostServiceHandler(svc AcpHostServiceHandler, opts ...connect.Handler
 	)
 	return "/vantaloom.plugins.acp_host.v1.AcpHostService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
+		case AcpHostServiceManageRollbackProcedure:
+			acpHostServiceManageRollbackHandler.ServeHTTP(w, r)
 		case AcpHostServiceListAgentRuntimesProcedure:
 			acpHostServiceListAgentRuntimesHandler.ServeHTTP(w, r)
 		case AcpHostServiceProbeRuntimeModelsProcedure:
@@ -1129,6 +1154,10 @@ func NewAcpHostServiceHandler(svc AcpHostServiceHandler, opts ...connect.Handler
 
 // UnimplementedAcpHostServiceHandler returns CodeUnimplemented from all methods.
 type UnimplementedAcpHostServiceHandler struct{}
+
+func (UnimplementedAcpHostServiceHandler) ManageRollback(context.Context, *connect.Request[v1.ManageRollbackRequest]) (*connect.Response[v1.ManageRollbackResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("vantaloom.plugins.acp_host.v1.AcpHostService.ManageRollback is not implemented"))
+}
 
 func (UnimplementedAcpHostServiceHandler) ListAgentRuntimes(context.Context, *connect.Request[v1.ListAgentRuntimesRequest]) (*connect.Response[v1.ListAgentRuntimesResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("vantaloom.plugins.acp_host.v1.AcpHostService.ListAgentRuntimes is not implemented"))

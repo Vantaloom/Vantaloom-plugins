@@ -88,6 +88,21 @@ type SessionSteerResult struct {
 	Steered bool `json:"steered"`
 }
 
+// SessionRollbackParams asks a live ACP agent to natively roll back its in-memory/on-disk session context
+// to the specified round boundary without restarting the process.
+type SessionRollbackParams struct {
+	SessionID       string   `json:"sessionId"`
+	RoundID         string   `json:"roundId"`
+	Inclusive       bool     `json:"inclusive"`
+	RemainingRounds int      `json:"remainingRounds"`
+	DroppedTurns    int      `json:"droppedTurns"`
+	KeptRoundIDs    []string `json:"keptRoundIds,omitempty"`
+}
+
+type SessionRollbackResult struct {
+	Handled bool `json:"handled"`
+}
+
 type SessionSetModeParams struct {
 	SessionID string `json:"sessionId"`
 	ModeID    string `json:"modeId"`

@@ -1448,6 +1448,1147 @@ func (x *SaveSnapshotRulesResponse) GetRulesJson() string {
 	return ""
 }
 
+type RunSnapshot struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	ConversationId string                 `protobuf:"bytes,1,opt,name=conversation_id,json=conversationId,proto3" json:"conversation_id,omitempty"`
+	RoundId        string                 `protobuf:"bytes,2,opt,name=round_id,json=roundId,proto3" json:"round_id,omitempty"`
+	Roots          []string               `protobuf:"bytes,3,rep,name=roots,proto3" json:"roots,omitempty"`
+	Remote         bool                   `protobuf:"varint,4,opt,name=remote,proto3" json:"remote,omitempty"`
+	TransactionId  string                 `protobuf:"bytes,5,opt,name=transaction_id,json=transactionId,proto3" json:"transaction_id,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *RunSnapshot) Reset() {
+	*x = RunSnapshot{}
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RunSnapshot) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RunSnapshot) ProtoMessage() {}
+
+func (x *RunSnapshot) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RunSnapshot.ProtoReflect.Descriptor instead.
+func (*RunSnapshot) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_session_files_v1_file_history_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *RunSnapshot) GetConversationId() string {
+	if x != nil {
+		return x.ConversationId
+	}
+	return ""
+}
+
+func (x *RunSnapshot) GetRoundId() string {
+	if x != nil {
+		return x.RoundId
+	}
+	return ""
+}
+
+func (x *RunSnapshot) GetRoots() []string {
+	if x != nil {
+		return x.Roots
+	}
+	return nil
+}
+
+func (x *RunSnapshot) GetRemote() bool {
+	if x != nil {
+		return x.Remote
+	}
+	return false
+}
+
+func (x *RunSnapshot) GetTransactionId() string {
+	if x != nil {
+		return x.TransactionId
+	}
+	return ""
+}
+
+type BeginRunSnapshotRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Run           *RunSnapshot           `protobuf:"bytes,1,opt,name=run,proto3" json:"run,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BeginRunSnapshotRequest) Reset() {
+	*x = BeginRunSnapshotRequest{}
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BeginRunSnapshotRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BeginRunSnapshotRequest) ProtoMessage() {}
+
+func (x *BeginRunSnapshotRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BeginRunSnapshotRequest.ProtoReflect.Descriptor instead.
+func (*BeginRunSnapshotRequest) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_session_files_v1_file_history_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *BeginRunSnapshotRequest) GetRun() *RunSnapshot {
+	if x != nil {
+		return x.Run
+	}
+	return nil
+}
+
+type BeginRunSnapshotResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SnapshotId    string                 `protobuf:"bytes,1,opt,name=snapshot_id,json=snapshotId,proto3" json:"snapshot_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BeginRunSnapshotResponse) Reset() {
+	*x = BeginRunSnapshotResponse{}
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BeginRunSnapshotResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BeginRunSnapshotResponse) ProtoMessage() {}
+
+func (x *BeginRunSnapshotResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BeginRunSnapshotResponse.ProtoReflect.Descriptor instead.
+func (*BeginRunSnapshotResponse) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_session_files_v1_file_history_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *BeginRunSnapshotResponse) GetSnapshotId() string {
+	if x != nil {
+		return x.SnapshotId
+	}
+	return ""
+}
+
+type FinishRunSnapshotRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SnapshotId    string                 `protobuf:"bytes,1,opt,name=snapshot_id,json=snapshotId,proto3" json:"snapshot_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FinishRunSnapshotRequest) Reset() {
+	*x = FinishRunSnapshotRequest{}
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FinishRunSnapshotRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FinishRunSnapshotRequest) ProtoMessage() {}
+
+func (x *FinishRunSnapshotRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FinishRunSnapshotRequest.ProtoReflect.Descriptor instead.
+func (*FinishRunSnapshotRequest) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_session_files_v1_file_history_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *FinishRunSnapshotRequest) GetSnapshotId() string {
+	if x != nil {
+		return x.SnapshotId
+	}
+	return ""
+}
+
+type FinishRunSnapshotResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Changed       uint32                 `protobuf:"varint,1,opt,name=changed,proto3" json:"changed,omitempty"`
+	Incomplete    bool                   `protobuf:"varint,2,opt,name=incomplete,proto3" json:"incomplete,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FinishRunSnapshotResponse) Reset() {
+	*x = FinishRunSnapshotResponse{}
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FinishRunSnapshotResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FinishRunSnapshotResponse) ProtoMessage() {}
+
+func (x *FinishRunSnapshotResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FinishRunSnapshotResponse.ProtoReflect.Descriptor instead.
+func (*FinishRunSnapshotResponse) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_session_files_v1_file_history_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *FinishRunSnapshotResponse) GetChanged() uint32 {
+	if x != nil {
+		return x.Changed
+	}
+	return 0
+}
+
+func (x *FinishRunSnapshotResponse) GetIncomplete() bool {
+	if x != nil {
+		return x.Incomplete
+	}
+	return false
+}
+
+type CancelRunSnapshotRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	SnapshotId    string                 `protobuf:"bytes,1,opt,name=snapshot_id,json=snapshotId,proto3" json:"snapshot_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CancelRunSnapshotRequest) Reset() {
+	*x = CancelRunSnapshotRequest{}
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CancelRunSnapshotRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CancelRunSnapshotRequest) ProtoMessage() {}
+
+func (x *CancelRunSnapshotRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CancelRunSnapshotRequest.ProtoReflect.Descriptor instead.
+func (*CancelRunSnapshotRequest) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_session_files_v1_file_history_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *CancelRunSnapshotRequest) GetSnapshotId() string {
+	if x != nil {
+		return x.SnapshotId
+	}
+	return ""
+}
+
+type CancelRunSnapshotResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CancelRunSnapshotResponse) Reset() {
+	*x = CancelRunSnapshotResponse{}
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CancelRunSnapshotResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CancelRunSnapshotResponse) ProtoMessage() {}
+
+func (x *CancelRunSnapshotResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CancelRunSnapshotResponse.ProtoReflect.Descriptor instead.
+func (*CancelRunSnapshotResponse) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_session_files_v1_file_history_proto_rawDescGZIP(), []int{27}
+}
+
+type FileRollbackItem struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Path          string                 `protobuf:"bytes,1,opt,name=path,proto3" json:"path,omitempty"`
+	NodeId        string                 `protobuf:"bytes,2,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	Action        string                 `protobuf:"bytes,3,opt,name=action,proto3" json:"action,omitempty"`
+	Reason        string                 `protobuf:"bytes,4,opt,name=reason,proto3" json:"reason,omitempty"`
+	Source        string                 `protobuf:"bytes,5,opt,name=source,proto3" json:"source,omitempty"`
+	Score         float64                `protobuf:"fixed64,6,opt,name=score,proto3" json:"score,omitempty"`
+	Confidence    *float64               `protobuf:"fixed64,7,opt,name=confidence,proto3,oneof" json:"confidence,omitempty"`
+	Selected      bool                   `protobuf:"varint,8,opt,name=selected,proto3" json:"selected,omitempty"`
+	Conflict      bool                   `protobuf:"varint,9,opt,name=conflict,proto3" json:"conflict,omitempty"`
+	Blocked       bool                   `protobuf:"varint,10,opt,name=blocked,proto3" json:"blocked,omitempty"`
+	Key           string                 `protobuf:"bytes,11,opt,name=key,proto3" json:"key,omitempty"`
+	Root          string                 `protobuf:"bytes,12,opt,name=root,proto3" json:"root,omitempty"`
+	Directory     bool                   `protobuf:"varint,13,opt,name=directory,proto3" json:"directory,omitempty"`
+	Preference    string                 `protobuf:"bytes,14,opt,name=preference,proto3" json:"preference,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FileRollbackItem) Reset() {
+	*x = FileRollbackItem{}
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FileRollbackItem) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FileRollbackItem) ProtoMessage() {}
+
+func (x *FileRollbackItem) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FileRollbackItem.ProtoReflect.Descriptor instead.
+func (*FileRollbackItem) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_session_files_v1_file_history_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *FileRollbackItem) GetPath() string {
+	if x != nil {
+		return x.Path
+	}
+	return ""
+}
+
+func (x *FileRollbackItem) GetNodeId() string {
+	if x != nil {
+		return x.NodeId
+	}
+	return ""
+}
+
+func (x *FileRollbackItem) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *FileRollbackItem) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *FileRollbackItem) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
+func (x *FileRollbackItem) GetScore() float64 {
+	if x != nil {
+		return x.Score
+	}
+	return 0
+}
+
+func (x *FileRollbackItem) GetConfidence() float64 {
+	if x != nil && x.Confidence != nil {
+		return *x.Confidence
+	}
+	return 0
+}
+
+func (x *FileRollbackItem) GetSelected() bool {
+	if x != nil {
+		return x.Selected
+	}
+	return false
+}
+
+func (x *FileRollbackItem) GetConflict() bool {
+	if x != nil {
+		return x.Conflict
+	}
+	return false
+}
+
+func (x *FileRollbackItem) GetBlocked() bool {
+	if x != nil {
+		return x.Blocked
+	}
+	return false
+}
+
+func (x *FileRollbackItem) GetKey() string {
+	if x != nil {
+		return x.Key
+	}
+	return ""
+}
+
+func (x *FileRollbackItem) GetRoot() string {
+	if x != nil {
+		return x.Root
+	}
+	return ""
+}
+
+func (x *FileRollbackItem) GetDirectory() bool {
+	if x != nil {
+		return x.Directory
+	}
+	return false
+}
+
+func (x *FileRollbackItem) GetPreference() string {
+	if x != nil {
+		return x.Preference
+	}
+	return ""
+}
+
+type RollbackSelection struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	NodeId    string                 `protobuf:"bytes,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	Key       string                 `protobuf:"bytes,2,opt,name=key,proto3" json:"key,omitempty"`
+	Include   bool                   `protobuf:"varint,3,opt,name=include,proto3" json:"include,omitempty"`
+	Overwrite bool                   `protobuf:"varint,4,opt,name=overwrite,proto3" json:"overwrite,omitempty"`
+	// keep, ignore, auto, or empty for a one-time choice.
+	Preference    string `protobuf:"bytes,5,opt,name=preference,proto3" json:"preference,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RollbackSelection) Reset() {
+	*x = RollbackSelection{}
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RollbackSelection) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RollbackSelection) ProtoMessage() {}
+
+func (x *RollbackSelection) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RollbackSelection.ProtoReflect.Descriptor instead.
+func (*RollbackSelection) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_session_files_v1_file_history_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *RollbackSelection) GetNodeId() string {
+	if x != nil {
+		return x.NodeId
+	}
+	return ""
+}
+
+func (x *RollbackSelection) GetKey() string {
+	if x != nil {
+		return x.Key
+	}
+	return ""
+}
+
+func (x *RollbackSelection) GetInclude() bool {
+	if x != nil {
+		return x.Include
+	}
+	return false
+}
+
+func (x *RollbackSelection) GetOverwrite() bool {
+	if x != nil {
+		return x.Overwrite
+	}
+	return false
+}
+
+func (x *RollbackSelection) GetPreference() string {
+	if x != nil {
+		return x.Preference
+	}
+	return ""
+}
+
+type FileRollbackOperation struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	ConversationId  string                 `protobuf:"bytes,1,opt,name=conversation_id,json=conversationId,proto3" json:"conversation_id,omitempty"`
+	DroppedRoundIds []string               `protobuf:"bytes,2,rep,name=dropped_round_ids,json=droppedRoundIds,proto3" json:"dropped_round_ids,omitempty"`
+	CutoffMs        int64                  `protobuf:"varint,3,opt,name=cutoff_ms,json=cutoffMs,proto3" json:"cutoff_ms,omitempty"`
+	Roots           []string               `protobuf:"bytes,4,rep,name=roots,proto3" json:"roots,omitempty"`
+	PlanDigest      string                 `protobuf:"bytes,5,opt,name=plan_digest,json=planDigest,proto3" json:"plan_digest,omitempty"`
+	Choices         []*RollbackSelection   `protobuf:"bytes,6,rep,name=choices,proto3" json:"choices,omitempty"`
+	OperationId     string                 `protobuf:"bytes,7,opt,name=operation_id,json=operationId,proto3" json:"operation_id,omitempty"`
+	Remote          bool                   `protobuf:"varint,8,opt,name=remote,proto3" json:"remote,omitempty"`
+	CheckOnly       bool                   `protobuf:"varint,9,opt,name=check_only,json=checkOnly,proto3" json:"check_only,omitempty"`
+	Recover         bool                   `protobuf:"varint,10,opt,name=recover,proto3" json:"recover,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *FileRollbackOperation) Reset() {
+	*x = FileRollbackOperation{}
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FileRollbackOperation) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FileRollbackOperation) ProtoMessage() {}
+
+func (x *FileRollbackOperation) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FileRollbackOperation.ProtoReflect.Descriptor instead.
+func (*FileRollbackOperation) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_session_files_v1_file_history_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *FileRollbackOperation) GetConversationId() string {
+	if x != nil {
+		return x.ConversationId
+	}
+	return ""
+}
+
+func (x *FileRollbackOperation) GetDroppedRoundIds() []string {
+	if x != nil {
+		return x.DroppedRoundIds
+	}
+	return nil
+}
+
+func (x *FileRollbackOperation) GetCutoffMs() int64 {
+	if x != nil {
+		return x.CutoffMs
+	}
+	return 0
+}
+
+func (x *FileRollbackOperation) GetRoots() []string {
+	if x != nil {
+		return x.Roots
+	}
+	return nil
+}
+
+func (x *FileRollbackOperation) GetPlanDigest() string {
+	if x != nil {
+		return x.PlanDigest
+	}
+	return ""
+}
+
+func (x *FileRollbackOperation) GetChoices() []*RollbackSelection {
+	if x != nil {
+		return x.Choices
+	}
+	return nil
+}
+
+func (x *FileRollbackOperation) GetOperationId() string {
+	if x != nil {
+		return x.OperationId
+	}
+	return ""
+}
+
+func (x *FileRollbackOperation) GetRemote() bool {
+	if x != nil {
+		return x.Remote
+	}
+	return false
+}
+
+func (x *FileRollbackOperation) GetCheckOnly() bool {
+	if x != nil {
+		return x.CheckOnly
+	}
+	return false
+}
+
+func (x *FileRollbackOperation) GetRecover() bool {
+	if x != nil {
+		return x.Recover
+	}
+	return false
+}
+
+type FileRollbackReport struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*FileRollbackItem    `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	PlanDigest    string                 `protobuf:"bytes,2,opt,name=plan_digest,json=planDigest,proto3" json:"plan_digest,omitempty"`
+	Excluded      uint32                 `protobuf:"varint,3,opt,name=excluded,proto3" json:"excluded,omitempty"`
+	Warnings      []string               `protobuf:"bytes,4,rep,name=warnings,proto3" json:"warnings,omitempty"`
+	Affected      uint32                 `protobuf:"varint,5,opt,name=affected,proto3" json:"affected,omitempty"`
+	Phase         string                 `protobuf:"bytes,6,opt,name=phase,proto3" json:"phase,omitempty"`
+	Done          uint64                 `protobuf:"varint,7,opt,name=done,proto3" json:"done,omitempty"`
+	Total         uint64                 `protobuf:"varint,8,opt,name=total,proto3" json:"total,omitempty"`
+	OperationId   string                 `protobuf:"bytes,9,opt,name=operation_id,json=operationId,proto3" json:"operation_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FileRollbackReport) Reset() {
+	*x = FileRollbackReport{}
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FileRollbackReport) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FileRollbackReport) ProtoMessage() {}
+
+func (x *FileRollbackReport) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FileRollbackReport.ProtoReflect.Descriptor instead.
+func (*FileRollbackReport) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_session_files_v1_file_history_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *FileRollbackReport) GetItems() []*FileRollbackItem {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *FileRollbackReport) GetPlanDigest() string {
+	if x != nil {
+		return x.PlanDigest
+	}
+	return ""
+}
+
+func (x *FileRollbackReport) GetExcluded() uint32 {
+	if x != nil {
+		return x.Excluded
+	}
+	return 0
+}
+
+func (x *FileRollbackReport) GetWarnings() []string {
+	if x != nil {
+		return x.Warnings
+	}
+	return nil
+}
+
+func (x *FileRollbackReport) GetAffected() uint32 {
+	if x != nil {
+		return x.Affected
+	}
+	return 0
+}
+
+func (x *FileRollbackReport) GetPhase() string {
+	if x != nil {
+		return x.Phase
+	}
+	return ""
+}
+
+func (x *FileRollbackReport) GetDone() uint64 {
+	if x != nil {
+		return x.Done
+	}
+	return 0
+}
+
+func (x *FileRollbackReport) GetTotal() uint64 {
+	if x != nil {
+		return x.Total
+	}
+	return 0
+}
+
+func (x *FileRollbackReport) GetOperationId() string {
+	if x != nil {
+		return x.OperationId
+	}
+	return ""
+}
+
+type PlanFileRollbackRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Operation     *FileRollbackOperation `protobuf:"bytes,1,opt,name=operation,proto3" json:"operation,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PlanFileRollbackRequest) Reset() {
+	*x = PlanFileRollbackRequest{}
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PlanFileRollbackRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PlanFileRollbackRequest) ProtoMessage() {}
+
+func (x *PlanFileRollbackRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PlanFileRollbackRequest.ProtoReflect.Descriptor instead.
+func (*PlanFileRollbackRequest) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_session_files_v1_file_history_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *PlanFileRollbackRequest) GetOperation() *FileRollbackOperation {
+	if x != nil {
+		return x.Operation
+	}
+	return nil
+}
+
+type PlanFileRollbackResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Report        *FileRollbackReport    `protobuf:"bytes,1,opt,name=report,proto3" json:"report,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PlanFileRollbackResponse) Reset() {
+	*x = PlanFileRollbackResponse{}
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PlanFileRollbackResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PlanFileRollbackResponse) ProtoMessage() {}
+
+func (x *PlanFileRollbackResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PlanFileRollbackResponse.ProtoReflect.Descriptor instead.
+func (*PlanFileRollbackResponse) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_session_files_v1_file_history_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *PlanFileRollbackResponse) GetReport() *FileRollbackReport {
+	if x != nil {
+		return x.Report
+	}
+	return nil
+}
+
+type ApplyFileRollbackRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Operation     *FileRollbackOperation `protobuf:"bytes,1,opt,name=operation,proto3" json:"operation,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ApplyFileRollbackRequest) Reset() {
+	*x = ApplyFileRollbackRequest{}
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ApplyFileRollbackRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ApplyFileRollbackRequest) ProtoMessage() {}
+
+func (x *ApplyFileRollbackRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ApplyFileRollbackRequest.ProtoReflect.Descriptor instead.
+func (*ApplyFileRollbackRequest) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_session_files_v1_file_history_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *ApplyFileRollbackRequest) GetOperation() *FileRollbackOperation {
+	if x != nil {
+		return x.Operation
+	}
+	return nil
+}
+
+type ApplyFileRollbackResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Report        *FileRollbackReport    `protobuf:"bytes,1,opt,name=report,proto3" json:"report,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ApplyFileRollbackResponse) Reset() {
+	*x = ApplyFileRollbackResponse{}
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ApplyFileRollbackResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ApplyFileRollbackResponse) ProtoMessage() {}
+
+func (x *ApplyFileRollbackResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ApplyFileRollbackResponse.ProtoReflect.Descriptor instead.
+func (*ApplyFileRollbackResponse) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_session_files_v1_file_history_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *ApplyFileRollbackResponse) GetReport() *FileRollbackReport {
+	if x != nil {
+		return x.Report
+	}
+	return nil
+}
+
+type UndoFileRollbackRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Operation     *FileRollbackOperation `protobuf:"bytes,1,opt,name=operation,proto3" json:"operation,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UndoFileRollbackRequest) Reset() {
+	*x = UndoFileRollbackRequest{}
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UndoFileRollbackRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UndoFileRollbackRequest) ProtoMessage() {}
+
+func (x *UndoFileRollbackRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UndoFileRollbackRequest.ProtoReflect.Descriptor instead.
+func (*UndoFileRollbackRequest) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_session_files_v1_file_history_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *UndoFileRollbackRequest) GetOperation() *FileRollbackOperation {
+	if x != nil {
+		return x.Operation
+	}
+	return nil
+}
+
+type UndoFileRollbackResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Report        *FileRollbackReport    `protobuf:"bytes,1,opt,name=report,proto3" json:"report,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UndoFileRollbackResponse) Reset() {
+	*x = UndoFileRollbackResponse{}
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[37]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UndoFileRollbackResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UndoFileRollbackResponse) ProtoMessage() {}
+
+func (x *UndoFileRollbackResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[37]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UndoFileRollbackResponse.ProtoReflect.Descriptor instead.
+func (*UndoFileRollbackResponse) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_session_files_v1_file_history_proto_rawDescGZIP(), []int{37}
+}
+
+func (x *UndoFileRollbackResponse) GetReport() *FileRollbackReport {
+	if x != nil {
+		return x.Report
+	}
+	return nil
+}
+
+type GetFileRollbackProgressRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	ConversationId string                 `protobuf:"bytes,1,opt,name=conversation_id,json=conversationId,proto3" json:"conversation_id,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *GetFileRollbackProgressRequest) Reset() {
+	*x = GetFileRollbackProgressRequest{}
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[38]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetFileRollbackProgressRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetFileRollbackProgressRequest) ProtoMessage() {}
+
+func (x *GetFileRollbackProgressRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[38]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetFileRollbackProgressRequest.ProtoReflect.Descriptor instead.
+func (*GetFileRollbackProgressRequest) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_session_files_v1_file_history_proto_rawDescGZIP(), []int{38}
+}
+
+func (x *GetFileRollbackProgressRequest) GetConversationId() string {
+	if x != nil {
+		return x.ConversationId
+	}
+	return ""
+}
+
+type GetFileRollbackProgressResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Report        *FileRollbackReport    `protobuf:"bytes,1,opt,name=report,proto3" json:"report,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetFileRollbackProgressResponse) Reset() {
+	*x = GetFileRollbackProgressResponse{}
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[39]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetFileRollbackProgressResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetFileRollbackProgressResponse) ProtoMessage() {}
+
+func (x *GetFileRollbackProgressResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[39]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetFileRollbackProgressResponse.ProtoReflect.Descriptor instead.
+func (*GetFileRollbackProgressResponse) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_session_files_v1_file_history_proto_rawDescGZIP(), []int{39}
+}
+
+func (x *GetFileRollbackProgressResponse) GetReport() *FileRollbackReport {
+	if x != nil {
+		return x.Report
+	}
+	return nil
+}
+
 var File_vantaloom_plugins_session_files_v1_file_history_proto protoreflect.FileDescriptor
 
 const file_vantaloom_plugins_session_files_v1_file_history_proto_rawDesc = "" +
@@ -1570,9 +2711,108 @@ const file_vantaloom_plugins_session_files_v1_file_history_proto_rawDesc = "" +
 	"rules_json\x18\x02 \x01(\tR\trulesJson\":\n" +
 	"\x19SaveSnapshotRulesResponse\x12\x1d\n" +
 	"\n" +
-	"rules_json\x18\x01 \x01(\tR\trulesJson2\xc2\n" +
+	"rules_json\x18\x01 \x01(\tR\trulesJson\"\xa6\x01\n" +
+	"\vRunSnapshot\x12'\n" +
+	"\x0fconversation_id\x18\x01 \x01(\tR\x0econversationId\x12\x19\n" +
+	"\bround_id\x18\x02 \x01(\tR\aroundId\x12\x14\n" +
+	"\x05roots\x18\x03 \x03(\tR\x05roots\x12\x16\n" +
+	"\x06remote\x18\x04 \x01(\bR\x06remote\x12%\n" +
+	"\x0etransaction_id\x18\x05 \x01(\tR\rtransactionId\"\\\n" +
+	"\x17BeginRunSnapshotRequest\x12A\n" +
+	"\x03run\x18\x01 \x01(\v2/.vantaloom.plugins.session_files.v1.RunSnapshotR\x03run\";\n" +
+	"\x18BeginRunSnapshotResponse\x12\x1f\n" +
+	"\vsnapshot_id\x18\x01 \x01(\tR\n" +
+	"snapshotId\";\n" +
+	"\x18FinishRunSnapshotRequest\x12\x1f\n" +
+	"\vsnapshot_id\x18\x01 \x01(\tR\n" +
+	"snapshotId\"U\n" +
+	"\x19FinishRunSnapshotResponse\x12\x18\n" +
+	"\achanged\x18\x01 \x01(\rR\achanged\x12\x1e\n" +
 	"\n" +
-	"\x12FileHistoryService\x12\x8a\x01\n" +
+	"incomplete\x18\x02 \x01(\bR\n" +
+	"incomplete\";\n" +
+	"\x18CancelRunSnapshotRequest\x12\x1f\n" +
+	"\vsnapshot_id\x18\x01 \x01(\tR\n" +
+	"snapshotId\"\x1b\n" +
+	"\x19CancelRunSnapshotResponse\"\x87\x03\n" +
+	"\x10FileRollbackItem\x12\x12\n" +
+	"\x04path\x18\x01 \x01(\tR\x04path\x12\x17\n" +
+	"\anode_id\x18\x02 \x01(\tR\x06nodeId\x12\x16\n" +
+	"\x06action\x18\x03 \x01(\tR\x06action\x12\x16\n" +
+	"\x06reason\x18\x04 \x01(\tR\x06reason\x12\x16\n" +
+	"\x06source\x18\x05 \x01(\tR\x06source\x12\x14\n" +
+	"\x05score\x18\x06 \x01(\x01R\x05score\x12#\n" +
+	"\n" +
+	"confidence\x18\a \x01(\x01H\x00R\n" +
+	"confidence\x88\x01\x01\x12\x1a\n" +
+	"\bselected\x18\b \x01(\bR\bselected\x12\x1a\n" +
+	"\bconflict\x18\t \x01(\bR\bconflict\x12\x18\n" +
+	"\ablocked\x18\n" +
+	" \x01(\bR\ablocked\x12\x10\n" +
+	"\x03key\x18\v \x01(\tR\x03key\x12\x12\n" +
+	"\x04root\x18\f \x01(\tR\x04root\x12\x1c\n" +
+	"\tdirectory\x18\r \x01(\bR\tdirectory\x12\x1e\n" +
+	"\n" +
+	"preference\x18\x0e \x01(\tR\n" +
+	"preferenceB\r\n" +
+	"\v_confidence\"\x96\x01\n" +
+	"\x11RollbackSelection\x12\x17\n" +
+	"\anode_id\x18\x01 \x01(\tR\x06nodeId\x12\x10\n" +
+	"\x03key\x18\x02 \x01(\tR\x03key\x12\x18\n" +
+	"\ainclude\x18\x03 \x01(\bR\ainclude\x12\x1c\n" +
+	"\toverwrite\x18\x04 \x01(\bR\toverwrite\x12\x1e\n" +
+	"\n" +
+	"preference\x18\x05 \x01(\tR\n" +
+	"preference\"\x85\x03\n" +
+	"\x15FileRollbackOperation\x12'\n" +
+	"\x0fconversation_id\x18\x01 \x01(\tR\x0econversationId\x12*\n" +
+	"\x11dropped_round_ids\x18\x02 \x03(\tR\x0fdroppedRoundIds\x12\x1b\n" +
+	"\tcutoff_ms\x18\x03 \x01(\x03R\bcutoffMs\x12\x14\n" +
+	"\x05roots\x18\x04 \x03(\tR\x05roots\x12\x1f\n" +
+	"\vplan_digest\x18\x05 \x01(\tR\n" +
+	"planDigest\x12O\n" +
+	"\achoices\x18\x06 \x03(\v25.vantaloom.plugins.session_files.v1.RollbackSelectionR\achoices\x12!\n" +
+	"\foperation_id\x18\a \x01(\tR\voperationId\x12\x16\n" +
+	"\x06remote\x18\b \x01(\bR\x06remote\x12\x1d\n" +
+	"\n" +
+	"check_only\x18\t \x01(\bR\tcheckOnly\x12\x18\n" +
+	"\arecover\x18\n" +
+	" \x01(\bR\arecover\"\xb8\x02\n" +
+	"\x12FileRollbackReport\x12J\n" +
+	"\x05items\x18\x01 \x03(\v24.vantaloom.plugins.session_files.v1.FileRollbackItemR\x05items\x12\x1f\n" +
+	"\vplan_digest\x18\x02 \x01(\tR\n" +
+	"planDigest\x12\x1a\n" +
+	"\bexcluded\x18\x03 \x01(\rR\bexcluded\x12\x1a\n" +
+	"\bwarnings\x18\x04 \x03(\tR\bwarnings\x12\x1a\n" +
+	"\baffected\x18\x05 \x01(\rR\baffected\x12\x14\n" +
+	"\x05phase\x18\x06 \x01(\tR\x05phase\x12\x12\n" +
+	"\x04done\x18\a \x01(\x04R\x04done\x12\x14\n" +
+	"\x05total\x18\b \x01(\x04R\x05total\x12!\n" +
+	"\foperation_id\x18\t \x01(\tR\voperationId\"r\n" +
+	"\x17PlanFileRollbackRequest\x12W\n" +
+	"\toperation\x18\x01 \x01(\v29.vantaloom.plugins.session_files.v1.FileRollbackOperationR\toperation\"j\n" +
+	"\x18PlanFileRollbackResponse\x12N\n" +
+	"\x06report\x18\x01 \x01(\v26.vantaloom.plugins.session_files.v1.FileRollbackReportR\x06report\"s\n" +
+	"\x18ApplyFileRollbackRequest\x12W\n" +
+	"\toperation\x18\x01 \x01(\v29.vantaloom.plugins.session_files.v1.FileRollbackOperationR\toperation\"k\n" +
+	"\x19ApplyFileRollbackResponse\x12N\n" +
+	"\x06report\x18\x01 \x01(\v26.vantaloom.plugins.session_files.v1.FileRollbackReportR\x06report\"r\n" +
+	"\x17UndoFileRollbackRequest\x12W\n" +
+	"\toperation\x18\x01 \x01(\v29.vantaloom.plugins.session_files.v1.FileRollbackOperationR\toperation\"j\n" +
+	"\x18UndoFileRollbackResponse\x12N\n" +
+	"\x06report\x18\x01 \x01(\v26.vantaloom.plugins.session_files.v1.FileRollbackReportR\x06report\"I\n" +
+	"\x1eGetFileRollbackProgressRequest\x12'\n" +
+	"\x0fconversation_id\x18\x01 \x01(\tR\x0econversationId\"q\n" +
+	"\x1fGetFileRollbackProgressResponse\x12N\n" +
+	"\x06report\x18\x01 \x01(\v26.vantaloom.plugins.session_files.v1.FileRollbackReportR\x06report2\xd0\x12\n" +
+	"\x12FileHistoryService\x12\x8d\x01\n" +
+	"\x10BeginRunSnapshot\x12;.vantaloom.plugins.session_files.v1.BeginRunSnapshotRequest\x1a<.vantaloom.plugins.session_files.v1.BeginRunSnapshotResponse\x12\x90\x01\n" +
+	"\x11FinishRunSnapshot\x12<.vantaloom.plugins.session_files.v1.FinishRunSnapshotRequest\x1a=.vantaloom.plugins.session_files.v1.FinishRunSnapshotResponse\x12\x90\x01\n" +
+	"\x11CancelRunSnapshot\x12<.vantaloom.plugins.session_files.v1.CancelRunSnapshotRequest\x1a=.vantaloom.plugins.session_files.v1.CancelRunSnapshotResponse\x12\x8d\x01\n" +
+	"\x10PlanFileRollback\x12;.vantaloom.plugins.session_files.v1.PlanFileRollbackRequest\x1a<.vantaloom.plugins.session_files.v1.PlanFileRollbackResponse\x12\x90\x01\n" +
+	"\x11ApplyFileRollback\x12<.vantaloom.plugins.session_files.v1.ApplyFileRollbackRequest\x1a=.vantaloom.plugins.session_files.v1.ApplyFileRollbackResponse\x12\x8d\x01\n" +
+	"\x10UndoFileRollback\x12;.vantaloom.plugins.session_files.v1.UndoFileRollbackRequest\x1a<.vantaloom.plugins.session_files.v1.UndoFileRollbackResponse\x12\xa2\x01\n" +
+	"\x17GetFileRollbackProgress\x12B.vantaloom.plugins.session_files.v1.GetFileRollbackProgressRequest\x1aC.vantaloom.plugins.session_files.v1.GetFileRollbackProgressResponse\x12\x8a\x01\n" +
 	"\x0fRecordFileWrite\x12:.vantaloom.plugins.session_files.v1.RecordFileWriteRequest\x1a;.vantaloom.plugins.session_files.v1.RecordFileWriteResponse\x12\x99\x01\n" +
 	"\x14BeginCommandSnapshot\x12?.vantaloom.plugins.session_files.v1.BeginCommandSnapshotRequest\x1a@.vantaloom.plugins.session_files.v1.BeginCommandSnapshotResponse\x12\x9c\x01\n" +
 	"\x15FinishCommandSnapshot\x12@.vantaloom.plugins.session_files.v1.FinishCommandSnapshotRequest\x1aA.vantaloom.plugins.session_files.v1.FinishCommandSnapshotResponse\x12\x9c\x01\n" +
@@ -1596,69 +2836,112 @@ func file_vantaloom_plugins_session_files_v1_file_history_proto_rawDescGZIP() []
 	return file_vantaloom_plugins_session_files_v1_file_history_proto_rawDescData
 }
 
-var file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes = make([]protoimpl.MessageInfo, 21)
+var file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes = make([]protoimpl.MessageInfo, 40)
 var file_vantaloom_plugins_session_files_v1_file_history_proto_goTypes = []any{
-	(*FileChange)(nil),                    // 0: vantaloom.plugins.session_files.v1.FileChange
-	(*RecordFileWriteRequest)(nil),        // 1: vantaloom.plugins.session_files.v1.RecordFileWriteRequest
-	(*RecordFileWriteResponse)(nil),       // 2: vantaloom.plugins.session_files.v1.RecordFileWriteResponse
-	(*BeginCommandSnapshotRequest)(nil),   // 3: vantaloom.plugins.session_files.v1.BeginCommandSnapshotRequest
-	(*BeginCommandSnapshotResponse)(nil),  // 4: vantaloom.plugins.session_files.v1.BeginCommandSnapshotResponse
-	(*FinishCommandSnapshotRequest)(nil),  // 5: vantaloom.plugins.session_files.v1.FinishCommandSnapshotRequest
-	(*FinishCommandSnapshotResponse)(nil), // 6: vantaloom.plugins.session_files.v1.FinishCommandSnapshotResponse
-	(*CancelCommandSnapshotRequest)(nil),  // 7: vantaloom.plugins.session_files.v1.CancelCommandSnapshotRequest
-	(*CancelCommandSnapshotResponse)(nil), // 8: vantaloom.plugins.session_files.v1.CancelCommandSnapshotResponse
-	(*FileVersion)(nil),                   // 9: vantaloom.plugins.session_files.v1.FileVersion
-	(*ListFileVersionsRequest)(nil),       // 10: vantaloom.plugins.session_files.v1.ListFileVersionsRequest
-	(*ListFileVersionsResponse)(nil),      // 11: vantaloom.plugins.session_files.v1.ListFileVersionsResponse
-	(*ReadFileVersionRequest)(nil),        // 12: vantaloom.plugins.session_files.v1.ReadFileVersionRequest
-	(*ReadFileVersionResponse)(nil),       // 13: vantaloom.plugins.session_files.v1.ReadFileVersionResponse
-	(*FileMutation)(nil),                  // 14: vantaloom.plugins.session_files.v1.FileMutation
-	(*ListMutationsRequest)(nil),          // 15: vantaloom.plugins.session_files.v1.ListMutationsRequest
-	(*ListMutationsResponse)(nil),         // 16: vantaloom.plugins.session_files.v1.ListMutationsResponse
-	(*GetSnapshotRulesRequest)(nil),       // 17: vantaloom.plugins.session_files.v1.GetSnapshotRulesRequest
-	(*GetSnapshotRulesResponse)(nil),      // 18: vantaloom.plugins.session_files.v1.GetSnapshotRulesResponse
-	(*SaveSnapshotRulesRequest)(nil),      // 19: vantaloom.plugins.session_files.v1.SaveSnapshotRulesRequest
-	(*SaveSnapshotRulesResponse)(nil),     // 20: vantaloom.plugins.session_files.v1.SaveSnapshotRulesResponse
-	(*v1.CommandMeta)(nil),                // 21: vantaloom.common.v1.CommandMeta
+	(*FileChange)(nil),                      // 0: vantaloom.plugins.session_files.v1.FileChange
+	(*RecordFileWriteRequest)(nil),          // 1: vantaloom.plugins.session_files.v1.RecordFileWriteRequest
+	(*RecordFileWriteResponse)(nil),         // 2: vantaloom.plugins.session_files.v1.RecordFileWriteResponse
+	(*BeginCommandSnapshotRequest)(nil),     // 3: vantaloom.plugins.session_files.v1.BeginCommandSnapshotRequest
+	(*BeginCommandSnapshotResponse)(nil),    // 4: vantaloom.plugins.session_files.v1.BeginCommandSnapshotResponse
+	(*FinishCommandSnapshotRequest)(nil),    // 5: vantaloom.plugins.session_files.v1.FinishCommandSnapshotRequest
+	(*FinishCommandSnapshotResponse)(nil),   // 6: vantaloom.plugins.session_files.v1.FinishCommandSnapshotResponse
+	(*CancelCommandSnapshotRequest)(nil),    // 7: vantaloom.plugins.session_files.v1.CancelCommandSnapshotRequest
+	(*CancelCommandSnapshotResponse)(nil),   // 8: vantaloom.plugins.session_files.v1.CancelCommandSnapshotResponse
+	(*FileVersion)(nil),                     // 9: vantaloom.plugins.session_files.v1.FileVersion
+	(*ListFileVersionsRequest)(nil),         // 10: vantaloom.plugins.session_files.v1.ListFileVersionsRequest
+	(*ListFileVersionsResponse)(nil),        // 11: vantaloom.plugins.session_files.v1.ListFileVersionsResponse
+	(*ReadFileVersionRequest)(nil),          // 12: vantaloom.plugins.session_files.v1.ReadFileVersionRequest
+	(*ReadFileVersionResponse)(nil),         // 13: vantaloom.plugins.session_files.v1.ReadFileVersionResponse
+	(*FileMutation)(nil),                    // 14: vantaloom.plugins.session_files.v1.FileMutation
+	(*ListMutationsRequest)(nil),            // 15: vantaloom.plugins.session_files.v1.ListMutationsRequest
+	(*ListMutationsResponse)(nil),           // 16: vantaloom.plugins.session_files.v1.ListMutationsResponse
+	(*GetSnapshotRulesRequest)(nil),         // 17: vantaloom.plugins.session_files.v1.GetSnapshotRulesRequest
+	(*GetSnapshotRulesResponse)(nil),        // 18: vantaloom.plugins.session_files.v1.GetSnapshotRulesResponse
+	(*SaveSnapshotRulesRequest)(nil),        // 19: vantaloom.plugins.session_files.v1.SaveSnapshotRulesRequest
+	(*SaveSnapshotRulesResponse)(nil),       // 20: vantaloom.plugins.session_files.v1.SaveSnapshotRulesResponse
+	(*RunSnapshot)(nil),                     // 21: vantaloom.plugins.session_files.v1.RunSnapshot
+	(*BeginRunSnapshotRequest)(nil),         // 22: vantaloom.plugins.session_files.v1.BeginRunSnapshotRequest
+	(*BeginRunSnapshotResponse)(nil),        // 23: vantaloom.plugins.session_files.v1.BeginRunSnapshotResponse
+	(*FinishRunSnapshotRequest)(nil),        // 24: vantaloom.plugins.session_files.v1.FinishRunSnapshotRequest
+	(*FinishRunSnapshotResponse)(nil),       // 25: vantaloom.plugins.session_files.v1.FinishRunSnapshotResponse
+	(*CancelRunSnapshotRequest)(nil),        // 26: vantaloom.plugins.session_files.v1.CancelRunSnapshotRequest
+	(*CancelRunSnapshotResponse)(nil),       // 27: vantaloom.plugins.session_files.v1.CancelRunSnapshotResponse
+	(*FileRollbackItem)(nil),                // 28: vantaloom.plugins.session_files.v1.FileRollbackItem
+	(*RollbackSelection)(nil),               // 29: vantaloom.plugins.session_files.v1.RollbackSelection
+	(*FileRollbackOperation)(nil),           // 30: vantaloom.plugins.session_files.v1.FileRollbackOperation
+	(*FileRollbackReport)(nil),              // 31: vantaloom.plugins.session_files.v1.FileRollbackReport
+	(*PlanFileRollbackRequest)(nil),         // 32: vantaloom.plugins.session_files.v1.PlanFileRollbackRequest
+	(*PlanFileRollbackResponse)(nil),        // 33: vantaloom.plugins.session_files.v1.PlanFileRollbackResponse
+	(*ApplyFileRollbackRequest)(nil),        // 34: vantaloom.plugins.session_files.v1.ApplyFileRollbackRequest
+	(*ApplyFileRollbackResponse)(nil),       // 35: vantaloom.plugins.session_files.v1.ApplyFileRollbackResponse
+	(*UndoFileRollbackRequest)(nil),         // 36: vantaloom.plugins.session_files.v1.UndoFileRollbackRequest
+	(*UndoFileRollbackResponse)(nil),        // 37: vantaloom.plugins.session_files.v1.UndoFileRollbackResponse
+	(*GetFileRollbackProgressRequest)(nil),  // 38: vantaloom.plugins.session_files.v1.GetFileRollbackProgressRequest
+	(*GetFileRollbackProgressResponse)(nil), // 39: vantaloom.plugins.session_files.v1.GetFileRollbackProgressResponse
+	(*v1.CommandMeta)(nil),                  // 40: vantaloom.common.v1.CommandMeta
 }
 var file_vantaloom_plugins_session_files_v1_file_history_proto_depIdxs = []int32{
-	21, // 0: vantaloom.plugins.session_files.v1.RecordFileWriteRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	40, // 0: vantaloom.plugins.session_files.v1.RecordFileWriteRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	0,  // 1: vantaloom.plugins.session_files.v1.RecordFileWriteResponse.change:type_name -> vantaloom.plugins.session_files.v1.FileChange
-	21, // 2: vantaloom.plugins.session_files.v1.BeginCommandSnapshotRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	21, // 3: vantaloom.plugins.session_files.v1.FinishCommandSnapshotRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	40, // 2: vantaloom.plugins.session_files.v1.BeginCommandSnapshotRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	40, // 3: vantaloom.plugins.session_files.v1.FinishCommandSnapshotRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	0,  // 4: vantaloom.plugins.session_files.v1.FinishCommandSnapshotResponse.changes:type_name -> vantaloom.plugins.session_files.v1.FileChange
-	21, // 5: vantaloom.plugins.session_files.v1.CancelCommandSnapshotRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	21, // 6: vantaloom.plugins.session_files.v1.ListFileVersionsRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	40, // 5: vantaloom.plugins.session_files.v1.CancelCommandSnapshotRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	40, // 6: vantaloom.plugins.session_files.v1.ListFileVersionsRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	9,  // 7: vantaloom.plugins.session_files.v1.ListFileVersionsResponse.versions:type_name -> vantaloom.plugins.session_files.v1.FileVersion
-	21, // 8: vantaloom.plugins.session_files.v1.ReadFileVersionRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	40, // 8: vantaloom.plugins.session_files.v1.ReadFileVersionRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	0,  // 9: vantaloom.plugins.session_files.v1.FileMutation.changes:type_name -> vantaloom.plugins.session_files.v1.FileChange
-	21, // 10: vantaloom.plugins.session_files.v1.ListMutationsRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	40, // 10: vantaloom.plugins.session_files.v1.ListMutationsRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	14, // 11: vantaloom.plugins.session_files.v1.ListMutationsResponse.mutations:type_name -> vantaloom.plugins.session_files.v1.FileMutation
-	21, // 12: vantaloom.plugins.session_files.v1.GetSnapshotRulesRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	21, // 13: vantaloom.plugins.session_files.v1.SaveSnapshotRulesRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	1,  // 14: vantaloom.plugins.session_files.v1.FileHistoryService.RecordFileWrite:input_type -> vantaloom.plugins.session_files.v1.RecordFileWriteRequest
-	3,  // 15: vantaloom.plugins.session_files.v1.FileHistoryService.BeginCommandSnapshot:input_type -> vantaloom.plugins.session_files.v1.BeginCommandSnapshotRequest
-	5,  // 16: vantaloom.plugins.session_files.v1.FileHistoryService.FinishCommandSnapshot:input_type -> vantaloom.plugins.session_files.v1.FinishCommandSnapshotRequest
-	7,  // 17: vantaloom.plugins.session_files.v1.FileHistoryService.CancelCommandSnapshot:input_type -> vantaloom.plugins.session_files.v1.CancelCommandSnapshotRequest
-	10, // 18: vantaloom.plugins.session_files.v1.FileHistoryService.ListFileVersions:input_type -> vantaloom.plugins.session_files.v1.ListFileVersionsRequest
-	12, // 19: vantaloom.plugins.session_files.v1.FileHistoryService.ReadFileVersion:input_type -> vantaloom.plugins.session_files.v1.ReadFileVersionRequest
-	15, // 20: vantaloom.plugins.session_files.v1.FileHistoryService.ListMutations:input_type -> vantaloom.plugins.session_files.v1.ListMutationsRequest
-	17, // 21: vantaloom.plugins.session_files.v1.FileHistoryService.GetSnapshotRules:input_type -> vantaloom.plugins.session_files.v1.GetSnapshotRulesRequest
-	19, // 22: vantaloom.plugins.session_files.v1.FileHistoryService.SaveSnapshotRules:input_type -> vantaloom.plugins.session_files.v1.SaveSnapshotRulesRequest
-	2,  // 23: vantaloom.plugins.session_files.v1.FileHistoryService.RecordFileWrite:output_type -> vantaloom.plugins.session_files.v1.RecordFileWriteResponse
-	4,  // 24: vantaloom.plugins.session_files.v1.FileHistoryService.BeginCommandSnapshot:output_type -> vantaloom.plugins.session_files.v1.BeginCommandSnapshotResponse
-	6,  // 25: vantaloom.plugins.session_files.v1.FileHistoryService.FinishCommandSnapshot:output_type -> vantaloom.plugins.session_files.v1.FinishCommandSnapshotResponse
-	8,  // 26: vantaloom.plugins.session_files.v1.FileHistoryService.CancelCommandSnapshot:output_type -> vantaloom.plugins.session_files.v1.CancelCommandSnapshotResponse
-	11, // 27: vantaloom.plugins.session_files.v1.FileHistoryService.ListFileVersions:output_type -> vantaloom.plugins.session_files.v1.ListFileVersionsResponse
-	13, // 28: vantaloom.plugins.session_files.v1.FileHistoryService.ReadFileVersion:output_type -> vantaloom.plugins.session_files.v1.ReadFileVersionResponse
-	16, // 29: vantaloom.plugins.session_files.v1.FileHistoryService.ListMutations:output_type -> vantaloom.plugins.session_files.v1.ListMutationsResponse
-	18, // 30: vantaloom.plugins.session_files.v1.FileHistoryService.GetSnapshotRules:output_type -> vantaloom.plugins.session_files.v1.GetSnapshotRulesResponse
-	20, // 31: vantaloom.plugins.session_files.v1.FileHistoryService.SaveSnapshotRules:output_type -> vantaloom.plugins.session_files.v1.SaveSnapshotRulesResponse
-	23, // [23:32] is the sub-list for method output_type
-	14, // [14:23] is the sub-list for method input_type
-	14, // [14:14] is the sub-list for extension type_name
-	14, // [14:14] is the sub-list for extension extendee
-	0,  // [0:14] is the sub-list for field type_name
+	40, // 12: vantaloom.plugins.session_files.v1.GetSnapshotRulesRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	40, // 13: vantaloom.plugins.session_files.v1.SaveSnapshotRulesRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	21, // 14: vantaloom.plugins.session_files.v1.BeginRunSnapshotRequest.run:type_name -> vantaloom.plugins.session_files.v1.RunSnapshot
+	29, // 15: vantaloom.plugins.session_files.v1.FileRollbackOperation.choices:type_name -> vantaloom.plugins.session_files.v1.RollbackSelection
+	28, // 16: vantaloom.plugins.session_files.v1.FileRollbackReport.items:type_name -> vantaloom.plugins.session_files.v1.FileRollbackItem
+	30, // 17: vantaloom.plugins.session_files.v1.PlanFileRollbackRequest.operation:type_name -> vantaloom.plugins.session_files.v1.FileRollbackOperation
+	31, // 18: vantaloom.plugins.session_files.v1.PlanFileRollbackResponse.report:type_name -> vantaloom.plugins.session_files.v1.FileRollbackReport
+	30, // 19: vantaloom.plugins.session_files.v1.ApplyFileRollbackRequest.operation:type_name -> vantaloom.plugins.session_files.v1.FileRollbackOperation
+	31, // 20: vantaloom.plugins.session_files.v1.ApplyFileRollbackResponse.report:type_name -> vantaloom.plugins.session_files.v1.FileRollbackReport
+	30, // 21: vantaloom.plugins.session_files.v1.UndoFileRollbackRequest.operation:type_name -> vantaloom.plugins.session_files.v1.FileRollbackOperation
+	31, // 22: vantaloom.plugins.session_files.v1.UndoFileRollbackResponse.report:type_name -> vantaloom.plugins.session_files.v1.FileRollbackReport
+	31, // 23: vantaloom.plugins.session_files.v1.GetFileRollbackProgressResponse.report:type_name -> vantaloom.plugins.session_files.v1.FileRollbackReport
+	22, // 24: vantaloom.plugins.session_files.v1.FileHistoryService.BeginRunSnapshot:input_type -> vantaloom.plugins.session_files.v1.BeginRunSnapshotRequest
+	24, // 25: vantaloom.plugins.session_files.v1.FileHistoryService.FinishRunSnapshot:input_type -> vantaloom.plugins.session_files.v1.FinishRunSnapshotRequest
+	26, // 26: vantaloom.plugins.session_files.v1.FileHistoryService.CancelRunSnapshot:input_type -> vantaloom.plugins.session_files.v1.CancelRunSnapshotRequest
+	32, // 27: vantaloom.plugins.session_files.v1.FileHistoryService.PlanFileRollback:input_type -> vantaloom.plugins.session_files.v1.PlanFileRollbackRequest
+	34, // 28: vantaloom.plugins.session_files.v1.FileHistoryService.ApplyFileRollback:input_type -> vantaloom.plugins.session_files.v1.ApplyFileRollbackRequest
+	36, // 29: vantaloom.plugins.session_files.v1.FileHistoryService.UndoFileRollback:input_type -> vantaloom.plugins.session_files.v1.UndoFileRollbackRequest
+	38, // 30: vantaloom.plugins.session_files.v1.FileHistoryService.GetFileRollbackProgress:input_type -> vantaloom.plugins.session_files.v1.GetFileRollbackProgressRequest
+	1,  // 31: vantaloom.plugins.session_files.v1.FileHistoryService.RecordFileWrite:input_type -> vantaloom.plugins.session_files.v1.RecordFileWriteRequest
+	3,  // 32: vantaloom.plugins.session_files.v1.FileHistoryService.BeginCommandSnapshot:input_type -> vantaloom.plugins.session_files.v1.BeginCommandSnapshotRequest
+	5,  // 33: vantaloom.plugins.session_files.v1.FileHistoryService.FinishCommandSnapshot:input_type -> vantaloom.plugins.session_files.v1.FinishCommandSnapshotRequest
+	7,  // 34: vantaloom.plugins.session_files.v1.FileHistoryService.CancelCommandSnapshot:input_type -> vantaloom.plugins.session_files.v1.CancelCommandSnapshotRequest
+	10, // 35: vantaloom.plugins.session_files.v1.FileHistoryService.ListFileVersions:input_type -> vantaloom.plugins.session_files.v1.ListFileVersionsRequest
+	12, // 36: vantaloom.plugins.session_files.v1.FileHistoryService.ReadFileVersion:input_type -> vantaloom.plugins.session_files.v1.ReadFileVersionRequest
+	15, // 37: vantaloom.plugins.session_files.v1.FileHistoryService.ListMutations:input_type -> vantaloom.plugins.session_files.v1.ListMutationsRequest
+	17, // 38: vantaloom.plugins.session_files.v1.FileHistoryService.GetSnapshotRules:input_type -> vantaloom.plugins.session_files.v1.GetSnapshotRulesRequest
+	19, // 39: vantaloom.plugins.session_files.v1.FileHistoryService.SaveSnapshotRules:input_type -> vantaloom.plugins.session_files.v1.SaveSnapshotRulesRequest
+	23, // 40: vantaloom.plugins.session_files.v1.FileHistoryService.BeginRunSnapshot:output_type -> vantaloom.plugins.session_files.v1.BeginRunSnapshotResponse
+	25, // 41: vantaloom.plugins.session_files.v1.FileHistoryService.FinishRunSnapshot:output_type -> vantaloom.plugins.session_files.v1.FinishRunSnapshotResponse
+	27, // 42: vantaloom.plugins.session_files.v1.FileHistoryService.CancelRunSnapshot:output_type -> vantaloom.plugins.session_files.v1.CancelRunSnapshotResponse
+	33, // 43: vantaloom.plugins.session_files.v1.FileHistoryService.PlanFileRollback:output_type -> vantaloom.plugins.session_files.v1.PlanFileRollbackResponse
+	35, // 44: vantaloom.plugins.session_files.v1.FileHistoryService.ApplyFileRollback:output_type -> vantaloom.plugins.session_files.v1.ApplyFileRollbackResponse
+	37, // 45: vantaloom.plugins.session_files.v1.FileHistoryService.UndoFileRollback:output_type -> vantaloom.plugins.session_files.v1.UndoFileRollbackResponse
+	39, // 46: vantaloom.plugins.session_files.v1.FileHistoryService.GetFileRollbackProgress:output_type -> vantaloom.plugins.session_files.v1.GetFileRollbackProgressResponse
+	2,  // 47: vantaloom.plugins.session_files.v1.FileHistoryService.RecordFileWrite:output_type -> vantaloom.plugins.session_files.v1.RecordFileWriteResponse
+	4,  // 48: vantaloom.plugins.session_files.v1.FileHistoryService.BeginCommandSnapshot:output_type -> vantaloom.plugins.session_files.v1.BeginCommandSnapshotResponse
+	6,  // 49: vantaloom.plugins.session_files.v1.FileHistoryService.FinishCommandSnapshot:output_type -> vantaloom.plugins.session_files.v1.FinishCommandSnapshotResponse
+	8,  // 50: vantaloom.plugins.session_files.v1.FileHistoryService.CancelCommandSnapshot:output_type -> vantaloom.plugins.session_files.v1.CancelCommandSnapshotResponse
+	11, // 51: vantaloom.plugins.session_files.v1.FileHistoryService.ListFileVersions:output_type -> vantaloom.plugins.session_files.v1.ListFileVersionsResponse
+	13, // 52: vantaloom.plugins.session_files.v1.FileHistoryService.ReadFileVersion:output_type -> vantaloom.plugins.session_files.v1.ReadFileVersionResponse
+	16, // 53: vantaloom.plugins.session_files.v1.FileHistoryService.ListMutations:output_type -> vantaloom.plugins.session_files.v1.ListMutationsResponse
+	18, // 54: vantaloom.plugins.session_files.v1.FileHistoryService.GetSnapshotRules:output_type -> vantaloom.plugins.session_files.v1.GetSnapshotRulesResponse
+	20, // 55: vantaloom.plugins.session_files.v1.FileHistoryService.SaveSnapshotRules:output_type -> vantaloom.plugins.session_files.v1.SaveSnapshotRulesResponse
+	40, // [40:56] is the sub-list for method output_type
+	24, // [24:40] is the sub-list for method input_type
+	24, // [24:24] is the sub-list for extension type_name
+	24, // [24:24] is the sub-list for extension extendee
+	0,  // [0:24] is the sub-list for field type_name
 }
 
 func init() { file_vantaloom_plugins_session_files_v1_file_history_proto_init() }
@@ -1666,13 +2949,14 @@ func file_vantaloom_plugins_session_files_v1_file_history_proto_init() {
 	if File_vantaloom_plugins_session_files_v1_file_history_proto != nil {
 		return
 	}
+	file_vantaloom_plugins_session_files_v1_file_history_proto_msgTypes[28].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_vantaloom_plugins_session_files_v1_file_history_proto_rawDesc), len(file_vantaloom_plugins_session_files_v1_file_history_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   21,
+			NumMessages:   40,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -63,8 +63,9 @@ type TreeEntry struct {
 
 // Tree 是扫描一个根目录的结果：键是相对根目录的路径（系统分隔符；Windows 上转小写）。
 type Tree struct {
-	Root  string
-	Files map[string]TreeEntry
+	Excluded int
+	Root     string
+	Files    map[string]TreeEntry
 	// Capped：扫描不完整——条目数或内容总量封顶，或有条目读不了。
 	Capped bool
 	// HasDirs：这棵树记录了目录条目。DiffTrees 只在两侧都有目录条目时报告目录改动，
@@ -83,10 +84,12 @@ type indexFile struct {
 // Scanner 增量扫描工作区根目录，内容存进对象仓。同一个 Scanner（即同一个 Filter）应当
 // 用于一轮的起止两次扫描：.gitignore 读一次后冻结，两次扫描对同一路径的判定一致。
 type Scanner struct {
-	store         *ObjectStore
-	filter        *Filter
-	maxEntries    int
-	maxTotalBytes int64
+	rollback         bool
+	tracked, parents map[string]bool
+	store            *ObjectStore
+	filter           *Filter
+	maxEntries       int
+	maxTotalBytes    int64
 }
 
 // NewScanner 建一个扫描器。
@@ -167,7 +170,7 @@ func (scanner *Scanner) ScanRoot(ctx context.Context, root string, indexPath str
 			return err
 		}
 		if entry.IsDir() {
-			if scanner.filter.skipPath(root, path, filepath.ToSlash(rel), true) {
+			if scanner.skipRollback(root, path, rel, true) {
 				return filepath.SkipDir
 			}
 			// 目录本身也记一条（只记存在，不带内容），与文件共用条目上限。
@@ -189,7 +192,7 @@ func (scanner *Scanner) ScanRoot(ctx context.Context, root string, indexPath str
 		if !entry.Type().IsRegular() {
 			return nil
 		}
-		if scanner.filter.skipPath(root, path, filepath.ToSlash(rel), false) {
+		if scanner.skipRollback(root, path, rel, false) {
 			return nil
 		}
 		count++
@@ -238,6 +241,10 @@ func (scanner *Scanner) ScanRoot(ctx context.Context, root string, indexPath str
 		}
 		if truncated {
 			tree.Files[key] = statOnly // stat 之后又写大了
+			return nil
+		}
+		if scanner.rollback && Classify(path, false, scanner.tracked[comparePath(path)], false, data).Excluded {
+			tree.Excluded++
 			return nil
 		}
 		sha := sha256Hex(data)

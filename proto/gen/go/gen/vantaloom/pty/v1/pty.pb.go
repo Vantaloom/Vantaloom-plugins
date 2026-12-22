@@ -538,8 +538,10 @@ type CreateTerminalSessionRequest struct {
 	Cols           uint32                 `protobuf:"varint,9,opt,name=cols,proto3" json:"cols,omitempty"`
 	Rows           uint32                 `protobuf:"varint,10,opt,name=rows,proto3" json:"rows,omitempty"`
 	PreferredId    string                 `protobuf:"bytes,11,opt,name=preferred_id,json=preferredId,proto3" json:"preferred_id,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// Set by the terminal plugin, never accepted from the workbench.
+	LaunchEnv     []string `protobuf:"bytes,12,rep,name=launch_env,json=launchEnv,proto3" json:"launch_env,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CreateTerminalSessionRequest) Reset() {
@@ -647,6 +649,13 @@ func (x *CreateTerminalSessionRequest) GetPreferredId() string {
 		return x.PreferredId
 	}
 	return ""
+}
+
+func (x *CreateTerminalSessionRequest) GetLaunchEnv() []string {
+	if x != nil {
+		return x.LaunchEnv
+	}
+	return nil
 }
 
 type CreateTerminalSessionResponse struct {
@@ -1065,6 +1074,7 @@ func (*ResizeTerminalResponse) Descriptor() ([]byte, []int) {
 
 type RestartTerminalSessionRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	LaunchEnv     []string               `protobuf:"bytes,5,rep,name=launch_env,json=launchEnv,proto3" json:"launch_env,omitempty"`
 	Meta          *v1.CommandMeta        `protobuf:"bytes,1,opt,name=meta,proto3" json:"meta,omitempty"`
 	SessionId     string                 `protobuf:"bytes,2,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`
 	Cols          uint32                 `protobuf:"varint,3,opt,name=cols,proto3" json:"cols,omitempty"`
@@ -1101,6 +1111,13 @@ func (x *RestartTerminalSessionRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use RestartTerminalSessionRequest.ProtoReflect.Descriptor instead.
 func (*RestartTerminalSessionRequest) Descriptor() ([]byte, []int) {
 	return file_vantaloom_pty_v1_pty_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *RestartTerminalSessionRequest) GetLaunchEnv() []string {
+	if x != nil {
+		return x.LaunchEnv
+	}
+	return nil
 }
 
 func (x *RestartTerminalSessionRequest) GetMeta() *v1.CommandMeta {
@@ -2039,6 +2056,320 @@ func (x *ListTerminalProcessesResponse) GetDaemonPid() int32 {
 	return 0
 }
 
+// 终端会话与独立常驻 PTY 守护进程契约。
+type TerminalEnvVariable struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Name  string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	// Absent on reads and when keeping a previously saved value.
+	Value         *string `protobuf:"bytes,2,opt,name=value,proto3,oneof" json:"value,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TerminalEnvVariable) Reset() {
+	*x = TerminalEnvVariable{}
+	mi := &file_vantaloom_pty_v1_pty_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TerminalEnvVariable) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TerminalEnvVariable) ProtoMessage() {}
+
+func (x *TerminalEnvVariable) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_pty_v1_pty_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TerminalEnvVariable.ProtoReflect.Descriptor instead.
+func (*TerminalEnvVariable) Descriptor() ([]byte, []int) {
+	return file_vantaloom_pty_v1_pty_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *TerminalEnvVariable) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *TerminalEnvVariable) GetValue() string {
+	if x != nil && x.Value != nil {
+		return *x.Value
+	}
+	return ""
+}
+
+type TerminalPreferences struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ShellId       string                 `protobuf:"bytes,1,opt,name=shell_id,json=shellId,proto3" json:"shell_id,omitempty"`
+	ProxyId       string                 `protobuf:"bytes,2,opt,name=proxy_id,json=proxyId,proto3" json:"proxy_id,omitempty"`
+	NoProxy       string                 `protobuf:"bytes,3,opt,name=no_proxy,json=noProxy,proto3" json:"no_proxy,omitempty"`
+	Variables     []*TerminalEnvVariable `protobuf:"bytes,4,rep,name=variables,proto3" json:"variables,omitempty"`
+	Revision      uint64                 `protobuf:"varint,5,opt,name=revision,proto3" json:"revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TerminalPreferences) Reset() {
+	*x = TerminalPreferences{}
+	mi := &file_vantaloom_pty_v1_pty_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TerminalPreferences) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TerminalPreferences) ProtoMessage() {}
+
+func (x *TerminalPreferences) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_pty_v1_pty_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TerminalPreferences.ProtoReflect.Descriptor instead.
+func (*TerminalPreferences) Descriptor() ([]byte, []int) {
+	return file_vantaloom_pty_v1_pty_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *TerminalPreferences) GetShellId() string {
+	if x != nil {
+		return x.ShellId
+	}
+	return ""
+}
+
+func (x *TerminalPreferences) GetProxyId() string {
+	if x != nil {
+		return x.ProxyId
+	}
+	return ""
+}
+
+func (x *TerminalPreferences) GetNoProxy() string {
+	if x != nil {
+		return x.NoProxy
+	}
+	return ""
+}
+
+func (x *TerminalPreferences) GetVariables() []*TerminalEnvVariable {
+	if x != nil {
+		return x.Variables
+	}
+	return nil
+}
+
+func (x *TerminalPreferences) GetRevision() uint64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+type GetTerminalPreferencesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Target        *v1.NodeTarget         `protobuf:"bytes,1,opt,name=target,proto3" json:"target,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetTerminalPreferencesRequest) Reset() {
+	*x = GetTerminalPreferencesRequest{}
+	mi := &file_vantaloom_pty_v1_pty_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetTerminalPreferencesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetTerminalPreferencesRequest) ProtoMessage() {}
+
+func (x *GetTerminalPreferencesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_pty_v1_pty_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetTerminalPreferencesRequest.ProtoReflect.Descriptor instead.
+func (*GetTerminalPreferencesRequest) Descriptor() ([]byte, []int) {
+	return file_vantaloom_pty_v1_pty_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *GetTerminalPreferencesRequest) GetTarget() *v1.NodeTarget {
+	if x != nil {
+		return x.Target
+	}
+	return nil
+}
+
+type GetTerminalPreferencesResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Settings      *TerminalPreferences   `protobuf:"bytes,1,opt,name=settings,proto3" json:"settings,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetTerminalPreferencesResponse) Reset() {
+	*x = GetTerminalPreferencesResponse{}
+	mi := &file_vantaloom_pty_v1_pty_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetTerminalPreferencesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetTerminalPreferencesResponse) ProtoMessage() {}
+
+func (x *GetTerminalPreferencesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_pty_v1_pty_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetTerminalPreferencesResponse.ProtoReflect.Descriptor instead.
+func (*GetTerminalPreferencesResponse) Descriptor() ([]byte, []int) {
+	return file_vantaloom_pty_v1_pty_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *GetTerminalPreferencesResponse) GetSettings() *TerminalPreferences {
+	if x != nil {
+		return x.Settings
+	}
+	return nil
+}
+
+type SaveTerminalPreferencesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Meta          *v1.CommandMeta        `protobuf:"bytes,1,opt,name=meta,proto3" json:"meta,omitempty"`
+	Settings      *TerminalPreferences   `protobuf:"bytes,2,opt,name=settings,proto3" json:"settings,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SaveTerminalPreferencesRequest) Reset() {
+	*x = SaveTerminalPreferencesRequest{}
+	mi := &file_vantaloom_pty_v1_pty_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SaveTerminalPreferencesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SaveTerminalPreferencesRequest) ProtoMessage() {}
+
+func (x *SaveTerminalPreferencesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_pty_v1_pty_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SaveTerminalPreferencesRequest.ProtoReflect.Descriptor instead.
+func (*SaveTerminalPreferencesRequest) Descriptor() ([]byte, []int) {
+	return file_vantaloom_pty_v1_pty_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *SaveTerminalPreferencesRequest) GetMeta() *v1.CommandMeta {
+	if x != nil {
+		return x.Meta
+	}
+	return nil
+}
+
+func (x *SaveTerminalPreferencesRequest) GetSettings() *TerminalPreferences {
+	if x != nil {
+		return x.Settings
+	}
+	return nil
+}
+
+type SaveTerminalPreferencesResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Settings      *TerminalPreferences   `protobuf:"bytes,1,opt,name=settings,proto3" json:"settings,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SaveTerminalPreferencesResponse) Reset() {
+	*x = SaveTerminalPreferencesResponse{}
+	mi := &file_vantaloom_pty_v1_pty_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SaveTerminalPreferencesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SaveTerminalPreferencesResponse) ProtoMessage() {}
+
+func (x *SaveTerminalPreferencesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_pty_v1_pty_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SaveTerminalPreferencesResponse.ProtoReflect.Descriptor instead.
+func (*SaveTerminalPreferencesResponse) Descriptor() ([]byte, []int) {
+	return file_vantaloom_pty_v1_pty_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *SaveTerminalPreferencesResponse) GetSettings() *TerminalPreferences {
+	if x != nil {
+		return x.Settings
+	}
+	return nil
+}
+
 var File_vantaloom_pty_v1_pty_proto protoreflect.FileDescriptor
 
 const file_vantaloom_pty_v1_pty_proto_rawDesc = "" +
@@ -2074,7 +2405,7 @@ const file_vantaloom_pty_v1_pty_proto_rawDesc = "" +
 	"\x1bListTerminalSessionsRequest\x127\n" +
 	"\x06target\x18\x01 \x01(\v2\x1f.vantaloom.common.v1.NodeTargetR\x06target\"a\n" +
 	"\x1cListTerminalSessionsResponse\x12A\n" +
-	"\bsessions\x18\x01 \x03(\v2%.vantaloom.pty.v1.TerminalSessionInfoR\bsessions\"\xe0\x02\n" +
+	"\bsessions\x18\x01 \x03(\v2%.vantaloom.pty.v1.TerminalSessionInfoR\bsessions\"\xff\x02\n" +
 	"\x1cCreateTerminalSessionRequest\x124\n" +
 	"\x04meta\x18\x01 \x01(\v2 .vantaloom.common.v1.CommandMetaR\x04meta\x12'\n" +
 	"\x0fconversation_id\x18\x02 \x01(\tR\x0econversationId\x12\x10\n" +
@@ -2087,7 +2418,9 @@ const file_vantaloom_pty_v1_pty_proto_rawDesc = "" +
 	"\x04cols\x18\t \x01(\rR\x04cols\x12\x12\n" +
 	"\x04rows\x18\n" +
 	" \x01(\rR\x04rows\x12!\n" +
-	"\fpreferred_id\x18\v \x01(\tR\vpreferredId\"\xaa\x01\n" +
+	"\fpreferred_id\x18\v \x01(\tR\vpreferredId\x12\x1d\n" +
+	"\n" +
+	"launch_env\x18\f \x03(\tR\tlaunchEnv\"\xaa\x01\n" +
 	"\x1dCreateTerminalSessionResponse\x12?\n" +
 	"\asession\x18\x01 \x01(\v2%.vantaloom.pty.v1.TerminalSessionInfoR\asession\x12%\n" +
 	"\x0einitial_screen\x18\x02 \x01(\fR\rinitialScreen\x12!\n" +
@@ -2118,8 +2451,10 @@ const file_vantaloom_pty_v1_pty_proto_rawDesc = "" +
 	"session_id\x18\x02 \x01(\tR\tsessionId\x12\x12\n" +
 	"\x04cols\x18\x03 \x01(\rR\x04cols\x12\x12\n" +
 	"\x04rows\x18\x04 \x01(\rR\x04rows\"\x18\n" +
-	"\x16ResizeTerminalResponse\"\x9c\x01\n" +
-	"\x1dRestartTerminalSessionRequest\x124\n" +
+	"\x16ResizeTerminalResponse\"\xbb\x01\n" +
+	"\x1dRestartTerminalSessionRequest\x12\x1d\n" +
+	"\n" +
+	"launch_env\x18\x05 \x03(\tR\tlaunchEnv\x124\n" +
 	"\x04meta\x18\x01 \x01(\v2 .vantaloom.common.v1.CommandMetaR\x04meta\x12\x1d\n" +
 	"\n" +
 	"session_id\x18\x02 \x01(\tR\tsessionId\x12\x12\n" +
@@ -2191,7 +2526,26 @@ const file_vantaloom_pty_v1_pty_proto_rawDesc = "" +
 	"\x1dListTerminalProcessesResponse\x12?\n" +
 	"\tprocesses\x18\x01 \x03(\v2!.vantaloom.pty.v1.TerminalProcessR\tprocesses\x12\x1d\n" +
 	"\n" +
-	"daemon_pid\x18\x02 \x01(\x05R\tdaemonPid*\xb7\x01\n" +
+	"daemon_pid\x18\x02 \x01(\x05R\tdaemonPid\"N\n" +
+	"\x13TerminalEnvVariable\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x19\n" +
+	"\x05value\x18\x02 \x01(\tH\x00R\x05value\x88\x01\x01B\b\n" +
+	"\x06_value\"\xc7\x01\n" +
+	"\x13TerminalPreferences\x12\x19\n" +
+	"\bshell_id\x18\x01 \x01(\tR\ashellId\x12\x19\n" +
+	"\bproxy_id\x18\x02 \x01(\tR\aproxyId\x12\x19\n" +
+	"\bno_proxy\x18\x03 \x01(\tR\anoProxy\x12C\n" +
+	"\tvariables\x18\x04 \x03(\v2%.vantaloom.pty.v1.TerminalEnvVariableR\tvariables\x12\x1a\n" +
+	"\brevision\x18\x05 \x01(\x04R\brevision\"X\n" +
+	"\x1dGetTerminalPreferencesRequest\x127\n" +
+	"\x06target\x18\x01 \x01(\v2\x1f.vantaloom.common.v1.NodeTargetR\x06target\"c\n" +
+	"\x1eGetTerminalPreferencesResponse\x12A\n" +
+	"\bsettings\x18\x01 \x01(\v2%.vantaloom.pty.v1.TerminalPreferencesR\bsettings\"\x99\x01\n" +
+	"\x1eSaveTerminalPreferencesRequest\x124\n" +
+	"\x04meta\x18\x01 \x01(\v2 .vantaloom.common.v1.CommandMetaR\x04meta\x12A\n" +
+	"\bsettings\x18\x02 \x01(\v2%.vantaloom.pty.v1.TerminalPreferencesR\bsettings\"d\n" +
+	"\x1fSaveTerminalPreferencesResponse\x12A\n" +
+	"\bsettings\x18\x01 \x01(\v2%.vantaloom.pty.v1.TerminalPreferencesR\bsettings*\xb7\x01\n" +
 	"\x11TerminalRunStatus\x12#\n" +
 	"\x1fTERMINAL_RUN_STATUS_UNSPECIFIED\x10\x00\x12\x1f\n" +
 	"\x1bTERMINAL_RUN_STATUS_RUNNING\x10\x01\x12\x1e\n" +
@@ -2203,7 +2557,10 @@ const file_vantaloom_pty_v1_pty_proto_rawDesc = "" +
 	"\x1cTERMINAL_EVENT_KIND_SNAPSHOT\x10\x01\x12&\n" +
 	"\"TERMINAL_EVENT_KIND_SESSION_UPSERT\x10\x02\x12'\n" +
 	"#TERMINAL_EVENT_KIND_SESSION_REMOVED\x10\x03\x12\x1e\n" +
-	"\x1aTERMINAL_EVENT_KIND_OUTPUT\x10\x042\xee\f\n" +
+	"\x1aTERMINAL_EVENT_KIND_OUTPUT\x10\x042\x99\x02\n" +
+	"\x1aTerminalPreferencesService\x12{\n" +
+	"\x16GetTerminalPreferences\x12/.vantaloom.pty.v1.GetTerminalPreferencesRequest\x1a0.vantaloom.pty.v1.GetTerminalPreferencesResponse\x12~\n" +
+	"\x17SaveTerminalPreferences\x120.vantaloom.pty.v1.SaveTerminalPreferencesRequest\x1a1.vantaloom.pty.v1.SaveTerminalPreferencesResponse2\xee\f\n" +
 	"\x17TerminalSessionsService\x12W\n" +
 	"\n" +
 	"ListShells\x12#.vantaloom.pty.v1.ListShellsRequest\x1a$.vantaloom.pty.v1.ListShellsResponse\x12u\n" +
@@ -2235,7 +2592,7 @@ func file_vantaloom_pty_v1_pty_proto_rawDescGZIP() []byte {
 }
 
 var file_vantaloom_pty_v1_pty_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_vantaloom_pty_v1_pty_proto_msgTypes = make([]protoimpl.MessageInfo, 31)
+var file_vantaloom_pty_v1_pty_proto_msgTypes = make([]protoimpl.MessageInfo, 37)
 var file_vantaloom_pty_v1_pty_proto_goTypes = []any{
 	(TerminalRunStatus)(0),                      // 0: vantaloom.pty.v1.TerminalRunStatus
 	(TerminalEventKind)(0),                      // 1: vantaloom.pty.v1.TerminalEventKind
@@ -2270,69 +2627,85 @@ var file_vantaloom_pty_v1_pty_proto_goTypes = []any{
 	(*TerminalProcess)(nil),                     // 30: vantaloom.pty.v1.TerminalProcess
 	(*ListTerminalProcessesRequest)(nil),        // 31: vantaloom.pty.v1.ListTerminalProcessesRequest
 	(*ListTerminalProcessesResponse)(nil),       // 32: vantaloom.pty.v1.ListTerminalProcessesResponse
-	(*v1.NodeTarget)(nil),                       // 33: vantaloom.common.v1.NodeTarget
-	(*v1.CommandMeta)(nil),                      // 34: vantaloom.common.v1.CommandMeta
+	(*TerminalEnvVariable)(nil),                 // 33: vantaloom.pty.v1.TerminalEnvVariable
+	(*TerminalPreferences)(nil),                 // 34: vantaloom.pty.v1.TerminalPreferences
+	(*GetTerminalPreferencesRequest)(nil),       // 35: vantaloom.pty.v1.GetTerminalPreferencesRequest
+	(*GetTerminalPreferencesResponse)(nil),      // 36: vantaloom.pty.v1.GetTerminalPreferencesResponse
+	(*SaveTerminalPreferencesRequest)(nil),      // 37: vantaloom.pty.v1.SaveTerminalPreferencesRequest
+	(*SaveTerminalPreferencesResponse)(nil),     // 38: vantaloom.pty.v1.SaveTerminalPreferencesResponse
+	(*v1.NodeTarget)(nil),                       // 39: vantaloom.common.v1.NodeTarget
+	(*v1.CommandMeta)(nil),                      // 40: vantaloom.common.v1.CommandMeta
 }
 var file_vantaloom_pty_v1_pty_proto_depIdxs = []int32{
 	0,  // 0: vantaloom.pty.v1.TerminalSessionInfo.status:type_name -> vantaloom.pty.v1.TerminalRunStatus
-	33, // 1: vantaloom.pty.v1.ListShellsRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	39, // 1: vantaloom.pty.v1.ListShellsRequest.target:type_name -> vantaloom.common.v1.NodeTarget
 	2,  // 2: vantaloom.pty.v1.ListShellsResponse.shells:type_name -> vantaloom.pty.v1.TerminalShellInfo
-	33, // 3: vantaloom.pty.v1.ListTerminalSessionsRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	39, // 3: vantaloom.pty.v1.ListTerminalSessionsRequest.target:type_name -> vantaloom.common.v1.NodeTarget
 	3,  // 4: vantaloom.pty.v1.ListTerminalSessionsResponse.sessions:type_name -> vantaloom.pty.v1.TerminalSessionInfo
-	34, // 5: vantaloom.pty.v1.CreateTerminalSessionRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	40, // 5: vantaloom.pty.v1.CreateTerminalSessionRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	3,  // 6: vantaloom.pty.v1.CreateTerminalSessionResponse.session:type_name -> vantaloom.pty.v1.TerminalSessionInfo
-	33, // 7: vantaloom.pty.v1.GetTerminalScreenRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	39, // 7: vantaloom.pty.v1.GetTerminalScreenRequest.target:type_name -> vantaloom.common.v1.NodeTarget
 	3,  // 8: vantaloom.pty.v1.GetTerminalScreenResponse.session:type_name -> vantaloom.pty.v1.TerminalSessionInfo
-	34, // 9: vantaloom.pty.v1.WriteTerminalInputRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	34, // 10: vantaloom.pty.v1.ResizeTerminalRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	34, // 11: vantaloom.pty.v1.RestartTerminalSessionRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	40, // 9: vantaloom.pty.v1.WriteTerminalInputRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	40, // 10: vantaloom.pty.v1.ResizeTerminalRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	40, // 11: vantaloom.pty.v1.RestartTerminalSessionRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	3,  // 12: vantaloom.pty.v1.RestartTerminalSessionResponse.session:type_name -> vantaloom.pty.v1.TerminalSessionInfo
-	34, // 13: vantaloom.pty.v1.CloseTerminalSessionRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	34, // 14: vantaloom.pty.v1.RenameTerminalSessionRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	40, // 13: vantaloom.pty.v1.CloseTerminalSessionRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	40, // 14: vantaloom.pty.v1.RenameTerminalSessionRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	3,  // 15: vantaloom.pty.v1.RenameTerminalSessionResponse.session:type_name -> vantaloom.pty.v1.TerminalSessionInfo
-	34, // 16: vantaloom.pty.v1.UpdateTerminalConversationsRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	40, // 16: vantaloom.pty.v1.UpdateTerminalConversationsRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	3,  // 17: vantaloom.pty.v1.UpdateTerminalConversationsResponse.session:type_name -> vantaloom.pty.v1.TerminalSessionInfo
-	34, // 18: vantaloom.pty.v1.DropTerminalFileRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	33, // 19: vantaloom.pty.v1.AckTerminalOutputRequest.target:type_name -> vantaloom.common.v1.NodeTarget
-	33, // 20: vantaloom.pty.v1.StreamTerminalEventsRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	40, // 18: vantaloom.pty.v1.DropTerminalFileRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	39, // 19: vantaloom.pty.v1.AckTerminalOutputRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	39, // 20: vantaloom.pty.v1.StreamTerminalEventsRequest.target:type_name -> vantaloom.common.v1.NodeTarget
 	1,  // 21: vantaloom.pty.v1.StreamTerminalEventsResponse.kind:type_name -> vantaloom.pty.v1.TerminalEventKind
 	3,  // 22: vantaloom.pty.v1.StreamTerminalEventsResponse.snapshot:type_name -> vantaloom.pty.v1.TerminalSessionInfo
 	3,  // 23: vantaloom.pty.v1.StreamTerminalEventsResponse.session:type_name -> vantaloom.pty.v1.TerminalSessionInfo
-	33, // 24: vantaloom.pty.v1.ListTerminalProcessesRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	39, // 24: vantaloom.pty.v1.ListTerminalProcessesRequest.target:type_name -> vantaloom.common.v1.NodeTarget
 	30, // 25: vantaloom.pty.v1.ListTerminalProcessesResponse.processes:type_name -> vantaloom.pty.v1.TerminalProcess
-	4,  // 26: vantaloom.pty.v1.TerminalSessionsService.ListShells:input_type -> vantaloom.pty.v1.ListShellsRequest
-	6,  // 27: vantaloom.pty.v1.TerminalSessionsService.ListTerminalSessions:input_type -> vantaloom.pty.v1.ListTerminalSessionsRequest
-	8,  // 28: vantaloom.pty.v1.TerminalSessionsService.CreateTerminalSession:input_type -> vantaloom.pty.v1.CreateTerminalSessionRequest
-	10, // 29: vantaloom.pty.v1.TerminalSessionsService.GetTerminalScreen:input_type -> vantaloom.pty.v1.GetTerminalScreenRequest
-	12, // 30: vantaloom.pty.v1.TerminalSessionsService.WriteTerminalInput:input_type -> vantaloom.pty.v1.WriteTerminalInputRequest
-	14, // 31: vantaloom.pty.v1.TerminalSessionsService.ResizeTerminal:input_type -> vantaloom.pty.v1.ResizeTerminalRequest
-	16, // 32: vantaloom.pty.v1.TerminalSessionsService.RestartTerminalSession:input_type -> vantaloom.pty.v1.RestartTerminalSessionRequest
-	18, // 33: vantaloom.pty.v1.TerminalSessionsService.CloseTerminalSession:input_type -> vantaloom.pty.v1.CloseTerminalSessionRequest
-	20, // 34: vantaloom.pty.v1.TerminalSessionsService.RenameTerminalSession:input_type -> vantaloom.pty.v1.RenameTerminalSessionRequest
-	22, // 35: vantaloom.pty.v1.TerminalSessionsService.UpdateTerminalConversations:input_type -> vantaloom.pty.v1.UpdateTerminalConversationsRequest
-	24, // 36: vantaloom.pty.v1.TerminalSessionsService.DropTerminalFile:input_type -> vantaloom.pty.v1.DropTerminalFileRequest
-	26, // 37: vantaloom.pty.v1.TerminalSessionsService.AckTerminalOutput:input_type -> vantaloom.pty.v1.AckTerminalOutputRequest
-	28, // 38: vantaloom.pty.v1.TerminalSessionsService.StreamTerminalEvents:input_type -> vantaloom.pty.v1.StreamTerminalEventsRequest
-	31, // 39: vantaloom.pty.v1.TerminalSessionsService.ListTerminalProcesses:input_type -> vantaloom.pty.v1.ListTerminalProcessesRequest
-	5,  // 40: vantaloom.pty.v1.TerminalSessionsService.ListShells:output_type -> vantaloom.pty.v1.ListShellsResponse
-	7,  // 41: vantaloom.pty.v1.TerminalSessionsService.ListTerminalSessions:output_type -> vantaloom.pty.v1.ListTerminalSessionsResponse
-	9,  // 42: vantaloom.pty.v1.TerminalSessionsService.CreateTerminalSession:output_type -> vantaloom.pty.v1.CreateTerminalSessionResponse
-	11, // 43: vantaloom.pty.v1.TerminalSessionsService.GetTerminalScreen:output_type -> vantaloom.pty.v1.GetTerminalScreenResponse
-	13, // 44: vantaloom.pty.v1.TerminalSessionsService.WriteTerminalInput:output_type -> vantaloom.pty.v1.WriteTerminalInputResponse
-	15, // 45: vantaloom.pty.v1.TerminalSessionsService.ResizeTerminal:output_type -> vantaloom.pty.v1.ResizeTerminalResponse
-	17, // 46: vantaloom.pty.v1.TerminalSessionsService.RestartTerminalSession:output_type -> vantaloom.pty.v1.RestartTerminalSessionResponse
-	19, // 47: vantaloom.pty.v1.TerminalSessionsService.CloseTerminalSession:output_type -> vantaloom.pty.v1.CloseTerminalSessionResponse
-	21, // 48: vantaloom.pty.v1.TerminalSessionsService.RenameTerminalSession:output_type -> vantaloom.pty.v1.RenameTerminalSessionResponse
-	23, // 49: vantaloom.pty.v1.TerminalSessionsService.UpdateTerminalConversations:output_type -> vantaloom.pty.v1.UpdateTerminalConversationsResponse
-	25, // 50: vantaloom.pty.v1.TerminalSessionsService.DropTerminalFile:output_type -> vantaloom.pty.v1.DropTerminalFileResponse
-	27, // 51: vantaloom.pty.v1.TerminalSessionsService.AckTerminalOutput:output_type -> vantaloom.pty.v1.AckTerminalOutputResponse
-	29, // 52: vantaloom.pty.v1.TerminalSessionsService.StreamTerminalEvents:output_type -> vantaloom.pty.v1.StreamTerminalEventsResponse
-	32, // 53: vantaloom.pty.v1.TerminalSessionsService.ListTerminalProcesses:output_type -> vantaloom.pty.v1.ListTerminalProcessesResponse
-	40, // [40:54] is the sub-list for method output_type
-	26, // [26:40] is the sub-list for method input_type
-	26, // [26:26] is the sub-list for extension type_name
-	26, // [26:26] is the sub-list for extension extendee
-	0,  // [0:26] is the sub-list for field type_name
+	33, // 26: vantaloom.pty.v1.TerminalPreferences.variables:type_name -> vantaloom.pty.v1.TerminalEnvVariable
+	39, // 27: vantaloom.pty.v1.GetTerminalPreferencesRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	34, // 28: vantaloom.pty.v1.GetTerminalPreferencesResponse.settings:type_name -> vantaloom.pty.v1.TerminalPreferences
+	40, // 29: vantaloom.pty.v1.SaveTerminalPreferencesRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	34, // 30: vantaloom.pty.v1.SaveTerminalPreferencesRequest.settings:type_name -> vantaloom.pty.v1.TerminalPreferences
+	34, // 31: vantaloom.pty.v1.SaveTerminalPreferencesResponse.settings:type_name -> vantaloom.pty.v1.TerminalPreferences
+	35, // 32: vantaloom.pty.v1.TerminalPreferencesService.GetTerminalPreferences:input_type -> vantaloom.pty.v1.GetTerminalPreferencesRequest
+	37, // 33: vantaloom.pty.v1.TerminalPreferencesService.SaveTerminalPreferences:input_type -> vantaloom.pty.v1.SaveTerminalPreferencesRequest
+	4,  // 34: vantaloom.pty.v1.TerminalSessionsService.ListShells:input_type -> vantaloom.pty.v1.ListShellsRequest
+	6,  // 35: vantaloom.pty.v1.TerminalSessionsService.ListTerminalSessions:input_type -> vantaloom.pty.v1.ListTerminalSessionsRequest
+	8,  // 36: vantaloom.pty.v1.TerminalSessionsService.CreateTerminalSession:input_type -> vantaloom.pty.v1.CreateTerminalSessionRequest
+	10, // 37: vantaloom.pty.v1.TerminalSessionsService.GetTerminalScreen:input_type -> vantaloom.pty.v1.GetTerminalScreenRequest
+	12, // 38: vantaloom.pty.v1.TerminalSessionsService.WriteTerminalInput:input_type -> vantaloom.pty.v1.WriteTerminalInputRequest
+	14, // 39: vantaloom.pty.v1.TerminalSessionsService.ResizeTerminal:input_type -> vantaloom.pty.v1.ResizeTerminalRequest
+	16, // 40: vantaloom.pty.v1.TerminalSessionsService.RestartTerminalSession:input_type -> vantaloom.pty.v1.RestartTerminalSessionRequest
+	18, // 41: vantaloom.pty.v1.TerminalSessionsService.CloseTerminalSession:input_type -> vantaloom.pty.v1.CloseTerminalSessionRequest
+	20, // 42: vantaloom.pty.v1.TerminalSessionsService.RenameTerminalSession:input_type -> vantaloom.pty.v1.RenameTerminalSessionRequest
+	22, // 43: vantaloom.pty.v1.TerminalSessionsService.UpdateTerminalConversations:input_type -> vantaloom.pty.v1.UpdateTerminalConversationsRequest
+	24, // 44: vantaloom.pty.v1.TerminalSessionsService.DropTerminalFile:input_type -> vantaloom.pty.v1.DropTerminalFileRequest
+	26, // 45: vantaloom.pty.v1.TerminalSessionsService.AckTerminalOutput:input_type -> vantaloom.pty.v1.AckTerminalOutputRequest
+	28, // 46: vantaloom.pty.v1.TerminalSessionsService.StreamTerminalEvents:input_type -> vantaloom.pty.v1.StreamTerminalEventsRequest
+	31, // 47: vantaloom.pty.v1.TerminalSessionsService.ListTerminalProcesses:input_type -> vantaloom.pty.v1.ListTerminalProcessesRequest
+	36, // 48: vantaloom.pty.v1.TerminalPreferencesService.GetTerminalPreferences:output_type -> vantaloom.pty.v1.GetTerminalPreferencesResponse
+	38, // 49: vantaloom.pty.v1.TerminalPreferencesService.SaveTerminalPreferences:output_type -> vantaloom.pty.v1.SaveTerminalPreferencesResponse
+	5,  // 50: vantaloom.pty.v1.TerminalSessionsService.ListShells:output_type -> vantaloom.pty.v1.ListShellsResponse
+	7,  // 51: vantaloom.pty.v1.TerminalSessionsService.ListTerminalSessions:output_type -> vantaloom.pty.v1.ListTerminalSessionsResponse
+	9,  // 52: vantaloom.pty.v1.TerminalSessionsService.CreateTerminalSession:output_type -> vantaloom.pty.v1.CreateTerminalSessionResponse
+	11, // 53: vantaloom.pty.v1.TerminalSessionsService.GetTerminalScreen:output_type -> vantaloom.pty.v1.GetTerminalScreenResponse
+	13, // 54: vantaloom.pty.v1.TerminalSessionsService.WriteTerminalInput:output_type -> vantaloom.pty.v1.WriteTerminalInputResponse
+	15, // 55: vantaloom.pty.v1.TerminalSessionsService.ResizeTerminal:output_type -> vantaloom.pty.v1.ResizeTerminalResponse
+	17, // 56: vantaloom.pty.v1.TerminalSessionsService.RestartTerminalSession:output_type -> vantaloom.pty.v1.RestartTerminalSessionResponse
+	19, // 57: vantaloom.pty.v1.TerminalSessionsService.CloseTerminalSession:output_type -> vantaloom.pty.v1.CloseTerminalSessionResponse
+	21, // 58: vantaloom.pty.v1.TerminalSessionsService.RenameTerminalSession:output_type -> vantaloom.pty.v1.RenameTerminalSessionResponse
+	23, // 59: vantaloom.pty.v1.TerminalSessionsService.UpdateTerminalConversations:output_type -> vantaloom.pty.v1.UpdateTerminalConversationsResponse
+	25, // 60: vantaloom.pty.v1.TerminalSessionsService.DropTerminalFile:output_type -> vantaloom.pty.v1.DropTerminalFileResponse
+	27, // 61: vantaloom.pty.v1.TerminalSessionsService.AckTerminalOutput:output_type -> vantaloom.pty.v1.AckTerminalOutputResponse
+	29, // 62: vantaloom.pty.v1.TerminalSessionsService.StreamTerminalEvents:output_type -> vantaloom.pty.v1.StreamTerminalEventsResponse
+	32, // 63: vantaloom.pty.v1.TerminalSessionsService.ListTerminalProcesses:output_type -> vantaloom.pty.v1.ListTerminalProcessesResponse
+	48, // [48:64] is the sub-list for method output_type
+	32, // [32:48] is the sub-list for method input_type
+	32, // [32:32] is the sub-list for extension type_name
+	32, // [32:32] is the sub-list for extension extendee
+	0,  // [0:32] is the sub-list for field type_name
 }
 
 func init() { file_vantaloom_pty_v1_pty_proto_init() }
@@ -2340,15 +2713,16 @@ func file_vantaloom_pty_v1_pty_proto_init() {
 	if File_vantaloom_pty_v1_pty_proto != nil {
 		return
 	}
+	file_vantaloom_pty_v1_pty_proto_msgTypes[31].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_vantaloom_pty_v1_pty_proto_rawDesc), len(file_vantaloom_pty_v1_pty_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   31,
+			NumMessages:   37,
 			NumExtensions: 0,
-			NumServices:   1,
+			NumServices:   2,
 		},
 		GoTypes:           file_vantaloom_pty_v1_pty_proto_goTypes,
 		DependencyIndexes: file_vantaloom_pty_v1_pty_proto_depIdxs,

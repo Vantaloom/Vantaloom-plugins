@@ -3,6 +3,7 @@ package filehistory
 import (
 	"bufio"
 	"bytes"
+	"context"
 	"crypto/rand"
 	"encoding/hex"
 	"encoding/json"
@@ -87,6 +88,7 @@ type Ledger struct {
 	store       *ObjectStore
 	mu          sync.Mutex
 	tailChecked bool
+	preview     *spanCache
 }
 
 // OpenLedger 打开账本文件 path（不存在没关系，第一次 Append 时创建），内容快照存进 store。
@@ -269,11 +271,7 @@ func (ledger *Ledger) SnapshotContent(data []byte, saveContent bool) (FileSnapsh
 // CollectObjectSHAs 把账本里引用到的对象 sha256 加进 into（给 GC 构建引用集合用）。
 // 账本读不了就返回错误——调用方据此一个对象都不删。
 func (ledger *Ledger) CollectObjectSHAs(into map[string]bool) error {
-	records, err := ledger.Records()
-	if err != nil {
-		return err
-	}
-	for _, record := range records {
+	return ledger.StreamChanges(context.Background(), 0, func(record *RollbackRecord) error {
 		for _, change := range record.Changes {
 			for _, snapshot := range []FileSnapshot{change.Before, change.After} {
 				if snapshot.ObjectRef == "" {
@@ -286,6 +284,6 @@ func (ledger *Ledger) CollectObjectSHAs(into map[string]bool) error {
 				into[sha] = true
 			}
 		}
-	}
-	return nil
+		return nil
+	}, nil)
 }

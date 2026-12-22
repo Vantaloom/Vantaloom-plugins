@@ -1,4 +1,4 @@
-"""Run from a plugin checkout. CI uses the same build and pack commands."""
+"""在独立插件仓目录里运行。bump 与 tag 适用全部插件，build 与 pack 供 official.* 插件的 CI 使用。"""
 import argparse
 import json
 import os
@@ -60,6 +60,10 @@ def tag_release(repo, tag, apply):
             require(tuple(map(int, version.split("."))) < tuple(map(int, tag[1:].split("."))),
                     f"远端已有同版或更高版本 {version}")
     print(repo, tag, head)
+    # 从主仓运行时，先让公开的 SDK 快照跟上，CI 编译用的才是本机验证过的那份。
+    if Path("go.mod").is_file() and (SDK / "plugin_sdk.py").is_file():
+        import plugin_sdk
+        plugin_sdk.sync(push=apply)
     if apply:
         subprocess.run(["git", "push", "origin", f"{head}:refs/tags/{tag}"], check=True)
 
@@ -120,8 +124,11 @@ def main():
     doc = json.loads(MANIFEST.read_bytes())
     version = doc["version"]
     require(SEMVER.fullmatch(version), "需要正式版本号 x.y.z")
-    require(re.fullmatch(r"official\.[a-z0-9-]+", doc["id"]), "插件 ID 无效")
+    require(re.fullmatch(r"(official|builtin)\.[a-z0-9-]+", doc["id"]), "插件 ID 无效")
     slug = "plugin-" + doc["id"].split(".")[1]
+    if doc["id"].startswith("builtin."):
+        require(args.cmd in ("bump", "tag"), "builtin.* 插件由各仓自己的工作流构建")
+        slug = Path.cwd().name  # 仓名可以比插件 ID 短，如 plugin-browser
     repo = "Vantaloom/" + slug
     tag = "v" + version
     if args.cmd == "bump":

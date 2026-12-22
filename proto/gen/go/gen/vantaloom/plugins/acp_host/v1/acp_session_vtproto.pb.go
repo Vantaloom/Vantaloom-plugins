@@ -11,7 +11,8 @@ import (
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	io "io"
 	v1 "vantaloom.dev/proto/gen/vantaloom/common/v1"
-	v11 "vantaloom.dev/proto/gen/vantaloom/harness/v1"
+	v12 "vantaloom.dev/proto/gen/vantaloom/harness/v1"
+	v11 "vantaloom.dev/proto/gen/vantaloom/plugins/session_files/v1"
 )
 
 const (
@@ -566,12 +567,29 @@ func (m *RollbackContextRequest) CloneVT() *RollbackContextRequest {
 	r.ConversationId = m.ConversationId
 	r.RoundId = m.RoundId
 	r.Inclusive = m.Inclusive
+	r.Action = m.Action
+	r.PlanDigest = m.PlanDigest
+	r.OperationId = m.OperationId
+	r.Offset = m.Offset
+	r.Query = m.Query
+	r.Sort = m.Sort
 	if rhs := m.Meta; rhs != nil {
 		if vtpb, ok := interface{}(rhs).(interface{ CloneVT() *v1.CommandMeta }); ok {
 			r.Meta = vtpb.CloneVT()
 		} else {
 			r.Meta = proto.Clone(rhs).(*v1.CommandMeta)
 		}
+	}
+	if rhs := m.Choices; rhs != nil {
+		tmpContainer := make([]*v11.RollbackSelection, len(rhs))
+		for k, v := range rhs {
+			if vtpb, ok := interface{}(v).(interface{ CloneVT() *v11.RollbackSelection }); ok {
+				tmpContainer[k] = vtpb.CloneVT()
+			} else {
+				tmpContainer[k] = proto.Clone(v).(*v11.RollbackSelection)
+			}
+		}
+		r.Choices = tmpContainer
 	}
 	if len(m.unknownFields) > 0 {
 		r.unknownFields = make([]byte, len(m.unknownFields))
@@ -590,6 +608,19 @@ func (m *RollbackContextResponse) CloneVT() *RollbackContextResponse {
 	}
 	r := new(RollbackContextResponse)
 	r.SessionClosed = m.SessionClosed
+	r.DroppedRounds = m.DroppedRounds
+	r.DroppedEvents = m.DroppedEvents
+	r.CanUndo = m.CanUndo
+	r.Matches = m.Matches
+	if rhs := m.Report; rhs != nil {
+		if vtpb, ok := interface{}(rhs).(interface {
+			CloneVT() *v11.FileRollbackReport
+		}); ok {
+			r.Report = vtpb.CloneVT()
+		} else {
+			r.Report = proto.Clone(rhs).(*v11.FileRollbackReport)
+		}
+	}
 	if len(m.unknownFields) > 0 {
 		r.unknownFields = make([]byte, len(m.unknownFields))
 		copy(r.unknownFields, m.unknownFields)
@@ -1271,12 +1302,12 @@ func (m *ListPendingInputsResponse) CloneVT() *ListPendingInputsResponse {
 	}
 	r := new(ListPendingInputsResponse)
 	if rhs := m.Inputs; rhs != nil {
-		tmpContainer := make([]*v11.PendingUserInput, len(rhs))
+		tmpContainer := make([]*v12.PendingUserInput, len(rhs))
 		for k, v := range rhs {
-			if vtpb, ok := interface{}(v).(interface{ CloneVT() *v11.PendingUserInput }); ok {
+			if vtpb, ok := interface{}(v).(interface{ CloneVT() *v12.PendingUserInput }); ok {
 				tmpContainer[k] = vtpb.CloneVT()
 			} else {
-				tmpContainer[k] = proto.Clone(v).(*v11.PendingUserInput)
+				tmpContainer[k] = proto.Clone(v).(*v12.PendingUserInput)
 			}
 		}
 		r.Inputs = tmpContainer
@@ -2093,6 +2124,47 @@ func (this *RollbackContextRequest) EqualVT(that *RollbackContextRequest) bool {
 	if this.Inclusive != that.Inclusive {
 		return false
 	}
+	if this.Action != that.Action {
+		return false
+	}
+	if this.PlanDigest != that.PlanDigest {
+		return false
+	}
+	if len(this.Choices) != len(that.Choices) {
+		return false
+	}
+	for i, vx := range this.Choices {
+		vy := that.Choices[i]
+		if p, q := vx, vy; p != q {
+			if p == nil {
+				p = &v11.RollbackSelection{}
+			}
+			if q == nil {
+				q = &v11.RollbackSelection{}
+			}
+			if equal, ok := interface{}(p).(interface {
+				EqualVT(*v11.RollbackSelection) bool
+			}); ok {
+				if !equal.EqualVT(q) {
+					return false
+				}
+			} else if !proto.Equal(p, q) {
+				return false
+			}
+		}
+	}
+	if this.OperationId != that.OperationId {
+		return false
+	}
+	if this.Offset != that.Offset {
+		return false
+	}
+	if this.Query != that.Query {
+		return false
+	}
+	if this.Sort != that.Sort {
+		return false
+	}
 	return string(this.unknownFields) == string(that.unknownFields)
 }
 
@@ -2110,6 +2182,27 @@ func (this *RollbackContextResponse) EqualVT(that *RollbackContextResponse) bool
 		return false
 	}
 	if this.SessionClosed != that.SessionClosed {
+		return false
+	}
+	if equal, ok := interface{}(this.Report).(interface {
+		EqualVT(*v11.FileRollbackReport) bool
+	}); ok {
+		if !equal.EqualVT(that.Report) {
+			return false
+		}
+	} else if !proto.Equal(this.Report, that.Report) {
+		return false
+	}
+	if this.DroppedRounds != that.DroppedRounds {
+		return false
+	}
+	if this.DroppedEvents != that.DroppedEvents {
+		return false
+	}
+	if this.CanUndo != that.CanUndo {
+		return false
+	}
+	if this.Matches != that.Matches {
 		return false
 	}
 	return string(this.unknownFields) == string(that.unknownFields)
@@ -3007,13 +3100,13 @@ func (this *ListPendingInputsResponse) EqualVT(that *ListPendingInputsResponse) 
 		vy := that.Inputs[i]
 		if p, q := vx, vy; p != q {
 			if p == nil {
-				p = &v11.PendingUserInput{}
+				p = &v12.PendingUserInput{}
 			}
 			if q == nil {
-				q = &v11.PendingUserInput{}
+				q = &v12.PendingUserInput{}
 			}
 			if equal, ok := interface{}(p).(interface {
-				EqualVT(*v11.PendingUserInput) bool
+				EqualVT(*v12.PendingUserInput) bool
 			}); ok {
 				if !equal.EqualVT(q) {
 					return false
@@ -4668,6 +4761,70 @@ func (m *RollbackContextRequest) MarshalToSizedBufferVT(dAtA []byte) (int, error
 		i -= len(m.unknownFields)
 		copy(dAtA[i:], m.unknownFields)
 	}
+	if len(m.Sort) > 0 {
+		i -= len(m.Sort)
+		copy(dAtA[i:], m.Sort)
+		i = protohelpers.EncodeVarint(dAtA, i, uint64(len(m.Sort)))
+		i--
+		dAtA[i] = 0x5a
+	}
+	if len(m.Query) > 0 {
+		i -= len(m.Query)
+		copy(dAtA[i:], m.Query)
+		i = protohelpers.EncodeVarint(dAtA, i, uint64(len(m.Query)))
+		i--
+		dAtA[i] = 0x52
+	}
+	if m.Offset != 0 {
+		i = protohelpers.EncodeVarint(dAtA, i, uint64(m.Offset))
+		i--
+		dAtA[i] = 0x48
+	}
+	if len(m.OperationId) > 0 {
+		i -= len(m.OperationId)
+		copy(dAtA[i:], m.OperationId)
+		i = protohelpers.EncodeVarint(dAtA, i, uint64(len(m.OperationId)))
+		i--
+		dAtA[i] = 0x42
+	}
+	if len(m.Choices) > 0 {
+		for iNdEx := len(m.Choices) - 1; iNdEx >= 0; iNdEx-- {
+			if vtmsg, ok := interface{}(m.Choices[iNdEx]).(interface {
+				MarshalToSizedBufferVT([]byte) (int, error)
+			}); ok {
+				size, err := vtmsg.MarshalToSizedBufferVT(dAtA[:i])
+				if err != nil {
+					return 0, err
+				}
+				i -= size
+				i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
+			} else {
+				encoded, err := proto.Marshal(m.Choices[iNdEx])
+				if err != nil {
+					return 0, err
+				}
+				i -= len(encoded)
+				copy(dAtA[i:], encoded)
+				i = protohelpers.EncodeVarint(dAtA, i, uint64(len(encoded)))
+			}
+			i--
+			dAtA[i] = 0x3a
+		}
+	}
+	if len(m.PlanDigest) > 0 {
+		i -= len(m.PlanDigest)
+		copy(dAtA[i:], m.PlanDigest)
+		i = protohelpers.EncodeVarint(dAtA, i, uint64(len(m.PlanDigest)))
+		i--
+		dAtA[i] = 0x32
+	}
+	if len(m.Action) > 0 {
+		i -= len(m.Action)
+		copy(dAtA[i:], m.Action)
+		i = protohelpers.EncodeVarint(dAtA, i, uint64(len(m.Action)))
+		i--
+		dAtA[i] = 0x2a
+	}
 	if m.Inclusive {
 		i--
 		if m.Inclusive {
@@ -4746,6 +4903,53 @@ func (m *RollbackContextResponse) MarshalToSizedBufferVT(dAtA []byte) (int, erro
 	if m.unknownFields != nil {
 		i -= len(m.unknownFields)
 		copy(dAtA[i:], m.unknownFields)
+	}
+	if m.Matches != 0 {
+		i = protohelpers.EncodeVarint(dAtA, i, uint64(m.Matches))
+		i--
+		dAtA[i] = 0x30
+	}
+	if m.CanUndo {
+		i--
+		if m.CanUndo {
+			dAtA[i] = 1
+		} else {
+			dAtA[i] = 0
+		}
+		i--
+		dAtA[i] = 0x28
+	}
+	if m.DroppedEvents != 0 {
+		i = protohelpers.EncodeVarint(dAtA, i, uint64(m.DroppedEvents))
+		i--
+		dAtA[i] = 0x20
+	}
+	if m.DroppedRounds != 0 {
+		i = protohelpers.EncodeVarint(dAtA, i, uint64(m.DroppedRounds))
+		i--
+		dAtA[i] = 0x18
+	}
+	if m.Report != nil {
+		if vtmsg, ok := interface{}(m.Report).(interface {
+			MarshalToSizedBufferVT([]byte) (int, error)
+		}); ok {
+			size, err := vtmsg.MarshalToSizedBufferVT(dAtA[:i])
+			if err != nil {
+				return 0, err
+			}
+			i -= size
+			i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
+		} else {
+			encoded, err := proto.Marshal(m.Report)
+			if err != nil {
+				return 0, err
+			}
+			i -= len(encoded)
+			copy(dAtA[i:], encoded)
+			i = protohelpers.EncodeVarint(dAtA, i, uint64(len(encoded)))
+		}
+		i--
+		dAtA[i] = 0x12
 	}
 	if m.SessionClosed {
 		i--
@@ -7419,6 +7623,41 @@ func (m *RollbackContextRequest) SizeVT() (n int) {
 	if m.Inclusive {
 		n += 2
 	}
+	l = len(m.Action)
+	if l > 0 {
+		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
+	}
+	l = len(m.PlanDigest)
+	if l > 0 {
+		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
+	}
+	if len(m.Choices) > 0 {
+		for _, e := range m.Choices {
+			if size, ok := interface{}(e).(interface {
+				SizeVT() int
+			}); ok {
+				l = size.SizeVT()
+			} else {
+				l = proto.Size(e)
+			}
+			n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
+		}
+	}
+	l = len(m.OperationId)
+	if l > 0 {
+		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
+	}
+	if m.Offset != 0 {
+		n += 1 + protohelpers.SizeOfVarint(uint64(m.Offset))
+	}
+	l = len(m.Query)
+	if l > 0 {
+		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
+	}
+	l = len(m.Sort)
+	if l > 0 {
+		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
+	}
 	n += len(m.unknownFields)
 	return n
 }
@@ -7431,6 +7670,28 @@ func (m *RollbackContextResponse) SizeVT() (n int) {
 	_ = l
 	if m.SessionClosed {
 		n += 2
+	}
+	if m.Report != nil {
+		if size, ok := interface{}(m.Report).(interface {
+			SizeVT() int
+		}); ok {
+			l = size.SizeVT()
+		} else {
+			l = proto.Size(m.Report)
+		}
+		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
+	}
+	if m.DroppedRounds != 0 {
+		n += 1 + protohelpers.SizeOfVarint(uint64(m.DroppedRounds))
+	}
+	if m.DroppedEvents != 0 {
+		n += 1 + protohelpers.SizeOfVarint(uint64(m.DroppedEvents))
+	}
+	if m.CanUndo {
+		n += 2
+	}
+	if m.Matches != 0 {
+		n += 1 + protohelpers.SizeOfVarint(uint64(m.Matches))
 	}
 	n += len(m.unknownFields)
 	return n
@@ -11695,7 +11956,7 @@ func (m *DecideAcpApprovalRequest) UnmarshalVT(dAtA []byte) error {
 				}
 				b := dAtA[iNdEx]
 				iNdEx++
-				m.Decision |= v11.ApprovalDecisionKind(b&0x7F) << shift
+				m.Decision |= v12.ApprovalDecisionKind(b&0x7F) << shift
 				if b < 0x80 {
 					break
 				}
@@ -12154,6 +12415,227 @@ func (m *RollbackContextRequest) UnmarshalVT(dAtA []byte) error {
 				}
 			}
 			m.Inclusive = bool(v != 0)
+		case 5:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Action", wireType)
+			}
+			var stringLen uint64
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				stringLen |= uint64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			intStringLen := int(stringLen)
+			if intStringLen < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.Action = string(dAtA[iNdEx:postIndex])
+			iNdEx = postIndex
+		case 6:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field PlanDigest", wireType)
+			}
+			var stringLen uint64
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				stringLen |= uint64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			intStringLen := int(stringLen)
+			if intStringLen < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.PlanDigest = string(dAtA[iNdEx:postIndex])
+			iNdEx = postIndex
+		case 7:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Choices", wireType)
+			}
+			var msglen int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				msglen |= int(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			if msglen < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.Choices = append(m.Choices, &v11.RollbackSelection{})
+			if unmarshal, ok := interface{}(m.Choices[len(m.Choices)-1]).(interface {
+				UnmarshalVT([]byte) error
+			}); ok {
+				if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+					return err
+				}
+			} else {
+				if err := proto.Unmarshal(dAtA[iNdEx:postIndex], m.Choices[len(m.Choices)-1]); err != nil {
+					return err
+				}
+			}
+			iNdEx = postIndex
+		case 8:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field OperationId", wireType)
+			}
+			var stringLen uint64
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				stringLen |= uint64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			intStringLen := int(stringLen)
+			if intStringLen < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.OperationId = string(dAtA[iNdEx:postIndex])
+			iNdEx = postIndex
+		case 9:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Offset", wireType)
+			}
+			m.Offset = 0
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				m.Offset |= uint32(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+		case 10:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Query", wireType)
+			}
+			var stringLen uint64
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				stringLen |= uint64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			intStringLen := int(stringLen)
+			if intStringLen < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.Query = string(dAtA[iNdEx:postIndex])
+			iNdEx = postIndex
+		case 11:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Sort", wireType)
+			}
+			var stringLen uint64
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				stringLen |= uint64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			intStringLen := int(stringLen)
+			if intStringLen < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.Sort = string(dAtA[iNdEx:postIndex])
+			iNdEx = postIndex
 		default:
 			iNdEx = preIndex
 			skippy, err := protohelpers.Skip(dAtA[iNdEx:])
@@ -12225,6 +12707,127 @@ func (m *RollbackContextResponse) UnmarshalVT(dAtA []byte) error {
 				}
 			}
 			m.SessionClosed = bool(v != 0)
+		case 2:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Report", wireType)
+			}
+			var msglen int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				msglen |= int(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			if msglen < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			if m.Report == nil {
+				m.Report = &v11.FileRollbackReport{}
+			}
+			if unmarshal, ok := interface{}(m.Report).(interface {
+				UnmarshalVT([]byte) error
+			}); ok {
+				if err := unmarshal.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+					return err
+				}
+			} else {
+				if err := proto.Unmarshal(dAtA[iNdEx:postIndex], m.Report); err != nil {
+					return err
+				}
+			}
+			iNdEx = postIndex
+		case 3:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field DroppedRounds", wireType)
+			}
+			m.DroppedRounds = 0
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				m.DroppedRounds |= uint32(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+		case 4:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field DroppedEvents", wireType)
+			}
+			m.DroppedEvents = 0
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				m.DroppedEvents |= uint64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+		case 5:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field CanUndo", wireType)
+			}
+			var v int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				v |= int(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			m.CanUndo = bool(v != 0)
+		case 6:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Matches", wireType)
+			}
+			m.Matches = 0
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				m.Matches |= uint32(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
 		default:
 			iNdEx = preIndex
 			skippy, err := protohelpers.Skip(dAtA[iNdEx:])
@@ -16344,7 +16947,7 @@ func (m *ListPendingInputsResponse) UnmarshalVT(dAtA []byte) error {
 			if postIndex > l {
 				return io.ErrUnexpectedEOF
 			}
-			m.Inputs = append(m.Inputs, &v11.PendingUserInput{})
+			m.Inputs = append(m.Inputs, &v12.PendingUserInput{})
 			if unmarshal, ok := interface{}(m.Inputs[len(m.Inputs)-1]).(interface {
 				UnmarshalVT([]byte) error
 			}); ok {

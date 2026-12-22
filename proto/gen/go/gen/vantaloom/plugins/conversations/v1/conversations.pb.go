@@ -3529,9 +3529,14 @@ type TruncateAfterRoundRequest struct {
 	ConversationId string                 `protobuf:"bytes,2,opt,name=conversation_id,json=conversationId,proto3" json:"conversation_id,omitempty"`
 	RoundId        string                 `protobuf:"bytes,3,opt,name=round_id,json=roundId,proto3" json:"round_id,omitempty"`
 	// 为 true 时连同该 round_id 本身一并裁剪（便于重新编辑该轮用户消息重发）。
-	Inclusive     bool `protobuf:"varint,4,opt,name=inclusive,proto3" json:"inclusive,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Inclusive   bool   `protobuf:"varint,4,opt,name=inclusive,proto3" json:"inclusive,omitempty"`
+	OperationId string `protobuf:"bytes,5,opt,name=operation_id,json=operationId,proto3" json:"operation_id,omitempty"`
+	// preview, checkpoint, restore, status, or empty for the original truncation.
+	Action         string `protobuf:"bytes,6,opt,name=action,proto3" json:"action,omitempty"`
+	ExpectedDigest string `protobuf:"bytes,7,opt,name=expected_digest,json=expectedDigest,proto3" json:"expected_digest,omitempty"`
+	Smart          bool   `protobuf:"varint,8,opt,name=smart,proto3" json:"smart,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *TruncateAfterRoundRequest) Reset() {
@@ -3592,11 +3597,44 @@ func (x *TruncateAfterRoundRequest) GetInclusive() bool {
 	return false
 }
 
+func (x *TruncateAfterRoundRequest) GetOperationId() string {
+	if x != nil {
+		return x.OperationId
+	}
+	return ""
+}
+
+func (x *TruncateAfterRoundRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *TruncateAfterRoundRequest) GetExpectedDigest() string {
+	if x != nil {
+		return x.ExpectedDigest
+	}
+	return ""
+}
+
+func (x *TruncateAfterRoundRequest) GetSmart() bool {
+	if x != nil {
+		return x.Smart
+	}
+	return false
+}
+
 type TruncateAfterRoundResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Conversation  *ConversationItem      `protobuf:"bytes,1,opt,name=conversation,proto3" json:"conversation,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Conversation   *ConversationItem      `protobuf:"bytes,1,opt,name=conversation,proto3" json:"conversation,omitempty"`
+	TimelineDigest string                 `protobuf:"bytes,2,opt,name=timeline_digest,json=timelineDigest,proto3" json:"timeline_digest,omitempty"`
+	OperationId    string                 `protobuf:"bytes,3,opt,name=operation_id,json=operationId,proto3" json:"operation_id,omitempty"`
+	CanRestore     bool                   `protobuf:"varint,4,opt,name=can_restore,json=canRestore,proto3" json:"can_restore,omitempty"`
+	DroppedEvents  uint64                 `protobuf:"varint,5,opt,name=dropped_events,json=droppedEvents,proto3" json:"dropped_events,omitempty"`
+	Warnings       []string               `protobuf:"bytes,6,rep,name=warnings,proto3" json:"warnings,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *TruncateAfterRoundResponse) Reset() {
@@ -3632,6 +3670,41 @@ func (*TruncateAfterRoundResponse) Descriptor() ([]byte, []int) {
 func (x *TruncateAfterRoundResponse) GetConversation() *ConversationItem {
 	if x != nil {
 		return x.Conversation
+	}
+	return nil
+}
+
+func (x *TruncateAfterRoundResponse) GetTimelineDigest() string {
+	if x != nil {
+		return x.TimelineDigest
+	}
+	return ""
+}
+
+func (x *TruncateAfterRoundResponse) GetOperationId() string {
+	if x != nil {
+		return x.OperationId
+	}
+	return ""
+}
+
+func (x *TruncateAfterRoundResponse) GetCanRestore() bool {
+	if x != nil {
+		return x.CanRestore
+	}
+	return false
+}
+
+func (x *TruncateAfterRoundResponse) GetDroppedEvents() uint64 {
+	if x != nil {
+		return x.DroppedEvents
+	}
+	return 0
+}
+
+func (x *TruncateAfterRoundResponse) GetWarnings() []string {
+	if x != nil {
+		return x.Warnings
 	}
 	return nil
 }
@@ -6943,6 +7016,94 @@ func (x *WatchConversationsResponse) GetNodeId() string {
 	return ""
 }
 
+type ManageTimelineRequest struct {
+	state         protoimpl.MessageState     `protogen:"open.v1"`
+	Request       *TruncateAfterRoundRequest `protobuf:"bytes,1,opt,name=request,proto3" json:"request,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ManageTimelineRequest) Reset() {
+	*x = ManageTimelineRequest{}
+	mi := &file_vantaloom_plugins_conversations_v1_conversations_proto_msgTypes[79]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ManageTimelineRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ManageTimelineRequest) ProtoMessage() {}
+
+func (x *ManageTimelineRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_conversations_v1_conversations_proto_msgTypes[79]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ManageTimelineRequest.ProtoReflect.Descriptor instead.
+func (*ManageTimelineRequest) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_conversations_v1_conversations_proto_rawDescGZIP(), []int{79}
+}
+
+func (x *ManageTimelineRequest) GetRequest() *TruncateAfterRoundRequest {
+	if x != nil {
+		return x.Request
+	}
+	return nil
+}
+
+type ManageTimelineResponse struct {
+	state         protoimpl.MessageState      `protogen:"open.v1"`
+	Result        *TruncateAfterRoundResponse `protobuf:"bytes,1,opt,name=result,proto3" json:"result,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ManageTimelineResponse) Reset() {
+	*x = ManageTimelineResponse{}
+	mi := &file_vantaloom_plugins_conversations_v1_conversations_proto_msgTypes[80]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ManageTimelineResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ManageTimelineResponse) ProtoMessage() {}
+
+func (x *ManageTimelineResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_conversations_v1_conversations_proto_msgTypes[80]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ManageTimelineResponse.ProtoReflect.Descriptor instead.
+func (*ManageTimelineResponse) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_conversations_v1_conversations_proto_rawDescGZIP(), []int{80}
+}
+
+func (x *ManageTimelineResponse) GetResult() *TruncateAfterRoundResponse {
+	if x != nil {
+		return x.Result
+	}
+	return nil
+}
+
 var File_vantaloom_plugins_conversations_v1_conversations_proto protoreflect.FileDescriptor
 
 const file_vantaloom_plugins_conversations_v1_conversations_proto_rawDesc = "" +
@@ -7345,14 +7506,24 @@ const file_vantaloom_plugins_conversations_v1_conversations_proto_rawDesc = "" +
 	"\x04meta\x18\x01 \x01(\v2 .vantaloom.common.v1.CommandMetaR\x04meta\x12\x10\n" +
 	"\x03tag\x18\x02 \x01(\tR\x03tag\"'\n" +
 	"\x11DeleteTagResponse\x12\x12\n" +
-	"\x04tags\x18\x01 \x03(\tR\x04tags\"\xb3\x01\n" +
+	"\x04tags\x18\x01 \x03(\tR\x04tags\"\xad\x02\n" +
 	"\x19TruncateAfterRoundRequest\x124\n" +
 	"\x04meta\x18\x01 \x01(\v2 .vantaloom.common.v1.CommandMetaR\x04meta\x12'\n" +
 	"\x0fconversation_id\x18\x02 \x01(\tR\x0econversationId\x12\x19\n" +
 	"\bround_id\x18\x03 \x01(\tR\aroundId\x12\x1c\n" +
-	"\tinclusive\x18\x04 \x01(\bR\tinclusive\"v\n" +
+	"\tinclusive\x18\x04 \x01(\bR\tinclusive\x12!\n" +
+	"\foperation_id\x18\x05 \x01(\tR\voperationId\x12\x16\n" +
+	"\x06action\x18\x06 \x01(\tR\x06action\x12'\n" +
+	"\x0fexpected_digest\x18\a \x01(\tR\x0eexpectedDigest\x12\x14\n" +
+	"\x05smart\x18\b \x01(\bR\x05smart\"\xa6\x02\n" +
 	"\x1aTruncateAfterRoundResponse\x12X\n" +
-	"\fconversation\x18\x01 \x01(\v24.vantaloom.plugins.conversations.v1.ConversationItemR\fconversation\"\xad\a\n" +
+	"\fconversation\x18\x01 \x01(\v24.vantaloom.plugins.conversations.v1.ConversationItemR\fconversation\x12'\n" +
+	"\x0ftimeline_digest\x18\x02 \x01(\tR\x0etimelineDigest\x12!\n" +
+	"\foperation_id\x18\x03 \x01(\tR\voperationId\x12\x1f\n" +
+	"\vcan_restore\x18\x04 \x01(\bR\n" +
+	"canRestore\x12%\n" +
+	"\x0edropped_events\x18\x05 \x01(\x04R\rdroppedEvents\x12\x1a\n" +
+	"\bwarnings\x18\x06 \x03(\tR\bwarnings\"\xad\a\n" +
 	"\x17ForkConversationRequest\x124\n" +
 	"\x04meta\x18\x01 \x01(\v2 .vantaloom.common.v1.CommandMetaR\x04meta\x124\n" +
 	"\x16source_conversation_id\x18\x02 \x01(\tR\x14sourceConversationId\x12#\n" +
@@ -7649,7 +7820,11 @@ const file_vantaloom_plugins_conversations_v1_conversations_proto_rawDesc = "" +
 	"\x04tags\x18\t \x03(\tR\x04tags\x12X\n" +
 	"\bartifact\x18\n" +
 	" \x01(\v2<.vantaloom.plugins.conversations.v1.ConversationArtifactItemR\bartifact\x12\x17\n" +
-	"\anode_id\x18\v \x01(\tR\x06nodeId*\xd1\x03\n" +
+	"\anode_id\x18\v \x01(\tR\x06nodeId\"p\n" +
+	"\x15ManageTimelineRequest\x12W\n" +
+	"\arequest\x18\x01 \x01(\v2=.vantaloom.plugins.conversations.v1.TruncateAfterRoundRequestR\arequest\"p\n" +
+	"\x16ManageTimelineResponse\x12V\n" +
+	"\x06result\x18\x01 \x01(\v2>.vantaloom.plugins.conversations.v1.TruncateAfterRoundResponseR\x06result*\xd1\x03\n" +
 	"\x15ConversationDeltaKind\x12'\n" +
 	"#CONVERSATION_DELTA_KIND_UNSPECIFIED\x10\x00\x12/\n" +
 	"+CONVERSATION_DELTA_KIND_CONVERSATION_UPSERT\x10\x01\x12/\n" +
@@ -7660,8 +7835,9 @@ const file_vantaloom_plugins_conversations_v1_conversations_proto_rawDesc = "" +
 	"#CONVERSATION_DELTA_KIND_EVENT_PATCH\x10\x06\x12(\n" +
 	"$CONVERSATION_DELTA_KIND_EVENT_REMOVE\x10\a\x12+\n" +
 	"'CONVERSATION_DELTA_KIND_ARTIFACT_UPSERT\x10\b\x12+\n" +
-	"'CONVERSATION_DELTA_KIND_ARTIFACT_REMOVE\x10\t2\xd1'\n" +
-	"\x14ConversationsService\x12\x90\x01\n" +
+	"'CONVERSATION_DELTA_KIND_ARTIFACT_REMOVE\x10\t2\xdb(\n" +
+	"\x14ConversationsService\x12\x87\x01\n" +
+	"\x0eManageTimeline\x129.vantaloom.plugins.conversations.v1.ManageTimelineRequest\x1a:.vantaloom.plugins.conversations.v1.ManageTimelineResponse\x12\x90\x01\n" +
 	"\x11ListConversations\x12<.vantaloom.plugins.conversations.v1.ListConversationsRequest\x1a=.vantaloom.plugins.conversations.v1.ListConversationsResponse\x12\x8a\x01\n" +
 	"\x0fGetConversation\x12:.vantaloom.plugins.conversations.v1.GetConversationRequest\x1a;.vantaloom.plugins.conversations.v1.GetConversationResponse\x12\x93\x01\n" +
 	"\x12CreateConversation\x12=.vantaloom.plugins.conversations.v1.CreateConversationRequest\x1a>.vantaloom.plugins.conversations.v1.CreateConversationResponse\x12\x93\x01\n" +
@@ -7713,7 +7889,7 @@ func file_vantaloom_plugins_conversations_v1_conversations_proto_rawDescGZIP() [
 }
 
 var file_vantaloom_plugins_conversations_v1_conversations_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_vantaloom_plugins_conversations_v1_conversations_proto_msgTypes = make([]protoimpl.MessageInfo, 82)
+var file_vantaloom_plugins_conversations_v1_conversations_proto_msgTypes = make([]protoimpl.MessageInfo, 84)
 var file_vantaloom_plugins_conversations_v1_conversations_proto_goTypes = []any{
 	(ConversationDeltaKind)(0),               // 0: vantaloom.plugins.conversations.v1.ConversationDeltaKind
 	(*ConversationAttachment)(nil),           // 1: vantaloom.plugins.conversations.v1.ConversationAttachment
@@ -7795,216 +7971,222 @@ var file_vantaloom_plugins_conversations_v1_conversations_proto_goTypes = []any{
 	(*DeleteArtifactResponse)(nil),           // 77: vantaloom.plugins.conversations.v1.DeleteArtifactResponse
 	(*WatchConversationsRequest)(nil),        // 78: vantaloom.plugins.conversations.v1.WatchConversationsRequest
 	(*WatchConversationsResponse)(nil),       // 79: vantaloom.plugins.conversations.v1.WatchConversationsResponse
-	nil,                                      // 80: vantaloom.plugins.conversations.v1.ConversationItem.SubagentModelSlotsEntry
-	nil,                                      // 81: vantaloom.plugins.conversations.v1.CreateConversationRequest.SubagentModelSlotsEntry
-	nil,                                      // 82: vantaloom.plugins.conversations.v1.UpdateConversationRequest.SubagentModelSlotsEntry
-	(*v1.BlobRef)(nil),                       // 83: vantaloom.common.v1.BlobRef
-	(*v1.ImageDimensions)(nil),               // 84: vantaloom.common.v1.ImageDimensions
-	(*v1.MachinePath)(nil),                   // 85: vantaloom.common.v1.MachinePath
-	(*v1.NodeTarget)(nil),                    // 86: vantaloom.common.v1.NodeTarget
-	(*v1.PageRequest)(nil),                   // 87: vantaloom.common.v1.PageRequest
-	(*v1.AsyncEnvelope)(nil),                 // 88: vantaloom.common.v1.AsyncEnvelope
-	(*v1.PageMeta)(nil),                      // 89: vantaloom.common.v1.PageMeta
-	(*v1.CommandMeta)(nil),                   // 90: vantaloom.common.v1.CommandMeta
-	(*v1.EntityDeltaHeader)(nil),             // 91: vantaloom.common.v1.EntityDeltaHeader
+	(*ManageTimelineRequest)(nil),            // 80: vantaloom.plugins.conversations.v1.ManageTimelineRequest
+	(*ManageTimelineResponse)(nil),           // 81: vantaloom.plugins.conversations.v1.ManageTimelineResponse
+	nil,                                      // 82: vantaloom.plugins.conversations.v1.ConversationItem.SubagentModelSlotsEntry
+	nil,                                      // 83: vantaloom.plugins.conversations.v1.CreateConversationRequest.SubagentModelSlotsEntry
+	nil,                                      // 84: vantaloom.plugins.conversations.v1.UpdateConversationRequest.SubagentModelSlotsEntry
+	(*v1.BlobRef)(nil),                       // 85: vantaloom.common.v1.BlobRef
+	(*v1.ImageDimensions)(nil),               // 86: vantaloom.common.v1.ImageDimensions
+	(*v1.MachinePath)(nil),                   // 87: vantaloom.common.v1.MachinePath
+	(*v1.NodeTarget)(nil),                    // 88: vantaloom.common.v1.NodeTarget
+	(*v1.PageRequest)(nil),                   // 89: vantaloom.common.v1.PageRequest
+	(*v1.AsyncEnvelope)(nil),                 // 90: vantaloom.common.v1.AsyncEnvelope
+	(*v1.PageMeta)(nil),                      // 91: vantaloom.common.v1.PageMeta
+	(*v1.CommandMeta)(nil),                   // 92: vantaloom.common.v1.CommandMeta
+	(*v1.EntityDeltaHeader)(nil),             // 93: vantaloom.common.v1.EntityDeltaHeader
 }
 var file_vantaloom_plugins_conversations_v1_conversations_proto_depIdxs = []int32{
-	83,  // 0: vantaloom.plugins.conversations.v1.ConversationAttachment.blob_ref:type_name -> vantaloom.common.v1.BlobRef
-	84,  // 1: vantaloom.plugins.conversations.v1.ConversationAttachment.image_dimensions:type_name -> vantaloom.common.v1.ImageDimensions
+	85,  // 0: vantaloom.plugins.conversations.v1.ConversationAttachment.blob_ref:type_name -> vantaloom.common.v1.BlobRef
+	86,  // 1: vantaloom.plugins.conversations.v1.ConversationAttachment.image_dimensions:type_name -> vantaloom.common.v1.ImageDimensions
 	1,   // 2: vantaloom.plugins.conversations.v1.QueuedPromptItem.attachments:type_name -> vantaloom.plugins.conversations.v1.ConversationAttachment
 	3,   // 3: vantaloom.plugins.conversations.v1.QueuedPromptItem.trigger:type_name -> vantaloom.plugins.conversations.v1.SendTrigger
-	80,  // 4: vantaloom.plugins.conversations.v1.ConversationItem.subagent_model_slots:type_name -> vantaloom.plugins.conversations.v1.ConversationItem.SubagentModelSlotsEntry
-	85,  // 5: vantaloom.plugins.conversations.v1.ConversationItem.remote_workspaces:type_name -> vantaloom.common.v1.MachinePath
-	83,  // 6: vantaloom.plugins.conversations.v1.ConversationEventItem.detail_blob:type_name -> vantaloom.common.v1.BlobRef
-	83,  // 7: vantaloom.plugins.conversations.v1.ConversationEventItem.raw_input_blob:type_name -> vantaloom.common.v1.BlobRef
-	83,  // 8: vantaloom.plugins.conversations.v1.ConversationEventItem.raw_output_blob:type_name -> vantaloom.common.v1.BlobRef
+	82,  // 4: vantaloom.plugins.conversations.v1.ConversationItem.subagent_model_slots:type_name -> vantaloom.plugins.conversations.v1.ConversationItem.SubagentModelSlotsEntry
+	87,  // 5: vantaloom.plugins.conversations.v1.ConversationItem.remote_workspaces:type_name -> vantaloom.common.v1.MachinePath
+	85,  // 6: vantaloom.plugins.conversations.v1.ConversationEventItem.detail_blob:type_name -> vantaloom.common.v1.BlobRef
+	85,  // 7: vantaloom.plugins.conversations.v1.ConversationEventItem.raw_input_blob:type_name -> vantaloom.common.v1.BlobRef
+	85,  // 8: vantaloom.plugins.conversations.v1.ConversationEventItem.raw_output_blob:type_name -> vantaloom.common.v1.BlobRef
 	1,   // 9: vantaloom.plugins.conversations.v1.ConversationEventItem.attachments:type_name -> vantaloom.plugins.conversations.v1.ConversationAttachment
 	6,   // 10: vantaloom.plugins.conversations.v1.RoundSummary.lead_event:type_name -> vantaloom.plugins.conversations.v1.ConversationEventItem
 	6,   // 11: vantaloom.plugins.conversations.v1.RoundSummary.pinned_events:type_name -> vantaloom.plugins.conversations.v1.ConversationEventItem
 	6,   // 12: vantaloom.plugins.conversations.v1.RoundSummary.final_reply:type_name -> vantaloom.plugins.conversations.v1.ConversationEventItem
 	6,   // 13: vantaloom.plugins.conversations.v1.RoundSummary.inline_events:type_name -> vantaloom.plugins.conversations.v1.ConversationEventItem
-	83,  // 14: vantaloom.plugins.conversations.v1.ConversationArtifactItem.blob_ref:type_name -> vantaloom.common.v1.BlobRef
-	84,  // 15: vantaloom.plugins.conversations.v1.ConversationArtifactItem.image_dimensions:type_name -> vantaloom.common.v1.ImageDimensions
-	86,  // 16: vantaloom.plugins.conversations.v1.ListConversationsRequest.target:type_name -> vantaloom.common.v1.NodeTarget
-	87,  // 17: vantaloom.plugins.conversations.v1.ListConversationsRequest.page:type_name -> vantaloom.common.v1.PageRequest
-	88,  // 18: vantaloom.plugins.conversations.v1.ListConversationsResponse.envelope:type_name -> vantaloom.common.v1.AsyncEnvelope
+	85,  // 14: vantaloom.plugins.conversations.v1.ConversationArtifactItem.blob_ref:type_name -> vantaloom.common.v1.BlobRef
+	86,  // 15: vantaloom.plugins.conversations.v1.ConversationArtifactItem.image_dimensions:type_name -> vantaloom.common.v1.ImageDimensions
+	88,  // 16: vantaloom.plugins.conversations.v1.ListConversationsRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	89,  // 17: vantaloom.plugins.conversations.v1.ListConversationsRequest.page:type_name -> vantaloom.common.v1.PageRequest
+	90,  // 18: vantaloom.plugins.conversations.v1.ListConversationsResponse.envelope:type_name -> vantaloom.common.v1.AsyncEnvelope
 	5,   // 19: vantaloom.plugins.conversations.v1.ListConversationsResponse.items:type_name -> vantaloom.plugins.conversations.v1.ConversationItem
-	89,  // 20: vantaloom.plugins.conversations.v1.ListConversationsResponse.page_meta:type_name -> vantaloom.common.v1.PageMeta
+	91,  // 20: vantaloom.plugins.conversations.v1.ListConversationsResponse.page_meta:type_name -> vantaloom.common.v1.PageMeta
 	4,   // 21: vantaloom.plugins.conversations.v1.ListConversationsResponse.folders:type_name -> vantaloom.plugins.conversations.v1.ConversationFolderItem
-	86,  // 22: vantaloom.plugins.conversations.v1.GetConversationRequest.target:type_name -> vantaloom.common.v1.NodeTarget
-	88,  // 23: vantaloom.plugins.conversations.v1.GetConversationResponse.envelope:type_name -> vantaloom.common.v1.AsyncEnvelope
+	88,  // 22: vantaloom.plugins.conversations.v1.GetConversationRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	90,  // 23: vantaloom.plugins.conversations.v1.GetConversationResponse.envelope:type_name -> vantaloom.common.v1.AsyncEnvelope
 	5,   // 24: vantaloom.plugins.conversations.v1.GetConversationResponse.conversation:type_name -> vantaloom.plugins.conversations.v1.ConversationItem
 	2,   // 25: vantaloom.plugins.conversations.v1.GetConversationResponse.queued:type_name -> vantaloom.plugins.conversations.v1.QueuedPromptItem
 	9,   // 26: vantaloom.plugins.conversations.v1.GetConversationResponse.artifacts:type_name -> vantaloom.plugins.conversations.v1.ConversationArtifactItem
-	90,  // 27: vantaloom.plugins.conversations.v1.CreateConversationRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	81,  // 28: vantaloom.plugins.conversations.v1.CreateConversationRequest.subagent_model_slots:type_name -> vantaloom.plugins.conversations.v1.CreateConversationRequest.SubagentModelSlotsEntry
-	85,  // 29: vantaloom.plugins.conversations.v1.CreateConversationRequest.remote_workspaces:type_name -> vantaloom.common.v1.MachinePath
+	92,  // 27: vantaloom.plugins.conversations.v1.CreateConversationRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	83,  // 28: vantaloom.plugins.conversations.v1.CreateConversationRequest.subagent_model_slots:type_name -> vantaloom.plugins.conversations.v1.CreateConversationRequest.SubagentModelSlotsEntry
+	87,  // 29: vantaloom.plugins.conversations.v1.CreateConversationRequest.remote_workspaces:type_name -> vantaloom.common.v1.MachinePath
 	5,   // 30: vantaloom.plugins.conversations.v1.CreateConversationResponse.conversation:type_name -> vantaloom.plugins.conversations.v1.ConversationItem
-	90,  // 31: vantaloom.plugins.conversations.v1.UpdateConversationRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	82,  // 32: vantaloom.plugins.conversations.v1.UpdateConversationRequest.subagent_model_slots:type_name -> vantaloom.plugins.conversations.v1.UpdateConversationRequest.SubagentModelSlotsEntry
-	85,  // 33: vantaloom.plugins.conversations.v1.UpdateConversationRequest.remote_workspaces:type_name -> vantaloom.common.v1.MachinePath
+	92,  // 31: vantaloom.plugins.conversations.v1.UpdateConversationRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	84,  // 32: vantaloom.plugins.conversations.v1.UpdateConversationRequest.subagent_model_slots:type_name -> vantaloom.plugins.conversations.v1.UpdateConversationRequest.SubagentModelSlotsEntry
+	87,  // 33: vantaloom.plugins.conversations.v1.UpdateConversationRequest.remote_workspaces:type_name -> vantaloom.common.v1.MachinePath
 	5,   // 34: vantaloom.plugins.conversations.v1.UpdateConversationResponse.conversation:type_name -> vantaloom.plugins.conversations.v1.ConversationItem
-	90,  // 35: vantaloom.plugins.conversations.v1.DeleteConversationRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	90,  // 36: vantaloom.plugins.conversations.v1.MarkAllConversationsReadRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	90,  // 37: vantaloom.plugins.conversations.v1.UpsertFolderRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	92,  // 35: vantaloom.plugins.conversations.v1.DeleteConversationRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	92,  // 36: vantaloom.plugins.conversations.v1.MarkAllConversationsReadRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	92,  // 37: vantaloom.plugins.conversations.v1.UpsertFolderRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	4,   // 38: vantaloom.plugins.conversations.v1.UpsertFolderResponse.folder:type_name -> vantaloom.plugins.conversations.v1.ConversationFolderItem
 	4,   // 39: vantaloom.plugins.conversations.v1.UpsertFolderResponse.folders:type_name -> vantaloom.plugins.conversations.v1.ConversationFolderItem
-	90,  // 40: vantaloom.plugins.conversations.v1.DeleteFolderRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	92,  // 40: vantaloom.plugins.conversations.v1.DeleteFolderRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	4,   // 41: vantaloom.plugins.conversations.v1.DeleteFolderResponse.folders:type_name -> vantaloom.plugins.conversations.v1.ConversationFolderItem
-	86,  // 42: vantaloom.plugins.conversations.v1.ListFoldersAndTagsRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	88,  // 42: vantaloom.plugins.conversations.v1.ListFoldersAndTagsRequest.target:type_name -> vantaloom.common.v1.NodeTarget
 	4,   // 43: vantaloom.plugins.conversations.v1.ListFoldersAndTagsResponse.folders:type_name -> vantaloom.plugins.conversations.v1.ConversationFolderItem
-	90,  // 44: vantaloom.plugins.conversations.v1.UpsertTagRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	90,  // 45: vantaloom.plugins.conversations.v1.DeleteTagRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	90,  // 46: vantaloom.plugins.conversations.v1.TruncateAfterRoundRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	92,  // 44: vantaloom.plugins.conversations.v1.UpsertTagRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	92,  // 45: vantaloom.plugins.conversations.v1.DeleteTagRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	92,  // 46: vantaloom.plugins.conversations.v1.TruncateAfterRoundRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	5,   // 47: vantaloom.plugins.conversations.v1.TruncateAfterRoundResponse.conversation:type_name -> vantaloom.plugins.conversations.v1.ConversationItem
-	90,  // 48: vantaloom.plugins.conversations.v1.ForkConversationRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	92,  // 48: vantaloom.plugins.conversations.v1.ForkConversationRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	5,   // 49: vantaloom.plugins.conversations.v1.ForkConversationResponse.conversation:type_name -> vantaloom.plugins.conversations.v1.ConversationItem
-	90,  // 50: vantaloom.plugins.conversations.v1.RecoverConversationRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	92,  // 50: vantaloom.plugins.conversations.v1.RecoverConversationRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	5,   // 51: vantaloom.plugins.conversations.v1.RecoverConversationResponse.conversation:type_name -> vantaloom.plugins.conversations.v1.ConversationItem
-	86,  // 52: vantaloom.plugins.conversations.v1.GetTimelineIndexRequest.target:type_name -> vantaloom.common.v1.NodeTarget
-	88,  // 53: vantaloom.plugins.conversations.v1.GetTimelineIndexResponse.envelope:type_name -> vantaloom.common.v1.AsyncEnvelope
+	88,  // 52: vantaloom.plugins.conversations.v1.GetTimelineIndexRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	90,  // 53: vantaloom.plugins.conversations.v1.GetTimelineIndexResponse.envelope:type_name -> vantaloom.common.v1.AsyncEnvelope
 	7,   // 54: vantaloom.plugins.conversations.v1.GetTimelineIndexResponse.rounds:type_name -> vantaloom.plugins.conversations.v1.TimelineRoundTick
-	86,  // 55: vantaloom.plugins.conversations.v1.GetRoundPreviewRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	88,  // 55: vantaloom.plugins.conversations.v1.GetRoundPreviewRequest.target:type_name -> vantaloom.common.v1.NodeTarget
 	1,   // 56: vantaloom.plugins.conversations.v1.GetRoundPreviewResponse.attachments:type_name -> vantaloom.plugins.conversations.v1.ConversationAttachment
-	86,  // 57: vantaloom.plugins.conversations.v1.ListRoundsRequest.target:type_name -> vantaloom.common.v1.NodeTarget
-	87,  // 58: vantaloom.plugins.conversations.v1.ListRoundsRequest.page:type_name -> vantaloom.common.v1.PageRequest
-	88,  // 59: vantaloom.plugins.conversations.v1.ListRoundsResponse.envelope:type_name -> vantaloom.common.v1.AsyncEnvelope
+	88,  // 57: vantaloom.plugins.conversations.v1.ListRoundsRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	89,  // 58: vantaloom.plugins.conversations.v1.ListRoundsRequest.page:type_name -> vantaloom.common.v1.PageRequest
+	90,  // 59: vantaloom.plugins.conversations.v1.ListRoundsResponse.envelope:type_name -> vantaloom.common.v1.AsyncEnvelope
 	8,   // 60: vantaloom.plugins.conversations.v1.ListRoundsResponse.rounds:type_name -> vantaloom.plugins.conversations.v1.RoundSummary
-	89,  // 61: vantaloom.plugins.conversations.v1.ListRoundsResponse.page_meta:type_name -> vantaloom.common.v1.PageMeta
-	86,  // 62: vantaloom.plugins.conversations.v1.GetRoundEventsRequest.target:type_name -> vantaloom.common.v1.NodeTarget
-	87,  // 63: vantaloom.plugins.conversations.v1.GetRoundEventsRequest.page:type_name -> vantaloom.common.v1.PageRequest
-	88,  // 64: vantaloom.plugins.conversations.v1.GetRoundEventsResponse.envelope:type_name -> vantaloom.common.v1.AsyncEnvelope
+	91,  // 61: vantaloom.plugins.conversations.v1.ListRoundsResponse.page_meta:type_name -> vantaloom.common.v1.PageMeta
+	88,  // 62: vantaloom.plugins.conversations.v1.GetRoundEventsRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	89,  // 63: vantaloom.plugins.conversations.v1.GetRoundEventsRequest.page:type_name -> vantaloom.common.v1.PageRequest
+	90,  // 64: vantaloom.plugins.conversations.v1.GetRoundEventsResponse.envelope:type_name -> vantaloom.common.v1.AsyncEnvelope
 	6,   // 65: vantaloom.plugins.conversations.v1.GetRoundEventsResponse.events:type_name -> vantaloom.plugins.conversations.v1.ConversationEventItem
-	89,  // 66: vantaloom.plugins.conversations.v1.GetRoundEventsResponse.page_meta:type_name -> vantaloom.common.v1.PageMeta
-	86,  // 67: vantaloom.plugins.conversations.v1.ReadConversationBlobRequest.target:type_name -> vantaloom.common.v1.NodeTarget
-	90,  // 68: vantaloom.plugins.conversations.v1.SendMessageRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	91,  // 66: vantaloom.plugins.conversations.v1.GetRoundEventsResponse.page_meta:type_name -> vantaloom.common.v1.PageMeta
+	88,  // 67: vantaloom.plugins.conversations.v1.ReadConversationBlobRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	92,  // 68: vantaloom.plugins.conversations.v1.SendMessageRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	1,   // 69: vantaloom.plugins.conversations.v1.SendMessageRequest.attachments:type_name -> vantaloom.plugins.conversations.v1.ConversationAttachment
 	5,   // 70: vantaloom.plugins.conversations.v1.SendMessageResponse.conversation:type_name -> vantaloom.plugins.conversations.v1.ConversationItem
 	6,   // 71: vantaloom.plugins.conversations.v1.SendMessageResponse.user_event:type_name -> vantaloom.plugins.conversations.v1.ConversationEventItem
 	8,   // 72: vantaloom.plugins.conversations.v1.SendMessageResponse.round:type_name -> vantaloom.plugins.conversations.v1.RoundSummary
-	90,  // 73: vantaloom.plugins.conversations.v1.SetPromptQueueRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	92,  // 73: vantaloom.plugins.conversations.v1.SetPromptQueueRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	2,   // 74: vantaloom.plugins.conversations.v1.SetPromptQueueRequest.queued:type_name -> vantaloom.plugins.conversations.v1.QueuedPromptItem
 	2,   // 75: vantaloom.plugins.conversations.v1.SetPromptQueueResponse.queued:type_name -> vantaloom.plugins.conversations.v1.QueuedPromptItem
-	90,  // 76: vantaloom.plugins.conversations.v1.TakeQueuedPromptsRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	92,  // 76: vantaloom.plugins.conversations.v1.TakeQueuedPromptsRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	2,   // 77: vantaloom.plugins.conversations.v1.TakeQueuedPromptsResponse.taken:type_name -> vantaloom.plugins.conversations.v1.QueuedPromptItem
 	6,   // 78: vantaloom.plugins.conversations.v1.TakeQueuedPromptsResponse.events:type_name -> vantaloom.plugins.conversations.v1.ConversationEventItem
 	2,   // 79: vantaloom.plugins.conversations.v1.TakeQueuedPromptsResponse.queued:type_name -> vantaloom.plugins.conversations.v1.QueuedPromptItem
-	90,  // 80: vantaloom.plugins.conversations.v1.AppendQueuedPromptRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	92,  // 80: vantaloom.plugins.conversations.v1.AppendQueuedPromptRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	2,   // 81: vantaloom.plugins.conversations.v1.AppendQueuedPromptRequest.item:type_name -> vantaloom.plugins.conversations.v1.QueuedPromptItem
 	2,   // 82: vantaloom.plugins.conversations.v1.AppendQueuedPromptResponse.item:type_name -> vantaloom.plugins.conversations.v1.QueuedPromptItem
 	2,   // 83: vantaloom.plugins.conversations.v1.AppendQueuedPromptResponse.queued:type_name -> vantaloom.plugins.conversations.v1.QueuedPromptItem
-	90,  // 84: vantaloom.plugins.conversations.v1.UpdateQueuedTriggerRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	92,  // 84: vantaloom.plugins.conversations.v1.UpdateQueuedTriggerRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	3,   // 85: vantaloom.plugins.conversations.v1.UpdateQueuedTriggerRequest.trigger:type_name -> vantaloom.plugins.conversations.v1.SendTrigger
 	2,   // 86: vantaloom.plugins.conversations.v1.UpdateQueuedTriggerResponse.queued:type_name -> vantaloom.plugins.conversations.v1.QueuedPromptItem
-	90,  // 87: vantaloom.plugins.conversations.v1.NudgeQueuedMessageRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	92,  // 87: vantaloom.plugins.conversations.v1.NudgeQueuedMessageRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	5,   // 88: vantaloom.plugins.conversations.v1.NudgeQueuedMessageResponse.conversation:type_name -> vantaloom.plugins.conversations.v1.ConversationItem
 	2,   // 89: vantaloom.plugins.conversations.v1.NudgeQueuedMessageResponse.queued:type_name -> vantaloom.plugins.conversations.v1.QueuedPromptItem
 	6,   // 90: vantaloom.plugins.conversations.v1.NudgeQueuedMessageResponse.user_event:type_name -> vantaloom.plugins.conversations.v1.ConversationEventItem
-	90,  // 91: vantaloom.plugins.conversations.v1.StopConversationRunRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	92,  // 91: vantaloom.plugins.conversations.v1.StopConversationRunRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	5,   // 92: vantaloom.plugins.conversations.v1.StopConversationRunResponse.conversation:type_name -> vantaloom.plugins.conversations.v1.ConversationItem
-	90,  // 93: vantaloom.plugins.conversations.v1.AppendConversationEventRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	92,  // 93: vantaloom.plugins.conversations.v1.AppendConversationEventRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	6,   // 94: vantaloom.plugins.conversations.v1.AppendConversationEventRequest.event:type_name -> vantaloom.plugins.conversations.v1.ConversationEventItem
 	6,   // 95: vantaloom.plugins.conversations.v1.AppendConversationEventResponse.event:type_name -> vantaloom.plugins.conversations.v1.ConversationEventItem
 	5,   // 96: vantaloom.plugins.conversations.v1.AppendConversationEventResponse.conversation:type_name -> vantaloom.plugins.conversations.v1.ConversationItem
-	90,  // 97: vantaloom.plugins.conversations.v1.PatchConversationEventRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	92,  // 97: vantaloom.plugins.conversations.v1.PatchConversationEventRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	6,   // 98: vantaloom.plugins.conversations.v1.PatchConversationEventResponse.event:type_name -> vantaloom.plugins.conversations.v1.ConversationEventItem
-	90,  // 99: vantaloom.plugins.conversations.v1.RemoveConversationEventRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	90,  // 100: vantaloom.plugins.conversations.v1.UploadAttachmentRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	92,  // 99: vantaloom.plugins.conversations.v1.RemoveConversationEventRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	92,  // 100: vantaloom.plugins.conversations.v1.UploadAttachmentRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	1,   // 101: vantaloom.plugins.conversations.v1.UploadAttachmentResponse.attachment:type_name -> vantaloom.plugins.conversations.v1.ConversationAttachment
-	86,  // 102: vantaloom.plugins.conversations.v1.ListArtifactsRequest.target:type_name -> vantaloom.common.v1.NodeTarget
-	87,  // 103: vantaloom.plugins.conversations.v1.ListArtifactsRequest.page:type_name -> vantaloom.common.v1.PageRequest
-	88,  // 104: vantaloom.plugins.conversations.v1.ListArtifactsResponse.envelope:type_name -> vantaloom.common.v1.AsyncEnvelope
+	88,  // 102: vantaloom.plugins.conversations.v1.ListArtifactsRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	89,  // 103: vantaloom.plugins.conversations.v1.ListArtifactsRequest.page:type_name -> vantaloom.common.v1.PageRequest
+	90,  // 104: vantaloom.plugins.conversations.v1.ListArtifactsResponse.envelope:type_name -> vantaloom.common.v1.AsyncEnvelope
 	9,   // 105: vantaloom.plugins.conversations.v1.ListArtifactsResponse.items:type_name -> vantaloom.plugins.conversations.v1.ConversationArtifactItem
-	89,  // 106: vantaloom.plugins.conversations.v1.ListArtifactsResponse.page_meta:type_name -> vantaloom.common.v1.PageMeta
-	86,  // 107: vantaloom.plugins.conversations.v1.GetArtifactRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	91,  // 106: vantaloom.plugins.conversations.v1.ListArtifactsResponse.page_meta:type_name -> vantaloom.common.v1.PageMeta
+	88,  // 107: vantaloom.plugins.conversations.v1.GetArtifactRequest.target:type_name -> vantaloom.common.v1.NodeTarget
 	9,   // 108: vantaloom.plugins.conversations.v1.GetArtifactResponse.artifact:type_name -> vantaloom.plugins.conversations.v1.ConversationArtifactItem
-	90,  // 109: vantaloom.plugins.conversations.v1.PutArtifactRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	84,  // 110: vantaloom.plugins.conversations.v1.PutArtifactRequest.image_dimensions:type_name -> vantaloom.common.v1.ImageDimensions
+	92,  // 109: vantaloom.plugins.conversations.v1.PutArtifactRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	86,  // 110: vantaloom.plugins.conversations.v1.PutArtifactRequest.image_dimensions:type_name -> vantaloom.common.v1.ImageDimensions
 	9,   // 111: vantaloom.plugins.conversations.v1.PutArtifactResponse.artifact:type_name -> vantaloom.plugins.conversations.v1.ConversationArtifactItem
-	90,  // 112: vantaloom.plugins.conversations.v1.DeleteArtifactRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	86,  // 113: vantaloom.plugins.conversations.v1.WatchConversationsRequest.target:type_name -> vantaloom.common.v1.NodeTarget
-	91,  // 114: vantaloom.plugins.conversations.v1.WatchConversationsResponse.header:type_name -> vantaloom.common.v1.EntityDeltaHeader
+	92,  // 112: vantaloom.plugins.conversations.v1.DeleteArtifactRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	88,  // 113: vantaloom.plugins.conversations.v1.WatchConversationsRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	93,  // 114: vantaloom.plugins.conversations.v1.WatchConversationsResponse.header:type_name -> vantaloom.common.v1.EntityDeltaHeader
 	0,   // 115: vantaloom.plugins.conversations.v1.WatchConversationsResponse.kind:type_name -> vantaloom.plugins.conversations.v1.ConversationDeltaKind
 	5,   // 116: vantaloom.plugins.conversations.v1.WatchConversationsResponse.conversation:type_name -> vantaloom.plugins.conversations.v1.ConversationItem
 	6,   // 117: vantaloom.plugins.conversations.v1.WatchConversationsResponse.event:type_name -> vantaloom.plugins.conversations.v1.ConversationEventItem
 	2,   // 118: vantaloom.plugins.conversations.v1.WatchConversationsResponse.queued:type_name -> vantaloom.plugins.conversations.v1.QueuedPromptItem
 	4,   // 119: vantaloom.plugins.conversations.v1.WatchConversationsResponse.folders:type_name -> vantaloom.plugins.conversations.v1.ConversationFolderItem
 	9,   // 120: vantaloom.plugins.conversations.v1.WatchConversationsResponse.artifact:type_name -> vantaloom.plugins.conversations.v1.ConversationArtifactItem
-	10,  // 121: vantaloom.plugins.conversations.v1.ConversationsService.ListConversations:input_type -> vantaloom.plugins.conversations.v1.ListConversationsRequest
-	12,  // 122: vantaloom.plugins.conversations.v1.ConversationsService.GetConversation:input_type -> vantaloom.plugins.conversations.v1.GetConversationRequest
-	14,  // 123: vantaloom.plugins.conversations.v1.ConversationsService.CreateConversation:input_type -> vantaloom.plugins.conversations.v1.CreateConversationRequest
-	16,  // 124: vantaloom.plugins.conversations.v1.ConversationsService.UpdateConversation:input_type -> vantaloom.plugins.conversations.v1.UpdateConversationRequest
-	18,  // 125: vantaloom.plugins.conversations.v1.ConversationsService.DeleteConversation:input_type -> vantaloom.plugins.conversations.v1.DeleteConversationRequest
-	20,  // 126: vantaloom.plugins.conversations.v1.ConversationsService.MarkAllConversationsRead:input_type -> vantaloom.plugins.conversations.v1.MarkAllConversationsReadRequest
-	22,  // 127: vantaloom.plugins.conversations.v1.ConversationsService.UpsertFolder:input_type -> vantaloom.plugins.conversations.v1.UpsertFolderRequest
-	24,  // 128: vantaloom.plugins.conversations.v1.ConversationsService.DeleteFolder:input_type -> vantaloom.plugins.conversations.v1.DeleteFolderRequest
-	26,  // 129: vantaloom.plugins.conversations.v1.ConversationsService.ListFoldersAndTags:input_type -> vantaloom.plugins.conversations.v1.ListFoldersAndTagsRequest
-	28,  // 130: vantaloom.plugins.conversations.v1.ConversationsService.UpsertTag:input_type -> vantaloom.plugins.conversations.v1.UpsertTagRequest
-	30,  // 131: vantaloom.plugins.conversations.v1.ConversationsService.DeleteTag:input_type -> vantaloom.plugins.conversations.v1.DeleteTagRequest
-	32,  // 132: vantaloom.plugins.conversations.v1.ConversationsService.TruncateAfterRound:input_type -> vantaloom.plugins.conversations.v1.TruncateAfterRoundRequest
-	34,  // 133: vantaloom.plugins.conversations.v1.ConversationsService.ForkConversation:input_type -> vantaloom.plugins.conversations.v1.ForkConversationRequest
-	36,  // 134: vantaloom.plugins.conversations.v1.ConversationsService.RecoverConversation:input_type -> vantaloom.plugins.conversations.v1.RecoverConversationRequest
-	38,  // 135: vantaloom.plugins.conversations.v1.ConversationsService.GetTimelineIndex:input_type -> vantaloom.plugins.conversations.v1.GetTimelineIndexRequest
-	40,  // 136: vantaloom.plugins.conversations.v1.ConversationsService.GetRoundPreview:input_type -> vantaloom.plugins.conversations.v1.GetRoundPreviewRequest
-	42,  // 137: vantaloom.plugins.conversations.v1.ConversationsService.ListRounds:input_type -> vantaloom.plugins.conversations.v1.ListRoundsRequest
-	44,  // 138: vantaloom.plugins.conversations.v1.ConversationsService.GetRoundEvents:input_type -> vantaloom.plugins.conversations.v1.GetRoundEventsRequest
-	46,  // 139: vantaloom.plugins.conversations.v1.ConversationsService.ReadConversationBlob:input_type -> vantaloom.plugins.conversations.v1.ReadConversationBlobRequest
-	48,  // 140: vantaloom.plugins.conversations.v1.ConversationsService.SendMessage:input_type -> vantaloom.plugins.conversations.v1.SendMessageRequest
-	50,  // 141: vantaloom.plugins.conversations.v1.ConversationsService.SetPromptQueue:input_type -> vantaloom.plugins.conversations.v1.SetPromptQueueRequest
-	58,  // 142: vantaloom.plugins.conversations.v1.ConversationsService.NudgeQueuedMessage:input_type -> vantaloom.plugins.conversations.v1.NudgeQueuedMessageRequest
-	52,  // 143: vantaloom.plugins.conversations.v1.ConversationsService.TakeQueuedPrompts:input_type -> vantaloom.plugins.conversations.v1.TakeQueuedPromptsRequest
-	54,  // 144: vantaloom.plugins.conversations.v1.ConversationsService.AppendQueuedPrompt:input_type -> vantaloom.plugins.conversations.v1.AppendQueuedPromptRequest
-	56,  // 145: vantaloom.plugins.conversations.v1.ConversationsService.UpdateQueuedTrigger:input_type -> vantaloom.plugins.conversations.v1.UpdateQueuedTriggerRequest
-	60,  // 146: vantaloom.plugins.conversations.v1.ConversationsService.StopConversationRun:input_type -> vantaloom.plugins.conversations.v1.StopConversationRunRequest
-	62,  // 147: vantaloom.plugins.conversations.v1.ConversationsService.AppendConversationEvent:input_type -> vantaloom.plugins.conversations.v1.AppendConversationEventRequest
-	64,  // 148: vantaloom.plugins.conversations.v1.ConversationsService.PatchConversationEvent:input_type -> vantaloom.plugins.conversations.v1.PatchConversationEventRequest
-	66,  // 149: vantaloom.plugins.conversations.v1.ConversationsService.RemoveConversationEvent:input_type -> vantaloom.plugins.conversations.v1.RemoveConversationEventRequest
-	68,  // 150: vantaloom.plugins.conversations.v1.ConversationsService.UploadAttachment:input_type -> vantaloom.plugins.conversations.v1.UploadAttachmentRequest
-	70,  // 151: vantaloom.plugins.conversations.v1.ConversationsService.ListArtifacts:input_type -> vantaloom.plugins.conversations.v1.ListArtifactsRequest
-	72,  // 152: vantaloom.plugins.conversations.v1.ConversationsService.GetArtifact:input_type -> vantaloom.plugins.conversations.v1.GetArtifactRequest
-	74,  // 153: vantaloom.plugins.conversations.v1.ConversationsService.PutArtifact:input_type -> vantaloom.plugins.conversations.v1.PutArtifactRequest
-	76,  // 154: vantaloom.plugins.conversations.v1.ConversationsService.DeleteArtifact:input_type -> vantaloom.plugins.conversations.v1.DeleteArtifactRequest
-	78,  // 155: vantaloom.plugins.conversations.v1.ConversationsService.WatchConversations:input_type -> vantaloom.plugins.conversations.v1.WatchConversationsRequest
-	11,  // 156: vantaloom.plugins.conversations.v1.ConversationsService.ListConversations:output_type -> vantaloom.plugins.conversations.v1.ListConversationsResponse
-	13,  // 157: vantaloom.plugins.conversations.v1.ConversationsService.GetConversation:output_type -> vantaloom.plugins.conversations.v1.GetConversationResponse
-	15,  // 158: vantaloom.plugins.conversations.v1.ConversationsService.CreateConversation:output_type -> vantaloom.plugins.conversations.v1.CreateConversationResponse
-	17,  // 159: vantaloom.plugins.conversations.v1.ConversationsService.UpdateConversation:output_type -> vantaloom.plugins.conversations.v1.UpdateConversationResponse
-	19,  // 160: vantaloom.plugins.conversations.v1.ConversationsService.DeleteConversation:output_type -> vantaloom.plugins.conversations.v1.DeleteConversationResponse
-	21,  // 161: vantaloom.plugins.conversations.v1.ConversationsService.MarkAllConversationsRead:output_type -> vantaloom.plugins.conversations.v1.MarkAllConversationsReadResponse
-	23,  // 162: vantaloom.plugins.conversations.v1.ConversationsService.UpsertFolder:output_type -> vantaloom.plugins.conversations.v1.UpsertFolderResponse
-	25,  // 163: vantaloom.plugins.conversations.v1.ConversationsService.DeleteFolder:output_type -> vantaloom.plugins.conversations.v1.DeleteFolderResponse
-	27,  // 164: vantaloom.plugins.conversations.v1.ConversationsService.ListFoldersAndTags:output_type -> vantaloom.plugins.conversations.v1.ListFoldersAndTagsResponse
-	29,  // 165: vantaloom.plugins.conversations.v1.ConversationsService.UpsertTag:output_type -> vantaloom.plugins.conversations.v1.UpsertTagResponse
-	31,  // 166: vantaloom.plugins.conversations.v1.ConversationsService.DeleteTag:output_type -> vantaloom.plugins.conversations.v1.DeleteTagResponse
-	33,  // 167: vantaloom.plugins.conversations.v1.ConversationsService.TruncateAfterRound:output_type -> vantaloom.plugins.conversations.v1.TruncateAfterRoundResponse
-	35,  // 168: vantaloom.plugins.conversations.v1.ConversationsService.ForkConversation:output_type -> vantaloom.plugins.conversations.v1.ForkConversationResponse
-	37,  // 169: vantaloom.plugins.conversations.v1.ConversationsService.RecoverConversation:output_type -> vantaloom.plugins.conversations.v1.RecoverConversationResponse
-	39,  // 170: vantaloom.plugins.conversations.v1.ConversationsService.GetTimelineIndex:output_type -> vantaloom.plugins.conversations.v1.GetTimelineIndexResponse
-	41,  // 171: vantaloom.plugins.conversations.v1.ConversationsService.GetRoundPreview:output_type -> vantaloom.plugins.conversations.v1.GetRoundPreviewResponse
-	43,  // 172: vantaloom.plugins.conversations.v1.ConversationsService.ListRounds:output_type -> vantaloom.plugins.conversations.v1.ListRoundsResponse
-	45,  // 173: vantaloom.plugins.conversations.v1.ConversationsService.GetRoundEvents:output_type -> vantaloom.plugins.conversations.v1.GetRoundEventsResponse
-	47,  // 174: vantaloom.plugins.conversations.v1.ConversationsService.ReadConversationBlob:output_type -> vantaloom.plugins.conversations.v1.ReadConversationBlobResponse
-	49,  // 175: vantaloom.plugins.conversations.v1.ConversationsService.SendMessage:output_type -> vantaloom.plugins.conversations.v1.SendMessageResponse
-	51,  // 176: vantaloom.plugins.conversations.v1.ConversationsService.SetPromptQueue:output_type -> vantaloom.plugins.conversations.v1.SetPromptQueueResponse
-	59,  // 177: vantaloom.plugins.conversations.v1.ConversationsService.NudgeQueuedMessage:output_type -> vantaloom.plugins.conversations.v1.NudgeQueuedMessageResponse
-	53,  // 178: vantaloom.plugins.conversations.v1.ConversationsService.TakeQueuedPrompts:output_type -> vantaloom.plugins.conversations.v1.TakeQueuedPromptsResponse
-	55,  // 179: vantaloom.plugins.conversations.v1.ConversationsService.AppendQueuedPrompt:output_type -> vantaloom.plugins.conversations.v1.AppendQueuedPromptResponse
-	57,  // 180: vantaloom.plugins.conversations.v1.ConversationsService.UpdateQueuedTrigger:output_type -> vantaloom.plugins.conversations.v1.UpdateQueuedTriggerResponse
-	61,  // 181: vantaloom.plugins.conversations.v1.ConversationsService.StopConversationRun:output_type -> vantaloom.plugins.conversations.v1.StopConversationRunResponse
-	63,  // 182: vantaloom.plugins.conversations.v1.ConversationsService.AppendConversationEvent:output_type -> vantaloom.plugins.conversations.v1.AppendConversationEventResponse
-	65,  // 183: vantaloom.plugins.conversations.v1.ConversationsService.PatchConversationEvent:output_type -> vantaloom.plugins.conversations.v1.PatchConversationEventResponse
-	67,  // 184: vantaloom.plugins.conversations.v1.ConversationsService.RemoveConversationEvent:output_type -> vantaloom.plugins.conversations.v1.RemoveConversationEventResponse
-	69,  // 185: vantaloom.plugins.conversations.v1.ConversationsService.UploadAttachment:output_type -> vantaloom.plugins.conversations.v1.UploadAttachmentResponse
-	71,  // 186: vantaloom.plugins.conversations.v1.ConversationsService.ListArtifacts:output_type -> vantaloom.plugins.conversations.v1.ListArtifactsResponse
-	73,  // 187: vantaloom.plugins.conversations.v1.ConversationsService.GetArtifact:output_type -> vantaloom.plugins.conversations.v1.GetArtifactResponse
-	75,  // 188: vantaloom.plugins.conversations.v1.ConversationsService.PutArtifact:output_type -> vantaloom.plugins.conversations.v1.PutArtifactResponse
-	77,  // 189: vantaloom.plugins.conversations.v1.ConversationsService.DeleteArtifact:output_type -> vantaloom.plugins.conversations.v1.DeleteArtifactResponse
-	79,  // 190: vantaloom.plugins.conversations.v1.ConversationsService.WatchConversations:output_type -> vantaloom.plugins.conversations.v1.WatchConversationsResponse
-	156, // [156:191] is the sub-list for method output_type
-	121, // [121:156] is the sub-list for method input_type
-	121, // [121:121] is the sub-list for extension type_name
-	121, // [121:121] is the sub-list for extension extendee
-	0,   // [0:121] is the sub-list for field type_name
+	32,  // 121: vantaloom.plugins.conversations.v1.ManageTimelineRequest.request:type_name -> vantaloom.plugins.conversations.v1.TruncateAfterRoundRequest
+	33,  // 122: vantaloom.plugins.conversations.v1.ManageTimelineResponse.result:type_name -> vantaloom.plugins.conversations.v1.TruncateAfterRoundResponse
+	80,  // 123: vantaloom.plugins.conversations.v1.ConversationsService.ManageTimeline:input_type -> vantaloom.plugins.conversations.v1.ManageTimelineRequest
+	10,  // 124: vantaloom.plugins.conversations.v1.ConversationsService.ListConversations:input_type -> vantaloom.plugins.conversations.v1.ListConversationsRequest
+	12,  // 125: vantaloom.plugins.conversations.v1.ConversationsService.GetConversation:input_type -> vantaloom.plugins.conversations.v1.GetConversationRequest
+	14,  // 126: vantaloom.plugins.conversations.v1.ConversationsService.CreateConversation:input_type -> vantaloom.plugins.conversations.v1.CreateConversationRequest
+	16,  // 127: vantaloom.plugins.conversations.v1.ConversationsService.UpdateConversation:input_type -> vantaloom.plugins.conversations.v1.UpdateConversationRequest
+	18,  // 128: vantaloom.plugins.conversations.v1.ConversationsService.DeleteConversation:input_type -> vantaloom.plugins.conversations.v1.DeleteConversationRequest
+	20,  // 129: vantaloom.plugins.conversations.v1.ConversationsService.MarkAllConversationsRead:input_type -> vantaloom.plugins.conversations.v1.MarkAllConversationsReadRequest
+	22,  // 130: vantaloom.plugins.conversations.v1.ConversationsService.UpsertFolder:input_type -> vantaloom.plugins.conversations.v1.UpsertFolderRequest
+	24,  // 131: vantaloom.plugins.conversations.v1.ConversationsService.DeleteFolder:input_type -> vantaloom.plugins.conversations.v1.DeleteFolderRequest
+	26,  // 132: vantaloom.plugins.conversations.v1.ConversationsService.ListFoldersAndTags:input_type -> vantaloom.plugins.conversations.v1.ListFoldersAndTagsRequest
+	28,  // 133: vantaloom.plugins.conversations.v1.ConversationsService.UpsertTag:input_type -> vantaloom.plugins.conversations.v1.UpsertTagRequest
+	30,  // 134: vantaloom.plugins.conversations.v1.ConversationsService.DeleteTag:input_type -> vantaloom.plugins.conversations.v1.DeleteTagRequest
+	32,  // 135: vantaloom.plugins.conversations.v1.ConversationsService.TruncateAfterRound:input_type -> vantaloom.plugins.conversations.v1.TruncateAfterRoundRequest
+	34,  // 136: vantaloom.plugins.conversations.v1.ConversationsService.ForkConversation:input_type -> vantaloom.plugins.conversations.v1.ForkConversationRequest
+	36,  // 137: vantaloom.plugins.conversations.v1.ConversationsService.RecoverConversation:input_type -> vantaloom.plugins.conversations.v1.RecoverConversationRequest
+	38,  // 138: vantaloom.plugins.conversations.v1.ConversationsService.GetTimelineIndex:input_type -> vantaloom.plugins.conversations.v1.GetTimelineIndexRequest
+	40,  // 139: vantaloom.plugins.conversations.v1.ConversationsService.GetRoundPreview:input_type -> vantaloom.plugins.conversations.v1.GetRoundPreviewRequest
+	42,  // 140: vantaloom.plugins.conversations.v1.ConversationsService.ListRounds:input_type -> vantaloom.plugins.conversations.v1.ListRoundsRequest
+	44,  // 141: vantaloom.plugins.conversations.v1.ConversationsService.GetRoundEvents:input_type -> vantaloom.plugins.conversations.v1.GetRoundEventsRequest
+	46,  // 142: vantaloom.plugins.conversations.v1.ConversationsService.ReadConversationBlob:input_type -> vantaloom.plugins.conversations.v1.ReadConversationBlobRequest
+	48,  // 143: vantaloom.plugins.conversations.v1.ConversationsService.SendMessage:input_type -> vantaloom.plugins.conversations.v1.SendMessageRequest
+	50,  // 144: vantaloom.plugins.conversations.v1.ConversationsService.SetPromptQueue:input_type -> vantaloom.plugins.conversations.v1.SetPromptQueueRequest
+	58,  // 145: vantaloom.plugins.conversations.v1.ConversationsService.NudgeQueuedMessage:input_type -> vantaloom.plugins.conversations.v1.NudgeQueuedMessageRequest
+	52,  // 146: vantaloom.plugins.conversations.v1.ConversationsService.TakeQueuedPrompts:input_type -> vantaloom.plugins.conversations.v1.TakeQueuedPromptsRequest
+	54,  // 147: vantaloom.plugins.conversations.v1.ConversationsService.AppendQueuedPrompt:input_type -> vantaloom.plugins.conversations.v1.AppendQueuedPromptRequest
+	56,  // 148: vantaloom.plugins.conversations.v1.ConversationsService.UpdateQueuedTrigger:input_type -> vantaloom.plugins.conversations.v1.UpdateQueuedTriggerRequest
+	60,  // 149: vantaloom.plugins.conversations.v1.ConversationsService.StopConversationRun:input_type -> vantaloom.plugins.conversations.v1.StopConversationRunRequest
+	62,  // 150: vantaloom.plugins.conversations.v1.ConversationsService.AppendConversationEvent:input_type -> vantaloom.plugins.conversations.v1.AppendConversationEventRequest
+	64,  // 151: vantaloom.plugins.conversations.v1.ConversationsService.PatchConversationEvent:input_type -> vantaloom.plugins.conversations.v1.PatchConversationEventRequest
+	66,  // 152: vantaloom.plugins.conversations.v1.ConversationsService.RemoveConversationEvent:input_type -> vantaloom.plugins.conversations.v1.RemoveConversationEventRequest
+	68,  // 153: vantaloom.plugins.conversations.v1.ConversationsService.UploadAttachment:input_type -> vantaloom.plugins.conversations.v1.UploadAttachmentRequest
+	70,  // 154: vantaloom.plugins.conversations.v1.ConversationsService.ListArtifacts:input_type -> vantaloom.plugins.conversations.v1.ListArtifactsRequest
+	72,  // 155: vantaloom.plugins.conversations.v1.ConversationsService.GetArtifact:input_type -> vantaloom.plugins.conversations.v1.GetArtifactRequest
+	74,  // 156: vantaloom.plugins.conversations.v1.ConversationsService.PutArtifact:input_type -> vantaloom.plugins.conversations.v1.PutArtifactRequest
+	76,  // 157: vantaloom.plugins.conversations.v1.ConversationsService.DeleteArtifact:input_type -> vantaloom.plugins.conversations.v1.DeleteArtifactRequest
+	78,  // 158: vantaloom.plugins.conversations.v1.ConversationsService.WatchConversations:input_type -> vantaloom.plugins.conversations.v1.WatchConversationsRequest
+	81,  // 159: vantaloom.plugins.conversations.v1.ConversationsService.ManageTimeline:output_type -> vantaloom.plugins.conversations.v1.ManageTimelineResponse
+	11,  // 160: vantaloom.plugins.conversations.v1.ConversationsService.ListConversations:output_type -> vantaloom.plugins.conversations.v1.ListConversationsResponse
+	13,  // 161: vantaloom.plugins.conversations.v1.ConversationsService.GetConversation:output_type -> vantaloom.plugins.conversations.v1.GetConversationResponse
+	15,  // 162: vantaloom.plugins.conversations.v1.ConversationsService.CreateConversation:output_type -> vantaloom.plugins.conversations.v1.CreateConversationResponse
+	17,  // 163: vantaloom.plugins.conversations.v1.ConversationsService.UpdateConversation:output_type -> vantaloom.plugins.conversations.v1.UpdateConversationResponse
+	19,  // 164: vantaloom.plugins.conversations.v1.ConversationsService.DeleteConversation:output_type -> vantaloom.plugins.conversations.v1.DeleteConversationResponse
+	21,  // 165: vantaloom.plugins.conversations.v1.ConversationsService.MarkAllConversationsRead:output_type -> vantaloom.plugins.conversations.v1.MarkAllConversationsReadResponse
+	23,  // 166: vantaloom.plugins.conversations.v1.ConversationsService.UpsertFolder:output_type -> vantaloom.plugins.conversations.v1.UpsertFolderResponse
+	25,  // 167: vantaloom.plugins.conversations.v1.ConversationsService.DeleteFolder:output_type -> vantaloom.plugins.conversations.v1.DeleteFolderResponse
+	27,  // 168: vantaloom.plugins.conversations.v1.ConversationsService.ListFoldersAndTags:output_type -> vantaloom.plugins.conversations.v1.ListFoldersAndTagsResponse
+	29,  // 169: vantaloom.plugins.conversations.v1.ConversationsService.UpsertTag:output_type -> vantaloom.plugins.conversations.v1.UpsertTagResponse
+	31,  // 170: vantaloom.plugins.conversations.v1.ConversationsService.DeleteTag:output_type -> vantaloom.plugins.conversations.v1.DeleteTagResponse
+	33,  // 171: vantaloom.plugins.conversations.v1.ConversationsService.TruncateAfterRound:output_type -> vantaloom.plugins.conversations.v1.TruncateAfterRoundResponse
+	35,  // 172: vantaloom.plugins.conversations.v1.ConversationsService.ForkConversation:output_type -> vantaloom.plugins.conversations.v1.ForkConversationResponse
+	37,  // 173: vantaloom.plugins.conversations.v1.ConversationsService.RecoverConversation:output_type -> vantaloom.plugins.conversations.v1.RecoverConversationResponse
+	39,  // 174: vantaloom.plugins.conversations.v1.ConversationsService.GetTimelineIndex:output_type -> vantaloom.plugins.conversations.v1.GetTimelineIndexResponse
+	41,  // 175: vantaloom.plugins.conversations.v1.ConversationsService.GetRoundPreview:output_type -> vantaloom.plugins.conversations.v1.GetRoundPreviewResponse
+	43,  // 176: vantaloom.plugins.conversations.v1.ConversationsService.ListRounds:output_type -> vantaloom.plugins.conversations.v1.ListRoundsResponse
+	45,  // 177: vantaloom.plugins.conversations.v1.ConversationsService.GetRoundEvents:output_type -> vantaloom.plugins.conversations.v1.GetRoundEventsResponse
+	47,  // 178: vantaloom.plugins.conversations.v1.ConversationsService.ReadConversationBlob:output_type -> vantaloom.plugins.conversations.v1.ReadConversationBlobResponse
+	49,  // 179: vantaloom.plugins.conversations.v1.ConversationsService.SendMessage:output_type -> vantaloom.plugins.conversations.v1.SendMessageResponse
+	51,  // 180: vantaloom.plugins.conversations.v1.ConversationsService.SetPromptQueue:output_type -> vantaloom.plugins.conversations.v1.SetPromptQueueResponse
+	59,  // 181: vantaloom.plugins.conversations.v1.ConversationsService.NudgeQueuedMessage:output_type -> vantaloom.plugins.conversations.v1.NudgeQueuedMessageResponse
+	53,  // 182: vantaloom.plugins.conversations.v1.ConversationsService.TakeQueuedPrompts:output_type -> vantaloom.plugins.conversations.v1.TakeQueuedPromptsResponse
+	55,  // 183: vantaloom.plugins.conversations.v1.ConversationsService.AppendQueuedPrompt:output_type -> vantaloom.plugins.conversations.v1.AppendQueuedPromptResponse
+	57,  // 184: vantaloom.plugins.conversations.v1.ConversationsService.UpdateQueuedTrigger:output_type -> vantaloom.plugins.conversations.v1.UpdateQueuedTriggerResponse
+	61,  // 185: vantaloom.plugins.conversations.v1.ConversationsService.StopConversationRun:output_type -> vantaloom.plugins.conversations.v1.StopConversationRunResponse
+	63,  // 186: vantaloom.plugins.conversations.v1.ConversationsService.AppendConversationEvent:output_type -> vantaloom.plugins.conversations.v1.AppendConversationEventResponse
+	65,  // 187: vantaloom.plugins.conversations.v1.ConversationsService.PatchConversationEvent:output_type -> vantaloom.plugins.conversations.v1.PatchConversationEventResponse
+	67,  // 188: vantaloom.plugins.conversations.v1.ConversationsService.RemoveConversationEvent:output_type -> vantaloom.plugins.conversations.v1.RemoveConversationEventResponse
+	69,  // 189: vantaloom.plugins.conversations.v1.ConversationsService.UploadAttachment:output_type -> vantaloom.plugins.conversations.v1.UploadAttachmentResponse
+	71,  // 190: vantaloom.plugins.conversations.v1.ConversationsService.ListArtifacts:output_type -> vantaloom.plugins.conversations.v1.ListArtifactsResponse
+	73,  // 191: vantaloom.plugins.conversations.v1.ConversationsService.GetArtifact:output_type -> vantaloom.plugins.conversations.v1.GetArtifactResponse
+	75,  // 192: vantaloom.plugins.conversations.v1.ConversationsService.PutArtifact:output_type -> vantaloom.plugins.conversations.v1.PutArtifactResponse
+	77,  // 193: vantaloom.plugins.conversations.v1.ConversationsService.DeleteArtifact:output_type -> vantaloom.plugins.conversations.v1.DeleteArtifactResponse
+	79,  // 194: vantaloom.plugins.conversations.v1.ConversationsService.WatchConversations:output_type -> vantaloom.plugins.conversations.v1.WatchConversationsResponse
+	159, // [159:195] is the sub-list for method output_type
+	123, // [123:159] is the sub-list for method input_type
+	123, // [123:123] is the sub-list for extension type_name
+	123, // [123:123] is the sub-list for extension extendee
+	0,   // [0:123] is the sub-list for field type_name
 }
 
 func init() { file_vantaloom_plugins_conversations_v1_conversations_proto_init() }
@@ -8023,7 +8205,7 @@ func file_vantaloom_plugins_conversations_v1_conversations_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_vantaloom_plugins_conversations_v1_conversations_proto_rawDesc), len(file_vantaloom_plugins_conversations_v1_conversations_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   82,
+			NumMessages:   84,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

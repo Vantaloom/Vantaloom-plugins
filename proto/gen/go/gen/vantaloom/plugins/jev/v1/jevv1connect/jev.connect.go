@@ -33,6 +33,9 @@ const (
 // reflection-formatted method names, remove the leading slash and convert the remaining slash to a
 // period.
 const (
+	// JevServiceScoreRollbackCandidatesProcedure is the fully-qualified name of the JevService's
+	// ScoreRollbackCandidates RPC.
+	JevServiceScoreRollbackCandidatesProcedure = "/vantaloom.plugins.jev.v1.JevService/ScoreRollbackCandidates"
 	// JevServiceGetJevSettingsProcedure is the fully-qualified name of the JevService's GetJevSettings
 	// RPC.
 	JevServiceGetJevSettingsProcedure = "/vantaloom.plugins.jev.v1.JevService/GetJevSettings"
@@ -55,6 +58,7 @@ const (
 
 // JevServiceClient is a client for the vantaloom.plugins.jev.v1.JevService service.
 type JevServiceClient interface {
+	ScoreRollbackCandidates(context.Context, *connect.Request[v1.ScoreRollbackCandidatesRequest]) (*connect.Response[v1.ScoreRollbackCandidatesResponse], error)
 	GetJevSettings(context.Context, *connect.Request[v1.GetJevSettingsRequest]) (*connect.Response[v1.GetJevSettingsResponse], error)
 	UpdateJevSettings(context.Context, *connect.Request[v1.UpdateJevSettingsRequest]) (*connect.Response[v1.UpdateJevSettingsResponse], error)
 	GetJevStatus(context.Context, *connect.Request[v1.GetJevStatusRequest]) (*connect.Response[v1.GetJevStatusResponse], error)
@@ -75,6 +79,12 @@ func NewJevServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...
 	baseURL = strings.TrimRight(baseURL, "/")
 	jevServiceMethods := v1.File_vantaloom_plugins_jev_v1_jev_proto.Services().ByName("JevService").Methods()
 	return &jevServiceClient{
+		scoreRollbackCandidates: connect.NewClient[v1.ScoreRollbackCandidatesRequest, v1.ScoreRollbackCandidatesResponse](
+			httpClient,
+			baseURL+JevServiceScoreRollbackCandidatesProcedure,
+			connect.WithSchema(jevServiceMethods.ByName("ScoreRollbackCandidates")),
+			connect.WithClientOptions(opts...),
+		),
 		getJevSettings: connect.NewClient[v1.GetJevSettingsRequest, v1.GetJevSettingsResponse](
 			httpClient,
 			baseURL+JevServiceGetJevSettingsProcedure,
@@ -122,13 +132,19 @@ func NewJevServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...
 
 // jevServiceClient implements JevServiceClient.
 type jevServiceClient struct {
-	getJevSettings    *connect.Client[v1.GetJevSettingsRequest, v1.GetJevSettingsResponse]
-	updateJevSettings *connect.Client[v1.UpdateJevSettingsRequest, v1.UpdateJevSettingsResponse]
-	getJevStatus      *connect.Client[v1.GetJevStatusRequest, v1.GetJevStatusResponse]
-	listJevChannels   *connect.Client[v1.ListJevChannelsRequest, v1.ListJevChannelsResponse]
-	testJevCommand    *connect.Client[v1.TestJevCommandRequest, v1.TestJevCommandResponse]
-	scoreCommand      *connect.Client[v1.ScoreCommandRequest, v1.ScoreCommandResponse]
-	warmJev           *connect.Client[v1.WarmJevRequest, v1.WarmJevResponse]
+	scoreRollbackCandidates *connect.Client[v1.ScoreRollbackCandidatesRequest, v1.ScoreRollbackCandidatesResponse]
+	getJevSettings          *connect.Client[v1.GetJevSettingsRequest, v1.GetJevSettingsResponse]
+	updateJevSettings       *connect.Client[v1.UpdateJevSettingsRequest, v1.UpdateJevSettingsResponse]
+	getJevStatus            *connect.Client[v1.GetJevStatusRequest, v1.GetJevStatusResponse]
+	listJevChannels         *connect.Client[v1.ListJevChannelsRequest, v1.ListJevChannelsResponse]
+	testJevCommand          *connect.Client[v1.TestJevCommandRequest, v1.TestJevCommandResponse]
+	scoreCommand            *connect.Client[v1.ScoreCommandRequest, v1.ScoreCommandResponse]
+	warmJev                 *connect.Client[v1.WarmJevRequest, v1.WarmJevResponse]
+}
+
+// ScoreRollbackCandidates calls vantaloom.plugins.jev.v1.JevService.ScoreRollbackCandidates.
+func (c *jevServiceClient) ScoreRollbackCandidates(ctx context.Context, req *connect.Request[v1.ScoreRollbackCandidatesRequest]) (*connect.Response[v1.ScoreRollbackCandidatesResponse], error) {
+	return c.scoreRollbackCandidates.CallUnary(ctx, req)
 }
 
 // GetJevSettings calls vantaloom.plugins.jev.v1.JevService.GetJevSettings.
@@ -168,6 +184,7 @@ func (c *jevServiceClient) WarmJev(ctx context.Context, req *connect.Request[v1.
 
 // JevServiceHandler is an implementation of the vantaloom.plugins.jev.v1.JevService service.
 type JevServiceHandler interface {
+	ScoreRollbackCandidates(context.Context, *connect.Request[v1.ScoreRollbackCandidatesRequest]) (*connect.Response[v1.ScoreRollbackCandidatesResponse], error)
 	GetJevSettings(context.Context, *connect.Request[v1.GetJevSettingsRequest]) (*connect.Response[v1.GetJevSettingsResponse], error)
 	UpdateJevSettings(context.Context, *connect.Request[v1.UpdateJevSettingsRequest]) (*connect.Response[v1.UpdateJevSettingsResponse], error)
 	GetJevStatus(context.Context, *connect.Request[v1.GetJevStatusRequest]) (*connect.Response[v1.GetJevStatusResponse], error)
@@ -184,6 +201,12 @@ type JevServiceHandler interface {
 // and JSON codecs. They also support gzip compression.
 func NewJevServiceHandler(svc JevServiceHandler, opts ...connect.HandlerOption) (string, http.Handler) {
 	jevServiceMethods := v1.File_vantaloom_plugins_jev_v1_jev_proto.Services().ByName("JevService").Methods()
+	jevServiceScoreRollbackCandidatesHandler := connect.NewUnaryHandler(
+		JevServiceScoreRollbackCandidatesProcedure,
+		svc.ScoreRollbackCandidates,
+		connect.WithSchema(jevServiceMethods.ByName("ScoreRollbackCandidates")),
+		connect.WithHandlerOptions(opts...),
+	)
 	jevServiceGetJevSettingsHandler := connect.NewUnaryHandler(
 		JevServiceGetJevSettingsProcedure,
 		svc.GetJevSettings,
@@ -228,6 +251,8 @@ func NewJevServiceHandler(svc JevServiceHandler, opts ...connect.HandlerOption) 
 	)
 	return "/vantaloom.plugins.jev.v1.JevService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
+		case JevServiceScoreRollbackCandidatesProcedure:
+			jevServiceScoreRollbackCandidatesHandler.ServeHTTP(w, r)
 		case JevServiceGetJevSettingsProcedure:
 			jevServiceGetJevSettingsHandler.ServeHTTP(w, r)
 		case JevServiceUpdateJevSettingsProcedure:
@@ -250,6 +275,10 @@ func NewJevServiceHandler(svc JevServiceHandler, opts ...connect.HandlerOption) 
 
 // UnimplementedJevServiceHandler returns CodeUnimplemented from all methods.
 type UnimplementedJevServiceHandler struct{}
+
+func (UnimplementedJevServiceHandler) ScoreRollbackCandidates(context.Context, *connect.Request[v1.ScoreRollbackCandidatesRequest]) (*connect.Response[v1.ScoreRollbackCandidatesResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("vantaloom.plugins.jev.v1.JevService.ScoreRollbackCandidates is not implemented"))
+}
 
 func (UnimplementedJevServiceHandler) GetJevSettings(context.Context, *connect.Request[v1.GetJevSettingsRequest]) (*connect.Response[v1.GetJevSettingsResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("vantaloom.plugins.jev.v1.JevService.GetJevSettings is not implemented"))

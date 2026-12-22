@@ -8376,6 +8376,10 @@ type ChannelUsableModel struct {
 	EnableNativeImageGen   bool     `protobuf:"varint,25,opt,name=enable_native_image_gen,json=enableNativeImageGen,proto3" json:"enable_native_image_gen,omitempty"`
 	ComposerVisible        *bool    `protobuf:"varint,26,opt,name=composer_visible,json=composerVisible,proto3,oneof" json:"composer_visible,omitempty"`
 	DisableStreaming       bool     `protobuf:"varint,27,opt,name=disable_streaming,json=disableStreaming,proto3" json:"disable_streaming,omitempty"`
+	JevLongContext         bool     `protobuf:"varint,28,opt,name=jev_long_context,json=jevLongContext,proto3" json:"jev_long_context,omitempty"`
+	JevAllowImages         bool     `protobuf:"varint,29,opt,name=jev_allow_images,json=jevAllowImages,proto3" json:"jev_allow_images,omitempty"`
+	JevPreferMultipart     bool     `protobuf:"varint,30,opt,name=jev_prefer_multipart,json=jevPreferMultipart,proto3" json:"jev_prefer_multipart,omitempty"`
+	JevCompressZstd        bool     `protobuf:"varint,31,opt,name=jev_compress_zstd,json=jevCompressZstd,proto3" json:"jev_compress_zstd,omitempty"`
 	unknownFields          protoimpl.UnknownFields
 	sizeCache              protoimpl.SizeCache
 }
@@ -8595,6 +8599,34 @@ func (x *ChannelUsableModel) GetComposerVisible() bool {
 func (x *ChannelUsableModel) GetDisableStreaming() bool {
 	if x != nil {
 		return x.DisableStreaming
+	}
+	return false
+}
+
+func (x *ChannelUsableModel) GetJevLongContext() bool {
+	if x != nil {
+		return x.JevLongContext
+	}
+	return false
+}
+
+func (x *ChannelUsableModel) GetJevAllowImages() bool {
+	if x != nil {
+		return x.JevAllowImages
+	}
+	return false
+}
+
+func (x *ChannelUsableModel) GetJevPreferMultipart() bool {
+	if x != nil {
+		return x.JevPreferMultipart
+	}
+	return false
+}
+
+func (x *ChannelUsableModel) GetJevCompressZstd() bool {
+	if x != nil {
+		return x.JevCompressZstd
 	}
 	return false
 }
@@ -11288,7 +11320,7 @@ const file_vantaloom_plugins_model_gateway_v1_model_gateway_proto_rawDesc = "" +
 	"\bmodel_id\x18\x01 \x01(\tR\amodelId\x12!\n" +
 	"\fdisplay_name\x18\x02 \x01(\tR\vdisplayName\x12\x19\n" +
 	"\bowned_by\x18\x03 \x01(\tR\aownedBy\x12R\n" +
-	"\acatalog\x18\x04 \x01(\v28.vantaloom.plugins.model_gateway.v1.CatalogModelMetadataR\acatalog\"\xee\t\n" +
+	"\acatalog\x18\x04 \x01(\v28.vantaloom.plugins.model_gateway.v1.CatalogModelMetadataR\acatalog\"\xa0\v\n" +
 	"\x12ChannelUsableModel\x12\x19\n" +
 	"\bmodel_id\x18\x01 \x01(\tR\amodelId\x12!\n" +
 	"\fdisplay_name\x18\x02 \x01(\tR\vdisplayName\x12)\n" +
@@ -11317,7 +11349,11 @@ const file_vantaloom_plugins_model_gateway_v1_model_gateway_proto_rawDesc = "" +
 	"\x18enable_native_web_search\x18\x18 \x01(\bR\x15enableNativeWebSearch\x125\n" +
 	"\x17enable_native_image_gen\x18\x19 \x01(\bR\x14enableNativeImageGen\x12.\n" +
 	"\x10composer_visible\x18\x1a \x01(\bH\x00R\x0fcomposerVisible\x88\x01\x01\x12+\n" +
-	"\x11disable_streaming\x18\x1b \x01(\bR\x10disableStreamingB\x13\n" +
+	"\x11disable_streaming\x18\x1b \x01(\bR\x10disableStreaming\x12(\n" +
+	"\x10jev_long_context\x18\x1c \x01(\bR\x0ejevLongContext\x12(\n" +
+	"\x10jev_allow_images\x18\x1d \x01(\bR\x0ejevAllowImages\x120\n" +
+	"\x14jev_prefer_multipart\x18\x1e \x01(\bR\x12jevPreferMultipart\x12*\n" +
+	"\x11jev_compress_zstd\x18\x1f \x01(\bR\x0fjevCompressZstdB\x13\n" +
 	"\x11_composer_visible\"\xed\x05\n" +
 	"\fModelChannel\x12\x1d\n" +
 	"\n" +

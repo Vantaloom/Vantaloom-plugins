@@ -30,9 +30,11 @@ type Spec struct {
 	// Defaults to false so child scripts/daemons spawned by external ACP agents CANNOT escape
 	// Vantaloom's JobObject via CREATE_BREAKAWAY_FROM_JOB (Windows 10/11 natively supports nested JobObjects).
 	AllowBreakaway bool
-	Stdin          io.Reader
-	Stdout         io.Writer
-	Stderr         io.Writer
+	// Only user-facing detached GUI processes should receive a visible first window.
+	ShowWindow bool
+	Stdin      io.Reader
+	Stdout     io.Writer
+	Stderr     io.Writer
 }
 
 // ManagedProcess represents a running OS process bound to a tree-kill JobObject / process group.

@@ -14,6 +14,7 @@ description: Authoritative engineering specification for building, wiring, testi
 1. **一插件一独立仓**：独立拆出的插件放在各自仓库（如 `Vantaloom/plugin-web-search`、`Vantaloom/plugin-acp-*`、`Vantaloom/plugin-vmh`），**严禁把插件源码或构建工作流放进 `Vantaloom/Vantaloom-plugins`**（该仓只做纯注册/清单索引）。
 2. **目录与插件 ID 不带语言后缀**：实现语言（Rust / Go / TS / Python）是内部细节，仓库名与 `plugin.json` 的 `id` 均不加 `-rs` / `-go` 等后缀。
 3. **跨仓声明式组装**：独立仓通过自身 GitHub Actions 编译 6 平台内容寻址二进制并发布 Release + `<name>-release-manifest.json`；主仓只需在 `release/external-plugins.json` 登记 `artifactRepo` + `artifactReleaseTag` + `manifestAsset`，打包时零本地交叉编译、零重复上传到 `Vantaloom-releases`。
+   **源码只有一份**：登记过的插件不许在主仓 `plugins/` 再放副本，边界检查和打包都会报错。源码运行的内核按同一份清单编译旁边检出的 Go 独立仓，Rust 插件使用清单固定标签的云端产物。
 4. **独立语义化版本**：插件版本号由 `plugin.json` 独立维护，不随主产品 `VERSION` 变动；未变更组件靠 SHA256 在客户端与 Release 间原地复用。
 
 ---
@@ -72,17 +73,17 @@ description: Authoritative engineering specification for building, wiring, testi
 
 每个独立插件仓（`Vantaloom/plugin-<name>`）需包含 `.github/workflows/release.yml`：
 1. **触发**：push tag `v*` 与 `workflow_dispatch`。
-2. **6 平台矩阵**：
-   - `linux-amd64` (`ubuntu-22.04`)
-   - `linux-arm64` (`ubuntu-24.04-arm`)
-   - `darwin-arm64` (`macos-latest`)
-   - `darwin-amd64` (`macos-latest`)
-   - `windows-amd64` (`windows-latest`)
-   - `windows-arm64` (`windows-11-arm`)
+2. **6 个平台**：
+   - 覆盖 `linux`、`darwin`、`windows` 各 `amd64` 与 `arm64`。
+   - 纯 Go 插件用一台 `ubuntu-latest` 以 `CGO_ENABLED=0` 交叉编译全部六个平台，不开六台机器。
+   - Rust 与带原生依赖的插件按平台选机器：`ubuntu-22.04`、`ubuntu-24.04-arm`、`macos-latest`（两个架构共用）、`windows-latest`、`windows-11-arm`。
+   - **Rust 插件只在 GitHub Actions 编译和测试，禁止在本机运行 cargo**。本机用 `node scripts/external-plugins.mjs setup` 下载产物。Rust 仓提交 `Cargo.lock`，固定每次 CI 的依赖版本。
 3. **资产命名（内容寻址）**：`<platform>-vantaloom-<safe-id>-<version>-<sha12><ext>`。
 4. **Release 清单产物**：`<dirName>-release-manifest.json` + `SHA256SUMS.txt`，包含：
    - `pluginId`、`dirName`、`version`、`artifactRepo`、`artifactReleaseTag`、`pluginJson`、`targets[<platform>] = { name, assetName, sha256, sizeBytes }`。
-5. **接入主仓**：在主仓 `release/external-plugins.json` 添加一条声明即可被 `scripts/release.py ship` 自动拉取并写入客户端 `bootstrap-manifest.json`。
+5. **SDK 来源**：Go 插件的 `go.mod` 用 `replace` 指向 `../../Vantaloom-ui`。工作流把 `Vantaloom/Vantaloom-plugins` 的 `plugin-sdk` 分支检出到该位置，写 `ref: plugin-sdk`，不固定提交。该分支由主仓 `scripts/plugin_sdk.py` 导出，桌面发版和插件打标签时自动同步，禁止手改。
+6. **发布**：在插件仓目录运行 `python ../../Vantaloom-ui/scripts/plugin-release.py tag --apply`，它核对版本、同步 SDK 快照、推送标签，其余由 CI 完成。
+7. **接入主仓**：在主仓 `release/external-plugins.json` 添加一条声明即可被 `scripts/release.py ship` 自动拉取并写入客户端 `bootstrap-manifest.json`。
 
 ---
 
@@ -92,4 +93,5 @@ description: Authoritative engineering specification for building, wiring, testi
 - [ ] 所有文件下载走 `downloads.manager`，所有外网请求走 `network.proxy`，所有密钥走 Vault
 - [ ] 原样拉起真内核测试通过（握手、Token 鉴权、JSON + Proto 双编码、错误码、stdin EOF 干净退出）
 - [ ] Go 插件通过 `node scripts/check-go-boundaries.mjs` 与各自模块 `go test ./...`
+- [ ] 改动涉及 SDK 或协议时，`python scripts/plugin_sdk.py verify` 确认全部独立 Go 插件仍能编译
 - [ ] 独立仓 6 平台 GitHub Actions Release 全绿且 `node scripts/external-plugins.mjs prefetch` 校验通过

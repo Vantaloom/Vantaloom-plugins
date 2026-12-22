@@ -33,6 +33,9 @@ const (
 // reflection-formatted method names, remove the leading slash and convert the remaining slash to a
 // period.
 const (
+	// ConversationsServiceManageTimelineProcedure is the fully-qualified name of the
+	// ConversationsService's ManageTimeline RPC.
+	ConversationsServiceManageTimelineProcedure = "/vantaloom.plugins.conversations.v1.ConversationsService/ManageTimeline"
 	// ConversationsServiceListConversationsProcedure is the fully-qualified name of the
 	// ConversationsService's ListConversations RPC.
 	ConversationsServiceListConversationsProcedure = "/vantaloom.plugins.conversations.v1.ConversationsService/ListConversations"
@@ -143,6 +146,7 @@ const (
 // ConversationsServiceClient is a client for the
 // vantaloom.plugins.conversations.v1.ConversationsService service.
 type ConversationsServiceClient interface {
+	ManageTimeline(context.Context, *connect.Request[v1.ManageTimelineRequest]) (*connect.Response[v1.ManageTimelineResponse], error)
 	// 会话目录、筛选分页与文件夹/标签组织
 	ListConversations(context.Context, *connect.Request[v1.ListConversationsRequest]) (*connect.Response[v1.ListConversationsResponse], error)
 	GetConversation(context.Context, *connect.Request[v1.GetConversationRequest]) (*connect.Response[v1.GetConversationResponse], error)
@@ -196,6 +200,12 @@ func NewConversationsServiceClient(httpClient connect.HTTPClient, baseURL string
 	baseURL = strings.TrimRight(baseURL, "/")
 	conversationsServiceMethods := v1.File_vantaloom_plugins_conversations_v1_conversations_proto.Services().ByName("ConversationsService").Methods()
 	return &conversationsServiceClient{
+		manageTimeline: connect.NewClient[v1.ManageTimelineRequest, v1.ManageTimelineResponse](
+			httpClient,
+			baseURL+ConversationsServiceManageTimelineProcedure,
+			connect.WithSchema(conversationsServiceMethods.ByName("ManageTimeline")),
+			connect.WithClientOptions(opts...),
+		),
 		listConversations: connect.NewClient[v1.ListConversationsRequest, v1.ListConversationsResponse](
 			httpClient,
 			baseURL+ConversationsServiceListConversationsProcedure,
@@ -411,6 +421,7 @@ func NewConversationsServiceClient(httpClient connect.HTTPClient, baseURL string
 
 // conversationsServiceClient implements ConversationsServiceClient.
 type conversationsServiceClient struct {
+	manageTimeline           *connect.Client[v1.ManageTimelineRequest, v1.ManageTimelineResponse]
 	listConversations        *connect.Client[v1.ListConversationsRequest, v1.ListConversationsResponse]
 	getConversation          *connect.Client[v1.GetConversationRequest, v1.GetConversationResponse]
 	createConversation       *connect.Client[v1.CreateConversationRequest, v1.CreateConversationResponse]
@@ -446,6 +457,11 @@ type conversationsServiceClient struct {
 	putArtifact              *connect.Client[v1.PutArtifactRequest, v1.PutArtifactResponse]
 	deleteArtifact           *connect.Client[v1.DeleteArtifactRequest, v1.DeleteArtifactResponse]
 	watchConversations       *connect.Client[v1.WatchConversationsRequest, v1.WatchConversationsResponse]
+}
+
+// ManageTimeline calls vantaloom.plugins.conversations.v1.ConversationsService.ManageTimeline.
+func (c *conversationsServiceClient) ManageTimeline(ctx context.Context, req *connect.Request[v1.ManageTimelineRequest]) (*connect.Response[v1.ManageTimelineResponse], error) {
+	return c.manageTimeline.CallUnary(ctx, req)
 }
 
 // ListConversations calls
@@ -644,6 +660,7 @@ func (c *conversationsServiceClient) WatchConversations(ctx context.Context, req
 // ConversationsServiceHandler is an implementation of the
 // vantaloom.plugins.conversations.v1.ConversationsService service.
 type ConversationsServiceHandler interface {
+	ManageTimeline(context.Context, *connect.Request[v1.ManageTimelineRequest]) (*connect.Response[v1.ManageTimelineResponse], error)
 	// 会话目录、筛选分页与文件夹/标签组织
 	ListConversations(context.Context, *connect.Request[v1.ListConversationsRequest]) (*connect.Response[v1.ListConversationsResponse], error)
 	GetConversation(context.Context, *connect.Request[v1.GetConversationRequest]) (*connect.Response[v1.GetConversationResponse], error)
@@ -692,6 +709,12 @@ type ConversationsServiceHandler interface {
 // and JSON codecs. They also support gzip compression.
 func NewConversationsServiceHandler(svc ConversationsServiceHandler, opts ...connect.HandlerOption) (string, http.Handler) {
 	conversationsServiceMethods := v1.File_vantaloom_plugins_conversations_v1_conversations_proto.Services().ByName("ConversationsService").Methods()
+	conversationsServiceManageTimelineHandler := connect.NewUnaryHandler(
+		ConversationsServiceManageTimelineProcedure,
+		svc.ManageTimeline,
+		connect.WithSchema(conversationsServiceMethods.ByName("ManageTimeline")),
+		connect.WithHandlerOptions(opts...),
+	)
 	conversationsServiceListConversationsHandler := connect.NewUnaryHandler(
 		ConversationsServiceListConversationsProcedure,
 		svc.ListConversations,
@@ -904,6 +927,8 @@ func NewConversationsServiceHandler(svc ConversationsServiceHandler, opts ...con
 	)
 	return "/vantaloom.plugins.conversations.v1.ConversationsService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
+		case ConversationsServiceManageTimelineProcedure:
+			conversationsServiceManageTimelineHandler.ServeHTTP(w, r)
 		case ConversationsServiceListConversationsProcedure:
 			conversationsServiceListConversationsHandler.ServeHTTP(w, r)
 		case ConversationsServiceGetConversationProcedure:
@@ -982,6 +1007,10 @@ func NewConversationsServiceHandler(svc ConversationsServiceHandler, opts ...con
 
 // UnimplementedConversationsServiceHandler returns CodeUnimplemented from all methods.
 type UnimplementedConversationsServiceHandler struct{}
+
+func (UnimplementedConversationsServiceHandler) ManageTimeline(context.Context, *connect.Request[v1.ManageTimelineRequest]) (*connect.Response[v1.ManageTimelineResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("vantaloom.plugins.conversations.v1.ConversationsService.ManageTimeline is not implemented"))
+}
 
 func (UnimplementedConversationsServiceHandler) ListConversations(context.Context, *connect.Request[v1.ListConversationsRequest]) (*connect.Response[v1.ListConversationsResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("vantaloom.plugins.conversations.v1.ConversationsService.ListConversations is not implemented"))

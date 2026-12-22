@@ -5,7 +5,7 @@ import (
 	"strings"
 )
 
-// The browser plugin's agent tools (`vantaloom_browser_*`, plugins/browser) become one「浏览」row each. The title is
+// The browser plugin's agent tools (`vantaloom_browser_*`, standalone repo plugin-browser) become one「浏览」row each. The title is
 // the agent's `purpose` when it gave one, else `<verb> <target>` built from the arguments; the workbench turns the
 // leading English verb into the user's language (conversation-flow browserCategoryAction).
 

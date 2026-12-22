@@ -241,6 +241,24 @@ func (c *AgentCapabilities) SupportsAdditionalDirectories() bool {
 	return false
 }
 
+// SupportsRollback reports whether the agent advertises native `session/rollback` support.
+func (c *AgentCapabilities) SupportsRollback() bool {
+	if c == nil {
+		return false
+	}
+	if c.SessionCapabilities != nil {
+		if _, ok := c.SessionCapabilities["rollback"]; ok {
+			return true
+		}
+	}
+	if c.Session != nil {
+		if _, ok := c.Session["rollback"]; ok {
+			return true
+		}
+	}
+	return false
+}
+
 // InitializeResult is returned from Agent -> Client.
 type InitializeResult struct {
 	ProtocolVersion   ProtocolVersion    `json:"protocolVersion"`

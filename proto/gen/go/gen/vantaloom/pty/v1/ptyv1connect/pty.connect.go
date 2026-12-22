@@ -21,6 +21,9 @@ import (
 const _ = connect.IsAtLeastVersion1_13_0
 
 const (
+	// TerminalPreferencesServiceName is the fully-qualified name of the TerminalPreferencesService
+	// service.
+	TerminalPreferencesServiceName = "vantaloom.pty.v1.TerminalPreferencesService"
 	// TerminalSessionsServiceName is the fully-qualified name of the TerminalSessionsService service.
 	TerminalSessionsServiceName = "vantaloom.pty.v1.TerminalSessionsService"
 )
@@ -33,6 +36,12 @@ const (
 // reflection-formatted method names, remove the leading slash and convert the remaining slash to a
 // period.
 const (
+	// TerminalPreferencesServiceGetTerminalPreferencesProcedure is the fully-qualified name of the
+	// TerminalPreferencesService's GetTerminalPreferences RPC.
+	TerminalPreferencesServiceGetTerminalPreferencesProcedure = "/vantaloom.pty.v1.TerminalPreferencesService/GetTerminalPreferences"
+	// TerminalPreferencesServiceSaveTerminalPreferencesProcedure is the fully-qualified name of the
+	// TerminalPreferencesService's SaveTerminalPreferences RPC.
+	TerminalPreferencesServiceSaveTerminalPreferencesProcedure = "/vantaloom.pty.v1.TerminalPreferencesService/SaveTerminalPreferences"
 	// TerminalSessionsServiceListShellsProcedure is the fully-qualified name of the
 	// TerminalSessionsService's ListShells RPC.
 	TerminalSessionsServiceListShellsProcedure = "/vantaloom.pty.v1.TerminalSessionsService/ListShells"
@@ -76,6 +85,106 @@ const (
 	// TerminalSessionsService's ListTerminalProcesses RPC.
 	TerminalSessionsServiceListTerminalProcessesProcedure = "/vantaloom.pty.v1.TerminalSessionsService/ListTerminalProcesses"
 )
+
+// TerminalPreferencesServiceClient is a client for the vantaloom.pty.v1.TerminalPreferencesService
+// service.
+type TerminalPreferencesServiceClient interface {
+	GetTerminalPreferences(context.Context, *connect.Request[v1.GetTerminalPreferencesRequest]) (*connect.Response[v1.GetTerminalPreferencesResponse], error)
+	SaveTerminalPreferences(context.Context, *connect.Request[v1.SaveTerminalPreferencesRequest]) (*connect.Response[v1.SaveTerminalPreferencesResponse], error)
+}
+
+// NewTerminalPreferencesServiceClient constructs a client for the
+// vantaloom.pty.v1.TerminalPreferencesService service. By default, it uses the Connect protocol
+// with the binary Protobuf Codec, asks for gzipped responses, and sends uncompressed requests. To
+// use the gRPC or gRPC-Web protocols, supply the connect.WithGRPC() or connect.WithGRPCWeb()
+// options.
+//
+// The URL supplied here should be the base URL for the Connect or gRPC server (for example,
+// http://api.acme.com or https://acme.com/grpc).
+func NewTerminalPreferencesServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...connect.ClientOption) TerminalPreferencesServiceClient {
+	baseURL = strings.TrimRight(baseURL, "/")
+	terminalPreferencesServiceMethods := v1.File_vantaloom_pty_v1_pty_proto.Services().ByName("TerminalPreferencesService").Methods()
+	return &terminalPreferencesServiceClient{
+		getTerminalPreferences: connect.NewClient[v1.GetTerminalPreferencesRequest, v1.GetTerminalPreferencesResponse](
+			httpClient,
+			baseURL+TerminalPreferencesServiceGetTerminalPreferencesProcedure,
+			connect.WithSchema(terminalPreferencesServiceMethods.ByName("GetTerminalPreferences")),
+			connect.WithClientOptions(opts...),
+		),
+		saveTerminalPreferences: connect.NewClient[v1.SaveTerminalPreferencesRequest, v1.SaveTerminalPreferencesResponse](
+			httpClient,
+			baseURL+TerminalPreferencesServiceSaveTerminalPreferencesProcedure,
+			connect.WithSchema(terminalPreferencesServiceMethods.ByName("SaveTerminalPreferences")),
+			connect.WithClientOptions(opts...),
+		),
+	}
+}
+
+// terminalPreferencesServiceClient implements TerminalPreferencesServiceClient.
+type terminalPreferencesServiceClient struct {
+	getTerminalPreferences  *connect.Client[v1.GetTerminalPreferencesRequest, v1.GetTerminalPreferencesResponse]
+	saveTerminalPreferences *connect.Client[v1.SaveTerminalPreferencesRequest, v1.SaveTerminalPreferencesResponse]
+}
+
+// GetTerminalPreferences calls vantaloom.pty.v1.TerminalPreferencesService.GetTerminalPreferences.
+func (c *terminalPreferencesServiceClient) GetTerminalPreferences(ctx context.Context, req *connect.Request[v1.GetTerminalPreferencesRequest]) (*connect.Response[v1.GetTerminalPreferencesResponse], error) {
+	return c.getTerminalPreferences.CallUnary(ctx, req)
+}
+
+// SaveTerminalPreferences calls
+// vantaloom.pty.v1.TerminalPreferencesService.SaveTerminalPreferences.
+func (c *terminalPreferencesServiceClient) SaveTerminalPreferences(ctx context.Context, req *connect.Request[v1.SaveTerminalPreferencesRequest]) (*connect.Response[v1.SaveTerminalPreferencesResponse], error) {
+	return c.saveTerminalPreferences.CallUnary(ctx, req)
+}
+
+// TerminalPreferencesServiceHandler is an implementation of the
+// vantaloom.pty.v1.TerminalPreferencesService service.
+type TerminalPreferencesServiceHandler interface {
+	GetTerminalPreferences(context.Context, *connect.Request[v1.GetTerminalPreferencesRequest]) (*connect.Response[v1.GetTerminalPreferencesResponse], error)
+	SaveTerminalPreferences(context.Context, *connect.Request[v1.SaveTerminalPreferencesRequest]) (*connect.Response[v1.SaveTerminalPreferencesResponse], error)
+}
+
+// NewTerminalPreferencesServiceHandler builds an HTTP handler from the service implementation. It
+// returns the path on which to mount the handler and the handler itself.
+//
+// By default, handlers support the Connect, gRPC, and gRPC-Web protocols with the binary Protobuf
+// and JSON codecs. They also support gzip compression.
+func NewTerminalPreferencesServiceHandler(svc TerminalPreferencesServiceHandler, opts ...connect.HandlerOption) (string, http.Handler) {
+	terminalPreferencesServiceMethods := v1.File_vantaloom_pty_v1_pty_proto.Services().ByName("TerminalPreferencesService").Methods()
+	terminalPreferencesServiceGetTerminalPreferencesHandler := connect.NewUnaryHandler(
+		TerminalPreferencesServiceGetTerminalPreferencesProcedure,
+		svc.GetTerminalPreferences,
+		connect.WithSchema(terminalPreferencesServiceMethods.ByName("GetTerminalPreferences")),
+		connect.WithHandlerOptions(opts...),
+	)
+	terminalPreferencesServiceSaveTerminalPreferencesHandler := connect.NewUnaryHandler(
+		TerminalPreferencesServiceSaveTerminalPreferencesProcedure,
+		svc.SaveTerminalPreferences,
+		connect.WithSchema(terminalPreferencesServiceMethods.ByName("SaveTerminalPreferences")),
+		connect.WithHandlerOptions(opts...),
+	)
+	return "/vantaloom.pty.v1.TerminalPreferencesService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case TerminalPreferencesServiceGetTerminalPreferencesProcedure:
+			terminalPreferencesServiceGetTerminalPreferencesHandler.ServeHTTP(w, r)
+		case TerminalPreferencesServiceSaveTerminalPreferencesProcedure:
+			terminalPreferencesServiceSaveTerminalPreferencesHandler.ServeHTTP(w, r)
+		default:
+			http.NotFound(w, r)
+		}
+	})
+}
+
+// UnimplementedTerminalPreferencesServiceHandler returns CodeUnimplemented from all methods.
+type UnimplementedTerminalPreferencesServiceHandler struct{}
+
+func (UnimplementedTerminalPreferencesServiceHandler) GetTerminalPreferences(context.Context, *connect.Request[v1.GetTerminalPreferencesRequest]) (*connect.Response[v1.GetTerminalPreferencesResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("vantaloom.pty.v1.TerminalPreferencesService.GetTerminalPreferences is not implemented"))
+}
+
+func (UnimplementedTerminalPreferencesServiceHandler) SaveTerminalPreferences(context.Context, *connect.Request[v1.SaveTerminalPreferencesRequest]) (*connect.Response[v1.SaveTerminalPreferencesResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("vantaloom.pty.v1.TerminalPreferencesService.SaveTerminalPreferences is not implemented"))
+}
 
 // TerminalSessionsServiceClient is a client for the vantaloom.pty.v1.TerminalSessionsService
 // service.
