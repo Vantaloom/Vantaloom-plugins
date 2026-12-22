@@ -43,9 +43,13 @@ func startPlatform(spec Spec) (*ManagedProcess, error) {
 	cmd.Stdin = spec.Stdin
 	cmd.Stdout = spec.Stdout
 	cmd.Stderr = spec.Stderr
+	console := uint32(windows.CREATE_NO_WINDOW)
+	if spec.NoConsole {
+		console = windows.DETACHED_PROCESS
+	}
 	cmd.SysProcAttr = &syscall.SysProcAttr{
 		HideWindow:    true,
-		CreationFlags: windows.CREATE_NO_WINDOW | windows.CREATE_UNICODE_ENVIRONMENT | windows.CREATE_SUSPENDED,
+		CreationFlags: console | windows.CREATE_UNICODE_ENVIRONMENT | windows.CREATE_SUSPENDED,
 	}
 
 	if err := cmd.Start(); err != nil {

@@ -23,13 +23,17 @@ import (
 	"time"
 )
 
-const signatureDomainPrefix = "vantaloom-vtlx-v3:"
+const (
+	signatureDomainPrefix   = "vantaloom-vtlx-v3:"
+	certificateDomainPrefix = "vantaloom-vtlx-key-v1:" // plugins/plugin-market/vtlx CertifiedKey
+)
 
 type signatureEnvelope struct {
 	Algorithm        string `json:"algorithm"`
 	ContentSHA256    string `json:"contentSha256"`
 	Ed25519Signature string `json:"ed25519Signature"`
 	SignerPublicKey  string `json:"signerPublicKey"`
+	Certificate      string `json:"certificate,omitempty"`
 }
 
 type minManifest struct {
@@ -64,10 +68,14 @@ func main() {
 	switch os.Args[1] {
 	case "keygen":
 		err = runKeygen(os.Args[2:])
+	case "issue":
+		err = runIssue(os.Args[2:])
 	case "pack":
 		err = runPack(os.Args[2:])
 	case "verify":
 		err = runVerify(os.Args[2:])
+	case "extract":
+		err = runExtract(os.Args[2:])
 	default:
 		usage()
 		os.Exit(2)
@@ -79,13 +87,14 @@ func main() {
 }
 
 func usage() {
-	fmt.Fprintln(os.Stderr, "Usage: vtlx-pack <keygen|pack|verify> [flags]")
+	fmt.Fprintln(os.Stderr, "Usage: vtlx-pack <keygen|issue|pack|verify|extract> [flags]")
 }
 
+// runKeygen makes a key: a developer's own, or the root key whose public half is built into Vantaloom. It prints the
+// public key; the private one only goes to the file.
 func runKeygen(args []string) error {
 	fs := flag.NewFlagSet("keygen", flag.ContinueOnError)
-	outPriv := fs.String("out-priv", "", "output file for base64 Ed25519 private key")
-	outPub := fs.String("out-pub", "", "output file for base64 Ed25519 public key")
+	out := fs.String("out-priv", "", "new file for the private key")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -93,21 +102,44 @@ func runKeygen(args []string) error {
 	if err != nil {
 		return err
 	}
-	privB64 := base64.StdEncoding.EncodeToString(priv)
-	pubB64 := base64.StdEncoding.EncodeToString(pub)
-	if *outPriv != "" {
-		if err := os.WriteFile(*outPriv, []byte(privB64+"\n"), 0o600); err != nil {
-			return err
-		}
+	f, err := os.OpenFile(*out, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o600) // never over an existing key
+	if err != nil {
+		return err
 	}
-	if *outPub != "" {
-		if err := os.WriteFile(*outPub, []byte(pubB64+"\n"), 0o644); err != nil {
-			return err
-		}
+	_, err = f.WriteString(base64.StdEncoding.EncodeToString(priv) + "\n")
+	if err = errors.Join(err, f.Close()); err != nil {
+		return err
 	}
-	out, _ := json.MarshalIndent(map[string]string{"privateKeyBase64": privB64, "publicKeyBase64": pubB64}, "", "  ")
-	fmt.Println(string(out))
+	fmt.Println(base64.StdEncoding.EncodeToString(pub))
 	return nil
+}
+
+// runIssue makes a key for one package id and has the root key vouch for it. The output holds the private key: it is
+// for plugin-release.py, which hands it to the repository's secrets.
+func runIssue(args []string) error {
+	fs := flag.NewFlagSet("issue", flag.ContinueOnError)
+	rootArg := fs.String("root", "", "root private key (base64 or file path)")
+	id := fs.String("id", "", "package id")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	root, err := loadKeyBytes(*rootArg, ed25519.PrivateKeySize)
+	if err != nil {
+		return err
+	}
+	if root == nil || *id == "" {
+		return errors.New("-root and -id are required")
+	}
+	pub, priv, err := ed25519.GenerateKey(rand.Reader)
+	if err != nil {
+		return err
+	}
+	pubB64 := base64.StdEncoding.EncodeToString(pub)
+	return json.NewEncoder(os.Stdout).Encode(map[string]string{
+		"privateKey":  base64.StdEncoding.EncodeToString(priv),
+		"publicKey":   pubB64,
+		"certificate": base64.StdEncoding.EncodeToString(ed25519.Sign(root, []byte(certificateDomainPrefix+*id+":"+pubB64))),
+	})
 }
 
 func loadKeyBytes(val string, expectedLen int) ([]byte, error) {
@@ -167,6 +199,7 @@ func runPack(args []string) error {
 	src := fs.String("src", ".", "plugin directory containing plugin.json")
 	out := fs.String("out", "", "destination .vtlx path")
 	privArg := fs.String("priv", os.Getenv("VTLX_SIGNING_PRIVATE_KEY"), "Ed25519 private key (base64 or file path)")
+	certificate := fs.String("certificate", "", "root key's certificate for this key")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -240,7 +273,7 @@ func runPack(args []string) error {
 	fixedTime := time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC)
 	for _, it := range files {
 		hdr := &zip.FileHeader{Name: it.rel, Method: zip.Deflate, Modified: fixedTime}
-		if strings.HasPrefix(it.rel, "bin/") && path.Base(it.rel) == "plugin" {
+		if strings.HasPrefix(it.rel, "bin/") {
 			hdr.SetMode(0o755)
 		} else {
 			hdr.SetMode(it.mode)
@@ -279,6 +312,7 @@ func runPack(args []string) error {
 			ContentSHA256:    contentHash,
 			Ed25519Signature: sigB64,
 			SignerPublicKey:  pubB64,
+			Certificate:      *certificate,
 		}, "", "  ")
 		hdr := &zip.FileHeader{Name: "SIGNATURE.json", Method: zip.Deflate, Modified: fixedTime}
 		hdr.SetMode(0o644)
@@ -312,6 +346,38 @@ func runPack(args []string) error {
 	}, "", "  ")
 	fmt.Println(string(rep))
 	return nil
+}
+
+// runExtract takes one file out of a package, e.g. the program a development kernel runs.
+func runExtract(args []string) error {
+	fs := flag.NewFlagSet("extract", flag.ContinueOnError)
+	file := fs.String("file", "", ".vtlx archive path")
+	entry := fs.String("entry", "", "file inside the archive")
+	out := fs.String("out", "", "where to put it")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	zr, err := zip.OpenReader(*file)
+	if err != nil {
+		return err
+	}
+	defer zr.Close()
+	in, err := zr.Open(*entry)
+	if err != nil {
+		return err
+	}
+	defer in.Close()
+	data, err := io.ReadAll(in)
+	if err != nil {
+		return err
+	}
+	if err := os.MkdirAll(filepath.Dir(*out), 0o755); err != nil {
+		return err
+	}
+	if err := os.WriteFile(*out+".part", data, 0o755); err != nil {
+		return err
+	}
+	return os.Rename(*out+".part", *out)
 }
 
 func runVerify(args []string) error {

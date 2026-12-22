@@ -1,0 +1,177 @@
+# 所有插件仓共用的发布流程，由各仓的 release.yml 调用。来源是主仓的 scripts/plugin-release.yml，随 SDK 快照发布。
+#
+# 编译、构建界面和签名分在不同的任务里：签名密钥只出现在 release，那里不运行插件自己的代码。
+name: Release a plugin
+
+on:
+  workflow_call:
+    inputs:
+      prebuilt:
+        description: 程序由插件自己的工作流编译，已经上传成 programs-<平台> 附件
+        type: boolean
+        default: false
+    secrets:
+      VTLX_SIGNING_PRIVATE_KEY:
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  PLUGIN: plugins/${{ github.event.repository.name }}
+
+jobs:
+  plan:
+    if: github.event.repository.visibility == 'public' && github.repository_owner == 'Vantaloom' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    outputs:
+      machines: ${{ steps.plan.outputs.machines }}
+      web: ${{ steps.plan.outputs.web }}
+    steps:
+      - &plugin
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: plugins/${{ github.event.repository.name }}
+          persist-credentials: false
+      - &sdk
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Vantaloom/Vantaloom-plugins
+          ref: plugin-sdk
+          path: Vantaloom-ui
+          persist-credentials: false
+      - id: plan
+        working-directory: ${{ env.PLUGIN }}
+        run: python3 ../../Vantaloom-ui/release.py plan "$GITHUB_REF_NAME" | tee -a "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    if: ${{ !inputs.prebuilt && needs.plan.outputs.machines != '[]' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.machines) }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - *plugin
+      - *sdk
+      - if: matrix.language == 'go'
+        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
+        with:
+          go-version: "1.26.x"
+          cache-dependency-path: plugins/*/go.sum
+      - if: matrix.language == 'rust'
+        shell: bash
+        run: rustup toolchain install stable --profile minimal --target ${{ matrix.target }} && rustup default stable
+      - name: Test and build
+        shell: bash
+        working-directory: ${{ env.PLUGIN }}
+        run: |
+          python=$(command -v python3 || command -v python)
+          "$python" ../../Vantaloom-ui/release.py build "$GITHUB_REF_NAME" "$RUNNER_TEMP/work" --platforms ${{ matrix.platforms }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: programs-${{ matrix.name }}
+          path: ${{ runner.temp }}/work/programs
+          if-no-files-found: error
+
+  web:
+    needs: plan
+    if: needs.plan.outputs.web == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - *plugin
+      - *sdk
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - run: npm install --prefix Vantaloom-ui/sdk/web --ignore-scripts --no-audit --no-fund
+      - name: Type-check and build the interface
+        working-directory: ${{ env.PLUGIN }}
+        run: python3 ../../Vantaloom-ui/release.py web "$GITHUB_REF_NAME" "$RUNNER_TEMP/work"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: web
+          path: ${{ runner.temp }}/work/web
+          if-no-files-found: error
+
+  release:
+    needs: [plan, build, web]
+    if: ${{ !cancelled() && !failure() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - *plugin
+      - *sdk
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
+        with:
+          go-version: "1.26.x"
+          cache: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: programs-*
+          path: ${{ runner.temp }}/work/programs
+          merge-multiple: true
+      - if: needs.plan.outputs.web == 'true'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: web
+          path: ${{ runner.temp }}/work/web
+      - name: Sign and verify every package
+        working-directory: ${{ env.PLUGIN }}
+        env:
+          VTLX_SIGNING_PRIVATE_KEY: ${{ secrets.VTLX_SIGNING_PRIVATE_KEY }}
+        run: python3 ../../Vantaloom-ui/release.py pack "$GITHUB_REF_NAME" "$RUNNER_TEMP/work"
+      - name: Wrap the same packages for npm
+        working-directory: ${{ env.PLUGIN }}
+        run: python3 ../../Vantaloom-ui/release.py npm "$GITHUB_REF_NAME" "$RUNNER_TEMP/work"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: npm
+          path: ${{ runner.temp }}/work/npm
+          if-no-files-found: error
+      - name: Publish the GitHub release
+        working-directory: ${{ env.PLUGIN }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --repo "$GITHUB_REPOSITORY" \
+            --title "$(jq -r .name plugin.json) $GITHUB_REF_NAME" \
+            --notes "$(jq -r .description plugin.json)" "$RUNNER_TEMP/work/out/"*
+
+  # 单独一个任务：npm 没成功时只重跑这里。npm 认的是各插件仓自己的 release.yml（可信发布），仓库不存令牌。
+  npm:
+    needs: release
+    if: ${{ !cancelled() && needs.release.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: npm
+          path: npm
+      - name: Publish to npm
+        run: |
+          slug=${GITHUB_REPOSITORY#*/}
+          name="@vantaloom/$slug"
+          for file in npm/*.tgz; do
+            version=$(basename "$file" .tgz); version=${version#"$slug-"}
+            integrity="sha512-$(openssl dgst -sha512 -binary "$file" | base64 -w0)"
+            status=$(curl -sS -o meta.json -w '%{http_code}' "https://registry.npmjs.org/${name/\//%2f}/$version")
+            if [ "$status" = 200 ]; then
+              [ "$(jq -r .dist.integrity meta.json)" = "$integrity" ] || { echo "::error::$name@$version 在 npm 已有不同内容，请递增版本"; exit 1; }
+              echo "$name@$version 已在 npm，内容一致"
+            elif [ "$status" = 404 ]; then
+              npm publish "./$file" --access public --tag "${version#*-}" --ignore-scripts
+            else
+              echo "::error::查询 $name@$version 失败：HTTP $status"; exit 1
+            fi
+          done

@@ -265,8 +265,12 @@ type PluginStateSummary struct {
 	OptionalInject []string               `protobuf:"bytes,11,rep,name=optional_inject,json=optionalInject,proto3" json:"optional_inject,omitempty"`
 	ActiveLeases   uint32                 `protobuf:"varint,12,opt,name=active_leases,json=activeLeases,proto3" json:"active_leases,omitempty"`
 	NodeId         string                 `protobuf:"bytes,13,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// 为什么在这一版 Vantaloom 上跑不了（接口版本对不上）；空 = 没有问题。
+	Problem string `protobuf:"bytes,14,opt,name=problem,proto3" json:"problem,omitempty"`
+	// 用户开着它。enabled 是它现在能不能跑：开着但有 problem 时为 false。
+	Wanted        bool `protobuf:"varint,15,opt,name=wanted,proto3" json:"wanted,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *PluginStateSummary) Reset() {
@@ -388,6 +392,20 @@ func (x *PluginStateSummary) GetNodeId() string {
 		return x.NodeId
 	}
 	return ""
+}
+
+func (x *PluginStateSummary) GetProblem() string {
+	if x != nil {
+		return x.Problem
+	}
+	return ""
+}
+
+func (x *PluginStateSummary) GetWanted() bool {
+	if x != nil {
+		return x.Wanted
+	}
+	return false
 }
 
 // 握手协商请求。
@@ -2038,7 +2056,7 @@ var File_vantaloom_kernel_v1_kernel_proto protoreflect.FileDescriptor
 
 const file_vantaloom_kernel_v1_kernel_proto_rawDesc = "" +
 	"\n" +
-	" vantaloom/kernel/v1/kernel.proto\x12\x13vantaloom.kernel.v1\x1a vantaloom/common/v1/common.proto\"\xe8\x03\n" +
+	" vantaloom/kernel/v1/kernel.proto\x12\x13vantaloom.kernel.v1\x1a vantaloom/common/v1/common.proto\"\x9a\x04\n" +
 	"\x12PluginStateSummary\x12\x1b\n" +
 	"\tplugin_id\x18\x01 \x01(\tR\bpluginId\x12\x18\n" +
 	"\aversion\x18\x02 \x01(\tR\aversion\x12?\n" +
@@ -2053,7 +2071,9 @@ const file_vantaloom_kernel_v1_kernel_proto_rawDesc = "" +
 	" \x03(\tR\x06inject\x12'\n" +
 	"\x0foptional_inject\x18\v \x03(\tR\x0eoptionalInject\x12#\n" +
 	"\ractive_leases\x18\f \x01(\rR\factiveLeases\x12\x17\n" +
-	"\anode_id\x18\r \x01(\tR\x06nodeId\"\x9d\x02\n" +
+	"\anode_id\x18\r \x01(\tR\x06nodeId\x12\x18\n" +
+	"\aproblem\x18\x0e \x01(\tR\aproblem\x12\x16\n" +
+	"\x06wanted\x18\x0f \x01(\bR\x06wanted\"\x9d\x02\n" +
 	"\x10HandshakeRequest\x12\x1f\n" +
 	"\vclient_name\x18\x01 \x01(\tR\n" +
 	"clientName\x12%\n" +

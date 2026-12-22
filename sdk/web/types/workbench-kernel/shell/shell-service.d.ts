@@ -1,0 +1,107 @@
+import { Context, Service } from "cordis";
+import type { CompanionItemOption, RailItemOption } from "../types";
+import { COMPANION_DEFAULT_WIDTH, COMPANION_MIN_WIDTH } from "./desktop-window-bridge";
+export { COMPANION_DEFAULT_WIDTH, COMPANION_MIN_WIDTH };
+export interface ShellActivityEntry {
+    id: number;
+    time: string;
+    source: string;
+    message: string;
+}
+export interface ShellSnapshot {
+    theme: "dark" | "light";
+    sidebarOpen: boolean;
+    innerSidebarPinned: boolean;
+    /** 固定展开放得下；放不下时回退为悬停浮出，窗口够宽再自动停靠。 */
+    innerSidebarFits: boolean;
+    railHovered: boolean;
+    hoveredRailId: string | null;
+    activePanelRailId: string;
+    activeRailId: string;
+    railItems: ReadonlyArray<RailItemOption>;
+    windowChrome: boolean;
+    maximized: boolean;
+    searchOpen: boolean;
+    currentRoute: string;
+    canBack: boolean;
+    canForward: boolean;
+    activities: ReadonlyArray<ShellActivityEntry>;
+    companionItems: ReadonlyArray<CompanionItemOption>;
+    companionOpenId: string | null;
+    companionWidth: number;
+    /** 伴随卡片停靠放得下；放不下时收起，点右轨按钮临时浮出（companionPeek）。 */
+    companionFits: boolean;
+    companionPeek: boolean;
+    sidebarDragLocked: boolean;
+}
+export declare class ShellService extends Service {
+    static provide: string;
+    private listeners;
+    private snCounter;
+    private logCounter;
+    private railRecords;
+    private companionRecords;
+    private companionOpenId;
+    /** 用户拖过的宽度由 core.companion 存在后端界面状态里、开局回填（setCompanionWidth）；内核不存。 */
+    private companionWidth;
+    private companionFits;
+    private companionPeek;
+    private theme;
+    private sidebarOpen;
+    private innerSidebarPinned;
+    private innerSidebarFits;
+    private activePanelRailId;
+    private preferredRailId;
+    private activeRailId;
+    private windowChrome;
+    private maximized;
+    private searchOpen;
+    private history;
+    private historyIndex;
+    private activities;
+    private cachedSnapshot;
+    private readonly flyout;
+    constructor(ctx: Context);
+    subscribe: (listener: () => void) => (() => void);
+    private emitChange;
+    record(source: string, message: string): void;
+    private rails;
+    private companions;
+    registerRailItem(option: RailItemOption): void;
+    registerCompanionItem(option: CompanionItemOption): void;
+    private companionShown;
+    toggleCompanion: (id: string) => void;
+    openCompanion: (id: string) => void;
+    closeCompanion: () => void;
+    setCompanionPeek: (peek: boolean) => void;
+    setCompanionFits: (fits: boolean) => void;
+    setCompanionWidth: (width: number) => void;
+    selectRailItem: (railId: string) => void;
+    private toggleRailPanel;
+    private innerSidebarFlyout;
+    openHoverPanel: (railId: string) => void;
+    enterFlyoutSurface: () => void;
+    scheduleCloseHoverPanel: (delayMs?: number) => void;
+    dismissHoverPanelNow: () => void;
+    setSidebarDragLock: (locked: boolean, graceMs?: number) => void;
+    holdHoverPanelWhile: (check: () => boolean) => (() => void);
+    recheckHoverPanel: (delayMs?: number) => void;
+    retainHoverPanel: (key: string, retain: boolean) => void;
+    setRailHover: (source: string, inside: boolean) => void;
+    toggleInnerSidebarPinned: () => void;
+    setInnerSidebarPinned: (pinned: boolean) => void;
+    toggleSidebar: () => void;
+    setInnerSidebarFits: (fits: boolean) => void;
+    setSidebarOpen: (open: boolean) => void;
+    toggleTheme: () => void;
+    setTheme: (theme: "dark" | "light") => void;
+    setWindowChrome: (enabled: boolean) => void;
+    toggleSearch: () => void;
+    setSearchOpen: (open: boolean) => void;
+    navigate: (route: string) => void;
+    back: () => void;
+    forward: () => void;
+    windowAction: (op: "minimise" | "toggle-maximise" | "close" | "drag") => void;
+    getSnapshot: () => ShellSnapshot;
+}
+export declare function useShellState(): ShellSnapshot;

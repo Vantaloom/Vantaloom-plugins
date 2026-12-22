@@ -1,6 +1,7 @@
 package fsutil
 
 import (
+	"errors"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -41,23 +42,9 @@ func AtomicWriteFile(dst string, data []byte, syncDisk bool) error {
 	}
 	_ = os.Chmod(tmpName, perm)
 
-	var renameErr error
-	attempts := 1
-	if runtime.GOOS == "windows" {
-		attempts = 6
-	}
-	for i := range attempts {
-		renameErr = os.Rename(tmpName, dst)
-		if renameErr == nil {
-			break
-		}
-		if i+1 < attempts {
-			time.Sleep(time.Duration(i+1) * 5 * time.Millisecond)
-		}
-	}
-	if renameErr != nil {
+	if err := Rename(tmpName, dst); err != nil {
 		_ = os.Remove(tmpName)
-		return renameErr
+		return err
 	}
 	if syncDisk && runtime.GOOS != "windows" {
 		if df, dErr := os.Open(dir); dErr == nil {
@@ -66,4 +53,18 @@ func AtomicWriteFile(dst string, data []byte, syncDisk bool) error {
 		}
 	}
 	return nil
+}
+
+// Rename moves src over dst. On Windows it is patient for about two seconds: a virus scanner or the search index opens
+// new files for a moment, and meanwhile they cannot be moved or replaced.
+func Rename(src, dst string) error {
+	err := os.Rename(src, dst)
+	if runtime.GOOS != "windows" {
+		return err
+	}
+	for wait := 5 * time.Millisecond; err != nil && !errors.Is(err, os.ErrNotExist) && wait <= time.Second; wait *= 2 {
+		time.Sleep(wait)
+		err = os.Rename(src, dst)
+	}
+	return err
 }

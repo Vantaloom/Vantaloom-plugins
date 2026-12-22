@@ -1,0 +1,77 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": [
+      "ES2023",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "noUncheckedIndexedAccess": true,
+    "resolveJsonModule": true,
+    "types": [],
+    "paths": {
+      "@vantaloom/plugin-sdk": [
+        "./types/app/plugin-sdk/index.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/*": [
+        "./types/app/*"
+      ],
+      "@vantaloom/ui": [
+        "./types/app/plugin-sdk/ui.d.ts"
+      ],
+      "@vantaloom/ui/*": [
+        "./types/ui/*"
+      ],
+      "@vantaloom/workbench-kernel": [
+        "./types/workbench-kernel/index.d.ts"
+      ],
+      "@vantaloom/contracts": [
+        "./contracts/src/index.ts"
+      ],
+      "@vantaloom/contracts/raw-stream": [
+        "./contracts/src/raw-stream.ts"
+      ],
+      "@vantaloom/contracts/common/v1": [
+        "./contracts/src/gen/vantaloom/common/v1/common_pb.d.ts"
+      ],
+      "@vantaloom/contracts/kernel/v1": [
+        "./contracts/src/gen/vantaloom/kernel/v1/kernel_pb.d.ts"
+      ],
+      "@vantaloom/contracts/plugins/settings/v1": [
+        "./contracts/src/gen/vantaloom/plugins/settings/v1/settings_pb.d.ts"
+      ],
+      "@vantaloom/contracts/plugins/machine_files/v1": [
+        "./contracts/src/gen/vantaloom/plugins/machine_files/v1/machine_files_pb.d.ts"
+      ],
+      "@vantaloom/contracts/plugins/workspace_files/v1": [
+        "./contracts/src/gen/vantaloom/plugins/workspace_files/v1/workspace_files_pb.d.ts"
+      ],
+      "@vantaloom/contracts/plugins/git_repos/v1": [
+        "./contracts/src/gen/vantaloom/plugins/git_repos/v1/git_repos_pb.d.ts"
+      ],
+      "@vantaloom/contracts/pty/v1": [
+        "./contracts/src/gen/vantaloom/pty/v1/pty_pb.d.ts"
+      ],
+      "@vantaloom/contracts/plugins/account/v1": [
+        "./contracts/src/gen/vantaloom/plugins/account/v1/account_pb.d.ts"
+      ],
+      "@vantaloom/contracts/plugins/loomnet/v1": [
+        "./contracts/src/gen/vantaloom/plugins/loomnet/v1/loomnet_pb.d.ts"
+      ],
+      "@vantaloom/contracts/plugins/plugin_market/v1": [
+        "./contracts/src/gen/vantaloom/plugins/plugin_market/v1/plugin_market_pb.d.ts"
+      ],
+      "*": [
+        "./node_modules/@types/*",
+        "./node_modules/*"
+      ]
+    }
+  }
+}

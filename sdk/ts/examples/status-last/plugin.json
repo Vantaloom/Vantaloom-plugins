@@ -1,0 +1,13 @@
+{
+  "id": "community.example.status-last",
+  "name": "状态放最后",
+  "version": "1.0.0",
+  "api": "1.1",
+  "publisher": "example",
+  "defaultEnabled": true,
+  "category": "ui",
+  "summary": "把「工作中」放到智能体最后一句话下面",
+  "description": "只有界面的插件：重排对话里每一轮的几块。",
+  "permissions": [],
+  "frontend": { "entry": "web/index.mjs", "css": "web/style.css" }
+}

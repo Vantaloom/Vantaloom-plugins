@@ -318,15 +318,18 @@ func (r *Router) ServeHTTP(w http.ResponseWriter, req *http.Request) {
 					_, _ = w.Write(buf[:n])
 					flusher.Flush()
 				}
-				if rErr != nil {
+				if errors.Is(rErr, io.EOF) {
 					break
 				}
+				if rErr != nil {
+					panic(http.ErrAbortHandler) // half a reply must not look like a whole one
+				}
 			}
-		} else {
-			_, _ = io.Copy(w, resp.Body)
+		} else if _, err := io.Copy(w, resp.Body); err != nil {
+			panic(http.ErrAbortHandler)
 		}
-	} else {
-		_, _ = io.Copy(w, resp.Body)
+	} else if _, err := io.Copy(w, resp.Body); err != nil {
+		panic(http.ErrAbortHandler)
 	}
 	for k, vals := range resp.Trailer {
 		for _, v := range vals {

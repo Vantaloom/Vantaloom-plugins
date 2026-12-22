@@ -1,0 +1,96 @@
+/* Tailwind 认得的颜色、字号、圆角、阴影与动画。工作台（app/tokens.css）和插件的构建（packages/plugin-sdk/build.mjs）
+   共用这一份，两边生成的工具类才一样；变量的取值在 app/tokens.css。 */
+
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-ink: var(--success-ink);
+  --color-warning: var(--warning);
+  --color-warning-ink: var(--warning-ink);
+  --color-info: var(--info);
+  --color-info-ink: var(--info-ink);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sky-teal: var(--sky-teal);
+  --color-vivid-violet: var(--vivid-violet);
+  --color-hot-pink: var(--hot-pink);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --color-selection: var(--selection);
+  --color-selection-foreground: var(--selection-foreground);
+  --color-app-background: var(--app-background);
+  --color-app-foreground: var(--app-foreground);
+  --color-tree-line: var(--tree-line);
+  --color-surface-popover: var(--surface-popover);
+  --color-surface-popover-foreground: var(--surface-popover-foreground);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.2);
+  --radius-2xl: calc(var(--radius) * 1.4);
+  --radius-3xl: calc(var(--radius) * 1.6);
+  --radius-4xl: calc(var(--radius) * 1.8);
+
+  --font-sans: var(--font-family-sans);
+  --font-mono: var(--font-family-mono);
+  --text-xs: var(--font-size-caption);
+  --text-xs--line-height: var(--line-height-caption);
+  --text-sm: var(--font-size-body);
+  --text-sm--line-height: var(--line-height-body);
+  --text-base: var(--font-size-body-lg);
+  --text-base--line-height: var(--line-height-body-lg);
+  --text-lg: var(--font-size-title-sm);
+  --text-lg--line-height: var(--line-height-title-sm);
+  --text-xl: var(--font-size-title);
+  --text-xl--line-height: var(--line-height-title);
+
+  --text-micro: 0.625rem;
+  --text-caption: 0.6875rem;
+  --text-label: 0.75rem;
+  --text-body: 0.8125rem;
+  --text-reading: 0.875rem;
+  --text-lead: 0.9375rem;
+  /* 大页标题（2026-12-02 用户加的一档：设置式弹窗这类大面板的页标题）。自带行高。 */
+  --text-headline: 1.25rem;
+  --text-headline--line-height: 1.75rem;
+
+  --shadow-raised: var(--elevation-raised);
+  --shadow-float: var(--elevation-float);
+  --shadow-overlay: var(--elevation-overlay);
+  --animate-duration-fast: var(--motion-duration-fast);
+  --animate-duration: var(--motion-duration);
+  --animate-duration-slow: var(--motion-duration-slow);
+  --ease-standard: var(--motion-ease-standard);
+  --ease-emphasized: var(--motion-ease-emphasized);
+  --ease-smooth-out: var(--motion-ease-smooth-out);
+  --ease-spring: var(--motion-ease-spring);
+}

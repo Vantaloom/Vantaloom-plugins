@@ -132,19 +132,32 @@ func (e RuntimeEnv) PublishTopic(ctx context.Context, topic string, payload any)
 	return nil
 }
 
-// AcquireLease registers an active background-work lease with the Kernel Supervisor so `ReapIdleNow`
-// never terminates this plugin while background turns, approvals, or resident listeners are active.
-// Calling the returned `release()` function immediately drops the lease (idempotent and goroutine-safe).
+// AcquireLease says that work is under way that stopping the plugin would cut off: a turn, a command, an approval. The
+// kernel does not put the plugin to sleep meanwhile, and an update of it waits. Calling the returned release drops the
+// lease (idempotent and goroutine-safe). For a plugin that only has to stay awake use StayAwake: with this one it could
+// never be updated.
 func (e RuntimeEnv) AcquireLease(reason string) func() {
 	return e.AcquireLeaseContext(context.Background(), reason)
 }
 
-func (e RuntimeEnv) postLease(parentCtx context.Context, leaseID, op, reason string) error {
+// StayAwake keeps the plugin from being put to sleep while it stands by: a listener, a tray icon, armed timers. It has
+// nothing to lose when it is replaced by a new version, which takes up the same post when it starts.
+func (e RuntimeEnv) StayAwake(reason string) func() {
+	return e.StayAwakeContext(context.Background(), reason)
+}
+
+// StayAwakeContext is like StayAwake and ends with ctx.
+func (e RuntimeEnv) StayAwakeContext(ctx context.Context, reason string) func() {
+	return e.holdLease(ctx, reason, true)
+}
+
+func (e RuntimeEnv) postLease(parentCtx context.Context, leaseID, op, reason string, resident bool) error {
 	payload, err := json.Marshal(map[string]any{
 		"pluginId": e.PluginID,
 		"leaseId":  leaseID,
 		"op":       op,
 		"reason":   reason,
+		"resident": resident,
 	})
 	if err != nil {
 		return err
@@ -181,6 +194,10 @@ func (e RuntimeEnv) postLease(parentCtx context.Context, leaseID, op, reason str
 
 // AcquireLeaseContext is like `AcquireLease`, and also terminates the renewal ticker automatically when `parentCtx` cancels.
 func (e RuntimeEnv) AcquireLeaseContext(parentCtx context.Context, reason string) func() {
+	return e.holdLease(parentCtx, reason, false)
+}
+
+func (e RuntimeEnv) holdLease(parentCtx context.Context, reason string, resident bool) func() {
 	if e.KernelURL == "" || e.InternalToken == "" || e.PluginID == "" {
 		return func() {}
 	}
@@ -192,7 +209,7 @@ func (e RuntimeEnv) AcquireLeaseContext(parentCtx context.Context, reason string
 	leaseID := fmt.Sprintf("%s-%s", e.PluginID, hex.EncodeToString(b[:]))
 
 	sendOp := func(op string) {
-		if err := e.postLease(context.Background(), leaseID, op, reason); err != nil {
+		if err := e.postLease(context.Background(), leaseID, op, reason, resident); err != nil {
 			fmt.Fprintf(os.Stderr, "[%s] kernel lease %s failed: %v\n", e.PluginID, op, err)
 		}
 	}
@@ -260,9 +277,6 @@ func RunWithRawStream(pluginID string, rawHandler transport.RawChannelHandler, m
 		pluginID = envID
 	}
 	kURL := strings.TrimRight(strings.TrimSpace(os.Getenv("VTL_KERNEL_URL")), "/")
-	if kURL == "" {
-		kURL = "http://127.0.0.1:8790"
-	}
 	resolvedNodeID := strings.TrimSpace(os.Getenv("VTL_NODE_ID"))
 	if resolvedNodeID == "" {
 		if loaded, err := node.LoadOrInitNodeID(dataDir); err == nil && loaded != "" {

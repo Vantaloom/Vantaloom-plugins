@@ -178,7 +178,7 @@ func ServeInternalTransportRoundTrip(
 		_, _ = fmt.Fprintf(w, `{"code":"unavailable","message":%q}`, err.Error())
 		return
 	}
-	_ = transport.CopyResponseStreaming(w, resp, false)
+	transport.ForwardResponse(w, resp)
 }
 
 // ServeInternalTransportStream bridges an incoming `InternalTransportStreamPath` HTTP/2 stream onto an opened peer stream.

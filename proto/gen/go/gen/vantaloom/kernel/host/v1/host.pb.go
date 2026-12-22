@@ -1362,17 +1362,19 @@ func (x *DesktopUpdateRequest) GetPreferredSource() string {
 }
 
 type DesktopUpdateResponse struct {
-	state            protoimpl.MessageState `protogen:"open.v1"`
-	CurrentVersion   string                 `protobuf:"bytes,1,opt,name=current_version,json=currentVersion,proto3" json:"current_version,omitempty"`
-	LatestVersion    string                 `protobuf:"bytes,2,opt,name=latest_version,json=latestVersion,proto3" json:"latest_version,omitempty"`
-	Phase            string                 `protobuf:"bytes,3,opt,name=phase,proto3" json:"phase,omitempty"`
-	ErrorMessage     string                 `protobuf:"bytes,4,opt,name=error_message,json=errorMessage,proto3" json:"error_message,omitempty"`
-	Completed        uint32                 `protobuf:"varint,5,opt,name=completed,proto3" json:"completed,omitempty"`
-	Total            uint32                 `protobuf:"varint,6,opt,name=total,proto3" json:"total,omitempty"`
-	CanInstall       bool                   `protobuf:"varint,7,opt,name=can_install,json=canInstall,proto3" json:"can_install,omitempty"`
-	UpdaterVersion   string                 `protobuf:"bytes,8,opt,name=updater_version,json=updaterVersion,proto3" json:"updater_version,omitempty"`
-	PreferredSource  string                 `protobuf:"bytes,9,opt,name=preferred_source,json=preferredSource,proto3" json:"preferred_source,omitempty"`
-	AvailableSources []string               `protobuf:"bytes,10,rep,name=available_sources,json=availableSources,proto3" json:"available_sources,omitempty"`
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	CurrentVersion string                 `protobuf:"bytes,1,opt,name=current_version,json=currentVersion,proto3" json:"current_version,omitempty"`
+	LatestVersion  string                 `protobuf:"bytes,2,opt,name=latest_version,json=latestVersion,proto3" json:"latest_version,omitempty"`
+	Phase          string                 `protobuf:"bytes,3,opt,name=phase,proto3" json:"phase,omitempty"`
+	ErrorMessage   string                 `protobuf:"bytes,4,opt,name=error_message,json=errorMessage,proto3" json:"error_message,omitempty"`
+	// Bytes of the download.
+	Completed  uint32 `protobuf:"varint,5,opt,name=completed,proto3" json:"completed,omitempty"`
+	Total      uint32 `protobuf:"varint,6,opt,name=total,proto3" json:"total,omitempty"`
+	CanInstall bool   `protobuf:"varint,7,opt,name=can_install,json=canInstall,proto3" json:"can_install,omitempty"`
+	// Empty since 1.0.12: Vantaloom replaces itself, without a separate updater.
+	UpdaterVersion   string   `protobuf:"bytes,8,opt,name=updater_version,json=updaterVersion,proto3" json:"updater_version,omitempty"`
+	PreferredSource  string   `protobuf:"bytes,9,opt,name=preferred_source,json=preferredSource,proto3" json:"preferred_source,omitempty"`
+	AvailableSources []string `protobuf:"bytes,10,rep,name=available_sources,json=availableSources,proto3" json:"available_sources,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }

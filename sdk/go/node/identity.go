@@ -4,9 +4,15 @@ import (
 	"crypto/rand"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
+	"fmt"
+	"log"
 	"os"
 	"path/filepath"
 	"strings"
+	"time"
+
+	"vantaloom.dev/sdk/go/config"
 )
 
 type persistedNodeIdentity struct {
@@ -49,57 +55,51 @@ func LoadOrInitProfileNodeID(dataDir string) (string, error) {
 	}
 
 	idPath := filepath.Join(cfgDir, "node_identity.json")
-	if raw, err := os.ReadFile(idPath); err == nil {
-		var doc persistedNodeIdentity
-		if json.Unmarshal(raw, &doc) == nil && isValidNodeID(strings.TrimSpace(doc.NodeID)) {
-			return strings.TrimSpace(doc.NodeID), nil
-		}
+	id, damaged, err := readNodeID(idPath)
+	if id != "" || err != nil {
+		return id, err
 	}
-
-	loomPath := filepath.Join(cfgDir, "loomnet.json")
-	if raw, err := os.ReadFile(loomPath); err == nil {
-		var doc persistedNodeIdentity
-		if json.Unmarshal(raw, &doc) == nil && isValidNodeID(strings.TrimSpace(doc.NodeID)) {
-			adopted := strings.TrimSpace(doc.NodeID)
-			_ = writeIdentityAtomically(idPath, adopted)
-			return adopted, nil
+	if damaged {
+		aside := fmt.Sprintf("%s.corrupt-%d", idPath, time.Now().UnixNano())
+		if err := os.Rename(idPath, aside); err != nil {
+			return "", fmt.Errorf("node: %s is damaged: %w", idPath, err)
 		}
+		log.Printf("[node] %s is damaged (kept as %s)", idPath, aside)
 	}
-
-	var rnd [6]byte
-	if _, err := rand.Read(rnd[:]); err != nil {
+	id, _, err = readNodeID(filepath.Join(cfgDir, "loomnet.json"))
+	if err != nil {
 		return "", err
 	}
-	generated := "node-" + hex.EncodeToString(rnd[:])
-	if err := writeIdentityAtomically(idPath, generated); err != nil {
+	if id == "" {
+		var rnd [6]byte
+		if _, err := rand.Read(rnd[:]); err != nil {
+			return "", err
+		}
+		id = "node-" + hex.EncodeToString(rnd[:])
+	}
+	raw, err := json.MarshalIndent(persistedNodeIdentity{NodeID: id}, "", "  ")
+	if err != nil {
 		return "", err
 	}
-	return generated, nil
+	if err := config.WriteFileAtomic(idPath, append(raw, '\n'), 0o600); err != nil {
+		return "", err
+	}
+	return id, nil
 }
 
-func writeIdentityAtomically(dstPath, nodeID string) error {
-	raw, err := json.MarshalIndent(persistedNodeIdentity{NodeID: nodeID}, "", "  ")
+// readNodeID returns "" when the file is not there or names no node; damaged tells the two apart. A file that is there
+// but cannot be read now is an error: a new ID would make this another machine.
+func readNodeID(path string) (id string, damaged bool, err error) {
+	raw, err := os.ReadFile(path)
+	if errors.Is(err, os.ErrNotExist) {
+		return "", false, nil
+	}
 	if err != nil {
-		return err
+		return "", false, err
 	}
-	f, err := os.CreateTemp(filepath.Dir(dstPath), ".node-id-*.tmp")
-	if err != nil {
-		return err
+	var doc persistedNodeIdentity
+	if json.Unmarshal(raw, &doc) != nil || !isValidNodeID(strings.TrimSpace(doc.NodeID)) {
+		return "", true, nil
 	}
-	tmp := f.Name()
-	if _, wErr := f.Write(append(raw, '\n')); wErr != nil {
-		_ = f.Close()
-		_ = os.Remove(tmp)
-		return wErr
-	}
-	if cErr := f.Close(); cErr != nil {
-		_ = os.Remove(tmp)
-		return cErr
-	}
-	_ = os.Chmod(tmp, 0o600)
-	if rErr := os.Rename(tmp, dstPath); rErr != nil {
-		_ = os.Remove(tmp)
-		return rErr
-	}
-	return nil
+	return strings.TrimSpace(doc.NodeID), false, nil
 }

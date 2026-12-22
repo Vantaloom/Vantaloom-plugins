@@ -23,6 +23,9 @@ const (
 	InternalTokenHeader = "X-Vantaloom-Internal-Token"
 	// CallerPluginHeader identifies the calling plugin scope for Vault namespace isolation and Topic ownership disposal.
 	CallerPluginHeader = "X-Vantaloom-Caller-Plugin"
+	// CallerGrantsHeader carries what the calling plugin may do beyond the others (pluginapi.Grant…), separated by commas.
+	// Only the kernel sets it.
+	CallerGrantsHeader = "X-Vantaloom-Caller-Grants"
 )
 
 var proxyChunkPool = sync.Pool{
@@ -116,6 +119,14 @@ func IsStreamingContentType(ct string) bool {
 		strings.HasPrefix(ct, "text/event-stream") ||
 		strings.HasPrefix(ct, "application/grpc") ||
 		strings.HasPrefix(ct, "application/vnd.vantaloom.rawstream")
+}
+
+// ForwardResponse answers w with the reply of an upstream. If that breaks off halfway, the request is aborted the way
+// httputil.ReverseProxy does it: returning normally would make half a reply look like a whole one.
+func ForwardResponse(w http.ResponseWriter, resp *http.Response) {
+	if err := CopyResponseStreaming(w, resp, false); err != nil {
+		panic(http.ErrAbortHandler)
+	}
 }
 
 // CopyResponseStreaming copies upstream HTTP status, headers, body, and trailers to `w` using a pooled 32KiB buffer,

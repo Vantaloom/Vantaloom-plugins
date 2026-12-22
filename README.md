@@ -39,8 +39,14 @@ python ../../Vantaloom-ui/scripts/plugin-release.py tag --apply
 
 `Vantaloom-ui` 是本快照而非主仓时，同一个脚本位于 `../../Vantaloom-ui/release.py`，且不会同步快照。
 
-`builtin.*` 插件由各仓的工作流编译六个平台并生成 `<名字>-release-manifest.json`。发布后在主仓的 `release/external-plugins.json` 更新标签。
+CI 用本分支的 `.github/workflows/release-plugin.yml` 编译、签名并发布，各仓的 `release.yml` 只负责调用它。写法、清单要求和签名密钥见 [`sdk/SKILL.md`](sdk/SKILL.md) 第 5 节。
 
-`official.*` 插件仓在 Actions Secrets 配置 VTLX_SIGNING_PRIVATE_KEY（Base64 编码的 Ed25519 私钥）。CI 在独立步骤里测试、编译、签名并逐包验签。每个正式 Release 提供六个架构各自的 .vtlx 和一份 plugin.json。清单中的名称、简介、详细描述和权限供索引读取，标签必须和清单版本一致。
+本地可以走一遍除发布以外的步骤，工作目录要是新的：
 
-`official.*` 插件本地预演使用本快照和新的工作目录，例如先执行 `python ../../Vantaloom-ui/release.py build v1.0.0 ../preview`，再在签名环境执行 `python ../../Vantaloom-ui/release.py pack v1.0.0 ../preview`。标签推送后若构建失败，在同一提交上修复环境并重跑 CI。若需要改代码，递增版本再发。
+```bash
+python ../../Vantaloom-ui/release.py build v1.0.0 ../../preview   # Rust 插件只在 CI 编译
+npm install --prefix ../../Vantaloom-ui/sdk/web && python ../../Vantaloom-ui/release.py web v1.0.0 ../../preview   # 有 ui/ 时
+VTLX_SIGNING_PRIVATE_KEY=<测试密钥> python ../../Vantaloom-ui/release.py pack v1.0.0 ../../preview
+```
+
+标签推送后若构建失败，在同一提交上修复环境并重跑 CI。需要改代码时递增版本再发。

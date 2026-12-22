@@ -54,6 +54,9 @@ const (
 	// PluginMarketServicePrunePluginStoreCacheProcedure is the fully-qualified name of the
 	// PluginMarketService's PrunePluginStoreCache RPC.
 	PluginMarketServicePrunePluginStoreCacheProcedure = "/vantaloom.plugins.plugin_market.v1.PluginMarketService/PrunePluginStoreCache"
+	// PluginMarketServiceControlMarketTaskProcedure is the fully-qualified name of the
+	// PluginMarketService's ControlMarketTask RPC.
+	PluginMarketServiceControlMarketTaskProcedure = "/vantaloom.plugins.plugin_market.v1.PluginMarketService/ControlMarketTask"
 	// PluginMarketServiceCheckMarketUpdatesProcedure is the fully-qualified name of the
 	// PluginMarketService's CheckMarketUpdates RPC.
 	PluginMarketServiceCheckMarketUpdatesProcedure = "/vantaloom.plugins.plugin_market.v1.PluginMarketService/CheckMarketUpdates"
@@ -84,6 +87,7 @@ type PluginMarketServiceClient interface {
 	UpdateMarketPlugin(context.Context, *connect.Request[v1.UpdateMarketPluginRequest]) (*connect.Response[v1.UpdateMarketPluginResponse], error)
 	RollbackMarketPlugin(context.Context, *connect.Request[v1.RollbackMarketPluginRequest]) (*connect.Response[v1.RollbackMarketPluginResponse], error)
 	PrunePluginStoreCache(context.Context, *connect.Request[v1.PrunePluginStoreCacheRequest]) (*connect.Response[v1.PrunePluginStoreCacheResponse], error)
+	ControlMarketTask(context.Context, *connect.Request[v1.ControlMarketTaskRequest]) (*connect.Response[v1.ControlMarketTaskResponse], error)
 	CheckMarketUpdates(context.Context, *connect.Request[v1.CheckMarketUpdatesRequest]) (*connect.Response[v1.CheckMarketUpdatesResponse], error)
 	AddMarketSource(context.Context, *connect.Request[v1.AddMarketSourceRequest]) (*connect.Response[v1.AddMarketSourceResponse], error)
 	UpdateMarketSource(context.Context, *connect.Request[v1.UpdateMarketSourceRequest]) (*connect.Response[v1.UpdateMarketSourceResponse], error)
@@ -146,6 +150,12 @@ func NewPluginMarketServiceClient(httpClient connect.HTTPClient, baseURL string,
 			connect.WithSchema(pluginMarketServiceMethods.ByName("PrunePluginStoreCache")),
 			connect.WithClientOptions(opts...),
 		),
+		controlMarketTask: connect.NewClient[v1.ControlMarketTaskRequest, v1.ControlMarketTaskResponse](
+			httpClient,
+			baseURL+PluginMarketServiceControlMarketTaskProcedure,
+			connect.WithSchema(pluginMarketServiceMethods.ByName("ControlMarketTask")),
+			connect.WithClientOptions(opts...),
+		),
 		checkMarketUpdates: connect.NewClient[v1.CheckMarketUpdatesRequest, v1.CheckMarketUpdatesResponse](
 			httpClient,
 			baseURL+PluginMarketServiceCheckMarketUpdatesProcedure,
@@ -194,6 +204,7 @@ type pluginMarketServiceClient struct {
 	updateMarketPlugin     *connect.Client[v1.UpdateMarketPluginRequest, v1.UpdateMarketPluginResponse]
 	rollbackMarketPlugin   *connect.Client[v1.RollbackMarketPluginRequest, v1.RollbackMarketPluginResponse]
 	prunePluginStoreCache  *connect.Client[v1.PrunePluginStoreCacheRequest, v1.PrunePluginStoreCacheResponse]
+	controlMarketTask      *connect.Client[v1.ControlMarketTaskRequest, v1.ControlMarketTaskResponse]
 	checkMarketUpdates     *connect.Client[v1.CheckMarketUpdatesRequest, v1.CheckMarketUpdatesResponse]
 	addMarketSource        *connect.Client[v1.AddMarketSourceRequest, v1.AddMarketSourceResponse]
 	updateMarketSource     *connect.Client[v1.UpdateMarketSourceRequest, v1.UpdateMarketSourceResponse]
@@ -243,6 +254,11 @@ func (c *pluginMarketServiceClient) PrunePluginStoreCache(ctx context.Context, r
 	return c.prunePluginStoreCache.CallUnary(ctx, req)
 }
 
+// ControlMarketTask calls vantaloom.plugins.plugin_market.v1.PluginMarketService.ControlMarketTask.
+func (c *pluginMarketServiceClient) ControlMarketTask(ctx context.Context, req *connect.Request[v1.ControlMarketTaskRequest]) (*connect.Response[v1.ControlMarketTaskResponse], error) {
+	return c.controlMarketTask.CallUnary(ctx, req)
+}
+
 // CheckMarketUpdates calls
 // vantaloom.plugins.plugin_market.v1.PluginMarketService.CheckMarketUpdates.
 func (c *pluginMarketServiceClient) CheckMarketUpdates(ctx context.Context, req *connect.Request[v1.CheckMarketUpdatesRequest]) (*connect.Response[v1.CheckMarketUpdatesResponse], error) {
@@ -287,6 +303,7 @@ type PluginMarketServiceHandler interface {
 	UpdateMarketPlugin(context.Context, *connect.Request[v1.UpdateMarketPluginRequest]) (*connect.Response[v1.UpdateMarketPluginResponse], error)
 	RollbackMarketPlugin(context.Context, *connect.Request[v1.RollbackMarketPluginRequest]) (*connect.Response[v1.RollbackMarketPluginResponse], error)
 	PrunePluginStoreCache(context.Context, *connect.Request[v1.PrunePluginStoreCacheRequest]) (*connect.Response[v1.PrunePluginStoreCacheResponse], error)
+	ControlMarketTask(context.Context, *connect.Request[v1.ControlMarketTaskRequest]) (*connect.Response[v1.ControlMarketTaskResponse], error)
 	CheckMarketUpdates(context.Context, *connect.Request[v1.CheckMarketUpdatesRequest]) (*connect.Response[v1.CheckMarketUpdatesResponse], error)
 	AddMarketSource(context.Context, *connect.Request[v1.AddMarketSourceRequest]) (*connect.Response[v1.AddMarketSourceResponse], error)
 	UpdateMarketSource(context.Context, *connect.Request[v1.UpdateMarketSourceRequest]) (*connect.Response[v1.UpdateMarketSourceResponse], error)
@@ -344,6 +361,12 @@ func NewPluginMarketServiceHandler(svc PluginMarketServiceHandler, opts ...conne
 		connect.WithSchema(pluginMarketServiceMethods.ByName("PrunePluginStoreCache")),
 		connect.WithHandlerOptions(opts...),
 	)
+	pluginMarketServiceControlMarketTaskHandler := connect.NewUnaryHandler(
+		PluginMarketServiceControlMarketTaskProcedure,
+		svc.ControlMarketTask,
+		connect.WithSchema(pluginMarketServiceMethods.ByName("ControlMarketTask")),
+		connect.WithHandlerOptions(opts...),
+	)
 	pluginMarketServiceCheckMarketUpdatesHandler := connect.NewUnaryHandler(
 		PluginMarketServiceCheckMarketUpdatesProcedure,
 		svc.CheckMarketUpdates,
@@ -396,6 +419,8 @@ func NewPluginMarketServiceHandler(svc PluginMarketServiceHandler, opts ...conne
 			pluginMarketServiceRollbackMarketPluginHandler.ServeHTTP(w, r)
 		case PluginMarketServicePrunePluginStoreCacheProcedure:
 			pluginMarketServicePrunePluginStoreCacheHandler.ServeHTTP(w, r)
+		case PluginMarketServiceControlMarketTaskProcedure:
+			pluginMarketServiceControlMarketTaskHandler.ServeHTTP(w, r)
 		case PluginMarketServiceCheckMarketUpdatesProcedure:
 			pluginMarketServiceCheckMarketUpdatesHandler.ServeHTTP(w, r)
 		case PluginMarketServiceAddMarketSourceProcedure:
@@ -443,6 +468,10 @@ func (UnimplementedPluginMarketServiceHandler) RollbackMarketPlugin(context.Cont
 
 func (UnimplementedPluginMarketServiceHandler) PrunePluginStoreCache(context.Context, *connect.Request[v1.PrunePluginStoreCacheRequest]) (*connect.Response[v1.PrunePluginStoreCacheResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("vantaloom.plugins.plugin_market.v1.PluginMarketService.PrunePluginStoreCache is not implemented"))
+}
+
+func (UnimplementedPluginMarketServiceHandler) ControlMarketTask(context.Context, *connect.Request[v1.ControlMarketTaskRequest]) (*connect.Response[v1.ControlMarketTaskResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("vantaloom.plugins.plugin_market.v1.PluginMarketService.ControlMarketTask is not implemented"))
 }
 
 func (UnimplementedPluginMarketServiceHandler) CheckMarketUpdates(context.Context, *connect.Request[v1.CheckMarketUpdatesRequest]) (*connect.Response[v1.CheckMarketUpdatesResponse], error) {

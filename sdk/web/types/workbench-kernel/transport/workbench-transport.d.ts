@@ -1,0 +1,71 @@
+import type { DescService } from "@bufbuild/protobuf";
+import { type Client } from "@connectrpc/connect";
+import { type PluginStateSummary, QosTier, RawFrameType, RawQosPriority, type RawFrame } from "@vantaloom/contracts";
+import { qosTierToRawPriority } from "./qos-rpc-scheduler";
+import { type WebSocketLike } from "./raw-stream-lane";
+import { NODE_ID_HEADER } from "./rpc-header-routing";
+import { KERNEL_TOPICS, type TopicDeliveryEvent } from "./topic-subscription-bus";
+import type { TransportWireMode, WorkbenchConnectionPhase, WorkbenchConnectionSnapshot, WorkbenchTransportOptions } from "./transport-types";
+import { type TransportClock } from "./watchdog-clock";
+export { KERNEL_TOPICS, NODE_ID_HEADER, qosTierToRawPriority };
+export type { TopicDeliveryEvent, TransportClock, TransportWireMode, WebSocketLike, WorkbenchConnectionPhase, WorkbenchConnectionSnapshot, WorkbenchTransportOptions, };
+export declare class WorkbenchTransport {
+    readonly endpoint: string;
+    readonly nodeId: string;
+    private readonly watchdog;
+    private readonly topicBus;
+    private readonly remoteTopicMux;
+    private readonly rpcScheduler;
+    private readonly rawLane;
+    private readonly engine;
+    /** 按契约对象记，不按服务名：插件带的契约可能比工作台的新，共用一个客户端就没有它新加的方法。 */
+    private readonly serviceClients;
+    private readonly scopedTransports;
+    private readonly stateListeners;
+    private snapshotCache;
+    private lastKnownAccountKey;
+    private readonly onOnlineBound;
+    private readonly onVisibilityBound;
+    constructor(options?: WorkbenchTransportOptions);
+    getCanonicalNodeId(): string;
+    normalizeNodeId(nodeId: string | undefined | null): string;
+    forNode(nodeId: string): WorkbenchTransport;
+    hasActiveRemoteTopicStream(nodeId: string): boolean;
+    subscribe: (listener: () => void) => (() => void);
+    getSnapshot: () => WorkbenchConnectionSnapshot;
+    getTopicSnapshot<T>(topic: string, fallback: T): T;
+    subscribeTopic<T = unknown>(topic: string, listener: (ev: TopicDeliveryEvent<T>) => void): () => void;
+    publishLocalTopic<T>(topic: string, value: T): void;
+    scheduleRpc<T>(qos: QosTier, task: (signal: AbortSignal) => Promise<T>, signal?: AbortSignal): Promise<T>;
+    publishCommand<TReq = unknown, TRes = unknown>(params: {
+        topic: string;
+        action: string;
+        payload?: TReq;
+        qos?: QosTier;
+        commandId?: string;
+        expectedRevision?: bigint;
+        targetNodeId?: string;
+        signal?: AbortSignal;
+    }): Promise<TRes>;
+    onRawStream(streamId: number, handler: (frame: RawFrame) => void): () => void;
+    sendRawFrame(streamId: number, payload: Uint8Array, options?: {
+        qos?: RawQosPriority;
+        type?: RawFrameType;
+        flags?: number;
+        seqOrAck?: number;
+    }): boolean;
+    start(): Promise<void>;
+    reconnectNow(reason?: string): Promise<void>;
+    resyncIdentity(): Promise<void>;
+    dispose(): void;
+    runWatchdogCheckNow(): Promise<void>;
+    client<T extends DescService>(service: T): Client<T>;
+    setPluginEnabledRemote(pluginId: string, enabled: boolean, nodeId?: string): Promise<void>;
+    declareWorkbenchPluginsRemote(plugins: ReadonlyArray<{
+        id: string;
+        category: "core" | "builtin";
+        locked: boolean;
+        defaultEnabled: boolean;
+    }>): Promise<PluginStateSummary[]>;
+    private emitState;
+}

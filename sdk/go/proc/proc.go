@@ -30,6 +30,10 @@ type Spec struct {
 	// Defaults to false so child scripts/daemons spawned by external ACP agents CANNOT escape
 	// Vantaloom's JobObject via CREATE_BREAKAWAY_FROM_JOB (Windows 10/11 natively supports nested JobObjects).
 	AllowBreakaway bool
+	// NoConsole leaves out the hidden console a console program gets on Windows, and with it the conhost.exe that serves
+	// it. Only for programs that talk over their pipes and start others through this package: a console program started
+	// any other way would then open a window of its own.
+	NoConsole bool
 	// Only user-facing detached GUI processes should receive a visible first window.
 	ShowWindow bool
 	Stdin      io.Reader

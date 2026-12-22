@@ -1,0 +1,56 @@
+{
+  "name": "@vantaloom/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./raw-stream": "./src/raw-stream.ts",
+    "./common/v1": {
+      "types": "./src/gen/vantaloom/common/v1/common_pb.d.ts",
+      "default": "./src/gen/vantaloom/common/v1/common_pb.js"
+    },
+    "./kernel/v1": {
+      "types": "./src/gen/vantaloom/kernel/v1/kernel_pb.d.ts",
+      "default": "./src/gen/vantaloom/kernel/v1/kernel_pb.js"
+    },
+    "./plugins/settings/v1": {
+      "types": "./src/gen/vantaloom/plugins/settings/v1/settings_pb.d.ts",
+      "default": "./src/gen/vantaloom/plugins/settings/v1/settings_pb.js"
+    },
+    "./plugins/machine_files/v1": {
+      "types": "./src/gen/vantaloom/plugins/machine_files/v1/machine_files_pb.d.ts",
+      "default": "./src/gen/vantaloom/plugins/machine_files/v1/machine_files_pb.js"
+    },
+    "./plugins/workspace_files/v1": {
+      "types": "./src/gen/vantaloom/plugins/workspace_files/v1/workspace_files_pb.d.ts",
+      "default": "./src/gen/vantaloom/plugins/workspace_files/v1/workspace_files_pb.js"
+    },
+    "./plugins/git_repos/v1": {
+      "types": "./src/gen/vantaloom/plugins/git_repos/v1/git_repos_pb.d.ts",
+      "default": "./src/gen/vantaloom/plugins/git_repos/v1/git_repos_pb.js"
+    },
+    "./pty/v1": {
+      "types": "./src/gen/vantaloom/pty/v1/pty_pb.d.ts",
+      "default": "./src/gen/vantaloom/pty/v1/pty_pb.js"
+    },
+    "./plugins/account/v1": {
+      "types": "./src/gen/vantaloom/plugins/account/v1/account_pb.d.ts",
+      "default": "./src/gen/vantaloom/plugins/account/v1/account_pb.js"
+    },
+    "./plugins/loomnet/v1": {
+      "types": "./src/gen/vantaloom/plugins/loomnet/v1/loomnet_pb.d.ts",
+      "default": "./src/gen/vantaloom/plugins/loomnet/v1/loomnet_pb.js"
+    },
+    "./plugins/plugin_market/v1": {
+      "types": "./src/gen/vantaloom/plugins/plugin_market/v1/plugin_market_pb.d.ts",
+      "default": "./src/gen/vantaloom/plugins/plugin_market/v1/plugin_market_pb.js"
+    }
+  },
+  "dependencies": {
+    "@bufbuild/protobuf": "^2.17.0",
+    "@connectrpc/connect": "^2.3.0",
+    "@connectrpc/connect-web": "^2.3.0"
+  }
+}

@@ -1,6 +1,6 @@
 ---
 name: vantaloom-plugin-development
-description: Authoritative engineering specification for building, wiring, testing, and releasing Vantaloom v3 backend plugins in any language (Rust, Go, TypeScript/Bun/Node, Python). Use whenever creating a new plugin, migrating a builtin to a standalone repo, or rewriting a plugin in Rust.
+description: Authoritative engineering specification for building, wiring, testing, and releasing Vantaloom v3 plugins — workbench UI (TypeScript/React) and backends in any language (Go, Rust, TypeScript/Bun/Node, Python). Use whenever creating or changing a plugin, extending or rearranging the workbench UI, or migrating a builtin to a standalone repo.
 ---
 
 # Vantaloom 插件开发规范（持续维护）
@@ -13,15 +13,15 @@ description: Authoritative engineering specification for building, wiring, testi
 
 1. **一插件一独立仓**：独立拆出的插件放在各自仓库（如 `Vantaloom/plugin-web-search`、`Vantaloom/plugin-acp-*`、`Vantaloom/plugin-vmh`），**严禁把插件源码或构建工作流放进 `Vantaloom/Vantaloom-plugins`**（该仓只做纯注册/清单索引）。
 2. **目录与插件 ID 不带语言后缀**：实现语言（Rust / Go / TS / Python）是内部细节，仓库名与 `plugin.json` 的 `id` 均不加 `-rs` / `-go` 等后缀。
-3. **跨仓声明式组装**：独立仓通过自身 GitHub Actions 编译 6 平台内容寻址二进制并发布 Release + `<name>-release-manifest.json`；主仓只需在 `release/external-plugins.json` 登记 `artifactRepo` + `artifactReleaseTag` + `manifestAsset`，打包时零本地交叉编译、零重复上传到 `Vantaloom-releases`。
+3. **跨仓声明式组装**：独立仓由自己的 GitHub Actions 编译、签名并发布六个平台的 `.vtlx`（第 5 节）。随首装包安装的插件在主仓 `release/external-plugins.json` 登记仓库和标签，打包时直接取用它们的产物，不在主仓重新编译。
    **源码只有一份**：登记过的插件不许在主仓 `plugins/` 再放副本，边界检查和打包都会报错。源码运行的内核按同一份清单编译旁边检出的 Go 独立仓，Rust 插件使用清单固定标签的云端产物。
-4. **独立语义化版本**：插件版本号由 `plugin.json` 独立维护，不随主产品 `VERSION` 变动；未变更组件靠 SHA256 在客户端与 Release 间原地复用。
+4. **独立语义化版本**：插件版本号由 `plugin.json` 独立维护，不随主产品 `VERSION` 变动，由用户在市场里单独更新。
 
 ---
 
 ## 2. 传输协议与语言/SDK 选择
 
-### 2.1 轻量多语言协议（`loopback-http`，新插件与 Rust 重写首选）
+### 2.1 轻量多语言协议（`loopback-http`，非 Go 插件首选）
 
 `plugin.json` 声明：
 ```json
@@ -46,13 +46,141 @@ description: Authoritative engineering specification for building, wiring, testi
 
 | 场景 | 推荐语言与 SDK | 实测体积 / 空转 RSS | 说明 |
 |---|---|---|---|
-| **长期稳定、低耦合常驻插件** | **Rust**（`sdk/rust` 或零/轻依赖 crate） | ~0.3–2.6 MiB / 2–4.4 MiB | 公开仓免费 6 平台 Actions CI 编译，体积与内存最优 |
-| **需要复用 Go 核心库或高频迭代** | **Go `sdk/go/pluginlite`**（仅需 `loopback-http`）或 `sdk/go/plugin`（需 Yamux/RawStream） | ~8–15 MiB / 8–16 MiB | 避免无必要引入 `wazero`、重型 CGO 或大依赖 |
+| **很少改动、对体积和内存敏感** | **Rust**（`sdk/rust` 或零/轻依赖 crate） | ~0.3–2.6 MiB / 2–4.4 MiB | 只能在 GitHub Actions 编译和测试 |
+| **默认选择** | **Go `sdk/go/pluginlite`**（仅需 `loopback-http`）或 `sdk/go/plugin`（需 Yamux/RawStream） | ~8–15 MiB / 8–16 MiB | 避免无必要引入 `wazero`、重型 CGO 或大依赖 |
 | **轻量脚本/快速迭代工具** | **TS/JS（共享 Bun 运行时 + `sdk/ts/vantaloom-plugin.mjs`）** 或 **Python（`sdk/python/vantaloom_plugin.py`）** | 脚本 <5 KiB | **禁止**为每个插件做 `bun build --compile`（单文件 ~155 MiB） |
+
+### 2.3 接口版本（`plugin.json` 的 `api`）
+
+```json
+{ "api": "1.1" }
+```
+
+- 写插件实际需要的最低接口版本。当前版本是 `sdk/go/pluginapi/version.go` 的 `Version`。它覆盖界面公开面、握手与宿主能力、proto。
+- 主版本相同、底座的次版本不低于它，才能运行。底座另外支持上一个主版本的插件。没写按 `1.0` 处理。
+- 同一主版本只增不删。`check:plugins` 核对界面公开面，`node scripts/proto.mjs compat` 核对协议，删改已发布的任何一项都会失败。
+- 对不上时，安装和更新会在动旧版之前拒绝；已经装着的插件不启动、不载入界面，并写明该更新哪一边。用户的开关不变，条件满足后自动恢复。
+- `vantaloom start --safe` 和 `vantaloom restart --safe` 只运行 Vantaloom 自带的插件，用来停用或更新出问题的插件。正常重启后恢复。
 
 ---
 
-## 3. 必须复用的内核/系统能力（严禁重复造轮子）
+### 2.4 更新时会发生什么
+
+更新、回退和卸载走同一个过程：等插件空闲，停旧进程，换文件，启动新版，新版能应答第一个请求才算成功。启动即退出或 30 秒不应答，就整组退回上一版。期间的新请求排队，不会失败。插件要配合三件事：
+
+- **干活时持有租约**。`env.AcquireLease(原因)` 表示有一轮对话、一条命令或一次审批正在进行，更新会等它结束。只是想常驻（监听端口、托盘图标、等定时器）用 `env.StayAwake(原因)`，更新不等它。用错的话，插件会一直显示“正在使用”而更新不了。直接调用 `/internal/kernel/lease` 的插件，常驻时传 `"resident": true`。
+- **订阅按名字区分**。一直开着等消息的流，方法名写成 `Watch…` 或 `Stream…Events`，更新时直接断开，由调用方重连。其他请求和流都算在干活，更新会等它们答完。
+- **随时可以被停掉**。没有租约、也没有请求在处理时，进程随时可能结束。需要保留的状态要落盘。新版改动数据格式前先备份，或保证上一版还能读。
+
+用户的开关不受更新影响：开着的更新后还开着，关着的还关着，与新版的 `defaultEnabled` 无关。
+
+### 2.5 依赖其他包
+
+`plugin.json` 写 `"requires": {"<包或插件 ID>": "<最低版本>"}`。安装时缺少或版本太低会直接拒绝，并列出要先装什么。装好后对方被退回到太旧的版本，本插件会停下并显示原因，对方恢复后自动恢复。能力之间的先后关系仍用 `inject`。
+
+### 2.6 领域包
+
+同一领域的几个插件放在一个仓库，发一个包，一起安装、更新和回退，各自仍有开关。
+
+```
+plugin.json                    {"id": "official.files", "kind": "suite", "version": "1.0.0", "api": "1.1",
+                                "plugins": ["builtin.machine-files", "builtin.git-repos"]}
+plugins/<插件 ID>/plugin.json   和单独的插件一样，不写 version 和 api，跟随包
+plugins/<插件 ID>/web/…         该插件的界面
+bin/<系统>-<架构>/<程序>         几个插件可以共用一个程序
+```
+
+- 插件清单写 `"program": "<程序名>"`，内核就启动包里的 `bin/<系统>-<架构>/<程序名>`。同一个程序按 `VTL_PLUGIN_ID` 判断自己是哪个插件。
+- 每个插件仍是单独的进程，一个崩溃不影响别的。
+- 插件之间仍然只经内核通信，不能因为在同一个程序里就互相调用。
+- 插件搬进领域包时 ID 不变，否则用户的开关和数据会丢。原来单独装的那份由领域包接手。
+
+## 3. 插件界面
+
+外部插件和内置插件用同一批模块、同一个实例，能做的事一样。**动手前先读 `sdk/web/SURFACE.md`**（主仓里是 `packages/plugin-sdk/SURFACE.md`）：它由源码生成，列出全部扩展点、服务、事件和可引用的模块。
+
+### 3.1 目录与构建
+
+```
+plugin.json            "frontend": { "entry": "web/index.mjs", "css": "web/style.css" }
+tsconfig.json          继承 SDK 的配置
+ui/index.tsx           入口，导出 apply
+web/                   构建产物
+```
+
+```json
+{
+  "extends": "../../Vantaloom-ui/sdk/web/tsconfig.json",
+  "include": ["ui", "../../Vantaloom-ui/sdk/web/types/ambient.d.ts"]
+}
+```
+
+```bash
+# SDK 在 ../../Vantaloom-ui/sdk/web：CI 检出 plugin-sdk 分支就有；主仓里先运行 node scripts/plugin-web-sdk.mjs
+npm install --prefix ../../Vantaloom-ui/sdk/web
+node ../../Vantaloom-ui/sdk/web/node_modules/typescript/bin/tsc -p .
+node ../../Vantaloom-ui/sdk/web/build.mjs            # 加 --watch 持续构建
+```
+
+类型由源码生成，**构建前必须过一遍 `tsc`**。`frontend` 的两项固定照上面写，构建工具会核对。
+
+### 3.2 入口
+
+```ts
+import type { Context } from "cordis"
+
+export const inject = ["conversations"]   // 要用的服务。缺一个就先不挂载，日志写明在等谁
+export const provides = []                // 接替内置服务时写它的名字，停用后换回内置的
+export function apply(ctx: Context) {}
+```
+
+- 登记的东西都挂在 `ctx` 上，插件停用、更新或卸载时自动撤下。自己加的监听、定时器和 DOM 用 `ctx.effect(() => () => 清理)` 收尾，不留全局状态。
+- 更新时先载入新版再换下旧版。新版载入或 `apply` 失败，旧版继续用，原因写进日志。
+- 调后端用 `ctx.backend.transport.client(服务)`，服务和消息从 `@vantaloom/contracts` 引入。
+
+### 3.3 改界面的四种办法
+
+| 要做的事 | 写法 |
+| --- | --- |
+| 往列表里加一条（设置页、菜单项、对话流的一种行） | `ctx.ui.contribute(列表, 条目)`，同 id 取代先登记的 |
+| 往插槽里放界面 | `ctx.ui.contributeSlot(插槽, 条目)` |
+| 换掉或包住一整块 | `ctx.ui.override(缝, 组件)`、`ctx.ui.wrap(缝, 组件)` |
+| 改别人登记的一条 | `ctx.ui.decorate(列表或插槽, 条目 id, (条目) => 新条目)` |
+
+对话里每一轮由状态、过程、回复、产物几块组成，用 `FLOW_ROUND_LAYOUTS` 重排、去掉或插入。完整例子见 [`ts/examples/status-last`](ts/examples/status-last)：十行代码把「工作中」放到最后一句话下面。
+
+现有扩展点做不到时，向主仓提出增加扩展点。禁止查询或改写工作台的 DOM，禁止用样式覆盖别的插件。
+
+### 3.4 引用模块
+
+- 组件用 `@vantaloom/ui/components/*`，提示、菜单和文案用 `@vantaloom/plugin-sdk/shared/*`，别的插件用 `@vantaloom/plugin-sdk/plugins/<目录>/{api,extension-points,contract}`。React、cordis 和它们运行时都是工作台的那一份，不打进包。
+- 契约、图标和其他 npm 包打进插件自己的包。大的部分用 `import()` 按需载入，构建工具会自动分块。
+- 引用公开面之外的 `@vantaloom` 模块，构建直接报错。内置插件受同样限制（底座的插件除外）。
+- 样式写 Tailwind 工具类和工作台的主题变量。工作台会把插件用到的工具类并进自己的样式表，不会互相覆盖。界面规范见主仓 `docs/ui-standards.md`，文案中英文都写。
+
+### 3.5 给别的插件提供模块
+
+能用扩展点、服务或事件说清楚的，不提供模块。确实要让别的插件直接引用代码（共用的组件、类型化的扩展点）时：
+
+```
+ui/modules/<目录>/<文件>.ts(x)      别人写 import { … } from "@vantaloom/plugin-sdk/plugins/<目录>/<文件>"
+web/modules/、web/modules.json      构建产物，随包发布
+```
+
+- 只能具名导出。插件自己也从这里引用，两边拿到同一个实例，模块里的状态是共用的。
+- 引用方要在 `plugin.json` 的 `requires` 写上提供模块的包。同一个领域包里的插件不用写，可以互相引用，也可以成环。
+- 底座已经有的模块名以底座为准。两个插件提供同名模块，后装的装不上。
+- 已发布的导出只增不删，要改就在 `requires` 里抬高最低版本。
+- 插件停用后模块仍可引用，所以模块顶层不登记东西，登记都放在 `apply` 里。
+- 这类插件更新、卸载或切换账号时，工作台会整页重新打开一次，免得新旧两份代码混用。没有必要就不要提供。
+
+### 3.6 本地调试
+
+在插件市场选择本机开发目录安装，改完重新构建再点重载。换回正式版时恢复原来的版本。
+
+---
+
+## 4. 必须复用的内核/系统能力（严禁重复造轮子）
 
 任何插件凡涉及以下能力，**必须通过 `plugin.json` 的 `inject` / `optionalInject` 接线调用对应能力，严禁绕开自写**：
 
@@ -69,28 +197,74 @@ description: Authoritative engineering specification for building, wiring, testi
 
 ---
 
-## 4. 独立插件仓 6 平台 Release 规范
+## 5. 发布
 
-每个独立插件仓（`Vantaloom/plugin-<name>`）需包含 `.github/workflows/release.yml`：
-1. **触发**：push tag `v*` 与 `workflow_dispatch`。
-2. **6 个平台**：
-   - 覆盖 `linux`、`darwin`、`windows` 各 `amd64` 与 `arm64`。
-   - 纯 Go 插件用一台 `ubuntu-latest` 以 `CGO_ENABLED=0` 交叉编译全部六个平台，不开六台机器。
-   - Rust 与带原生依赖的插件按平台选机器：`ubuntu-22.04`、`ubuntu-24.04-arm`、`macos-latest`（两个架构共用）、`windows-latest`、`windows-11-arm`。
-   - **Rust 插件只在 GitHub Actions 编译和测试，禁止在本机运行 cargo**。本机用 `node scripts/external-plugins.mjs setup` 下载产物。Rust 仓提交 `Cargo.lock`，固定每次 CI 的依赖版本。
-3. **资产命名（内容寻址）**：`<platform>-vantaloom-<safe-id>-<version>-<sha12><ext>`。
-4. **Release 清单产物**：`<dirName>-release-manifest.json` + `SHA256SUMS.txt`，包含：
-   - `pluginId`、`dirName`、`version`、`artifactRepo`、`artifactReleaseTag`、`pluginJson`、`targets[<platform>] = { name, assetName, sha256, sizeBytes }`。
-5. **SDK 来源**：Go 插件的 `go.mod` 用 `replace` 指向 `../../Vantaloom-ui`。工作流把 `Vantaloom/Vantaloom-plugins` 的 `plugin-sdk` 分支检出到该位置，写 `ref: plugin-sdk`，不固定提交。该分支由主仓 `scripts/plugin_sdk.py` 导出，桌面发版和插件打标签时自动同步，禁止手改。
-6. **发布**：在插件仓目录运行 `python ../../Vantaloom-ui/scripts/plugin-release.py tag --apply`，它核对版本、同步 SDK 快照、推送标签，其余由 CI 完成。
-7. **接入主仓**：在主仓 `release/external-plugins.json` 添加一条声明即可被 `scripts/release.py ship` 自动拉取并写入客户端 `bootstrap-manifest.json`。
+所有官方插件仓共用一个发布工作流，仓里只放 `.github/workflows/release.yml`：
+
+```yaml
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+  id-token: write   # 发 npm 用，仓库不存 npm 令牌
+
+jobs:
+  release:
+    uses: Vantaloom/Vantaloom-plugins/.github/workflows/release-plugin.yml@plugin-sdk
+    secrets:
+      VTLX_SIGNING_PRIVATE_KEY: ${{ secrets.VTLX_SIGNING_PRIVATE_KEY }}
+```
+
+### 5.1 流程
+
+在插件仓目录运行 `python ../../Vantaloom-ui/scripts/plugin-release.py tag --apply`，它核对清单、版本和提交，同步 SDK 快照，推送标签。其余由 CI 完成：
+
+1. **编译**。有 `go.mod` 的用一台机器交叉编译六个平台，有 `Cargo.toml` 的按平台分机器。先跑测试。**Rust 插件禁止在本机编译**，仓里提交 `Cargo.lock`。
+2. **构建界面**。每个 `ui/` 目录先过 `tsc` 再构建。`web/` 是产物，不提交。没有 `ui/` 的仓原样使用提交进去的 `web/`。
+3. **打包签名**。每个平台一个 `<仓库名>-v<版本>-<平台>.vtlx`，加一份 `plugin.json`。平台是 `windows`、`linux`、`darwin` 各 `amd64` 与 `arm64`。
+4. **发布**。同一批包发到 GitHub Release 和 npm（`@vantaloom/<仓库名>`，每个平台一个版本，如 `1.2.3-win32-x64`）。npm 没成功时只重跑 `npm` 任务。
+
+程序的来源：单个插件编译仓库根目录，领域包的几个插件写了不同的 `program` 时，各自放在 `cmd/<程序名>`。`companions` 里的程序按 `source` 编译，和插件的程序放在一起。需要平台原生依赖的插件（如桌面壳）在自己的工作流里编译，上传成 `programs-<平台>` 附件，再以 `prebuilt: true` 调用共用流程。
+
+### 5.2 清单
+
+官方插件必须有 `id`、`name`、`version`、`api`、`publisher`（`Vantaloom`）、`official`（`true`）、`category`、`summary`、`description`、`permissions`，仓里要有 `LICENSE`，缺一项 `tag` 就停下。`category` 决定在市场里归哪一类：
+
+| 值 | 市场里的名字 |
+| --- | --- |
+| `chat` | 对话 |
+| `expert` | 智能体 |
+| `channel` | 模型渠道 |
+| `tool` | 工具 |
+| `workspace` | 文件与终端 |
+| `network` | 多机互联 |
+| `panel` | 视图与面板 |
+| `bot` | 机器人 |
+
+### 5.3 签名
+
+`official.`、`builtin.`、`core.` 开头的 ID 只给 Vantaloom 官方插件用，没有可信签名的包一律拒收。底座只认根公钥，每个仓用自己的密钥，由根密钥发一份只对该包有效的证书，所以新增插件不用更新底座。
+
+新仓运行一次 `python ../../Vantaloom-ui/scripts/plugin-release.py key --apply`：私钥直接写进该仓的 Actions Secrets，不落盘也不显示。公钥和证书写进 `signing.json`，提交进仓库。根密钥只在维护者手里，默认位置是 `~/.vantaloom-signing/root.key`。
+
+### 5.4 特殊权限
+
+少数插件要做别的插件不能做的事，在 `plugin.json` 的 `grants` 里声明，可用的值见 `sdk/go/pluginapi/grants.go`。只对官方插件生效，别人写了没有用。底座不按插件名放行。
+
+社区插件的上架要求见 [`Vantaloom-plugins` 的 CONTRIBUTING.md](https://github.com/Vantaloom/Vantaloom-plugins/blob/main/CONTRIBUTING.md)。
 
 ---
 
-## 5. 发布前自检清单（门禁）
+## 6. 发布前自检清单（门禁）
 
 - [ ] `plugin.json` 中 `command` 为数组，`routes` / `provides` / `inject` / `optionalInject` 准确完整
 - [ ] 所有文件下载走 `downloads.manager`，所有外网请求走 `network.proxy`，所有密钥走 Vault
+- [ ] `plugin.json` 写了 `api`，值不高于目标用户的 Vantaloom 版本
+- [ ] 有界面的插件通过 `tsc` 和 `build.mjs`，停用后界面完全复原
 - [ ] 原样拉起真内核测试通过（握手、Token 鉴权、JSON + Proto 双编码、错误码、stdin EOF 干净退出）
 - [ ] Go 插件通过 `node scripts/check-go-boundaries.mjs` 与各自模块 `go test ./...`
 - [ ] 改动涉及 SDK 或协议时，`python scripts/plugin_sdk.py verify` 确认全部独立 Go 插件仍能编译
