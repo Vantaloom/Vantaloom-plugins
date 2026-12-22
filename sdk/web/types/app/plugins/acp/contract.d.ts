@@ -1,2 +1,2 @@
 export type { AcpRuntimeOverride, AcpTrackMode, AgentRuntime, ConversationLaunchSnapshot } from "./api";
-export { computeConnectionPoolKey, parseConversationLaunchSnapshot, resolveRuntimeDefaultTrackMode, serializeConversationLaunchSnapshot, } from "./launch-snapshot";
+export { computeConnectionPoolKey, conversationRuntimeId, parseConversationLaunchSnapshot, resolveRuntimeDefaultTrackMode, serializeConversationLaunchSnapshot, } from "./launch-snapshot";

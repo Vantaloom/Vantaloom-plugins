@@ -2,7 +2,7 @@ export { createAcpAgentPlugin, registerAcpAgentKindAndSettings, type AcpAgentPlu
 export { AcpAdapterSettingsPage } from "./adapter-settings-page";
 export { AvailableModelsDialog, type AvailableModelsPatch, type AvailableModelsValue, } from "./available-models-dialog";
 export { BRAND_ICON_PRESET_KEYS, createLobeAgentBrandIcon, getAcpRuntimeIconComponent, type LobeBrandIconComp, RuntimeBrandIcon, useBrandIconPresetKeys, } from "./brand-icons";
-export { computeConnectionPoolKey, parseConversationLaunchSnapshot, resolveRuntimeDefaultTrackMode, serializeConversationLaunchSnapshot, } from "./contract";
+export { computeConnectionPoolKey, conversationRuntimeId, parseConversationLaunchSnapshot, resolveRuntimeDefaultTrackMode, serializeConversationLaunchSnapshot, } from "./contract";
 export type { AcpOfficialModel, AcpQuotaWindow, AcpRuntimeOverride, AcpRuntimeQuotaSnapshot, AcpTrackMode, AgentInstallSourceInfo, AgentRuntime, AgentRuntimesService, ConversationLaunchSnapshot, RuntimeDownloadOptions, RuntimeDownloadResolution, RuntimeInstallBlocker, RuntimeInstallCheck, RuntimeInstallOptions, RuntimeInstallResult, } from "./runtime-types";
 import type { AcpOfficialModel, AcpRuntimeOverride, AcpTrackMode, AgentRuntime, AgentRuntimesService, ConversationLaunchSnapshot } from "./runtime-types";
 export declare const AGENT_RUNTIMES_SERVICE = "agentRuntimes";
@@ -13,10 +13,10 @@ declare module "cordis" {
 }
 export declare function buildConversationLaunchSnapshot(ctx: {
     get?: (name: string) => unknown;
-}, runtimeId?: string, machine?: string, trackOverride?: AcpTrackMode): ConversationLaunchSnapshot;
+}, runtimeId: string, machine?: string, trackOverride?: AcpTrackMode): ConversationLaunchSnapshot;
 export declare function resolveInitialConversationPool(ctx: {
     get?: (name: string) => unknown;
-}, runtimeId?: string, machine?: string): {
+}, runtimeId: string, machine?: string): {
     trackMode: AcpTrackMode;
     connectionPoolKey: string;
 };

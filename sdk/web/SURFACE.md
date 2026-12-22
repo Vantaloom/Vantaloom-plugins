@@ -343,13 +343,13 @@
 
 ### @vantaloom/plugin-sdk/plugins/acp/api
 
-`AGENT_RUNTIMES_SERVICE` `AcpAdapterSettingsPage` `AvailableModelsDialog` `BRAND_ICON_PRESET_KEYS` `RuntimeBrandIcon` `buildConversationLaunchSnapshot` `computeConnectionPoolKey` `createAcpAgentPlugin` `createLobeAgentBrandIcon` `getAcpRuntimeIconComponent` `getComposerVisibleRuntimePoolModels` `getEnabledRuntimePoolModels` `parseConversationLaunchSnapshot` `registerAcpAgentKindAndSettings` `resolveInitialConversationPool` `resolveRuntimeDefaultTrackMode` `serializeConversationLaunchSnapshot` `useAcpRuntimeOverrides` `useAgentRuntimeList` `useAgentRuntimes` `useBrandIconPresetKeys` `useConversationTrackMode` `useRuntimeName`
+`AGENT_RUNTIMES_SERVICE` `AcpAdapterSettingsPage` `AvailableModelsDialog` `BRAND_ICON_PRESET_KEYS` `RuntimeBrandIcon` `buildConversationLaunchSnapshot` `computeConnectionPoolKey` `conversationRuntimeId` `createAcpAgentPlugin` `createLobeAgentBrandIcon` `getAcpRuntimeIconComponent` `getComposerVisibleRuntimePoolModels` `getEnabledRuntimePoolModels` `parseConversationLaunchSnapshot` `registerAcpAgentKindAndSettings` `resolveInitialConversationPool` `resolveRuntimeDefaultTrackMode` `serializeConversationLaunchSnapshot` `useAcpRuntimeOverrides` `useAgentRuntimeList` `useAgentRuntimes` `useBrandIconPresetKeys` `useConversationTrackMode` `useRuntimeName`
 
 类型：`AcpAgentPluginInit` `AcpOfficialModel` `AcpQuotaWindow` `AcpRuntimeOverride` `AcpRuntimeQuotaSnapshot` `AcpTrackMode` `AgentInstallSourceInfo` `AgentRuntime` `AgentRuntimesService` `AvailableModelsPatch` `AvailableModelsValue` `ConversationLaunchSnapshot` `LobeBrandIconComp` `RuntimeDownloadOptions` `RuntimeDownloadResolution` `RuntimeInstallBlocker` `RuntimeInstallCheck` `RuntimeInstallOptions` `RuntimeInstallResult`
 
 ### @vantaloom/plugin-sdk/plugins/acp/contract
 
-`computeConnectionPoolKey` `parseConversationLaunchSnapshot` `resolveRuntimeDefaultTrackMode` `serializeConversationLaunchSnapshot`
+`computeConnectionPoolKey` `conversationRuntimeId` `parseConversationLaunchSnapshot` `resolveRuntimeDefaultTrackMode` `serializeConversationLaunchSnapshot`
 
 类型：`AcpRuntimeOverride` `AcpTrackMode` `AgentRuntime` `ConversationLaunchSnapshot`
 
