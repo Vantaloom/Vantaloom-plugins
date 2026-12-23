@@ -18,7 +18,6 @@ import re
 import shutil
 import subprocess
 import tarfile
-from urllib.request import urlopen
 
 HERE = Path(__file__).resolve().parent
 SDK = HERE if (HERE / "sdk").is_dir() else HERE.parent  # 快照的根目录，或者主仓
@@ -136,8 +135,7 @@ def bump(kind, current):
 def tag_release(repo, tag, apply):
     require(not git("status", "--porcelain"), "请先提交修改")
     require(git("branch", "--show-current") == "main", "请切换到 main")
-    with urlopen("https://api.github.com/repos/" + repo, timeout=30) as response:
-        info = json.load(response)
+    info = json.loads(output("gh", "api", "repos/" + repo))  # 不登录的查询每小时只有 60 次
     require(info["visibility"] == "public" and info["full_name"] == repo and not info["fork"],
             "只允许在对应的公开插件仓发版")
     for args in ([], ["--push"]):
