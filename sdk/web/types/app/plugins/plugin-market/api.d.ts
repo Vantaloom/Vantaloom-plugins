@@ -8,6 +8,19 @@ export declare const MARKET_CATEGORY_LABEL: Record<MarketCategory, string>;
 /** 插件要的权限（详情里列出来，装之前看得到）。 */
 export type MarketPermission = "network" | "files" | "commands" | "model" | "desktop" | "process" | "storage";
 export declare const MARKET_PERMISSION_LABEL: Record<MarketPermission, string>;
+/** 一个插件离不开的另一个插件，以及它在这台机器上怎么样。 */
+export interface PluginRequirement {
+    /** 清单里写的 id：一个包，或领域包里的一个插件。 */
+    id: string;
+    /** 它所在的包：市场和「已安装插件」里按这个找。 */
+    packageId: string;
+    name: string;
+    /** 最低版本。没有上限：接口只增不删，更新的都能用。 */
+    minVersion: string;
+    installedVersion?: string;
+    /** ok 满足 · off 装着没启用 · install 没装 · update 装着的太旧 · unavailable 市场里没有够新的 */
+    state: "ok" | "off" | "install" | "update" | "unavailable";
+}
 export interface MarketPlugin {
     id: string;
     name: string;
@@ -38,6 +51,15 @@ export interface MarketPlugin {
     kind: MarketPluginKind;
     /** 插件包的成员：市场插件 id 或工作台自带插件 id（builtin.* / core.*）。 */
     members: readonly string[];
+    /** 领域包里各插件叫什么；以前发布的版本没写。 */
+    memberInfo?: readonly {
+        id: string;
+        name: string;
+        summary?: string;
+    }[];
+    /** 要的插件接口版本。 */
+    api?: string;
+    requires?: readonly PluginRequirement[];
 }
 /** 插件包（pack）只列成员，成员各装各的；领域包（suite）是一个包，里面几个插件一起安装和更新，各有开关。 */
 export type MarketPluginKind = "plugin" | "pack" | "suite";
@@ -51,6 +73,8 @@ export interface SuitePlugin {
     hasSettings: boolean;
     /** 开着却没在运行的原因。 */
     problem?: string;
+    /** 原因是缺了它需要的插件，而且补得上（completeNeeds）。 */
+    canComplete?: boolean;
 }
 export interface InstalledMarketPlugin {
     developmentDirectory?: string;
@@ -73,6 +97,11 @@ export interface InstalledMarketPlugin {
     problem?: string;
     /** 领域包里的插件。 */
     plugins?: readonly SuitePlugin[];
+    /** 装着的这一版要的接口版本和插件。 */
+    api?: string;
+    requires?: readonly PluginRequirement[];
+    /** problem 是缺了它需要的插件，而且补得上（completeNeeds）。 */
+    canComplete?: boolean;
 }
 /** 正在进行（或刚失败）的安装、更新、回退、卸载。在后端跑，关掉窗口不打断；每个插件同时只有一个。 */
 export interface PluginTask {
@@ -123,6 +152,7 @@ export interface PluginMarketService {
     /** 从市场装了的（新装的在前）。 */
     installed(): readonly InstalledMarketPlugin[];
     stateOf(id: string): MarketInstallState;
+    /** 装、更新、启停要连带动到别的插件时，都先列给用户看，同意了才办。 */
     install(id: string): void;
     /** 直接从本地 `.vtlx` 路径、归档字节（跨机安装）或 https:// URL 安装全栈插件包。 */
     installDirect(pathOrUrl: string | Blob | Uint8Array, expectedSha256?: string, vtlxArchiveBytes?: Uint8Array | ArrayBuffer | Blob): Promise<{
@@ -132,9 +162,11 @@ export interface PluginMarketService {
     mountDevelopment(directory: string, id?: string): void;
     uninstall(id: string): void;
     setEnabled(id: string, enabled: boolean): void;
+    /** 补齐它需要的插件（装上、更新、启用），补好它就能运行。 */
+    completeNeeds(id: string): void;
     update(id: string): void;
-    /** 有新版本的全部更新，各排各的。 */
-    updateAll(): void;
+    /** 有新版本的全部更新，各排各的。给了 ids 就只更新其中有新版本的。 */
+    updateAll(ids?: readonly string[]): void;
     updateError?(id: string): string | undefined;
     tasks(): readonly PluginTask[];
     taskOf(id: string): PluginTask | undefined;

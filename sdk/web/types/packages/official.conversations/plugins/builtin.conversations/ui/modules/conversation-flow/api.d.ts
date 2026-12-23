@@ -14,7 +14,7 @@ export { ShellOutputView } from "../../flow/agent-conversation-flow/shell-output
 /** 代码着色（lezer，语言包按需加载；配色是 --hl-*）：对话里的代码块、文件标签页的代码视图共用。 */
 export { useHighlightedCode } from "../../flow/agent-conversation-flow/code-highlight";
 /** 事件与行的类型 */
-export { getFileDisplayName, type AgentConversationFlowApprovalRequest, type AgentConversationFlowEvent, type AgentConversationFlowFile, type AgentConversationFlowGoal, type AgentConversationFlowSubagent, type AgentConversationFlowToolDiagnostics, type AgentDeliverableContext, type AgentSessionLinks, type SessionLink, } from "../../flow/agent-conversation-flow/types";
+export { getFileDisplayName, type AgentConversationFlowApprovalRecord, type AgentConversationFlowApprovalRequest, type AgentConversationFlowApprovalTrail, type AgentConversationFlowEvent, type AgentConversationFlowFile, type AgentConversationFlowGoal, type AgentConversationFlowSubagent, type AgentConversationFlowToolDiagnostics, type AgentDeliverableContext, type AgentSessionLinks, type SessionLink, } from "../../flow/agent-conversation-flow/types";
 /** 宿主经 React 上下文给行的东西：回复的身份（头像 / 名字）、行是不是嵌在组里、「在侧边打开」 */
 export { type FlowIdentity, FlowIdentityContext, FlowNestedContext, FlowRunningContext } from "../../flow/agent-conversation-flow/identity";
 export { type FlowSideActions, FlowSideActionsContext } from "../../flow/agent-conversation-flow/side-actions";
@@ -26,6 +26,13 @@ export { FlowLineButton } from "../../flow/agent-conversation-flow/rows/flow-lin
 export { FlowRowLeadPrefix } from "../../flow/agent-conversation-flow/rows/row-lead";
 /** 一次计划调用 + 紧随其后发布的整份计划 → 一条（调用带上完整步骤）。轨迹也用它，免得同一次更新出两行。 */
 export { foldPlans } from "../../flow/agent-conversation-flow/helpers/plan-folding";
+/** 还在等用户批准的调用（事件 id）：它们还没开始跑。 */
+export { callsAwaitingApproval } from "../../flow/agent-conversation-flow/helpers/lead-folding";
+/** 一条命令的审批经过：一句话、写全文的样子、轨迹里这一行要不要写。 */
+export { approvalLine, hasApprovalLine } from "../../flow/agent-conversation-flow/approval/approval-line";
+export { ApprovalText } from "../../flow/agent-conversation-flow/approval/approval-text";
+/** 用时：320ms / 6.2s / 1m 41s。 */
+export { formatDuration } from "../../flow/agent-conversation-flow/approval/duration";
 export { FadeText } from "../../flow/agent-conversation-flow/rows/fade-text";
 export { ToolRunElapsed } from "../../flow/agent-conversation-flow/rows/tool-run-elapsed";
 /** 行的展开 / 收起状态（跨虚拟列表重挂也记得） */

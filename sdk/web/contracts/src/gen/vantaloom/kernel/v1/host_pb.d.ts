@@ -33,9 +33,19 @@ export declare type HostNicCandidate = Message<"vantaloom.kernel.v1.HostNicCandi
   isLoopback: boolean;
 
   /**
-   * @generated from field: string label = 4;
+   * 不再填写，显示文字由界面按语言拼
+   *
+   * @generated from field: string label = 4 [deprecated = true];
+   * @deprecated
    */
   label: string;
+
+  /**
+   * 由程序建出来的网卡（代理或组网的隧道、虚拟机的交换机），其他设备多半连不进来。
+   *
+   * @generated from field: bool is_virtual = 5;
+   */
+  isVirtual: boolean;
 };
 
 /**
@@ -113,7 +123,7 @@ export declare type HostEnvironmentSnapshot = Message<"vantaloom.kernel.v1.HostE
   cachedOldPluginVersionsCount: number;
 
   /**
-   * 选定了、但现在没有网卡持有的监听地址。网卡回来后自动用上，在那之前只有本机能访问。
+   * 选定了、但现在没有网卡持有的监听地址。选的是网卡，它回来或换了地址后自动用上，在那之前只有本机能访问。
    *
    * @generated from field: string awaited_listen_host = 13;
    */
@@ -199,7 +209,7 @@ export declare type UpdateHostNetworkResponse = Message<"vantaloom.kernel.v1.Upd
   errorMessage: string;
 
   /**
-   * 新监听绑定成功后返回给前端无缝跳转的新源地址（如 "http://127.0.0.1:8795"）。
+   * 换好后从其他设备打开的地址（如 "http://192.168.1.5:8795"）。本机的窗口不用它：127.0.0.1 上总有同一个端口。
    *
    * @generated from field: string new_origin = 3;
    */
@@ -620,6 +630,7 @@ export declare const DecideRemoteLanPromptResponseSchema: GenMessage<DecideRemot
 export declare type DesktopUpdateRequest = Message<"vantaloom.kernel.v1.DesktopUpdateRequest"> & {
   /**
    * status | check | install | switch_source
+   * install replaces the program. The plugins of a version are updated by the plugin market.
    *
    * @generated from field: string action = 1;
    */
@@ -647,6 +658,8 @@ export declare const DesktopUpdateRequestSchema: GenMessage<DesktopUpdateRequest
  */
 export declare type DesktopUpdateResponse = Message<"vantaloom.kernel.v1.DesktopUpdateResponse"> & {
   /**
+   * The last version that is installed in full, and the one to update to; empty when there is none.
+   *
    * @generated from field: string current_version = 1;
    */
   currentVersion: string;
@@ -699,6 +712,25 @@ export declare type DesktopUpdateResponse = Message<"vantaloom.kernel.v1.Desktop
    * @generated from field: repeated string available_sources = 10;
    */
   availableSources: string[];
+
+  /**
+   * What latest_version changes here: the program, and installed plugins that are too old for it.
+   *
+   * @generated from field: bool replaces_program = 11;
+   */
+  replacesProgram: boolean;
+
+  /**
+   * @generated from field: repeated vantaloom.kernel.v1.OutdatedPlugin outdated_plugins = 12;
+   */
+  outdatedPlugins: OutdatedPlugin[];
+
+  /**
+   * The program of latest_version was put in place as the user asked, now its plugins are to follow. Said once.
+   *
+   * @generated from field: bool plugins_follow = 13;
+   */
+  pluginsFollow: boolean;
 };
 
 /**
@@ -706,6 +738,29 @@ export declare type DesktopUpdateResponse = Message<"vantaloom.kernel.v1.Desktop
  * Use `create(DesktopUpdateResponseSchema)` to create a new message.
  */
 export declare const DesktopUpdateResponseSchema: GenMessage<DesktopUpdateResponse>;
+
+/**
+ * @generated from message vantaloom.kernel.v1.OutdatedPlugin
+ */
+export declare type OutdatedPlugin = Message<"vantaloom.kernel.v1.OutdatedPlugin"> & {
+  /**
+   * @generated from field: string plugin_id = 1;
+   */
+  pluginId: string;
+
+  /**
+   * The lowest version that will do.
+   *
+   * @generated from field: string version = 2;
+   */
+  version: string;
+};
+
+/**
+ * Describes the message vantaloom.kernel.v1.OutdatedPlugin.
+ * Use `create(OutdatedPluginSchema)` to create a new message.
+ */
+export declare const OutdatedPluginSchema: GenMessage<OutdatedPlugin>;
 
 /**
  * @generated from message vantaloom.kernel.v1.MaintainHostRequest

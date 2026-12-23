@@ -371,6 +371,7 @@
     "PackCompletion",
     "PackMemberResult",
     "PluginMarketService",
+    "PluginRequirement",
     "PluginTask",
     "SuitePlugin"
    ]
@@ -846,6 +847,12 @@
     "EmptyRegionProps"
    ]
   },
+  "@vantaloom/plugin-sdk/shared/error-detail": {
+   "values": [
+    "errorDetail"
+   ],
+   "types": []
+  },
   "@vantaloom/plugin-sdk/shared/file-icons": {
    "values": [
     "FileTypeIcon",
@@ -1262,6 +1269,14 @@
    ],
    "types": []
   },
+  "@vantaloom/ui/components/number-input": {
+   "values": [
+    "NumberInput"
+   ],
+   "types": [
+    "NumberInputProps"
+   ]
+  },
   "@vantaloom/ui/components/option-select": {
    "values": [
     "OptionSelect"
@@ -1286,6 +1301,12 @@
    "values": [
     "PortalContainerProvider",
     "usePortalContainer"
+   ],
+   "types": []
+  },
+  "@vantaloom/ui/components/progress": {
+   "values": [
+    "Progress"
    ],
    "types": []
   },
@@ -1437,6 +1458,16 @@
    ],
    "types": [
     "TextChange"
+   ]
+  },
+  "@vantaloom/ui/lib/number-text": {
+   "values": [
+    "formatNumberText",
+    "parseNumberText",
+    "stepNumber"
+   ],
+   "types": [
+    "NumberRules"
    ]
   },
   "@vantaloom/ui/lib/peer-surface": {

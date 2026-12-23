@@ -40,6 +40,105 @@ export declare type PluginText = Message<"vantaloom.plugins.plugin_market.v1.Plu
 export declare const PluginTextSchema: GenMessage<PluginText>;
 
 /**
+ * 一个插件离不开的另一个，以及它现在怎么样。
+ *
+ * @generated from message vantaloom.plugins.plugin_market.v1.PluginRequirement
+ */
+export declare type PluginRequirement = Message<"vantaloom.plugins.plugin_market.v1.PluginRequirement"> & {
+  /**
+   * 清单里写的 ID：一个包，或者领域包里的一个插件。
+   *
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * 它所在的包；装着的、市场里的都没有它时同 id。
+   *
+   * @generated from field: string package_id = 2;
+   */
+  packageId: string;
+
+  /**
+   * @generated from field: string name = 3;
+   */
+  name: string;
+
+  /**
+   * @generated from field: map<string, vantaloom.plugins.plugin_market.v1.PluginText> translations = 4;
+   */
+  translations: { [key: string]: PluginText };
+
+  /**
+   * @generated from field: string min_version = 5;
+   */
+  minVersion: string;
+
+  /**
+   * 空 = 没装。
+   *
+   * @generated from field: string installed_version = 6;
+   */
+  installedVersion: string;
+
+  /**
+   * "ok" | "off"（装着，没启用）| "install"（没装，市场里有）| "update"（装着的太旧，市场里有够新的）|
+   * "unavailable"（市场里没有，或都太旧）
+   *
+   * @generated from field: string state = 7;
+   */
+  state: string;
+};
+
+/**
+ * Describes the message vantaloom.plugins.plugin_market.v1.PluginRequirement.
+ * Use `create(PluginRequirementSchema)` to create a new message.
+ */
+export declare const PluginRequirementSchema: GenMessage<PluginRequirement>;
+
+/**
+ * 做一件事时连带要动的另一个插件。
+ *
+ * @generated from message vantaloom.plugins.plugin_market.v1.PlannedChange
+ */
+export declare type PlannedChange = Message<"vantaloom.plugins.plugin_market.v1.PlannedChange"> & {
+  /**
+   * @generated from field: string plugin_id = 1;
+   */
+  pluginId: string;
+
+  /**
+   * @generated from field: string name = 2;
+   */
+  name: string;
+
+  /**
+   * @generated from field: map<string, vantaloom.plugins.plugin_market.v1.PluginText> translations = 3;
+   */
+  translations: { [key: string]: PluginText };
+
+  /**
+   * "install" | "update" | "enable" | "disable"
+   *
+   * @generated from field: string action = 4;
+   */
+  action: string;
+
+  /**
+   * 要装上的版本；启用、停用时为空。
+   *
+   * @generated from field: string version = 5;
+   */
+  version: string;
+};
+
+/**
+ * Describes the message vantaloom.plugins.plugin_market.v1.PlannedChange.
+ * Use `create(PlannedChangeSchema)` to create a new message.
+ */
+export declare const PlannedChangeSchema: GenMessage<PlannedChange>;
+
+/**
  * @generated from message vantaloom.plugins.plugin_market.v1.MarketPluginItem
  */
 export declare type MarketPluginItem = Message<"vantaloom.plugins.plugin_market.v1.MarketPluginItem"> & {
@@ -179,6 +278,25 @@ export declare type MarketPluginItem = Message<"vantaloom.plugins.plugin_market.
    * @generated from field: map<string, vantaloom.plugins.plugin_market.v1.PluginText> translations = 26;
    */
   translations: { [key: string]: PluginText };
+
+  /**
+   * 它要的插件接口版本；空 = 清单没写（1.0）。
+   *
+   * @generated from field: string api = 27;
+   */
+  api: string;
+
+  /**
+   * @generated from field: repeated vantaloom.plugins.plugin_market.v1.PluginRequirement requires = 28;
+   */
+  requires: PluginRequirement[];
+
+  /**
+   * 领域包里各插件叫什么，顺序同 members。1.0.12 之前发布的版本没写，是空的。
+   *
+   * @generated from field: repeated vantaloom.plugins.plugin_market.v1.PackMember member_info = 29;
+   */
+  memberInfo: PackMember[];
 };
 
 /**
@@ -186,6 +304,39 @@ export declare type MarketPluginItem = Message<"vantaloom.plugins.plugin_market.
  * Use `create(MarketPluginItemSchema)` to create a new message.
  */
 export declare const MarketPluginItemSchema: GenMessage<MarketPluginItem>;
+
+/**
+ * 市场上一个领域包里的插件叫什么。
+ *
+ * @generated from message vantaloom.plugins.plugin_market.v1.PackMember
+ */
+export declare type PackMember = Message<"vantaloom.plugins.plugin_market.v1.PackMember"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string name = 2;
+   */
+  name: string;
+
+  /**
+   * @generated from field: string summary = 3;
+   */
+  summary: string;
+
+  /**
+   * @generated from field: map<string, vantaloom.plugins.plugin_market.v1.PluginText> translations = 4;
+   */
+  translations: { [key: string]: PluginText };
+};
+
+/**
+ * Describes the message vantaloom.plugins.plugin_market.v1.PackMember.
+ * Use `create(PackMemberSchema)` to create a new message.
+ */
+export declare const PackMemberSchema: GenMessage<PackMember>;
 
 /**
  * 领域包里的一个插件：跟着包一起安装、更新、回退、卸载，开关各自一个。
@@ -239,6 +390,13 @@ export declare type InstalledSuitePlugin = Message<"vantaloom.plugins.plugin_mar
    * @generated from field: map<string, vantaloom.plugins.plugin_market.v1.PluginText> translations = 9;
    */
   translations: { [key: string]: PluginText };
+
+  /**
+   * 同 InstalledMarketPluginItem.can_complete。
+   *
+   * @generated from field: bool can_complete = 10;
+   */
+  canComplete: boolean;
 };
 
 /**
@@ -368,6 +526,25 @@ export declare type InstalledMarketPluginItem = Message<"vantaloom.plugins.plugi
    * @generated from field: map<string, vantaloom.plugins.plugin_market.v1.PluginText> translations = 21;
    */
   translations: { [key: string]: PluginText };
+
+  /**
+   * 同 MarketPluginItem，说的是装着的这一版。
+   *
+   * @generated from field: string api = 22;
+   */
+  api: string;
+
+  /**
+   * @generated from field: repeated vantaloom.plugins.plugin_market.v1.PluginRequirement requires = 23;
+   */
+  requires: PluginRequirement[];
+
+  /**
+   * problem 是缺了它需要的插件，而且补得上：启用它就会一起装上、更新、打开。
+   *
+   * @generated from field: bool can_complete = 24;
+   */
+  canComplete: boolean;
 };
 
 /**
@@ -638,6 +815,13 @@ export declare type InstallMarketPluginRequest = Message<"vantaloom.plugins.plug
    * @generated from field: bool background = 7;
    */
   background: boolean;
+
+  /**
+   * 它需要的插件会一起装上或更新。设了这个，有这样的插件时先不动手，只在 also 里列出来；不设就直接一起办。
+   *
+   * @generated from field: bool ask_first = 8;
+   */
+  askFirst: boolean;
 };
 
 /**
@@ -669,6 +853,13 @@ export declare type InstallMarketPluginResponse = Message<"vantaloom.plugins.plu
    * @generated from field: vantaloom.plugins.plugin_market.v1.MarketSnapshot snapshot = 4;
    */
   snapshot?: MarketSnapshot | undefined;
+
+  /**
+   * 见 ask_first；不空就是还没动手，此时 ok 为 false，直接选的包在 installed 里说明是哪个（只有 ID、名字和版本）。
+   *
+   * @generated from field: repeated vantaloom.plugins.plugin_market.v1.PlannedChange also = 5;
+   */
+  also: PlannedChange[];
 };
 
 /**
@@ -732,6 +923,9 @@ export declare type UninstallMarketPluginResponse = Message<"vantaloom.plugins.p
 export declare const UninstallMarketPluginResponseSchema: GenMessage<UninstallMarketPluginResponse>;
 
 /**
+ * 启用一个插件，连同它需要的：关着的打开，没装的、太旧的装上或更新，补齐之后它自己就能运行。停用一个插件，连同离不开它的。
+ * plugin_id 是领域包时只能启用，意思是补齐它需要的。
+ *
  * @generated from message vantaloom.plugins.plugin_market.v1.SetMarketPluginEnabledRequest
  */
 export declare type SetMarketPluginEnabledRequest = Message<"vantaloom.plugins.plugin_market.v1.SetMarketPluginEnabledRequest"> & {
@@ -749,6 +943,13 @@ export declare type SetMarketPluginEnabledRequest = Message<"vantaloom.plugins.p
    * @generated from field: bool enabled = 3;
    */
   enabled: boolean;
+
+  /**
+   * 同 InstallMarketPluginRequest：要另外装上、更新，或连带停用别的插件时，先列出来。只是一起打开的不问。
+   *
+   * @generated from field: bool ask_first = 4;
+   */
+  askFirst: boolean;
 };
 
 /**
@@ -765,6 +966,13 @@ export declare type SetMarketPluginEnabledResponse = Message<"vantaloom.plugins.
    * @generated from field: vantaloom.plugins.plugin_market.v1.MarketSnapshot snapshot = 1;
    */
   snapshot?: MarketSnapshot | undefined;
+
+  /**
+   * 见 ask_first；不空就是还没动手。
+   *
+   * @generated from field: repeated vantaloom.plugins.plugin_market.v1.PlannedChange also = 2;
+   */
+  also: PlannedChange[];
 };
 
 /**
@@ -793,6 +1001,11 @@ export declare type UpdateMarketPluginRequest = Message<"vantaloom.plugins.plugi
    * @generated from field: bool background = 3;
    */
   background: boolean;
+
+  /**
+   * @generated from field: bool ask_first = 4;
+   */
+  askFirst: boolean;
 };
 
 /**
@@ -824,6 +1037,13 @@ export declare type UpdateMarketPluginResponse = Message<"vantaloom.plugins.plug
    * @generated from field: vantaloom.plugins.plugin_market.v1.MarketSnapshot snapshot = 4;
    */
   snapshot?: MarketSnapshot | undefined;
+
+  /**
+   * 同 InstallMarketPluginResponse。
+   *
+   * @generated from field: repeated vantaloom.plugins.plugin_market.v1.PlannedChange also = 5;
+   */
+  also: PlannedChange[];
 };
 
 /**

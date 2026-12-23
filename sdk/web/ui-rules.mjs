@@ -2,6 +2,7 @@
 //
 // 例外写在违规的那一行或它的上一行，带上原因：
 //   /* style-allow: … */  样式    /* hint-allow: … */  原生提示    /* i18n-allow: … */  不进词典的中文
+//   /* control-allow: … */  原生控件、确认行的按钮顺序
 
 const VARIANTS = String.raw`(?<![\w/-])(?:[\w-]+(?:\[[^\]\s]*\])?:)*`
 const TIERS = new Set(["0", "80", "150", "250", "400"])
@@ -59,7 +60,7 @@ export const isInterface = (file) => !/(^|\/)mock-[^/]+\.tsx?$|\.(test|d)\.tsx?$
 const uncommented = (source) => source.replace(/\/\*[\s\S]*?\*\//g, (block) => block.replace(/[^\n]/g, " ")).replace(/^[^\S\n]*\/\/.*$/gm, "")
 
 function allowance(source, kind) {
-  const lines = source.split("\n").map((line) => new RegExp(`${kind}-allow:\\s*\\S`).test(line))
+  const lines = source.split("\n").map((line) => new RegExp(`${kind}-allow:\\s*(?!\\*/)\\S`).test(line))
   return (line) => Boolean(lines[line - 1] || lines[line - 2])
 }
 
@@ -99,12 +100,101 @@ const HAN = /[一-鿿]/
 const SHOWN_FIELD = /^(label|title|description|summary|hint|placeholder|searchPlaceholder)$/
 const ELEMENT_NAME = /^(el|elem|element|span|node|div|button|anchor|link|img|cell|row|dom|target|chip|token)/i
 
-/** 菜单、提示气泡、通信方式和漏翻的中文。`ts` 是 typescript。 */
+const UI = "@vantaloom/ui/components/"
+/** 浏览器自己画的控件，各平台长得不一样，也不跟主题走。 */
+const NATIVE_TAGS = {
+  select: `下拉用 OptionSelect（${UI}option-select）`,
+  textarea: `多行输入用 CodeEditor（${UI}code-editor）`,
+  progress: `进度条用 Progress（${UI}progress）`,
+  meter: `用量条用 Progress（${UI}progress）`,
+  fieldset: `成组的设置用 SettingsCard（${UI}settings-card），整组停用时给每个控件传 disabled`,
+}
+const TOGGLE = `不用勾选框和单选钮：是 / 否用 Switch（${UI}switch），几选一用 OptionSelect 或分段按钮，菜单里多选用 Menu.CheckItem`
+const NO_DATE = "组件库没有日期和时间的控件，要用先在组件库里补一个"
+const NATIVE_TYPES = {
+  checkbox: TOGGLE,
+  radio: TOGGLE,
+  number: `数字框用 NumberInput（${UI}number-input）`,
+  range: "组件库没有滑杆：取一个数用 NumberInput，几档里选一档用 OptionSelect",
+  date: NO_DATE,
+  time: NO_DATE,
+  "datetime-local": NO_DATE,
+  month: NO_DATE,
+  week: NO_DATE,
+}
+
+/** 一个表达式可能是哪些字符串：条件、?? / || 的两边都算，变量看它在本文件里的初值。有看不出来的就答 undefined。 */
+function possibleTexts(ts, tree, node, seen = []) {
+  if (ts.isStringLiteralLike(node)) return [node.text]
+  if (node.kind === ts.SyntaxKind.UndefinedKeyword || (ts.isIdentifier(node) && node.text === "undefined")) return []
+  if (ts.isParenthesizedExpression(node) || ts.isAsExpression(node) || ts.isSatisfiesExpression(node) || ts.isNonNullExpression(node)) return possibleTexts(ts, tree, node.expression, seen)
+  let sides
+  if (ts.isConditionalExpression(node)) sides = [node.whenTrue, node.whenFalse]
+  else if (ts.isBinaryExpression(node) && [ts.SyntaxKind.QuestionQuestionToken, ts.SyntaxKind.BarBarToken].includes(node.operatorToken.kind)) sides = [node.left, node.right]
+  else if (ts.isIdentifier(node) && !seen.includes(node.text)) {
+    seen = [...seen, node.text]
+    sides = []
+    const visit = (at) => {
+      if (ts.isVariableDeclaration(at) && at.name.getText(tree) === node.text && at.parent.flags & ts.NodeFlags.Const && at.initializer) sides.push(at.initializer)
+      ts.forEachChild(at, visit)
+    }
+    visit(tree)
+    if (sides.length === 0) return undefined
+  } else return undefined
+  const texts = sides.map((side) => possibleTexts(ts, tree, side, seen))
+  return texts.includes(undefined) ? undefined : texts.flat()
+}
+
+/** 这个标签是不是浏览器自己的控件，是就说明换成什么。输入框看 type，写在变量里也看它可能是什么。 */
+function nativeControl(ts, tree, element) {
+  const tag = element.tagName.getText(tree)
+  if (Object.hasOwn(NATIVE_TAGS, tag)) return NATIVE_TAGS[tag]
+  if (!["input", "Input", "InputGroupInput"].includes(tag)) return undefined
+  const type = element.attributes.properties.find((item) => ts.isJsxAttribute(item) && item.name.getText(tree) === "type")?.initializer
+  if (!type) return undefined
+  const texts = possibleTexts(ts, tree, ts.isJsxExpression(type) ? type.expression : type)
+  if (!texts) return "看不出 type 是什么，直接写出来，或者写成条件表达式"
+  const banned = texts.find((text) => Object.hasOwn(NATIVE_TYPES, text))
+  return banned && NATIVE_TYPES[banned]
+}
+
+/** 并排的子元素，条件渲染的也算上。 */
+function siblings(ts, nodes) {
+  return nodes.flatMap((node) => {
+    if (ts.isJsxElement(node) || ts.isJsxSelfClosingElement(node)) return [node]
+    if (ts.isJsxFragment(node)) return siblings(ts, node.children)
+    if (ts.isJsxExpression(node)) return node.expression ? siblings(ts, [node.expression]) : []
+    if (ts.isParenthesizedExpression(node)) return siblings(ts, [node.expression])
+    if (ts.isConditionalExpression(node)) return siblings(ts, [node.whenTrue, node.whenFalse])
+    return ts.isBinaryExpression(node) ? siblings(ts, [node.right]) : []
+  })
+}
+
+const BUTTON = /^(Button|button|AlertDialogAction|AlertDialogCancel)$/
+const BACK_OUT = /(^|\.)(cancel|reject|deny|refuse|decline)$/
+
+/** 几个按钮排在一起、最后一个却是取消或拒绝，就是它。按钮说的是什么从文案的键看。 */
+function misplacedCancel(ts, tree, parent) {
+  const buttons = siblings(ts, parent.children).filter((node) => BUTTON.test((ts.isJsxElement(node) ? node.openingElement : node).tagName.getText(tree)))
+  const last = buttons.at(-1)
+  if (buttons.length < 2 || !ts.isJsxElement(last)) return undefined
+  if (last.openingElement.tagName.getText(tree) === "AlertDialogCancel") return last
+  let cancels = false
+  const visit = (node) => {
+    if (ts.isStringLiteralLike(node) && BACK_OUT.test(node.text)) cancels = true
+    ts.forEachChild(node, visit)
+  }
+  last.children.forEach(visit)
+  return cancels ? last : undefined
+}
+
+/** 菜单、提示气泡、原生控件、按钮顺序、通信方式和漏翻的中文。`ts` 是 typescript。 */
 export function interfaceProblems(ts, file, source) {
   const tree = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, file.endsWith("x") ? ts.ScriptKind.TSX : ts.ScriptKind.TS)
   const found = []
   const allowedHint = allowance(source, "hint")
   const allowedText = allowance(source, "i18n")
+  const allowedControl = allowance(source, "control")
   const lineOf = (node) => tree.getLineAndCharacterOfPosition(node.getStart(tree)).line + 1
   const add = (node, message) => found.push({ line: lineOf(node), text: node.getText(tree).replace(/\s+/g, " ").slice(0, 60), message })
   const hint = (node, message) => {
@@ -120,6 +210,12 @@ export function interfaceProblems(ts, file, source) {
     return false
   }
   const visit = (node) => {
+    if ((ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) && !allowedControl(lineOf(node))) {
+      const instead = nativeControl(ts, tree, node)
+      if (instead) add(node, instead)
+    }
+    const cancel = (ts.isJsxElement(node) || ts.isJsxFragment(node)) && misplacedCancel(ts, tree, node)
+    if (cancel && !allowedControl(lineOf(cancel))) add(cancel, "确认按钮放最右，取消、拒绝放在它左边")
     if (ts.isIdentifier(node) && /^(DropdownMenu|ContextMenu)(RadioItem|RadioGroup|CheckboxItem)$/.test(node.text)) {
       add(node, "单选、多选、开关用 shared/menu 的 Menu / ContextMenuKit")
     } else if (ts.isJsxAttribute(node) && node.name.getText(tree) === "title" && /^[a-z]/.test(node.parent.parent.tagName.getText(tree))) {

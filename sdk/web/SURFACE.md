@@ -184,7 +184,7 @@
 
 `MARKET_CATEGORIES` `MARKET_CATEGORY_LABEL` `MARKET_PERMISSION_LABEL` `PLUGIN_MARKET_SERVICE` `PluginTaskStatus` `formatDaysAgo` `formatInstalls` `formatSize` `isGitUrl` `isGithubUrl` `repoNameOf` `shortGitUrl` `usePluginMarket` `usePluginMarketValue`
 
-类型：`InstalledMarketPlugin` `MarketCategory` `MarketInstallState` `MarketPermission` `MarketPlugin` `MarketPluginKind` `MarketSource` `MarketSourceDraft` `PackCompletion` `PackMemberResult` `PluginMarketService` `PluginTask` `SuitePlugin`
+类型：`InstalledMarketPlugin` `MarketCategory` `MarketInstallState` `MarketPermission` `MarketPlugin` `MarketPluginKind` `MarketSource` `MarketSourceDraft` `PackCompletion` `PackMemberResult` `PluginMarketService` `PluginRequirement` `PluginTask` `SuitePlugin`
 
 ### @vantaloom/plugin-sdk/plugins/settings/api
 
@@ -259,6 +259,10 @@
 `DefaultEmptyState` `EMPTY_SEAMS` `EmptyState`
 
 类型：`EmptyRegionProps`
+
+### @vantaloom/plugin-sdk/shared/error-detail
+
+`errorDetail`
 
 ### @vantaloom/plugin-sdk/shared/file-icons
 
@@ -446,6 +450,12 @@
 
 `MarqueeText`
 
+### @vantaloom/ui/components/number-input
+
+`NumberInput`
+
+类型：`NumberInputProps`
+
 ### @vantaloom/ui/components/option-select
 
 `OptionSelect`
@@ -459,6 +469,10 @@
 ### @vantaloom/ui/components/portal-container
 
 `PortalContainerProvider` `usePortalContainer`
+
+### @vantaloom/ui/components/progress
+
+`Progress`
 
 ### @vantaloom/ui/components/select
 
@@ -541,6 +555,12 @@
 `minimalTextChange`
 
 类型：`TextChange`
+
+### @vantaloom/ui/lib/number-text
+
+`formatNumberText` `parseNumberText` `stepNumber`
+
+类型：`NumberRules`
 
 ### @vantaloom/ui/lib/peer-surface
 

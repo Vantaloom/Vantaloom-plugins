@@ -291,9 +291,15 @@ def pack(work, slug, tag):
 
 
 def release_manifest():
-    """Release 附件里的清单。领域包另外写明整个包提供什么能力、还要别处提供什么，初始化时按它排安装顺序。"""
+    """Release 附件里的清单。领域包另外写明整个包提供什么能力、还要别处提供什么，初始化时按它排安装顺序；
+    还有里面各插件的名字，装之前市场就能显示。"""
     doc = read(MANIFEST)
     if doc.get("kind") == "suite":
+        said = ("name", "summary")
+        doc["pluginInfo"] = {m["id"]: {
+            **{key: m[key] for key in said if key in m},
+            "translations": {language: {key: text[key] for key in said if key in text} for language, text in m.get("translations", {}).items()},
+        } for m in members().values()}
         provides, needs = ({name for m in members().values() for name in m.get(key, [])} for key in ("provides", "inject"))
         doc.update(provides=sorted(provides), inject=sorted(needs - provides))
     return doc

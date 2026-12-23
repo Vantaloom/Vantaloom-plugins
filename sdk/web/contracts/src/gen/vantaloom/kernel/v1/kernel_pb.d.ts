@@ -95,6 +95,20 @@ export declare type PluginStateSummary = Message<"vantaloom.kernel.v1.PluginStat
    * @generated from field: bool wanted = 15;
    */
   wanted: boolean;
+
+  /**
+   * 停用它时跟着停下的、正在用的插件：它们离不开它，连带的也在内。
+   *
+   * @generated from field: repeated string dependents = 16;
+   */
+  dependents: string[];
+
+  /**
+   * 它要能运行，还得打开的插件；启用它时一起打开。
+   *
+   * @generated from field: repeated string off_needs = 17;
+   */
+  offNeeds: string[];
 };
 
 /**
@@ -704,6 +718,45 @@ export declare type ReadBlobResponse = Message<"vantaloom.kernel.v1.ReadBlobResp
 export declare const ReadBlobResponseSchema: GenMessage<ReadBlobResponse>;
 
 /**
+ * 工作台页面里某个插件报的错。调试中的插件记进它的日志（KernelProcessService.GetPluginLog），其他插件不留。
+ *
+ * @generated from message vantaloom.kernel.v1.ReportPluginPageErrorRequest
+ */
+export declare type ReportPluginPageErrorRequest = Message<"vantaloom.kernel.v1.ReportPluginPageErrorRequest"> & {
+  /**
+   * @generated from field: string plugin_id = 1;
+   */
+  pluginId: string;
+
+  /**
+   * @generated from field: string text = 2;
+   */
+  text: string;
+};
+
+/**
+ * Describes the message vantaloom.kernel.v1.ReportPluginPageErrorRequest.
+ * Use `create(ReportPluginPageErrorRequestSchema)` to create a new message.
+ */
+export declare const ReportPluginPageErrorRequestSchema: GenMessage<ReportPluginPageErrorRequest>;
+
+/**
+ * @generated from message vantaloom.kernel.v1.ReportPluginPageErrorResponse
+ */
+export declare type ReportPluginPageErrorResponse = Message<"vantaloom.kernel.v1.ReportPluginPageErrorResponse"> & {
+  /**
+   * @generated from field: bool kept = 1;
+   */
+  kept: boolean;
+};
+
+/**
+ * Describes the message vantaloom.kernel.v1.ReportPluginPageErrorResponse.
+ * Use `create(ReportPluginPageErrorResponseSchema)` to create a new message.
+ */
+export declare const ReportPluginPageErrorResponseSchema: GenMessage<ReportPluginPageErrorResponse>;
+
+/**
  * 微内核单一受控加密凭据保险库（按插件命名空间物理隔离，消灭多把孤立 vault.key）。
  *
  * @generated from message vantaloom.kernel.v1.PutVaultSecretRequest
@@ -1080,6 +1133,14 @@ export declare const KernelTransportService: GenService<{
     methodKind: "unary";
     input: typeof ReadBlobRequestSchema;
     output: typeof ReadBlobResponseSchema;
+  },
+  /**
+   * @generated from rpc vantaloom.kernel.v1.KernelTransportService.ReportPluginPageError
+   */
+  reportPluginPageError: {
+    methodKind: "unary";
+    input: typeof ReportPluginPageErrorRequestSchema;
+    output: typeof ReportPluginPageErrorResponseSchema;
   },
 }>;
 

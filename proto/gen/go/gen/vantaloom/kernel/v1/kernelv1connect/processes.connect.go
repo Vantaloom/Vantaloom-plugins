@@ -60,6 +60,9 @@ const (
 	// KernelProcessServiceUpdatePluginGcSettingsProcedure is the fully-qualified name of the
 	// KernelProcessService's UpdatePluginGcSettings RPC.
 	KernelProcessServiceUpdatePluginGcSettingsProcedure = "/vantaloom.kernel.v1.KernelProcessService/UpdatePluginGcSettings"
+	// KernelProcessServiceGetPluginLogProcedure is the fully-qualified name of the
+	// KernelProcessService's GetPluginLog RPC.
+	KernelProcessServiceGetPluginLogProcedure = "/vantaloom.kernel.v1.KernelProcessService/GetPluginLog"
 )
 
 // KernelProcessServiceClient is a client for the vantaloom.kernel.v1.KernelProcessService service.
@@ -73,6 +76,7 @@ type KernelProcessServiceClient interface {
 	ReleasePluginMemory(context.Context, *connect.Request[v1.ReleasePluginMemoryRequest]) (*connect.Response[v1.ReleasePluginMemoryResponse], error)
 	GetPluginGcSettings(context.Context, *connect.Request[v1.GetPluginGcSettingsRequest]) (*connect.Response[v1.GetPluginGcSettingsResponse], error)
 	UpdatePluginGcSettings(context.Context, *connect.Request[v1.UpdatePluginGcSettingsRequest]) (*connect.Response[v1.UpdatePluginGcSettingsResponse], error)
+	GetPluginLog(context.Context, *connect.Request[v1.GetPluginLogRequest]) (*connect.Response[v1.GetPluginLogResponse], error)
 }
 
 // NewKernelProcessServiceClient constructs a client for the
@@ -140,6 +144,12 @@ func NewKernelProcessServiceClient(httpClient connect.HTTPClient, baseURL string
 			connect.WithSchema(kernelProcessServiceMethods.ByName("UpdatePluginGcSettings")),
 			connect.WithClientOptions(opts...),
 		),
+		getPluginLog: connect.NewClient[v1.GetPluginLogRequest, v1.GetPluginLogResponse](
+			httpClient,
+			baseURL+KernelProcessServiceGetPluginLogProcedure,
+			connect.WithSchema(kernelProcessServiceMethods.ByName("GetPluginLog")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -154,6 +164,7 @@ type kernelProcessServiceClient struct {
 	releasePluginMemory      *connect.Client[v1.ReleasePluginMemoryRequest, v1.ReleasePluginMemoryResponse]
 	getPluginGcSettings      *connect.Client[v1.GetPluginGcSettingsRequest, v1.GetPluginGcSettingsResponse]
 	updatePluginGcSettings   *connect.Client[v1.UpdatePluginGcSettingsRequest, v1.UpdatePluginGcSettingsResponse]
+	getPluginLog             *connect.Client[v1.GetPluginLogRequest, v1.GetPluginLogResponse]
 }
 
 // ListPluginProcesses calls vantaloom.kernel.v1.KernelProcessService.ListPluginProcesses.
@@ -201,6 +212,11 @@ func (c *kernelProcessServiceClient) UpdatePluginGcSettings(ctx context.Context,
 	return c.updatePluginGcSettings.CallUnary(ctx, req)
 }
 
+// GetPluginLog calls vantaloom.kernel.v1.KernelProcessService.GetPluginLog.
+func (c *kernelProcessServiceClient) GetPluginLog(ctx context.Context, req *connect.Request[v1.GetPluginLogRequest]) (*connect.Response[v1.GetPluginLogResponse], error) {
+	return c.getPluginLog.CallUnary(ctx, req)
+}
+
 // KernelProcessServiceHandler is an implementation of the vantaloom.kernel.v1.KernelProcessService
 // service.
 type KernelProcessServiceHandler interface {
@@ -213,6 +229,7 @@ type KernelProcessServiceHandler interface {
 	ReleasePluginMemory(context.Context, *connect.Request[v1.ReleasePluginMemoryRequest]) (*connect.Response[v1.ReleasePluginMemoryResponse], error)
 	GetPluginGcSettings(context.Context, *connect.Request[v1.GetPluginGcSettingsRequest]) (*connect.Response[v1.GetPluginGcSettingsResponse], error)
 	UpdatePluginGcSettings(context.Context, *connect.Request[v1.UpdatePluginGcSettingsRequest]) (*connect.Response[v1.UpdatePluginGcSettingsResponse], error)
+	GetPluginLog(context.Context, *connect.Request[v1.GetPluginLogRequest]) (*connect.Response[v1.GetPluginLogResponse], error)
 }
 
 // NewKernelProcessServiceHandler builds an HTTP handler from the service implementation. It returns
@@ -276,6 +293,12 @@ func NewKernelProcessServiceHandler(svc KernelProcessServiceHandler, opts ...con
 		connect.WithSchema(kernelProcessServiceMethods.ByName("UpdatePluginGcSettings")),
 		connect.WithHandlerOptions(opts...),
 	)
+	kernelProcessServiceGetPluginLogHandler := connect.NewUnaryHandler(
+		KernelProcessServiceGetPluginLogProcedure,
+		svc.GetPluginLog,
+		connect.WithSchema(kernelProcessServiceMethods.ByName("GetPluginLog")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/vantaloom.kernel.v1.KernelProcessService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case KernelProcessServiceListPluginProcessesProcedure:
@@ -296,6 +319,8 @@ func NewKernelProcessServiceHandler(svc KernelProcessServiceHandler, opts ...con
 			kernelProcessServiceGetPluginGcSettingsHandler.ServeHTTP(w, r)
 		case KernelProcessServiceUpdatePluginGcSettingsProcedure:
 			kernelProcessServiceUpdatePluginGcSettingsHandler.ServeHTTP(w, r)
+		case KernelProcessServiceGetPluginLogProcedure:
+			kernelProcessServiceGetPluginLogHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -339,4 +364,8 @@ func (UnimplementedKernelProcessServiceHandler) GetPluginGcSettings(context.Cont
 
 func (UnimplementedKernelProcessServiceHandler) UpdatePluginGcSettings(context.Context, *connect.Request[v1.UpdatePluginGcSettingsRequest]) (*connect.Response[v1.UpdatePluginGcSettingsResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("vantaloom.kernel.v1.KernelProcessService.UpdatePluginGcSettings is not implemented"))
+}
+
+func (UnimplementedKernelProcessServiceHandler) GetPluginLog(context.Context, *connect.Request[v1.GetPluginLogRequest]) (*connect.Response[v1.GetPluginLogResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("vantaloom.kernel.v1.KernelProcessService.GetPluginLog is not implemented"))
 }

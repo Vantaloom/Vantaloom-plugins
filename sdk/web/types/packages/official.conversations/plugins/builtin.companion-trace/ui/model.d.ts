@@ -7,6 +7,10 @@ export interface TraceRow {
     entry: TraceKindEntry;
     status: TraceStatus;
     text: string;
+    /** 下面还有一行「审批」（对话流的 approval-line.ts）。 */
+    approval: boolean;
+    /** 在等用户批准，还没开始跑。 */
+    awaitingApproval: boolean;
 }
 export interface TraceGroup {
     id: string;
@@ -35,8 +39,7 @@ export declare function relativeTime(ms: number, now: number): string;
 /** 详情标题上的时刻：HH:mm:ss（不是今天的带上月日）。 */
 export declare function clockTime(ms: number, now: number): string;
 export declare function fullTime(ms: number): string;
-/** 用时：320ms / 6.2s / 1m 41s。 */
-export declare function formatDuration(ms: number): string;
+export { formatDuration } from "../../builtin.conversations/ui/modules/conversation-flow/api";
 /** 一段多行文字的第一行（行里显示用），去掉 Markdown 的行首记号。 */
 export declare function firstLine(text: string | undefined): string;
 export type TraceFilterField = "type" | "status";

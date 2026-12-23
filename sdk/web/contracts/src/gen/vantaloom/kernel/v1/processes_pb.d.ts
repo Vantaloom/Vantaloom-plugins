@@ -2,7 +2,7 @@
 // @generated from file vantaloom/kernel/v1/processes.proto (package vantaloom.kernel.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
+import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import type { Message } from "@bufbuild/protobuf";
 import type { PluginCategory, PluginRuntimeState } from "./kernel_pb.js";
 import type { GoRuntimeStats } from "../../runtime/v1/runtime_pb.js";
@@ -543,6 +543,109 @@ export declare type UpdatePluginGcSettingsResponse = Message<"vantaloom.kernel.v
 export declare const UpdatePluginGcSettingsResponseSchema: GenMessage<UpdatePluginGcSettingsResponse>;
 
 /**
+ * @generated from message vantaloom.kernel.v1.PluginLogLine
+ */
+export declare type PluginLogLine = Message<"vantaloom.kernel.v1.PluginLogLine"> & {
+  /**
+   * @generated from field: int64 at_unix_ms = 1;
+   */
+  atUnixMs: bigint;
+
+  /**
+   * @generated from field: vantaloom.kernel.v1.PluginLogSource source = 2;
+   */
+  source: PluginLogSource;
+
+  /**
+   * @generated from field: string text = 3;
+   */
+  text: string;
+};
+
+/**
+ * Describes the message vantaloom.kernel.v1.PluginLogLine.
+ * Use `create(PluginLogLineSchema)` to create a new message.
+ */
+export declare const PluginLogLineSchema: GenMessage<PluginLogLine>;
+
+/**
+ * 从本地开发目录装的插件才有日志，其他插件回 FailedPrecondition。装不上被退回的那次也留着，直到 Vantaloom 重启。
+ *
+ * @generated from message vantaloom.kernel.v1.GetPluginLogRequest
+ */
+export declare type GetPluginLogRequest = Message<"vantaloom.kernel.v1.GetPluginLogRequest"> & {
+  /**
+   * @generated from field: string plugin_id = 1;
+   */
+  pluginId: string;
+
+  /**
+   * 最近多少行；0 = 留着的全部。
+   *
+   * @generated from field: uint32 limit = 2;
+   */
+  limit: number;
+};
+
+/**
+ * Describes the message vantaloom.kernel.v1.GetPluginLogRequest.
+ * Use `create(GetPluginLogRequestSchema)` to create a new message.
+ */
+export declare const GetPluginLogRequestSchema: GenMessage<GetPluginLogRequest>;
+
+/**
+ * @generated from message vantaloom.kernel.v1.GetPluginLogResponse
+ */
+export declare type GetPluginLogResponse = Message<"vantaloom.kernel.v1.GetPluginLogResponse"> & {
+  /**
+   * @generated from field: repeated vantaloom.kernel.v1.PluginLogLine lines = 1;
+   */
+  lines: PluginLogLine[];
+};
+
+/**
+ * Describes the message vantaloom.kernel.v1.GetPluginLogResponse.
+ * Use `create(GetPluginLogResponseSchema)` to create a new message.
+ */
+export declare const GetPluginLogResponseSchema: GenMessage<GetPluginLogResponse>;
+
+/**
+ * @generated from enum vantaloom.kernel.v1.PluginLogSource
+ */
+export enum PluginLogSource {
+  /**
+   * @generated from enum value: PLUGIN_LOG_SOURCE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * 进程自己打印的。
+   *
+   * @generated from enum value: PLUGIN_LOG_SOURCE_OUTPUT = 1;
+   */
+  OUTPUT = 1,
+
+  /**
+   * 内核记的：启动、没有启动的原因、怎么结束的。
+   *
+   * @generated from enum value: PLUGIN_LOG_SOURCE_HOST = 2;
+   */
+  HOST = 2,
+
+  /**
+   * 工作台页面里的报错。
+   *
+   * @generated from enum value: PLUGIN_LOG_SOURCE_PAGE = 3;
+   */
+  PAGE = 3,
+}
+
+/**
+ * Describes the enum vantaloom.kernel.v1.PluginLogSource.
+ */
+export declare const PluginLogSourceSchema: GenEnum<PluginLogSource>;
+
+/**
  * @generated from service vantaloom.kernel.v1.KernelProcessService
  */
 export declare const KernelProcessService: GenService<{
@@ -617,6 +720,14 @@ export declare const KernelProcessService: GenService<{
     methodKind: "unary";
     input: typeof UpdatePluginGcSettingsRequestSchema;
     output: typeof UpdatePluginGcSettingsResponseSchema;
+  },
+  /**
+   * @generated from rpc vantaloom.kernel.v1.KernelProcessService.GetPluginLog
+   */
+  getPluginLog: {
+    methodKind: "unary";
+    input: typeof GetPluginLogRequestSchema;
+    output: typeof GetPluginLogResponseSchema;
   },
 }>;
 

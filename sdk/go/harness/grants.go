@@ -23,8 +23,8 @@ type grantEntry struct {
 
 // GrantLedger prevents Double-Gating (`3.3` in research):
 // When a user approves an ACP `session/request_permission` card (`allow_once` or `allow_always`),
-// `GrantLedger` records a scoped ephemeral ticket so the immediately following `fs/write_text_file`,
-// `terminal/create`, or MCP `CallTool` in the same session passes cleanly without popping a second dialog!
+// `GrantLedger` records a scoped ephemeral ticket so the immediately following `fs/write_text_file` or
+// `terminal/create` of the same path or command passes cleanly without popping a second dialog!
 type GrantLedger struct {
 	mu     sync.Mutex
 	grants []*grantEntry
@@ -59,9 +59,14 @@ func normGrantTarget(kind, target string) string {
 	return strings.Join(strings.Fields(t), " ")
 }
 
-// RecordGrant registers an approved permission scope for `conversationID`.
+// RecordGrant registers an approved permission scope for `conversationID`. A one-time grant must name what was
+// approved: one for any kind or any target would let the next, unrelated call through, so it is not recorded. Only
+// `allow_always` may be that wide.
 func (gl *GrantLedger) RecordGrant(conversationID, kind, target string, allowAlways bool, ttl time.Duration) {
 	if conversationID == "" {
+		return
+	}
+	if !allowAlways && (kind == "any" || normGrantTarget(kind, target) == "*") {
 		return
 	}
 	if ttl <= 0 {

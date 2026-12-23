@@ -22,6 +22,61 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type PluginLogSource int32
+
+const (
+	PluginLogSource_PLUGIN_LOG_SOURCE_UNSPECIFIED PluginLogSource = 0
+	// 进程自己打印的。
+	PluginLogSource_PLUGIN_LOG_SOURCE_OUTPUT PluginLogSource = 1
+	// 内核记的：启动、没有启动的原因、怎么结束的。
+	PluginLogSource_PLUGIN_LOG_SOURCE_HOST PluginLogSource = 2
+	// 工作台页面里的报错。
+	PluginLogSource_PLUGIN_LOG_SOURCE_PAGE PluginLogSource = 3
+)
+
+// Enum value maps for PluginLogSource.
+var (
+	PluginLogSource_name = map[int32]string{
+		0: "PLUGIN_LOG_SOURCE_UNSPECIFIED",
+		1: "PLUGIN_LOG_SOURCE_OUTPUT",
+		2: "PLUGIN_LOG_SOURCE_HOST",
+		3: "PLUGIN_LOG_SOURCE_PAGE",
+	}
+	PluginLogSource_value = map[string]int32{
+		"PLUGIN_LOG_SOURCE_UNSPECIFIED": 0,
+		"PLUGIN_LOG_SOURCE_OUTPUT":      1,
+		"PLUGIN_LOG_SOURCE_HOST":        2,
+		"PLUGIN_LOG_SOURCE_PAGE":        3,
+	}
+)
+
+func (x PluginLogSource) Enum() *PluginLogSource {
+	p := new(PluginLogSource)
+	*p = x
+	return p
+}
+
+func (x PluginLogSource) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (PluginLogSource) Descriptor() protoreflect.EnumDescriptor {
+	return file_vantaloom_kernel_v1_processes_proto_enumTypes[0].Descriptor()
+}
+
+func (PluginLogSource) Type() protoreflect.EnumType {
+	return &file_vantaloom_kernel_v1_processes_proto_enumTypes[0]
+}
+
+func (x PluginLogSource) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use PluginLogSource.Descriptor instead.
+func (PluginLogSource) EnumDescriptor() ([]byte, []int) {
+	return file_vantaloom_kernel_v1_processes_proto_rawDescGZIP(), []int{0}
+}
+
 // 一个插件进程的现状。
 type PluginProcess struct {
 	state    protoimpl.MessageState `protogen:"open.v1"`
@@ -1246,6 +1301,164 @@ func (x *UpdatePluginGcSettingsResponse) GetApplied() []*PluginRuntime {
 	return nil
 }
 
+type PluginLogLine struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AtUnixMs      int64                  `protobuf:"varint,1,opt,name=at_unix_ms,json=atUnixMs,proto3" json:"at_unix_ms,omitempty"`
+	Source        PluginLogSource        `protobuf:"varint,2,opt,name=source,proto3,enum=vantaloom.kernel.v1.PluginLogSource" json:"source,omitempty"`
+	Text          string                 `protobuf:"bytes,3,opt,name=text,proto3" json:"text,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PluginLogLine) Reset() {
+	*x = PluginLogLine{}
+	mi := &file_vantaloom_kernel_v1_processes_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PluginLogLine) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PluginLogLine) ProtoMessage() {}
+
+func (x *PluginLogLine) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_kernel_v1_processes_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PluginLogLine.ProtoReflect.Descriptor instead.
+func (*PluginLogLine) Descriptor() ([]byte, []int) {
+	return file_vantaloom_kernel_v1_processes_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *PluginLogLine) GetAtUnixMs() int64 {
+	if x != nil {
+		return x.AtUnixMs
+	}
+	return 0
+}
+
+func (x *PluginLogLine) GetSource() PluginLogSource {
+	if x != nil {
+		return x.Source
+	}
+	return PluginLogSource_PLUGIN_LOG_SOURCE_UNSPECIFIED
+}
+
+func (x *PluginLogLine) GetText() string {
+	if x != nil {
+		return x.Text
+	}
+	return ""
+}
+
+// 从本地开发目录装的插件才有日志，其他插件回 FailedPrecondition。装不上被退回的那次也留着，直到 Vantaloom 重启。
+type GetPluginLogRequest struct {
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	PluginId string                 `protobuf:"bytes,1,opt,name=plugin_id,json=pluginId,proto3" json:"plugin_id,omitempty"`
+	// 最近多少行；0 = 留着的全部。
+	Limit         uint32 `protobuf:"varint,2,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetPluginLogRequest) Reset() {
+	*x = GetPluginLogRequest{}
+	mi := &file_vantaloom_kernel_v1_processes_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetPluginLogRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetPluginLogRequest) ProtoMessage() {}
+
+func (x *GetPluginLogRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_kernel_v1_processes_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetPluginLogRequest.ProtoReflect.Descriptor instead.
+func (*GetPluginLogRequest) Descriptor() ([]byte, []int) {
+	return file_vantaloom_kernel_v1_processes_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *GetPluginLogRequest) GetPluginId() string {
+	if x != nil {
+		return x.PluginId
+	}
+	return ""
+}
+
+func (x *GetPluginLogRequest) GetLimit() uint32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+type GetPluginLogResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Lines         []*PluginLogLine       `protobuf:"bytes,1,rep,name=lines,proto3" json:"lines,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetPluginLogResponse) Reset() {
+	*x = GetPluginLogResponse{}
+	mi := &file_vantaloom_kernel_v1_processes_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetPluginLogResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetPluginLogResponse) ProtoMessage() {}
+
+func (x *GetPluginLogResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_kernel_v1_processes_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetPluginLogResponse.ProtoReflect.Descriptor instead.
+func (*GetPluginLogResponse) Descriptor() ([]byte, []int) {
+	return file_vantaloom_kernel_v1_processes_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *GetPluginLogResponse) GetLines() []*PluginLogLine {
+	if x != nil {
+		return x.Lines
+	}
+	return nil
+}
+
 var File_vantaloom_kernel_v1_processes_proto protoreflect.FileDescriptor
 
 const file_vantaloom_kernel_v1_processes_proto_rawDesc = "" +
@@ -1336,7 +1549,22 @@ const file_vantaloom_kernel_v1_processes_proto_rawDesc = "" +
 	"\bsettings\x18\x01 \x01(\v2\x1f.vantaloom.kernel.v1.GcSettingsR\bsettings\"\x9b\x01\n" +
 	"\x1eUpdatePluginGcSettingsResponse\x12;\n" +
 	"\bsettings\x18\x01 \x01(\v2\x1f.vantaloom.kernel.v1.GcSettingsR\bsettings\x12<\n" +
-	"\aapplied\x18\x02 \x03(\v2\".vantaloom.kernel.v1.PluginRuntimeR\aapplied2\xeb\b\n" +
+	"\aapplied\x18\x02 \x03(\v2\".vantaloom.kernel.v1.PluginRuntimeR\aapplied\"\x7f\n" +
+	"\rPluginLogLine\x12\x1c\n" +
+	"\n" +
+	"at_unix_ms\x18\x01 \x01(\x03R\batUnixMs\x12<\n" +
+	"\x06source\x18\x02 \x01(\x0e2$.vantaloom.kernel.v1.PluginLogSourceR\x06source\x12\x12\n" +
+	"\x04text\x18\x03 \x01(\tR\x04text\"H\n" +
+	"\x13GetPluginLogRequest\x12\x1b\n" +
+	"\tplugin_id\x18\x01 \x01(\tR\bpluginId\x12\x14\n" +
+	"\x05limit\x18\x02 \x01(\rR\x05limit\"P\n" +
+	"\x14GetPluginLogResponse\x128\n" +
+	"\x05lines\x18\x01 \x03(\v2\".vantaloom.kernel.v1.PluginLogLineR\x05lines*\x8a\x01\n" +
+	"\x0fPluginLogSource\x12!\n" +
+	"\x1dPLUGIN_LOG_SOURCE_UNSPECIFIED\x10\x00\x12\x1c\n" +
+	"\x18PLUGIN_LOG_SOURCE_OUTPUT\x10\x01\x12\x1a\n" +
+	"\x16PLUGIN_LOG_SOURCE_HOST\x10\x02\x12\x1a\n" +
+	"\x16PLUGIN_LOG_SOURCE_PAGE\x10\x032\xd0\t\n" +
 	"\x14KernelProcessService\x12x\n" +
 	"\x13ListPluginProcesses\x12/.vantaloom.kernel.v1.ListPluginProcessesRequest\x1a0.vantaloom.kernel.v1.ListPluginProcessesResponse\x12u\n" +
 	"\x12SleepPluginProcess\x12..vantaloom.kernel.v1.SleepPluginProcessRequest\x1a/.vantaloom.kernel.v1.SleepPluginProcessResponse\x12{\n" +
@@ -1346,7 +1574,8 @@ const file_vantaloom_kernel_v1_processes_proto_rawDesc = "" +
 	"\x11GetPluginRuntimes\x12-.vantaloom.kernel.v1.GetPluginRuntimesRequest\x1a..vantaloom.kernel.v1.GetPluginRuntimesResponse\x12x\n" +
 	"\x13ReleasePluginMemory\x12/.vantaloom.kernel.v1.ReleasePluginMemoryRequest\x1a0.vantaloom.kernel.v1.ReleasePluginMemoryResponse\x12x\n" +
 	"\x13GetPluginGcSettings\x12/.vantaloom.kernel.v1.GetPluginGcSettingsRequest\x1a0.vantaloom.kernel.v1.GetPluginGcSettingsResponse\x12\x81\x01\n" +
-	"\x16UpdatePluginGcSettings\x122.vantaloom.kernel.v1.UpdatePluginGcSettingsRequest\x1a3.vantaloom.kernel.v1.UpdatePluginGcSettingsResponseB\xcd\x01\n" +
+	"\x16UpdatePluginGcSettings\x122.vantaloom.kernel.v1.UpdatePluginGcSettingsRequest\x1a3.vantaloom.kernel.v1.UpdatePluginGcSettingsResponse\x12c\n" +
+	"\fGetPluginLog\x12(.vantaloom.kernel.v1.GetPluginLogRequest\x1a).vantaloom.kernel.v1.GetPluginLogResponseB\xcd\x01\n" +
 	"\x17com.vantaloom.kernel.v1B\x0eProcessesProtoP\x01Z4vantaloom.dev/proto/gen/vantaloom/kernel/v1;kernelv1\xa2\x02\x03VKX\xaa\x02\x13Vantaloom.Kernel.V1\xca\x02\x13Vantaloom\\Kernel\\V1\xe2\x02\x1fVantaloom\\Kernel\\V1\\GPBMetadata\xea\x02\x15Vantaloom::Kernel::V1b\x06proto3"
 
 var (
@@ -1361,79 +1590,88 @@ func file_vantaloom_kernel_v1_processes_proto_rawDescGZIP() []byte {
 	return file_vantaloom_kernel_v1_processes_proto_rawDescData
 }
 
-var file_vantaloom_kernel_v1_processes_proto_msgTypes = make([]protoimpl.MessageInfo, 24)
+var file_vantaloom_kernel_v1_processes_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_vantaloom_kernel_v1_processes_proto_msgTypes = make([]protoimpl.MessageInfo, 27)
 var file_vantaloom_kernel_v1_processes_proto_goTypes = []any{
-	(*PluginProcess)(nil),                    // 0: vantaloom.kernel.v1.PluginProcess
-	(*ListPluginProcessesRequest)(nil),       // 1: vantaloom.kernel.v1.ListPluginProcessesRequest
-	(*ListPluginProcessesResponse)(nil),      // 2: vantaloom.kernel.v1.ListPluginProcessesResponse
-	(*SleepPluginProcessRequest)(nil),        // 3: vantaloom.kernel.v1.SleepPluginProcessRequest
-	(*SleepPluginProcessResponse)(nil),       // 4: vantaloom.kernel.v1.SleepPluginProcessResponse
-	(*RestartPluginProcessRequest)(nil),      // 5: vantaloom.kernel.v1.RestartPluginProcessRequest
-	(*RestartPluginProcessResponse)(nil),     // 6: vantaloom.kernel.v1.RestartPluginProcessResponse
-	(*EndPluginProcessRequest)(nil),          // 7: vantaloom.kernel.v1.EndPluginProcessRequest
-	(*EndPluginProcessResponse)(nil),         // 8: vantaloom.kernel.v1.EndPluginProcessResponse
-	(*SleepIdlePluginProcessesRequest)(nil),  // 9: vantaloom.kernel.v1.SleepIdlePluginProcessesRequest
-	(*SleepIdlePluginProcessesResponse)(nil), // 10: vantaloom.kernel.v1.SleepIdlePluginProcessesResponse
-	(*PluginRuntime)(nil),                    // 11: vantaloom.kernel.v1.PluginRuntime
-	(*GetPluginRuntimesRequest)(nil),         // 12: vantaloom.kernel.v1.GetPluginRuntimesRequest
-	(*GetPluginRuntimesResponse)(nil),        // 13: vantaloom.kernel.v1.GetPluginRuntimesResponse
-	(*PluginMemoryRelease)(nil),              // 14: vantaloom.kernel.v1.PluginMemoryRelease
-	(*ReleasePluginMemoryRequest)(nil),       // 15: vantaloom.kernel.v1.ReleasePluginMemoryRequest
-	(*ReleasePluginMemoryResponse)(nil),      // 16: vantaloom.kernel.v1.ReleasePluginMemoryResponse
-	(*GcTuning)(nil),                         // 17: vantaloom.kernel.v1.GcTuning
-	(*GcSettings)(nil),                       // 18: vantaloom.kernel.v1.GcSettings
-	(*GetPluginGcSettingsRequest)(nil),       // 19: vantaloom.kernel.v1.GetPluginGcSettingsRequest
-	(*GetPluginGcSettingsResponse)(nil),      // 20: vantaloom.kernel.v1.GetPluginGcSettingsResponse
-	(*UpdatePluginGcSettingsRequest)(nil),    // 21: vantaloom.kernel.v1.UpdatePluginGcSettingsRequest
-	(*UpdatePluginGcSettingsResponse)(nil),   // 22: vantaloom.kernel.v1.UpdatePluginGcSettingsResponse
-	nil,                                      // 23: vantaloom.kernel.v1.GcSettings.OverridesEntry
-	(PluginCategory)(0),                      // 24: vantaloom.kernel.v1.PluginCategory
-	(PluginRuntimeState)(0),                  // 25: vantaloom.kernel.v1.PluginRuntimeState
-	(*v1.GoRuntimeStats)(nil),                // 26: vantaloom.runtime.v1.GoRuntimeStats
+	(PluginLogSource)(0),                     // 0: vantaloom.kernel.v1.PluginLogSource
+	(*PluginProcess)(nil),                    // 1: vantaloom.kernel.v1.PluginProcess
+	(*ListPluginProcessesRequest)(nil),       // 2: vantaloom.kernel.v1.ListPluginProcessesRequest
+	(*ListPluginProcessesResponse)(nil),      // 3: vantaloom.kernel.v1.ListPluginProcessesResponse
+	(*SleepPluginProcessRequest)(nil),        // 4: vantaloom.kernel.v1.SleepPluginProcessRequest
+	(*SleepPluginProcessResponse)(nil),       // 5: vantaloom.kernel.v1.SleepPluginProcessResponse
+	(*RestartPluginProcessRequest)(nil),      // 6: vantaloom.kernel.v1.RestartPluginProcessRequest
+	(*RestartPluginProcessResponse)(nil),     // 7: vantaloom.kernel.v1.RestartPluginProcessResponse
+	(*EndPluginProcessRequest)(nil),          // 8: vantaloom.kernel.v1.EndPluginProcessRequest
+	(*EndPluginProcessResponse)(nil),         // 9: vantaloom.kernel.v1.EndPluginProcessResponse
+	(*SleepIdlePluginProcessesRequest)(nil),  // 10: vantaloom.kernel.v1.SleepIdlePluginProcessesRequest
+	(*SleepIdlePluginProcessesResponse)(nil), // 11: vantaloom.kernel.v1.SleepIdlePluginProcessesResponse
+	(*PluginRuntime)(nil),                    // 12: vantaloom.kernel.v1.PluginRuntime
+	(*GetPluginRuntimesRequest)(nil),         // 13: vantaloom.kernel.v1.GetPluginRuntimesRequest
+	(*GetPluginRuntimesResponse)(nil),        // 14: vantaloom.kernel.v1.GetPluginRuntimesResponse
+	(*PluginMemoryRelease)(nil),              // 15: vantaloom.kernel.v1.PluginMemoryRelease
+	(*ReleasePluginMemoryRequest)(nil),       // 16: vantaloom.kernel.v1.ReleasePluginMemoryRequest
+	(*ReleasePluginMemoryResponse)(nil),      // 17: vantaloom.kernel.v1.ReleasePluginMemoryResponse
+	(*GcTuning)(nil),                         // 18: vantaloom.kernel.v1.GcTuning
+	(*GcSettings)(nil),                       // 19: vantaloom.kernel.v1.GcSettings
+	(*GetPluginGcSettingsRequest)(nil),       // 20: vantaloom.kernel.v1.GetPluginGcSettingsRequest
+	(*GetPluginGcSettingsResponse)(nil),      // 21: vantaloom.kernel.v1.GetPluginGcSettingsResponse
+	(*UpdatePluginGcSettingsRequest)(nil),    // 22: vantaloom.kernel.v1.UpdatePluginGcSettingsRequest
+	(*UpdatePluginGcSettingsResponse)(nil),   // 23: vantaloom.kernel.v1.UpdatePluginGcSettingsResponse
+	(*PluginLogLine)(nil),                    // 24: vantaloom.kernel.v1.PluginLogLine
+	(*GetPluginLogRequest)(nil),              // 25: vantaloom.kernel.v1.GetPluginLogRequest
+	(*GetPluginLogResponse)(nil),             // 26: vantaloom.kernel.v1.GetPluginLogResponse
+	nil,                                      // 27: vantaloom.kernel.v1.GcSettings.OverridesEntry
+	(PluginCategory)(0),                      // 28: vantaloom.kernel.v1.PluginCategory
+	(PluginRuntimeState)(0),                  // 29: vantaloom.kernel.v1.PluginRuntimeState
+	(*v1.GoRuntimeStats)(nil),                // 30: vantaloom.runtime.v1.GoRuntimeStats
 }
 var file_vantaloom_kernel_v1_processes_proto_depIdxs = []int32{
-	24, // 0: vantaloom.kernel.v1.PluginProcess.category:type_name -> vantaloom.kernel.v1.PluginCategory
-	25, // 1: vantaloom.kernel.v1.PluginProcess.runtime_state:type_name -> vantaloom.kernel.v1.PluginRuntimeState
-	0,  // 2: vantaloom.kernel.v1.ListPluginProcessesResponse.plugins:type_name -> vantaloom.kernel.v1.PluginProcess
-	0,  // 3: vantaloom.kernel.v1.SleepPluginProcessResponse.plugin:type_name -> vantaloom.kernel.v1.PluginProcess
-	0,  // 4: vantaloom.kernel.v1.RestartPluginProcessResponse.plugin:type_name -> vantaloom.kernel.v1.PluginProcess
-	0,  // 5: vantaloom.kernel.v1.EndPluginProcessResponse.plugin:type_name -> vantaloom.kernel.v1.PluginProcess
-	26, // 6: vantaloom.kernel.v1.PluginRuntime.stats:type_name -> vantaloom.runtime.v1.GoRuntimeStats
-	11, // 7: vantaloom.kernel.v1.GetPluginRuntimesResponse.runtimes:type_name -> vantaloom.kernel.v1.PluginRuntime
-	26, // 8: vantaloom.kernel.v1.PluginMemoryRelease.before:type_name -> vantaloom.runtime.v1.GoRuntimeStats
-	26, // 9: vantaloom.kernel.v1.PluginMemoryRelease.after:type_name -> vantaloom.runtime.v1.GoRuntimeStats
-	14, // 10: vantaloom.kernel.v1.ReleasePluginMemoryResponse.results:type_name -> vantaloom.kernel.v1.PluginMemoryRelease
-	17, // 11: vantaloom.kernel.v1.GcSettings.global:type_name -> vantaloom.kernel.v1.GcTuning
-	23, // 12: vantaloom.kernel.v1.GcSettings.overrides:type_name -> vantaloom.kernel.v1.GcSettings.OverridesEntry
-	18, // 13: vantaloom.kernel.v1.GetPluginGcSettingsResponse.settings:type_name -> vantaloom.kernel.v1.GcSettings
-	17, // 14: vantaloom.kernel.v1.GetPluginGcSettingsResponse.defaults:type_name -> vantaloom.kernel.v1.GcTuning
-	18, // 15: vantaloom.kernel.v1.UpdatePluginGcSettingsRequest.settings:type_name -> vantaloom.kernel.v1.GcSettings
-	18, // 16: vantaloom.kernel.v1.UpdatePluginGcSettingsResponse.settings:type_name -> vantaloom.kernel.v1.GcSettings
-	11, // 17: vantaloom.kernel.v1.UpdatePluginGcSettingsResponse.applied:type_name -> vantaloom.kernel.v1.PluginRuntime
-	17, // 18: vantaloom.kernel.v1.GcSettings.OverridesEntry.value:type_name -> vantaloom.kernel.v1.GcTuning
-	1,  // 19: vantaloom.kernel.v1.KernelProcessService.ListPluginProcesses:input_type -> vantaloom.kernel.v1.ListPluginProcessesRequest
-	3,  // 20: vantaloom.kernel.v1.KernelProcessService.SleepPluginProcess:input_type -> vantaloom.kernel.v1.SleepPluginProcessRequest
-	5,  // 21: vantaloom.kernel.v1.KernelProcessService.RestartPluginProcess:input_type -> vantaloom.kernel.v1.RestartPluginProcessRequest
-	7,  // 22: vantaloom.kernel.v1.KernelProcessService.EndPluginProcess:input_type -> vantaloom.kernel.v1.EndPluginProcessRequest
-	9,  // 23: vantaloom.kernel.v1.KernelProcessService.SleepIdlePluginProcesses:input_type -> vantaloom.kernel.v1.SleepIdlePluginProcessesRequest
-	12, // 24: vantaloom.kernel.v1.KernelProcessService.GetPluginRuntimes:input_type -> vantaloom.kernel.v1.GetPluginRuntimesRequest
-	15, // 25: vantaloom.kernel.v1.KernelProcessService.ReleasePluginMemory:input_type -> vantaloom.kernel.v1.ReleasePluginMemoryRequest
-	19, // 26: vantaloom.kernel.v1.KernelProcessService.GetPluginGcSettings:input_type -> vantaloom.kernel.v1.GetPluginGcSettingsRequest
-	21, // 27: vantaloom.kernel.v1.KernelProcessService.UpdatePluginGcSettings:input_type -> vantaloom.kernel.v1.UpdatePluginGcSettingsRequest
-	2,  // 28: vantaloom.kernel.v1.KernelProcessService.ListPluginProcesses:output_type -> vantaloom.kernel.v1.ListPluginProcessesResponse
-	4,  // 29: vantaloom.kernel.v1.KernelProcessService.SleepPluginProcess:output_type -> vantaloom.kernel.v1.SleepPluginProcessResponse
-	6,  // 30: vantaloom.kernel.v1.KernelProcessService.RestartPluginProcess:output_type -> vantaloom.kernel.v1.RestartPluginProcessResponse
-	8,  // 31: vantaloom.kernel.v1.KernelProcessService.EndPluginProcess:output_type -> vantaloom.kernel.v1.EndPluginProcessResponse
-	10, // 32: vantaloom.kernel.v1.KernelProcessService.SleepIdlePluginProcesses:output_type -> vantaloom.kernel.v1.SleepIdlePluginProcessesResponse
-	13, // 33: vantaloom.kernel.v1.KernelProcessService.GetPluginRuntimes:output_type -> vantaloom.kernel.v1.GetPluginRuntimesResponse
-	16, // 34: vantaloom.kernel.v1.KernelProcessService.ReleasePluginMemory:output_type -> vantaloom.kernel.v1.ReleasePluginMemoryResponse
-	20, // 35: vantaloom.kernel.v1.KernelProcessService.GetPluginGcSettings:output_type -> vantaloom.kernel.v1.GetPluginGcSettingsResponse
-	22, // 36: vantaloom.kernel.v1.KernelProcessService.UpdatePluginGcSettings:output_type -> vantaloom.kernel.v1.UpdatePluginGcSettingsResponse
-	28, // [28:37] is the sub-list for method output_type
-	19, // [19:28] is the sub-list for method input_type
-	19, // [19:19] is the sub-list for extension type_name
-	19, // [19:19] is the sub-list for extension extendee
-	0,  // [0:19] is the sub-list for field type_name
+	28, // 0: vantaloom.kernel.v1.PluginProcess.category:type_name -> vantaloom.kernel.v1.PluginCategory
+	29, // 1: vantaloom.kernel.v1.PluginProcess.runtime_state:type_name -> vantaloom.kernel.v1.PluginRuntimeState
+	1,  // 2: vantaloom.kernel.v1.ListPluginProcessesResponse.plugins:type_name -> vantaloom.kernel.v1.PluginProcess
+	1,  // 3: vantaloom.kernel.v1.SleepPluginProcessResponse.plugin:type_name -> vantaloom.kernel.v1.PluginProcess
+	1,  // 4: vantaloom.kernel.v1.RestartPluginProcessResponse.plugin:type_name -> vantaloom.kernel.v1.PluginProcess
+	1,  // 5: vantaloom.kernel.v1.EndPluginProcessResponse.plugin:type_name -> vantaloom.kernel.v1.PluginProcess
+	30, // 6: vantaloom.kernel.v1.PluginRuntime.stats:type_name -> vantaloom.runtime.v1.GoRuntimeStats
+	12, // 7: vantaloom.kernel.v1.GetPluginRuntimesResponse.runtimes:type_name -> vantaloom.kernel.v1.PluginRuntime
+	30, // 8: vantaloom.kernel.v1.PluginMemoryRelease.before:type_name -> vantaloom.runtime.v1.GoRuntimeStats
+	30, // 9: vantaloom.kernel.v1.PluginMemoryRelease.after:type_name -> vantaloom.runtime.v1.GoRuntimeStats
+	15, // 10: vantaloom.kernel.v1.ReleasePluginMemoryResponse.results:type_name -> vantaloom.kernel.v1.PluginMemoryRelease
+	18, // 11: vantaloom.kernel.v1.GcSettings.global:type_name -> vantaloom.kernel.v1.GcTuning
+	27, // 12: vantaloom.kernel.v1.GcSettings.overrides:type_name -> vantaloom.kernel.v1.GcSettings.OverridesEntry
+	19, // 13: vantaloom.kernel.v1.GetPluginGcSettingsResponse.settings:type_name -> vantaloom.kernel.v1.GcSettings
+	18, // 14: vantaloom.kernel.v1.GetPluginGcSettingsResponse.defaults:type_name -> vantaloom.kernel.v1.GcTuning
+	19, // 15: vantaloom.kernel.v1.UpdatePluginGcSettingsRequest.settings:type_name -> vantaloom.kernel.v1.GcSettings
+	19, // 16: vantaloom.kernel.v1.UpdatePluginGcSettingsResponse.settings:type_name -> vantaloom.kernel.v1.GcSettings
+	12, // 17: vantaloom.kernel.v1.UpdatePluginGcSettingsResponse.applied:type_name -> vantaloom.kernel.v1.PluginRuntime
+	0,  // 18: vantaloom.kernel.v1.PluginLogLine.source:type_name -> vantaloom.kernel.v1.PluginLogSource
+	24, // 19: vantaloom.kernel.v1.GetPluginLogResponse.lines:type_name -> vantaloom.kernel.v1.PluginLogLine
+	18, // 20: vantaloom.kernel.v1.GcSettings.OverridesEntry.value:type_name -> vantaloom.kernel.v1.GcTuning
+	2,  // 21: vantaloom.kernel.v1.KernelProcessService.ListPluginProcesses:input_type -> vantaloom.kernel.v1.ListPluginProcessesRequest
+	4,  // 22: vantaloom.kernel.v1.KernelProcessService.SleepPluginProcess:input_type -> vantaloom.kernel.v1.SleepPluginProcessRequest
+	6,  // 23: vantaloom.kernel.v1.KernelProcessService.RestartPluginProcess:input_type -> vantaloom.kernel.v1.RestartPluginProcessRequest
+	8,  // 24: vantaloom.kernel.v1.KernelProcessService.EndPluginProcess:input_type -> vantaloom.kernel.v1.EndPluginProcessRequest
+	10, // 25: vantaloom.kernel.v1.KernelProcessService.SleepIdlePluginProcesses:input_type -> vantaloom.kernel.v1.SleepIdlePluginProcessesRequest
+	13, // 26: vantaloom.kernel.v1.KernelProcessService.GetPluginRuntimes:input_type -> vantaloom.kernel.v1.GetPluginRuntimesRequest
+	16, // 27: vantaloom.kernel.v1.KernelProcessService.ReleasePluginMemory:input_type -> vantaloom.kernel.v1.ReleasePluginMemoryRequest
+	20, // 28: vantaloom.kernel.v1.KernelProcessService.GetPluginGcSettings:input_type -> vantaloom.kernel.v1.GetPluginGcSettingsRequest
+	22, // 29: vantaloom.kernel.v1.KernelProcessService.UpdatePluginGcSettings:input_type -> vantaloom.kernel.v1.UpdatePluginGcSettingsRequest
+	25, // 30: vantaloom.kernel.v1.KernelProcessService.GetPluginLog:input_type -> vantaloom.kernel.v1.GetPluginLogRequest
+	3,  // 31: vantaloom.kernel.v1.KernelProcessService.ListPluginProcesses:output_type -> vantaloom.kernel.v1.ListPluginProcessesResponse
+	5,  // 32: vantaloom.kernel.v1.KernelProcessService.SleepPluginProcess:output_type -> vantaloom.kernel.v1.SleepPluginProcessResponse
+	7,  // 33: vantaloom.kernel.v1.KernelProcessService.RestartPluginProcess:output_type -> vantaloom.kernel.v1.RestartPluginProcessResponse
+	9,  // 34: vantaloom.kernel.v1.KernelProcessService.EndPluginProcess:output_type -> vantaloom.kernel.v1.EndPluginProcessResponse
+	11, // 35: vantaloom.kernel.v1.KernelProcessService.SleepIdlePluginProcesses:output_type -> vantaloom.kernel.v1.SleepIdlePluginProcessesResponse
+	14, // 36: vantaloom.kernel.v1.KernelProcessService.GetPluginRuntimes:output_type -> vantaloom.kernel.v1.GetPluginRuntimesResponse
+	17, // 37: vantaloom.kernel.v1.KernelProcessService.ReleasePluginMemory:output_type -> vantaloom.kernel.v1.ReleasePluginMemoryResponse
+	21, // 38: vantaloom.kernel.v1.KernelProcessService.GetPluginGcSettings:output_type -> vantaloom.kernel.v1.GetPluginGcSettingsResponse
+	23, // 39: vantaloom.kernel.v1.KernelProcessService.UpdatePluginGcSettings:output_type -> vantaloom.kernel.v1.UpdatePluginGcSettingsResponse
+	26, // 40: vantaloom.kernel.v1.KernelProcessService.GetPluginLog:output_type -> vantaloom.kernel.v1.GetPluginLogResponse
+	31, // [31:41] is the sub-list for method output_type
+	21, // [21:31] is the sub-list for method input_type
+	21, // [21:21] is the sub-list for extension type_name
+	21, // [21:21] is the sub-list for extension extendee
+	0,  // [0:21] is the sub-list for field type_name
 }
 
 func init() { file_vantaloom_kernel_v1_processes_proto_init() }
@@ -1448,13 +1686,14 @@ func file_vantaloom_kernel_v1_processes_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_vantaloom_kernel_v1_processes_proto_rawDesc), len(file_vantaloom_kernel_v1_processes_proto_rawDesc)),
-			NumEnums:      0,
-			NumMessages:   24,
+			NumEnums:      1,
+			NumMessages:   27,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_vantaloom_kernel_v1_processes_proto_goTypes,
 		DependencyIndexes: file_vantaloom_kernel_v1_processes_proto_depIdxs,
+		EnumInfos:         file_vantaloom_kernel_v1_processes_proto_enumTypes,
 		MessageInfos:      file_vantaloom_kernel_v1_processes_proto_msgTypes,
 	}.Build()
 	File_vantaloom_kernel_v1_processes_proto = out.File

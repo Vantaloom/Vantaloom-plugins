@@ -24,11 +24,14 @@ const (
 
 // 网卡候选条目（供设置页监听网卡下拉框展示与热切换绑定）。
 type HostNicCandidate struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
-	Ip            string                 `protobuf:"bytes,2,opt,name=ip,proto3" json:"ip,omitempty"`
-	IsLoopback    bool                   `protobuf:"varint,3,opt,name=is_loopback,json=isLoopback,proto3" json:"is_loopback,omitempty"`
-	Label         string                 `protobuf:"bytes,4,opt,name=label,proto3" json:"label,omitempty"`
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	Name       string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Ip         string                 `protobuf:"bytes,2,opt,name=ip,proto3" json:"ip,omitempty"`
+	IsLoopback bool                   `protobuf:"varint,3,opt,name=is_loopback,json=isLoopback,proto3" json:"is_loopback,omitempty"`
+	// Deprecated: Marked as deprecated in vantaloom/kernel/v1/host.proto.
+	Label string `protobuf:"bytes,4,opt,name=label,proto3" json:"label,omitempty"` // 不再填写，显示文字由界面按语言拼
+	// 由程序建出来的网卡（代理或组网的隧道、虚拟机的交换机），其他设备多半连不进来。
+	IsVirtual     bool `protobuf:"varint,5,opt,name=is_virtual,json=isVirtual,proto3" json:"is_virtual,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -84,11 +87,19 @@ func (x *HostNicCandidate) GetIsLoopback() bool {
 	return false
 }
 
+// Deprecated: Marked as deprecated in vantaloom/kernel/v1/host.proto.
 func (x *HostNicCandidate) GetLabel() string {
 	if x != nil {
 		return x.Label
 	}
 	return ""
+}
+
+func (x *HostNicCandidate) GetIsVirtual() bool {
+	if x != nil {
+		return x.IsVirtual
+	}
+	return false
 }
 
 // 机器级便携宿主环境、网络监听与系统集成快照（L101）。
@@ -107,7 +118,7 @@ type HostEnvironmentSnapshot struct {
 	HubPrimaryBound              bool                `protobuf:"varint,10,opt,name=hub_primary_bound,json=hubPrimaryBound,proto3" json:"hub_primary_bound,omitempty"`
 	CachedOldPluginVersionsBytes uint64              `protobuf:"varint,11,opt,name=cached_old_plugin_versions_bytes,json=cachedOldPluginVersionsBytes,proto3" json:"cached_old_plugin_versions_bytes,omitempty"`
 	CachedOldPluginVersionsCount uint32              `protobuf:"varint,12,opt,name=cached_old_plugin_versions_count,json=cachedOldPluginVersionsCount,proto3" json:"cached_old_plugin_versions_count,omitempty"`
-	// 选定了、但现在没有网卡持有的监听地址。网卡回来后自动用上，在那之前只有本机能访问。
+	// 选定了、但现在没有网卡持有的监听地址。选的是网卡，它回来或换了地址后自动用上，在那之前只有本机能访问。
 	AwaitedListenHost string `protobuf:"bytes,13,opt,name=awaited_listen_host,json=awaitedListenHost,proto3" json:"awaited_listen_host,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
@@ -386,7 +397,7 @@ type UpdateHostNetworkResponse struct {
 	state        protoimpl.MessageState `protogen:"open.v1"`
 	Ok           bool                   `protobuf:"varint,1,opt,name=ok,proto3" json:"ok,omitempty"`
 	ErrorMessage string                 `protobuf:"bytes,2,opt,name=error_message,json=errorMessage,proto3" json:"error_message,omitempty"`
-	// 新监听绑定成功后返回给前端无缝跳转的新源地址（如 "http://127.0.0.1:8795"）。
+	// 换好后从其他设备打开的地址（如 "http://192.168.1.5:8795"）。本机的窗口不用它：127.0.0.1 上总有同一个端口。
 	NewOrigin     string                   `protobuf:"bytes,3,opt,name=new_origin,json=newOrigin,proto3" json:"new_origin,omitempty"`
 	Snapshot      *HostEnvironmentSnapshot `protobuf:"bytes,4,opt,name=snapshot,proto3" json:"snapshot,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -1312,6 +1323,7 @@ func (x *DecideRemoteLanPromptResponse) GetPrompts() []*RemoteLanAccessPrompt {
 type DesktopUpdateRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// status | check | install | switch_source
+	// install replaces the program. The plugins of a version are updated by the plugin market.
 	Action          string `protobuf:"bytes,1,opt,name=action,proto3" json:"action,omitempty"`
 	Version         string `protobuf:"bytes,2,opt,name=version,proto3" json:"version,omitempty"`
 	PreferredSource string `protobuf:"bytes,3,opt,name=preferred_source,json=preferredSource,proto3" json:"preferred_source,omitempty"`
@@ -1371,11 +1383,12 @@ func (x *DesktopUpdateRequest) GetPreferredSource() string {
 }
 
 type DesktopUpdateResponse struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	CurrentVersion string                 `protobuf:"bytes,1,opt,name=current_version,json=currentVersion,proto3" json:"current_version,omitempty"`
-	LatestVersion  string                 `protobuf:"bytes,2,opt,name=latest_version,json=latestVersion,proto3" json:"latest_version,omitempty"`
-	Phase          string                 `protobuf:"bytes,3,opt,name=phase,proto3" json:"phase,omitempty"`
-	ErrorMessage   string                 `protobuf:"bytes,4,opt,name=error_message,json=errorMessage,proto3" json:"error_message,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The last version that is installed in full, and the one to update to; empty when there is none.
+	CurrentVersion string `protobuf:"bytes,1,opt,name=current_version,json=currentVersion,proto3" json:"current_version,omitempty"`
+	LatestVersion  string `protobuf:"bytes,2,opt,name=latest_version,json=latestVersion,proto3" json:"latest_version,omitempty"`
+	Phase          string `protobuf:"bytes,3,opt,name=phase,proto3" json:"phase,omitempty"`
+	ErrorMessage   string `protobuf:"bytes,4,opt,name=error_message,json=errorMessage,proto3" json:"error_message,omitempty"`
 	// Bytes of the download.
 	Completed  uint32 `protobuf:"varint,5,opt,name=completed,proto3" json:"completed,omitempty"`
 	Total      uint32 `protobuf:"varint,6,opt,name=total,proto3" json:"total,omitempty"`
@@ -1384,8 +1397,13 @@ type DesktopUpdateResponse struct {
 	UpdaterVersion   string   `protobuf:"bytes,8,opt,name=updater_version,json=updaterVersion,proto3" json:"updater_version,omitempty"`
 	PreferredSource  string   `protobuf:"bytes,9,opt,name=preferred_source,json=preferredSource,proto3" json:"preferred_source,omitempty"`
 	AvailableSources []string `protobuf:"bytes,10,rep,name=available_sources,json=availableSources,proto3" json:"available_sources,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	// What latest_version changes here: the program, and installed plugins that are too old for it.
+	ReplacesProgram bool              `protobuf:"varint,11,opt,name=replaces_program,json=replacesProgram,proto3" json:"replaces_program,omitempty"`
+	OutdatedPlugins []*OutdatedPlugin `protobuf:"bytes,12,rep,name=outdated_plugins,json=outdatedPlugins,proto3" json:"outdated_plugins,omitempty"`
+	// The program of latest_version was put in place as the user asked, now its plugins are to follow. Said once.
+	PluginsFollow bool `protobuf:"varint,13,opt,name=plugins_follow,json=pluginsFollow,proto3" json:"plugins_follow,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *DesktopUpdateResponse) Reset() {
@@ -1488,6 +1506,80 @@ func (x *DesktopUpdateResponse) GetAvailableSources() []string {
 	return nil
 }
 
+func (x *DesktopUpdateResponse) GetReplacesProgram() bool {
+	if x != nil {
+		return x.ReplacesProgram
+	}
+	return false
+}
+
+func (x *DesktopUpdateResponse) GetOutdatedPlugins() []*OutdatedPlugin {
+	if x != nil {
+		return x.OutdatedPlugins
+	}
+	return nil
+}
+
+func (x *DesktopUpdateResponse) GetPluginsFollow() bool {
+	if x != nil {
+		return x.PluginsFollow
+	}
+	return false
+}
+
+type OutdatedPlugin struct {
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	PluginId string                 `protobuf:"bytes,1,opt,name=plugin_id,json=pluginId,proto3" json:"plugin_id,omitempty"`
+	// The lowest version that will do.
+	Version       string `protobuf:"bytes,2,opt,name=version,proto3" json:"version,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OutdatedPlugin) Reset() {
+	*x = OutdatedPlugin{}
+	mi := &file_vantaloom_kernel_v1_host_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OutdatedPlugin) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OutdatedPlugin) ProtoMessage() {}
+
+func (x *OutdatedPlugin) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_kernel_v1_host_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OutdatedPlugin.ProtoReflect.Descriptor instead.
+func (*OutdatedPlugin) Descriptor() ([]byte, []int) {
+	return file_vantaloom_kernel_v1_host_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *OutdatedPlugin) GetPluginId() string {
+	if x != nil {
+		return x.PluginId
+	}
+	return ""
+}
+
+func (x *OutdatedPlugin) GetVersion() string {
+	if x != nil {
+		return x.Version
+	}
+	return ""
+}
+
 type MaintainHostRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// status | refresh | restart
@@ -1500,7 +1592,7 @@ type MaintainHostRequest struct {
 
 func (x *MaintainHostRequest) Reset() {
 	*x = MaintainHostRequest{}
-	mi := &file_vantaloom_kernel_v1_host_proto_msgTypes[21]
+	mi := &file_vantaloom_kernel_v1_host_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1512,7 +1604,7 @@ func (x *MaintainHostRequest) String() string {
 func (*MaintainHostRequest) ProtoMessage() {}
 
 func (x *MaintainHostRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_kernel_v1_host_proto_msgTypes[21]
+	mi := &file_vantaloom_kernel_v1_host_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1525,7 +1617,7 @@ func (x *MaintainHostRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MaintainHostRequest.ProtoReflect.Descriptor instead.
 func (*MaintainHostRequest) Descriptor() ([]byte, []int) {
-	return file_vantaloom_kernel_v1_host_proto_rawDescGZIP(), []int{21}
+	return file_vantaloom_kernel_v1_host_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *MaintainHostRequest) GetAction() string {
@@ -1558,7 +1650,7 @@ type MaintainHostResponse struct {
 
 func (x *MaintainHostResponse) Reset() {
 	*x = MaintainHostResponse{}
-	mi := &file_vantaloom_kernel_v1_host_proto_msgTypes[22]
+	mi := &file_vantaloom_kernel_v1_host_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1570,7 +1662,7 @@ func (x *MaintainHostResponse) String() string {
 func (*MaintainHostResponse) ProtoMessage() {}
 
 func (x *MaintainHostResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_kernel_v1_host_proto_msgTypes[22]
+	mi := &file_vantaloom_kernel_v1_host_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1583,7 +1675,7 @@ func (x *MaintainHostResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MaintainHostResponse.ProtoReflect.Descriptor instead.
 func (*MaintainHostResponse) Descriptor() ([]byte, []int) {
-	return file_vantaloom_kernel_v1_host_proto_rawDescGZIP(), []int{22}
+	return file_vantaloom_kernel_v1_host_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *MaintainHostResponse) GetBootId() string {
@@ -1646,13 +1738,15 @@ var File_vantaloom_kernel_v1_host_proto protoreflect.FileDescriptor
 
 const file_vantaloom_kernel_v1_host_proto_rawDesc = "" +
 	"\n" +
-	"\x1evantaloom/kernel/v1/host.proto\x12\x13vantaloom.kernel.v1\x1a vantaloom/common/v1/common.proto\"m\n" +
+	"\x1evantaloom/kernel/v1/host.proto\x12\x13vantaloom.kernel.v1\x1a vantaloom/common/v1/common.proto\"\x90\x01\n" +
 	"\x10HostNicCandidate\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x0e\n" +
 	"\x02ip\x18\x02 \x01(\tR\x02ip\x12\x1f\n" +
 	"\vis_loopback\x18\x03 \x01(\bR\n" +
-	"isLoopback\x12\x14\n" +
-	"\x05label\x18\x04 \x01(\tR\x05label\"\x90\x05\n" +
+	"isLoopback\x12\x18\n" +
+	"\x05label\x18\x04 \x01(\tB\x02\x18\x01R\x05label\x12\x1d\n" +
+	"\n" +
+	"is_virtual\x18\x05 \x01(\bR\tisVirtual\"\x90\x05\n" +
 	"\x17HostEnvironmentSnapshot\x12=\n" +
 	"\bresource\x18\x01 \x01(\v2!.vantaloom.common.v1.ResourceMetaR\bresource\x12!\n" +
 	"\fstorage_root\x18\x02 \x01(\tR\vstorageRoot\x12'\n" +
@@ -1759,7 +1853,7 @@ const file_vantaloom_kernel_v1_host_proto_rawDesc = "" +
 	"\x14DesktopUpdateRequest\x12\x16\n" +
 	"\x06action\x18\x01 \x01(\tR\x06action\x12\x18\n" +
 	"\aversion\x18\x02 \x01(\tR\aversion\x12)\n" +
-	"\x10preferred_source\x18\x03 \x01(\tR\x0fpreferredSource\"\xf8\x02\n" +
+	"\x10preferred_source\x18\x03 \x01(\tR\x0fpreferredSource\"\x9a\x04\n" +
 	"\x15DesktopUpdateResponse\x12'\n" +
 	"\x0fcurrent_version\x18\x01 \x01(\tR\x0ecurrentVersion\x12%\n" +
 	"\x0elatest_version\x18\x02 \x01(\tR\rlatestVersion\x12\x14\n" +
@@ -1772,7 +1866,13 @@ const file_vantaloom_kernel_v1_host_proto_rawDesc = "" +
 	"\x0fupdater_version\x18\b \x01(\tR\x0eupdaterVersion\x12)\n" +
 	"\x10preferred_source\x18\t \x01(\tR\x0fpreferredSource\x12+\n" +
 	"\x11available_sources\x18\n" +
-	" \x03(\tR\x10availableSources\"F\n" +
+	" \x03(\tR\x10availableSources\x12)\n" +
+	"\x10replaces_program\x18\v \x01(\bR\x0freplacesProgram\x12N\n" +
+	"\x10outdated_plugins\x18\f \x03(\v2#.vantaloom.kernel.v1.OutdatedPluginR\x0foutdatedPlugins\x12%\n" +
+	"\x0eplugins_follow\x18\r \x01(\bR\rpluginsFollow\"G\n" +
+	"\x0eOutdatedPlugin\x12\x1b\n" +
+	"\tplugin_id\x18\x01 \x01(\tR\bpluginId\x12\x18\n" +
+	"\aversion\x18\x02 \x01(\tR\aversion\"F\n" +
 	"\x13MaintainHostRequest\x12\x16\n" +
 	"\x06action\x18\x01 \x01(\tR\x06action\x12\x17\n" +
 	"\aboot_id\x18\x02 \x01(\tR\x06bootId\"\x84\x02\n" +
@@ -1812,7 +1912,7 @@ func file_vantaloom_kernel_v1_host_proto_rawDescGZIP() []byte {
 	return file_vantaloom_kernel_v1_host_proto_rawDescData
 }
 
-var file_vantaloom_kernel_v1_host_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
+var file_vantaloom_kernel_v1_host_proto_msgTypes = make([]protoimpl.MessageInfo, 24)
 var file_vantaloom_kernel_v1_host_proto_goTypes = []any{
 	(*HostNicCandidate)(nil),              // 0: vantaloom.kernel.v1.HostNicCandidate
 	(*HostEnvironmentSnapshot)(nil),       // 1: vantaloom.kernel.v1.HostEnvironmentSnapshot
@@ -1835,50 +1935,52 @@ var file_vantaloom_kernel_v1_host_proto_goTypes = []any{
 	(*DecideRemoteLanPromptResponse)(nil), // 18: vantaloom.kernel.v1.DecideRemoteLanPromptResponse
 	(*DesktopUpdateRequest)(nil),          // 19: vantaloom.kernel.v1.DesktopUpdateRequest
 	(*DesktopUpdateResponse)(nil),         // 20: vantaloom.kernel.v1.DesktopUpdateResponse
-	(*MaintainHostRequest)(nil),           // 21: vantaloom.kernel.v1.MaintainHostRequest
-	(*MaintainHostResponse)(nil),          // 22: vantaloom.kernel.v1.MaintainHostResponse
-	(*v1.ResourceMeta)(nil),               // 23: vantaloom.common.v1.ResourceMeta
-	(*v1.NodeTarget)(nil),                 // 24: vantaloom.common.v1.NodeTarget
-	(*v1.CommandMeta)(nil),                // 25: vantaloom.common.v1.CommandMeta
+	(*OutdatedPlugin)(nil),                // 21: vantaloom.kernel.v1.OutdatedPlugin
+	(*MaintainHostRequest)(nil),           // 22: vantaloom.kernel.v1.MaintainHostRequest
+	(*MaintainHostResponse)(nil),          // 23: vantaloom.kernel.v1.MaintainHostResponse
+	(*v1.ResourceMeta)(nil),               // 24: vantaloom.common.v1.ResourceMeta
+	(*v1.NodeTarget)(nil),                 // 25: vantaloom.common.v1.NodeTarget
+	(*v1.CommandMeta)(nil),                // 26: vantaloom.common.v1.CommandMeta
 }
 var file_vantaloom_kernel_v1_host_proto_depIdxs = []int32{
-	23, // 0: vantaloom.kernel.v1.HostEnvironmentSnapshot.resource:type_name -> vantaloom.common.v1.ResourceMeta
+	24, // 0: vantaloom.kernel.v1.HostEnvironmentSnapshot.resource:type_name -> vantaloom.common.v1.ResourceMeta
 	0,  // 1: vantaloom.kernel.v1.HostEnvironmentSnapshot.available_nics:type_name -> vantaloom.kernel.v1.HostNicCandidate
-	24, // 2: vantaloom.kernel.v1.GetHostEnvironmentRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	25, // 2: vantaloom.kernel.v1.GetHostEnvironmentRequest.target:type_name -> vantaloom.common.v1.NodeTarget
 	1,  // 3: vantaloom.kernel.v1.GetHostEnvironmentResponse.snapshot:type_name -> vantaloom.kernel.v1.HostEnvironmentSnapshot
-	25, // 4: vantaloom.kernel.v1.UpdateHostNetworkRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	26, // 4: vantaloom.kernel.v1.UpdateHostNetworkRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	1,  // 5: vantaloom.kernel.v1.UpdateHostNetworkResponse.snapshot:type_name -> vantaloom.kernel.v1.HostEnvironmentSnapshot
-	25, // 6: vantaloom.kernel.v1.SetHostIntegrationRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	26, // 6: vantaloom.kernel.v1.SetHostIntegrationRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	1,  // 7: vantaloom.kernel.v1.SetHostIntegrationResponse.snapshot:type_name -> vantaloom.kernel.v1.HostEnvironmentSnapshot
-	23, // 8: vantaloom.kernel.v1.BootstrapStateSnapshot.resource:type_name -> vantaloom.common.v1.ResourceMeta
+	24, // 8: vantaloom.kernel.v1.BootstrapStateSnapshot.resource:type_name -> vantaloom.common.v1.ResourceMeta
 	8,  // 9: vantaloom.kernel.v1.BootstrapStateSnapshot.items:type_name -> vantaloom.kernel.v1.BootstrapComponentItem
 	9,  // 10: vantaloom.kernel.v1.GetBootstrapStateResponse.snapshot:type_name -> vantaloom.kernel.v1.BootstrapStateSnapshot
 	9,  // 11: vantaloom.kernel.v1.ControlBootstrapResponse.snapshot:type_name -> vantaloom.kernel.v1.BootstrapStateSnapshot
 	14, // 12: vantaloom.kernel.v1.ListRemoteLanPromptsResponse.prompts:type_name -> vantaloom.kernel.v1.RemoteLanAccessPrompt
 	14, // 13: vantaloom.kernel.v1.DecideRemoteLanPromptResponse.prompts:type_name -> vantaloom.kernel.v1.RemoteLanAccessPrompt
-	21, // 14: vantaloom.kernel.v1.KernelHostService.MaintainHost:input_type -> vantaloom.kernel.v1.MaintainHostRequest
-	19, // 15: vantaloom.kernel.v1.KernelHostService.DesktopUpdate:input_type -> vantaloom.kernel.v1.DesktopUpdateRequest
-	2,  // 16: vantaloom.kernel.v1.KernelHostService.GetHostEnvironment:input_type -> vantaloom.kernel.v1.GetHostEnvironmentRequest
-	4,  // 17: vantaloom.kernel.v1.KernelHostService.UpdateHostNetwork:input_type -> vantaloom.kernel.v1.UpdateHostNetworkRequest
-	6,  // 18: vantaloom.kernel.v1.KernelHostService.SetHostIntegration:input_type -> vantaloom.kernel.v1.SetHostIntegrationRequest
-	10, // 19: vantaloom.kernel.v1.KernelHostService.GetBootstrapState:input_type -> vantaloom.kernel.v1.GetBootstrapStateRequest
-	12, // 20: vantaloom.kernel.v1.KernelHostService.ControlBootstrap:input_type -> vantaloom.kernel.v1.ControlBootstrapRequest
-	15, // 21: vantaloom.kernel.v1.KernelHostService.ListRemoteLanPrompts:input_type -> vantaloom.kernel.v1.ListRemoteLanPromptsRequest
-	17, // 22: vantaloom.kernel.v1.KernelHostService.DecideRemoteLanPrompt:input_type -> vantaloom.kernel.v1.DecideRemoteLanPromptRequest
-	22, // 23: vantaloom.kernel.v1.KernelHostService.MaintainHost:output_type -> vantaloom.kernel.v1.MaintainHostResponse
-	20, // 24: vantaloom.kernel.v1.KernelHostService.DesktopUpdate:output_type -> vantaloom.kernel.v1.DesktopUpdateResponse
-	3,  // 25: vantaloom.kernel.v1.KernelHostService.GetHostEnvironment:output_type -> vantaloom.kernel.v1.GetHostEnvironmentResponse
-	5,  // 26: vantaloom.kernel.v1.KernelHostService.UpdateHostNetwork:output_type -> vantaloom.kernel.v1.UpdateHostNetworkResponse
-	7,  // 27: vantaloom.kernel.v1.KernelHostService.SetHostIntegration:output_type -> vantaloom.kernel.v1.SetHostIntegrationResponse
-	11, // 28: vantaloom.kernel.v1.KernelHostService.GetBootstrapState:output_type -> vantaloom.kernel.v1.GetBootstrapStateResponse
-	13, // 29: vantaloom.kernel.v1.KernelHostService.ControlBootstrap:output_type -> vantaloom.kernel.v1.ControlBootstrapResponse
-	16, // 30: vantaloom.kernel.v1.KernelHostService.ListRemoteLanPrompts:output_type -> vantaloom.kernel.v1.ListRemoteLanPromptsResponse
-	18, // 31: vantaloom.kernel.v1.KernelHostService.DecideRemoteLanPrompt:output_type -> vantaloom.kernel.v1.DecideRemoteLanPromptResponse
-	23, // [23:32] is the sub-list for method output_type
-	14, // [14:23] is the sub-list for method input_type
-	14, // [14:14] is the sub-list for extension type_name
-	14, // [14:14] is the sub-list for extension extendee
-	0,  // [0:14] is the sub-list for field type_name
+	21, // 14: vantaloom.kernel.v1.DesktopUpdateResponse.outdated_plugins:type_name -> vantaloom.kernel.v1.OutdatedPlugin
+	22, // 15: vantaloom.kernel.v1.KernelHostService.MaintainHost:input_type -> vantaloom.kernel.v1.MaintainHostRequest
+	19, // 16: vantaloom.kernel.v1.KernelHostService.DesktopUpdate:input_type -> vantaloom.kernel.v1.DesktopUpdateRequest
+	2,  // 17: vantaloom.kernel.v1.KernelHostService.GetHostEnvironment:input_type -> vantaloom.kernel.v1.GetHostEnvironmentRequest
+	4,  // 18: vantaloom.kernel.v1.KernelHostService.UpdateHostNetwork:input_type -> vantaloom.kernel.v1.UpdateHostNetworkRequest
+	6,  // 19: vantaloom.kernel.v1.KernelHostService.SetHostIntegration:input_type -> vantaloom.kernel.v1.SetHostIntegrationRequest
+	10, // 20: vantaloom.kernel.v1.KernelHostService.GetBootstrapState:input_type -> vantaloom.kernel.v1.GetBootstrapStateRequest
+	12, // 21: vantaloom.kernel.v1.KernelHostService.ControlBootstrap:input_type -> vantaloom.kernel.v1.ControlBootstrapRequest
+	15, // 22: vantaloom.kernel.v1.KernelHostService.ListRemoteLanPrompts:input_type -> vantaloom.kernel.v1.ListRemoteLanPromptsRequest
+	17, // 23: vantaloom.kernel.v1.KernelHostService.DecideRemoteLanPrompt:input_type -> vantaloom.kernel.v1.DecideRemoteLanPromptRequest
+	23, // 24: vantaloom.kernel.v1.KernelHostService.MaintainHost:output_type -> vantaloom.kernel.v1.MaintainHostResponse
+	20, // 25: vantaloom.kernel.v1.KernelHostService.DesktopUpdate:output_type -> vantaloom.kernel.v1.DesktopUpdateResponse
+	3,  // 26: vantaloom.kernel.v1.KernelHostService.GetHostEnvironment:output_type -> vantaloom.kernel.v1.GetHostEnvironmentResponse
+	5,  // 27: vantaloom.kernel.v1.KernelHostService.UpdateHostNetwork:output_type -> vantaloom.kernel.v1.UpdateHostNetworkResponse
+	7,  // 28: vantaloom.kernel.v1.KernelHostService.SetHostIntegration:output_type -> vantaloom.kernel.v1.SetHostIntegrationResponse
+	11, // 29: vantaloom.kernel.v1.KernelHostService.GetBootstrapState:output_type -> vantaloom.kernel.v1.GetBootstrapStateResponse
+	13, // 30: vantaloom.kernel.v1.KernelHostService.ControlBootstrap:output_type -> vantaloom.kernel.v1.ControlBootstrapResponse
+	16, // 31: vantaloom.kernel.v1.KernelHostService.ListRemoteLanPrompts:output_type -> vantaloom.kernel.v1.ListRemoteLanPromptsResponse
+	18, // 32: vantaloom.kernel.v1.KernelHostService.DecideRemoteLanPrompt:output_type -> vantaloom.kernel.v1.DecideRemoteLanPromptResponse
+	24, // [24:33] is the sub-list for method output_type
+	15, // [15:24] is the sub-list for method input_type
+	15, // [15:15] is the sub-list for extension type_name
+	15, // [15:15] is the sub-list for extension extendee
+	0,  // [0:15] is the sub-list for field type_name
 }
 
 func init() { file_vantaloom_kernel_v1_host_proto_init() }
@@ -1893,7 +1995,7 @@ func file_vantaloom_kernel_v1_host_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_vantaloom_kernel_v1_host_proto_rawDesc), len(file_vantaloom_kernel_v1_host_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   23,
+			NumMessages:   24,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
