@@ -19,7 +19,6 @@ export interface ShellSnapshot {
     activePanelRailId: string;
     activeRailId: string;
     railItems: ReadonlyArray<RailItemOption>;
-    windowChrome: boolean;
     maximized: boolean;
     searchOpen: boolean;
     currentRoute: string;
@@ -53,7 +52,6 @@ export declare class ShellService extends Service {
     private activePanelRailId;
     private preferredRailId;
     private activeRailId;
-    private windowChrome;
     private maximized;
     private searchOpen;
     private history;
@@ -95,7 +93,6 @@ export declare class ShellService extends Service {
     setSidebarOpen: (open: boolean) => void;
     toggleTheme: () => void;
     setTheme: (theme: "dark" | "light") => void;
-    setWindowChrome: (enabled: boolean) => void;
     toggleSearch: () => void;
     setSearchOpen: (open: boolean) => void;
     navigate: (route: string) => void;

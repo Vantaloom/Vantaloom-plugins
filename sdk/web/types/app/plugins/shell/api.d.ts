@@ -5,5 +5,12 @@ export { INNER_SIDEBAR_WIDTH, innerSidebarShownPanel, isInnerSidebarDocked, isIn
  * 用它的插件在 inject 里写 "shellLayout"。
  */
 export { computeShellLayout, SHELL_LAYOUT_SERVICE, type ShellLayoutPlan, STAGE_GAP, STAGE_MIN_WIDTH, stageFits, useShellLayout, useShellLayoutValue, } from "./layout";
-/** 按键写法（"Mod+K"、"Ctrl/⌘+K"、"Alt+Shift+\\"）对上这次按键没有。规则见 KEYBINDINGS 的说明。 */
-export declare function matchesKeys(event: KeyboardEvent, keys: string | readonly string[]): boolean;
+/** 能连到的机器（服务 machines）。用它的插件在 inject 里写 "machines"。 */
+export { machineNameOf } from "./machine-list";
+export { MACHINES_SERVICE, type MachinesService, useMachineConnectPage, useMachines } from "./machines";
+export { MachineMenuLabel } from "./machine-menu-label";
+export { MachineTabs } from "./machine-tabs";
+export type { Machine } from "./extension-points";
+/** 全局快捷键（服务 keybindings）。用它的插件在 inject 里写 "keybindings"。 */
+export { KEYBINDINGS_SERVICE, type KeybindingsService, useCustomKeys, useKeyLabel } from "./keybindings";
+export { keysOf, keysText, matchesKeys } from "./match-keys";

@@ -8,10 +8,6 @@ export declare const MENU_CONTENT_CLASS = "w-max min-w-48 max-w-96 whitespace-no
 export declare function MenuCheckBox({ checked }: {
     checked: boolean;
 }): React.JSX.Element;
-/** 右侧开关（是 / 否的设置）。 */
-export declare function MenuSwitch({ checked }: {
-    checked: boolean;
-}): React.JSX.Element;
 /** 项右边的当前值 / 个数（不是默认值时蓝色）。 */
 export declare function MenuValue({ children, accent }: {
     children: React.ReactNode;

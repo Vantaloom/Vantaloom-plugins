@@ -1,11 +1,8 @@
 import { DeltaOp, TopicDeliveryKind, type PluginStateSummary, type TopicSubscription } from "@vantaloom/contracts";
+/** 内核自己发布的主题。插件的主题由各插件自己定名字。 */
 export declare const KERNEL_TOPICS: {
     readonly plugins: "kernel.plugins";
-    readonly fleet: "loomnet.fleet";
-    readonly hubProblems: "topbar.hub-problems";
-    readonly selfUpdate: "topbar.self-update";
     readonly updateActivity: "kernel.update-activity";
-    readonly bootstrapRaw: "legacy.bootstrap";
 };
 export interface TopicDeliveryEvent<T = unknown> {
     topic: string;

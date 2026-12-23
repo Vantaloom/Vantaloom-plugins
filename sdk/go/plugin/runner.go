@@ -259,6 +259,18 @@ func Run(pluginID string, mount MountFunc) {
 	RunWithRawStream(pluginID, nil, mount)
 }
 
+// RunSuite boots the plugin of a suite that this process was started as. Each plugin runs in a process of its own, also
+// when they share the program.
+func RunSuite(plugins map[string]MountFunc) {
+	id := os.Getenv("VTL_PLUGIN_ID")
+	mount := plugins[id]
+	if mount == nil {
+		fmt.Fprintf(os.Stderr, "[plugin] this program has no plugin %q\n", id)
+		os.Exit(1)
+	}
+	Run(id, mount)
+}
+
 // RunWithRawStream boots a Go plugin with an optional 16B RawStream binary handler.
 func RunWithRawStream(pluginID string, rawHandler transport.RawChannelHandler, mount MountFunc) {
 	dataDirFlag := flag.String("data-dir", "", "Vantaloom data directory")

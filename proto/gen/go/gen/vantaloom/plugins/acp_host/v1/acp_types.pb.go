@@ -625,9 +625,11 @@ type AgentRuntimeDescriptor struct {
 	// L82：该智能体自身具备原生目标续跑模式（Claude Code 的 /goal、Codex 的 Goals）；保留原生工具的直连档与官方订阅档走其原生，不叠 Vantaloom 任务模式。
 	HasNativeGoal bool `protobuf:"varint,64,opt,name=has_native_goal,json=hasNativeGoal,proto3" json:"has_native_goal,omitempty"`
 	// L96：该智能体描述符所属的机器 node_id。
-	NodeId        string `protobuf:"bytes,65,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	NodeId string `protobuf:"bytes,65,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	// 上下文守护插件能管这个智能体（网关与直连档）：它收得下提醒，也用 vantaloom_compact_context 压缩自己的上下文。
+	AcceptsContextGuardian bool `protobuf:"varint,66,opt,name=accepts_context_guardian,json=acceptsContextGuardian,proto3" json:"accepts_context_guardian,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
 }
 
 func (x *AgentRuntimeDescriptor) Reset() {
@@ -1113,6 +1115,13 @@ func (x *AgentRuntimeDescriptor) GetNodeId() string {
 		return x.NodeId
 	}
 	return ""
+}
+
+func (x *AgentRuntimeDescriptor) GetAcceptsContextGuardian() bool {
+	if x != nil {
+		return x.AcceptsContextGuardian
+	}
+	return false
 }
 
 // L42：一个下载来源。id 是固定词表（official / github / github-mirror / npm-mirror（npmmirror）/ npm-tencent / npm-huawei / npm），
@@ -3031,7 +3040,7 @@ const file_vantaloom_plugins_acp_host_v1_acp_types_proto_rawDesc = "" +
 	"is_default\x18\x04 \x01(\bR\tisDefault\x12+\n" +
 	"\x11supported_efforts\x18\x05 \x03(\tR\x10supportedEfforts\x12%\n" +
 	"\x0edefault_effort\x18\x06 \x01(\tR\rdefaultEffort\x12)\n" +
-	"\x10efforts_reported\x18\a \x01(\bR\x0feffortsReported\"\x9f\x1b\n" +
+	"\x10efforts_reported\x18\a \x01(\bR\x0feffortsReported\"\xd9\x1b\n" +
 	"\x16AgentRuntimeDescriptor\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12C\n" +
@@ -3100,7 +3109,8 @@ const file_vantaloom_plugins_acp_host_v1_acp_types_proto_rawDesc = "" +
 	"\x0finstall_sources\x18> \x03(\v21.vantaloom.plugins.acp_host.v1.AgentInstallSourceR\x0einstallSources\x12#\n" +
 	"\rbinary_origin\x18? \x01(\tR\fbinaryOrigin\x12&\n" +
 	"\x0fhas_native_goal\x18@ \x01(\bR\rhasNativeGoal\x12\x17\n" +
-	"\anode_id\x18A \x01(\tR\x06nodeId\"\xcb\x01\n" +
+	"\anode_id\x18A \x01(\tR\x06nodeId\x128\n" +
+	"\x18accepts_context_guardian\x18B \x01(\bR\x16acceptsContextGuardian\"\xcb\x01\n" +
 	"\x12AgentInstallSource\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
 	"\bchannels\x18\x02 \x03(\tR\bchannels\x12'\n" +

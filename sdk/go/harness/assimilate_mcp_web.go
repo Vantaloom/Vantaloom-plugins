@@ -200,7 +200,7 @@ func ClassifyToolWithProfile(
 		// A sub-agent announcing it will wait (session tool): the same row as vantaloom_wait.
 		return "tool", "等待", "other", "vantaloom_wait", ToolTraitNone
 
-	// Conversation terminals (plugins/terminal, L62–L64): process actions on a terminal tab, never a command card.
+	// Conversation terminals (plugin-terminal, L62–L64): process actions on a terminal tab, never a command card.
 	case "vantaloom_terminal_open":
 		return "tool", "打开终端", "execute", lower, ToolTraitNone
 	case "vantaloom_terminal_list":

@@ -1,6 +1,7 @@
+import "cordis"
 import * as React from "react";
 import { Context, Service } from "cordis";
-import type { RailIconSource } from "../types";
+import type { LabelText, RailIconSource } from "../types";
 import { TABS_DEFAULT_RATIO, type TabsLayoutSnapshot, type TabsPersistedLayout } from "./tabs-layout-store";
 export { TABS_DEFAULT_RATIO };
 export type { TabsLayoutSnapshot, TabsPersistedLayout };
@@ -20,14 +21,10 @@ export interface TabRenderProps {
 }
 export interface TabKindOption {
     id: string;
-    title: string;
-    /** 注册该标签类型的插件 i18n 命名空间（消除标签条与新标签页硬编码 kind id 查表的耦合）。 */
-    i18nNs?: string;
+    title: LabelText;
     icon: RailIconSource;
     order?: number;
-    description?: string;
-    /** 显示在新标签页里的快捷键提示（键帽写法：Ctrl+P）；真正的按键由注册它的插件自己监听。 */
-    shortcut?: string;
+    description?: LabelText;
     /** 新标签页搜索时额外匹配的词。 */
     keywords?: string;
     /** 出现在新标签页的工具列表里（默认 true）。由别处打开的类型（单个文件、PR）给 false。 */
@@ -56,6 +53,11 @@ export interface TabKindOption {
      * 那时不调（那一类已经注销了）。
      */
     onClose?: (tab: TabInstance, groupId: string) => void;
+    /**
+     * 插件换了版本，或它依赖的插件换了，它开着的标签默认原样留着，由新版接着画。标签由插件自己按后端的状态开出来的（终端、网页）写 true：
+     * 旧的收掉，由新版重新开。
+     */
+    reopensItself?: boolean;
     /**
      * 这个标签现在关不得（比如 agent 正在用这个网页）：给原因与「先放开它」的那个动作；能关给 null。
      */
@@ -104,6 +106,10 @@ export declare class TabsService extends Service {
     private kindsSnapshot;
     private groups;
     private focusedGroup;
+    /** 有几处正收着标签（holdTabs）。 */
+    private holding;
+    /** 上一页留下来、种类还没登记的标签。 */
+    private readonly awaiting;
     private readonly log;
     private readonly layoutStore;
     constructor(ctx: Context, log?: (source: string, message: string) => void);
@@ -111,6 +117,9 @@ export declare class TabsService extends Service {
     subscribe: (listener: () => void) => (() => void);
     private emit;
     registerKind(option: TabKindOption): void;
+    /** 关掉种类已经没人提供的标签。 */
+    private closeOrphans;
+    private storable;
     getKinds: () => ReadonlyArray<TabKindOption>;
     getKind: (kindId: string) => TabKindOption | undefined;
     titleOf: (tab: TabInstance) => string;

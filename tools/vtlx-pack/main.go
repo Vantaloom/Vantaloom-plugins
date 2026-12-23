@@ -18,6 +18,7 @@ import (
 	"os"
 	"path"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
 	"time"
@@ -74,6 +75,8 @@ func main() {
 		err = runPack(os.Args[2:])
 	case "verify":
 		err = runVerify(os.Args[2:])
+	case "trusted":
+		err = runTrusted(os.Args[2:])
 	case "extract":
 		err = runExtract(os.Args[2:])
 	default:
@@ -87,7 +90,7 @@ func main() {
 }
 
 func usage() {
-	fmt.Fprintln(os.Stderr, "Usage: vtlx-pack <keygen|issue|pack|verify|extract> [flags]")
+	fmt.Fprintln(os.Stderr, "Usage: vtlx-pack <keygen|issue|pack|verify|trusted|extract> [flags]")
 }
 
 // runKeygen makes a key: a developer's own, or the root key whose public half is built into Vantaloom. It prints the
@@ -380,10 +383,66 @@ func runExtract(args []string) error {
 	return os.Rename(*out+".part", *out)
 }
 
+// trusted says whether Vantaloom takes this key for the packages with this id. The rules are those of the plugin market
+// (plugins/plugin-market/vtlx keysFor). No key: whether there is one that needs no certificate.
+func trusted(keysFile, id, publicKey, certificate string) error {
+	raw, err := os.ReadFile(keysFile)
+	if err != nil {
+		return err
+	}
+	var keys struct {
+		Roots, Revoked []string
+		Pinned         map[string]string
+	}
+	if err := json.Unmarshal(raw, &keys); err != nil {
+		return fmt.Errorf("%s: %w", keysFile, err)
+	}
+	pinned := keys.Pinned[id]
+	if publicKey == "" {
+		publicKey = pinned
+	}
+	switch {
+	case publicKey == "":
+		return fmt.Errorf("%s has no signing key yet", id)
+	case slices.Contains(keys.Revoked, publicKey):
+		return fmt.Errorf("the signing key of %s is revoked", id)
+	case publicKey == pinned:
+		return nil
+	}
+	signature, err := base64.StdEncoding.DecodeString(certificate)
+	if err != nil {
+		return fmt.Errorf("the certificate of %s: %w", id, err)
+	}
+	for _, encoded := range keys.Roots {
+		root, err := loadKeyBytes(encoded, ed25519.PublicKeySize)
+		if err != nil {
+			return err
+		}
+		if !slices.Contains(keys.Revoked, encoded) && ed25519.Verify(root, []byte(certificateDomainPrefix+id+":"+publicKey), signature) {
+			return nil
+		}
+	}
+	return fmt.Errorf("Vantaloom does not know the signing key of %s: no root key vouches for it", id)
+}
+
+// runTrusted checks a repository's signing.json before a release is made with it.
+func runTrusted(args []string) error {
+	fs := flag.NewFlagSet("trusted", flag.ContinueOnError)
+	keys := fs.String("keys", "", "official_keys.json")
+	id := fs.String("id", "", "package id")
+	pub := fs.String("pub", "", "public key; none for a key that needs no certificate")
+	certificate := fs.String("certificate", "", "certificate of the key")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	return trusted(*keys, *id, *pub, *certificate)
+}
+
 func runVerify(args []string) error {
 	fs := flag.NewFlagSet("verify", flag.ContinueOnError)
 	file := fs.String("file", "", ".vtlx archive path")
 	pubArg := fs.String("pub", "", "optional trusted Ed25519 public key (base64 or file)")
+	keysArg := fs.String("keys", "", "optional official_keys.json: the package must be one Vantaloom takes as its own")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -394,7 +453,7 @@ func runVerify(args []string) error {
 	defer zr.Close()
 	var hashes []entryHash
 	var env *signatureEnvelope
-	hasManifest := false
+	var manifest *minManifest
 	for _, zf := range zr.File {
 		rc, oErr := zf.Open()
 		if oErr != nil {
@@ -414,18 +473,28 @@ func runVerify(args []string) error {
 			continue
 		}
 		if zf.Name == "plugin.json" {
-			hasManifest = true
+			if err := json.Unmarshal(data, &manifest); err != nil {
+				return fmt.Errorf("plugin.json: %w", err)
+			}
 		}
 		sum := sha256.Sum256(data)
 		hashes = append(hashes, entryHash{name: zf.Name, sha256: hex.EncodeToString(sum[:])})
 	}
-	if !hasManifest {
+	if manifest == nil {
 		return errors.New("missing plugin.json")
 	}
 	contentHash := canonicalHash(hashes)
-	if *pubArg != "" {
+	if *pubArg != "" || *keysArg != "" {
 		if env == nil {
 			return errors.New("missing SIGNATURE.json")
+		}
+		if *keysArg != "" {
+			if err := trusted(*keysArg, manifest.ID, env.SignerPublicKey, env.Certificate); err != nil {
+				return err
+			}
+		}
+		if *pubArg == "" {
+			*pubArg = env.SignerPublicKey
 		}
 		pubBytes, kErr := loadKeyBytes(*pubArg, ed25519.PublicKeySize)
 		if kErr != nil {

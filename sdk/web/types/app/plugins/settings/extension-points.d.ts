@@ -1,4 +1,6 @@
+import "cordis"
 import type * as React from "react";
+import type { LabelText } from "@vantaloom/workbench-kernel";
 export declare const SETTINGS_DIALOGS = "settings.dialogs";
 /** 某个弹窗的页（贡献列表）。 */
 export declare const settingsPagesList: (dialogId: string) => string;
@@ -23,13 +25,13 @@ export interface SettingsDialogEntry {
     id: string;
     order?: number;
     /** 左栏顶上的大标题（「设置」「定制与扩展」）。 */
-    title: string;
+    title: LabelText;
     /** 左栏搜索框的占位字；缺省「搜索…」。 */
-    searchPlaceholder?: string;
+    searchPlaceholder?: LabelText;
     /** 左栏的分组，按这个顺序；首组通常没有组名。没有页的组不显示，页的 group 不在这里的落到最后。 */
     groups: ReadonlyArray<{
         id: string;
-        label?: string;
+        label?: LabelText;
     }>;
     /**
      * 哪些页进左栏（钩子：在弹窗里调用，可以订阅自己的状态）。返回 false 的页照样能翻到（事件 / 页内跳转），
@@ -40,21 +42,19 @@ export interface SettingsDialogEntry {
     transientParent?: string;
 }
 export interface SettingsPageEntry {
-    /** 共享同一配置页的其他前后端插件 ID。 */
-    settingsFor?: readonly string[];
     id: string;
     /** 归到弹窗的哪个分组（SettingsDialogEntry.groups 里的 id）。 */
     group: string;
     order?: number;
     /** 一个扩展有不止一页时，后几页挂在它的主页下面（左栏里缩进一级）。 */
     parent?: string;
-    label: string;
+    label: LabelText;
     /** 左栏导航里的图标。 */
     icon?: React.ComponentType<{
         className?: string;
     }>;
-    /** 页标题下的一行灰描述。 */
-    description?: string;
+    /** 一句话说明，搜索时也匹配它。 */
+    description?: LabelText;
     /** scroll：外壳提供滚动列；fill：页面自管滚动 / 布局。 */
     mode: "scroll" | "fill";
     /**
@@ -72,6 +72,8 @@ export interface SettingsPageEntry {
      * 需由用户在「定制与扩展 → 已安装插件」中点击「钉到设置页面」后才会钉过去显示。
      */
     requiresPin?: boolean;
+    /** 用户还没动过钉住时，这一页默认就钉着（两个弹窗都认）。 */
+    pinnedByDefault?: boolean;
     /** 页的内容；还没做的页不给，只有页头。 */
     render?: () => React.ReactNode;
 }

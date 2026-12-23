@@ -1,15 +1,4 @@
 import * as React from "react";
-export { HOLD_MS, resolveInlineRollbackMode } from "./hold-confirm-controller";
-export declare function useHoldConfirm({ disabled, holdMs, onConfirm, }: {
-    disabled?: boolean;
-    holdMs?: number;
-    onConfirm: () => void;
-}): {
-    progress: number;
-    holding: boolean;
-    start: () => void | undefined;
-    stop: () => void | undefined;
-};
 type ItemProps = {
     className?: string;
     disabled?: boolean;
@@ -35,7 +24,4 @@ export declare function HoldConfirmItem({ item: Item, icon: Icon, label, status,
     disabled?: boolean;
     onConfirm: () => void;
 }): React.JSX.Element;
-export declare const HoldConfirmButton: React.ForwardRefExoticComponent<Omit<{
-    disabled?: boolean;
-    onConfirm: () => void;
-} & Omit<React.DetailedHTMLProps<React.ButtonHTMLAttributes<HTMLButtonElement>, HTMLButtonElement>, "title" | "disabled" | "onClick">, "ref"> & React.RefAttributes<HTMLButtonElement>>;
+export {};

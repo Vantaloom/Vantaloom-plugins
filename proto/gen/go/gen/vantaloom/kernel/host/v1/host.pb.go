@@ -107,8 +107,10 @@ type HostEnvironmentSnapshot struct {
 	HubPrimaryBound              bool                `protobuf:"varint,10,opt,name=hub_primary_bound,json=hubPrimaryBound,proto3" json:"hub_primary_bound,omitempty"`
 	CachedOldPluginVersionsBytes uint64              `protobuf:"varint,11,opt,name=cached_old_plugin_versions_bytes,json=cachedOldPluginVersionsBytes,proto3" json:"cached_old_plugin_versions_bytes,omitempty"`
 	CachedOldPluginVersionsCount uint32              `protobuf:"varint,12,opt,name=cached_old_plugin_versions_count,json=cachedOldPluginVersionsCount,proto3" json:"cached_old_plugin_versions_count,omitempty"`
-	unknownFields                protoimpl.UnknownFields
-	sizeCache                    protoimpl.SizeCache
+	// 选定了、但现在没有网卡持有的监听地址。网卡回来后自动用上，在那之前只有本机能访问。
+	AwaitedListenHost string `protobuf:"bytes,13,opt,name=awaited_listen_host,json=awaitedListenHost,proto3" json:"awaited_listen_host,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *HostEnvironmentSnapshot) Reset() {
@@ -223,6 +225,13 @@ func (x *HostEnvironmentSnapshot) GetCachedOldPluginVersionsCount() uint32 {
 		return x.CachedOldPluginVersionsCount
 	}
 	return 0
+}
+
+func (x *HostEnvironmentSnapshot) GetAwaitedListenHost() string {
+	if x != nil {
+		return x.AwaitedListenHost
+	}
+	return ""
 }
 
 type GetHostEnvironmentRequest struct {
@@ -895,7 +904,7 @@ func (x *GetBootstrapStateResponse) GetSnapshot() *BootstrapStateSnapshot {
 
 type ControlBootstrapRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// "start" | "retry" | "switch_source" | "switch_proxy"
+	// "start" | "retry" | "switch_source" | "switch_proxy" | "skip" (go on without what could not be downloaded)
 	Action          string `protobuf:"bytes,1,opt,name=action,proto3" json:"action,omitempty"`
 	PreferredSource string `protobuf:"bytes,2,opt,name=preferred_source,json=preferredSource,proto3" json:"preferred_source,omitempty"`
 	ComponentId     string `protobuf:"bytes,3,opt,name=component_id,json=componentId,proto3" json:"component_id,omitempty"`
@@ -1643,7 +1652,7 @@ const file_vantaloom_kernel_v1_host_proto_rawDesc = "" +
 	"\x02ip\x18\x02 \x01(\tR\x02ip\x12\x1f\n" +
 	"\vis_loopback\x18\x03 \x01(\bR\n" +
 	"isLoopback\x12\x14\n" +
-	"\x05label\x18\x04 \x01(\tR\x05label\"\xe0\x04\n" +
+	"\x05label\x18\x04 \x01(\tR\x05label\"\x90\x05\n" +
 	"\x17HostEnvironmentSnapshot\x12=\n" +
 	"\bresource\x18\x01 \x01(\v2!.vantaloom.common.v1.ResourceMetaR\bresource\x12!\n" +
 	"\fstorage_root\x18\x02 \x01(\tR\vstorageRoot\x12'\n" +
@@ -1659,7 +1668,8 @@ const file_vantaloom_kernel_v1_host_proto_rawDesc = "" +
 	"\x11hub_primary_bound\x18\n" +
 	" \x01(\bR\x0fhubPrimaryBound\x12F\n" +
 	" cached_old_plugin_versions_bytes\x18\v \x01(\x04R\x1ccachedOldPluginVersionsBytes\x12F\n" +
-	" cached_old_plugin_versions_count\x18\f \x01(\rR\x1ccachedOldPluginVersionsCount\"T\n" +
+	" cached_old_plugin_versions_count\x18\f \x01(\rR\x1ccachedOldPluginVersionsCount\x12.\n" +
+	"\x13awaited_listen_host\x18\r \x01(\tR\x11awaitedListenHost\"T\n" +
 	"\x19GetHostEnvironmentRequest\x127\n" +
 	"\x06target\x18\x01 \x01(\v2\x1f.vantaloom.common.v1.NodeTargetR\x06target\"f\n" +
 	"\x1aGetHostEnvironmentResponse\x12H\n" +

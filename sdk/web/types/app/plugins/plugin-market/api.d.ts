@@ -1,3 +1,4 @@
+import "cordis"
 import * as React from "react";
 export declare const PLUGIN_MARKET_SERVICE = "pluginMarket";
 /** 类别，按市场页上的先后排。 */
@@ -68,8 +69,6 @@ export interface InstalledMarketPlugin {
     members: readonly string[];
     /** 本地 runtime/store 缓存的可秒级离线回退版本列表（最多 3 个）。 */
     rollbackVersions?: readonly string[];
-    /** 系统插件包（L71）：随应用自带，不能卸载、停用、更新；只出现在 systemPacks() 里。 */
-    source?: "system";
     /** 开着却没在运行的原因：接口版本对不上、界面没有载入。 */
     problem?: string;
     /** 领域包里的插件。 */
@@ -123,8 +122,6 @@ export interface PluginMarketService {
     isInitialLoading?(): boolean;
     /** 从市场装了的（新装的在前）。 */
     installed(): readonly InstalledMarketPlugin[];
-    /** 随应用自带的系统插件包（L71，source = "system"）；和已装的市场插件包一起认领成员。 */
-    systemPacks(): readonly InstalledMarketPlugin[];
     stateOf(id: string): MarketInstallState;
     install(id: string): void;
     /** 直接从本地 `.vtlx` 路径、归档字节（跨机安装）或 https:// URL 安装全栈插件包。 */
@@ -181,9 +178,7 @@ export interface PackCompletion {
     queued: readonly string[];
     results: readonly PackMemberResult[];
 }
-export { isWorkbenchPluginId, packClaims } from "./plugin-packs";
 export { PluginTaskStatus } from "./plugin-task-status";
-export { isSystemPackId, SYSTEM_PACK_NAMES, systemPackDisplay, type SystemPackDisplay } from "./system-packs";
 declare module "cordis" {
     interface Context {
         pluginMarket: PluginMarketService;

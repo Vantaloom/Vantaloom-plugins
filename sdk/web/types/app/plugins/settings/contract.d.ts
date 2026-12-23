@@ -1,3 +1,5 @@
+/** 服务名：ctx.coreSettings（core.settings 提供）。 */
+export declare const CORE_SETTINGS_SERVICE = "coreSettings";
 /** 服务名：ctx.uiState（core.settings 提供）。 */
 export declare const UI_STATE_SERVICE = "uiState";
 /** 内核主题：通用设置与每个命名空间的版本，写成功后由后端发（别的窗口比版本、取新的）。 */
@@ -38,11 +40,6 @@ export interface UiStateHandle {
 export interface UiStateService {
     /** 用一个命名空间（重复调用拿到同一个句柄）：立刻按缓存给值，连上后端后取后端的值，必要时迁旧值。 */
     use(binding: UiStateBinding): UiStateHandle;
-    /**
-     * 等这几个命名空间这次连接的取值（与必要的旧值迁移）做完（L71：默认预设写钉住之前，先让本机旧值进后端、进备份）。
-     * 没登记过的命名空间不等（没人登记就没有要迁的旧值）。没连上、或有一个取 / 迁失败（已经弹过错）就失败。
-     */
-    loaded(namespaces: readonly string[]): Promise<void>;
 }
 /** 字符串列表（钉住的、已读的……）。 */
 export declare function decodeStringList(raw: unknown): readonly string[];

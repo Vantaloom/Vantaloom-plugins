@@ -6,6 +6,7 @@ import (
 	"bytes"
 	_ "embed"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"image/png"
 	"log"
@@ -56,13 +57,20 @@ func stamp(icon *winres.Icon, exe executable) error {
 			return err
 		}
 	}
-	var resources winres.ResourceSet
-	resources.SetVersionInfo(info)
-	if err := resources.SetIcon(winres.ID(1), icon); err != nil {
-		return err
-	}
 	input, err := os.ReadFile(exe.Path)
 	if err != nil {
+		return err
+	}
+	// A program may bring resources of its own: the desktop shell looks up its window icons by number.
+	resources, err := winres.LoadFromEXE(bytes.NewReader(input))
+	if errors.Is(err, winres.ErrNoResources) {
+		resources, err = &winres.ResourceSet{}, nil
+	}
+	if err != nil {
+		return err
+	}
+	resources.SetVersionInfo(info)
+	if err := resources.SetIcon(winres.ID(1), icon); err != nil {
 		return err
 	}
 	var output bytes.Buffer

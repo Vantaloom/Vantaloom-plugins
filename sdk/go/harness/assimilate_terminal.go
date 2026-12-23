@@ -8,7 +8,7 @@ import (
 	"vantaloom.dev/sdk/go/acp"
 )
 
-// Conversation terminals (vantaloom_terminal_*, plugins/terminal, L62–L64) are process actions on a terminal tab: open
+// Conversation terminals (vantaloom_terminal_*, plugin-terminal, L62–L64) are process actions on a terminal tab: open
 // a terminal, type into it, read it, close it, list them. Opening one with a command is not a finished command — the
 // terminal keeps running in its tab — so it is never the command card's 「运行」 (L81).
 

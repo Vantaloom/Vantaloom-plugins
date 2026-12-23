@@ -1,3 +1,4 @@
+import "cordis"
 import type * as React from "react";
 import type { RectBox } from "@vantaloom/plugin-sdk/shared/workbench-drag";
 export declare const DRAG_SERVICE = "drag";

@@ -841,6 +841,14 @@ export declare type ReportCallbackResultRequest = Message<"vantaloom.plugins.dow
    * @generated from field: string callback_message = 4;
    */
   callbackMessage: string;
+
+  /**
+   * "processing" is how a window takes the callback on, and only one gets it: once taken or finished, another request is
+   * refused with FAILED_PRECONDITION. Set this to take it on anyway, to finish what a closed window left or to try again.
+   *
+   * @generated from field: bool resume = 5;
+   */
+  resume: boolean;
 };
 
 /**

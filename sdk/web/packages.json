@@ -1,0 +1,182 @@
+{
+  "acp/api": {
+    "package": "official.conversations",
+    "file": "packages/official.conversations/plugins/builtin.acp/ui/modules/acp/api"
+  },
+  "acp/contract": {
+    "package": "official.conversations",
+    "file": "packages/official.conversations/plugins/builtin.acp/ui/modules/acp/contract"
+  },
+  "acp/extension-points": {
+    "package": "official.conversations",
+    "file": "packages/official.conversations/plugins/builtin.acp/ui/modules/acp/extension-points"
+  },
+  "companion-chat/extension-points": {
+    "package": "official.conversations",
+    "file": "packages/official.conversations/plugins/builtin.conversations/ui/modules/companion-chat/extension-points"
+  },
+  "companion-files/extension-points": {
+    "package": "official.files",
+    "file": "packages/official.files/plugins/builtin.workspace-files/ui/modules/companion-files/extension-points"
+  },
+  "companion-git/extension-points": {
+    "package": "official.files",
+    "file": "packages/official.files/plugins/builtin.git-repos/ui/modules/companion-git/extension-points"
+  },
+  "companion-trace/api": {
+    "package": "official.conversations",
+    "file": "packages/official.conversations/plugins/builtin.companion-trace/ui/modules/companion-trace/api"
+  },
+  "companion-trace/extension-points": {
+    "package": "official.conversations",
+    "file": "packages/official.conversations/plugins/builtin.companion-trace/ui/modules/companion-trace/extension-points"
+  },
+  "composer/api": {
+    "package": "official.conversations",
+    "file": "packages/official.conversations/plugins/builtin.conversations/ui/modules/composer/api"
+  },
+  "composer/extension-points": {
+    "package": "official.conversations",
+    "file": "packages/official.conversations/plugins/builtin.conversations/ui/modules/composer/extension-points"
+  },
+  "composer/prompt-token-parse": {
+    "package": "official.conversations",
+    "file": "packages/official.conversations/plugins/builtin.conversations/ui/modules/composer/prompt-token-parse"
+  },
+  "composer/prompt-tokens": {
+    "package": "official.conversations",
+    "file": "packages/official.conversations/plugins/builtin.conversations/ui/modules/composer/prompt-tokens"
+  },
+  "conversation-data/api": {
+    "package": "official.conversations",
+    "file": "packages/official.conversations/plugins/builtin.conversations/ui/modules/conversation-data/api"
+  },
+  "conversation-data/extension-points": {
+    "package": "official.conversations",
+    "file": "packages/official.conversations/plugins/builtin.conversations/ui/modules/conversation-data/extension-points"
+  },
+  "conversation-data/round-cut": {
+    "package": "official.conversations",
+    "file": "packages/official.conversations/plugins/builtin.conversations/ui/modules/conversation-data/round-cut"
+  },
+  "conversation-flow/api": {
+    "package": "official.conversations",
+    "file": "packages/official.conversations/plugins/builtin.conversations/ui/modules/conversation-flow/api"
+  },
+  "conversation-flow/extension-points": {
+    "package": "official.conversations",
+    "file": "packages/official.conversations/plugins/builtin.conversations/ui/modules/conversation-flow/extension-points"
+  },
+  "conversation-flow/row-open-state": {
+    "package": "official.conversations",
+    "file": "packages/official.conversations/plugins/builtin.conversations/ui/modules/conversation-flow/row-open-state"
+  },
+  "conversation-list/api": {
+    "package": "official.conversations",
+    "file": "packages/official.conversations/plugins/builtin.conversations/ui/modules/conversation-list/api"
+  },
+  "conversation-list/contract": {
+    "package": "official.conversations",
+    "file": "packages/official.conversations/plugins/builtin.conversations/ui/modules/conversation-list/contract"
+  },
+  "conversation-list/extension-points": {
+    "package": "official.conversations",
+    "file": "packages/official.conversations/plugins/builtin.conversations/ui/modules/conversation-list/extension-points"
+  },
+  "conversation-settings/api": {
+    "package": "official.conversations",
+    "file": "packages/official.conversations/plugins/builtin.conversations/ui/modules/conversation-settings/api"
+  },
+  "conversation-settings/extension-points": {
+    "package": "official.conversations",
+    "file": "packages/official.conversations/plugins/builtin.conversations/ui/modules/conversation-settings/extension-points"
+  },
+  "conversation-timeline/api": {
+    "package": "official.conversations",
+    "file": "packages/official.conversations/plugins/builtin.conversation-timeline/ui/modules/conversation-timeline/api"
+  },
+  "conversation/api": {
+    "package": "official.conversations",
+    "file": "packages/official.conversations/plugins/builtin.conversations/ui/modules/conversation/api"
+  },
+  "conversation/extension-points": {
+    "package": "official.conversations",
+    "file": "packages/official.conversations/plugins/builtin.conversations/ui/modules/conversation/extension-points"
+  },
+  "file-viewer/api": {
+    "package": "official.files",
+    "file": "packages/official.files/plugins/builtin.workspace-files/ui/modules/file-viewer/api"
+  },
+  "file-viewer/extension-points": {
+    "package": "official.files",
+    "file": "packages/official.files/plugins/builtin.workspace-files/ui/modules/file-viewer/extension-points"
+  },
+  "flow-rows-plan/api": {
+    "package": "official.conversations",
+    "file": "packages/official.conversations/plugins/builtin.conversations/ui/modules/flow-rows-plan/api"
+  },
+  "flow-rows-plan/extension-points": {
+    "package": "official.conversations",
+    "file": "packages/official.conversations/plugins/builtin.conversations/ui/modules/flow-rows-plan/extension-points"
+  },
+  "git-repos/api": {
+    "package": "official.files",
+    "file": "packages/official.files/plugins/builtin.git-repos/ui/modules/git-repos/api"
+  },
+  "inbox/extension-points": {
+    "package": "official.conversations",
+    "file": "packages/official.conversations/plugins/builtin.inbox/ui/modules/inbox/extension-points"
+  },
+  "input-requests/extension-points": {
+    "package": "official.conversations",
+    "file": "packages/official.conversations/plugins/builtin.conversations/ui/modules/input-requests/extension-points"
+  },
+  "machine-files/api": {
+    "package": "official.files",
+    "file": "packages/official.files/plugins/builtin.machine-files/ui/modules/machine-files/api"
+  },
+  "model-gateway/api": {
+    "package": "official.models",
+    "file": "packages/official.models/plugins/core.model-gateway/ui/modules/model-gateway/api"
+  },
+  "model-gateway/model-icon": {
+    "package": "official.models",
+    "file": "packages/official.models/plugins/core.model-gateway/ui/modules/model-gateway/model-icon"
+  },
+  "projects/api": {
+    "package": "official.conversations",
+    "file": "packages/official.conversations/plugins/builtin.projects/ui/modules/projects/api"
+  },
+  "projects/contract": {
+    "package": "official.conversations",
+    "file": "packages/official.conversations/plugins/builtin.projects/ui/modules/projects/contract"
+  },
+  "pull-requests/api": {
+    "package": "official.files",
+    "file": "packages/official.files/plugins/builtin.pull-requests/ui/modules/pull-requests/api"
+  },
+  "session-files/api": {
+    "package": "official.conversations",
+    "file": "packages/official.conversations/plugins/builtin.session-files/ui/modules/session-files/api"
+  },
+  "sidebar-panels/extension-points": {
+    "package": "official.files",
+    "file": "packages/official.files/plugins/builtin.pull-requests/ui/modules/sidebar-panels/extension-points"
+  },
+  "storage/extension-points": {
+    "package": "official.conversations",
+    "file": "packages/official.conversations/plugins/builtin.conversations/ui/modules/storage/extension-points"
+  },
+  "syntax-highlight/api": {
+    "package": "official.conversations",
+    "file": "packages/official.conversations/plugins/builtin.syntax-highlight/ui/modules/syntax-highlight/api"
+  },
+  "workspace-files/api": {
+    "package": "official.files",
+    "file": "packages/official.files/plugins/builtin.workspace-files/ui/modules/workspace-files/api"
+  },
+  "workspace-files/extension-points": {
+    "package": "official.files",
+    "file": "packages/official.files/plugins/builtin.workspace-files/ui/modules/workspace-files/extension-points"
+  }
+}

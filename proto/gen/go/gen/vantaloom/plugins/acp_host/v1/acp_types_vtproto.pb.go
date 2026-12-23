@@ -135,6 +135,7 @@ func (m *AgentRuntimeDescriptor) CloneVT() *AgentRuntimeDescriptor {
 	r.BinaryOrigin = m.BinaryOrigin
 	r.HasNativeGoal = m.HasNativeGoal
 	r.NodeId = m.NodeId
+	r.AcceptsContextGuardian = m.AcceptsContextGuardian
 	if rhs := m.OfficialModels; rhs != nil {
 		tmpContainer := make([]*OfficialModelOption, len(rhs))
 		for k, v := range rhs {
@@ -1133,6 +1134,9 @@ func (this *AgentRuntimeDescriptor) EqualVT(that *AgentRuntimeDescriptor) bool {
 		return false
 	}
 	if this.NodeId != that.NodeId {
+		return false
+	}
+	if this.AcceptsContextGuardian != that.AcceptsContextGuardian {
 		return false
 	}
 	return string(this.unknownFields) == string(that.unknownFields)
@@ -2291,6 +2295,18 @@ func (m *AgentRuntimeDescriptor) MarshalToSizedBufferVT(dAtA []byte) (int, error
 	if m.unknownFields != nil {
 		i -= len(m.unknownFields)
 		copy(dAtA[i:], m.unknownFields)
+	}
+	if m.AcceptsContextGuardian {
+		i--
+		if m.AcceptsContextGuardian {
+			dAtA[i] = 1
+		} else {
+			dAtA[i] = 0
+		}
+		i--
+		dAtA[i] = 0x4
+		i--
+		dAtA[i] = 0x90
 	}
 	if len(m.NodeId) > 0 {
 		i -= len(m.NodeId)
@@ -5171,6 +5187,9 @@ func (m *AgentRuntimeDescriptor) SizeVT() (n int) {
 	l = len(m.NodeId)
 	if l > 0 {
 		n += 2 + l + protohelpers.SizeOfVarint(uint64(l))
+	}
+	if m.AcceptsContextGuardian {
+		n += 3
 	}
 	n += len(m.unknownFields)
 	return n
@@ -8180,6 +8199,26 @@ func (m *AgentRuntimeDescriptor) UnmarshalVT(dAtA []byte) error {
 			}
 			m.NodeId = string(dAtA[iNdEx:postIndex])
 			iNdEx = postIndex
+		case 66:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field AcceptsContextGuardian", wireType)
+			}
+			var v int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				v |= int(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			m.AcceptsContextGuardian = bool(v != 0)
 		default:
 			iNdEx = preIndex
 			skippy, err := protohelpers.Skip(dAtA[iNdEx:])

@@ -1,5 +1,4 @@
-// Package plugintest provides deterministic `mulberry32` synthetic workload generators
-// (bit-exact with frontend `apps/workbench/shared/mock-scale.ts` and `mock-markdown-fuzz.ts`),
+// Package plugintest provides deterministic `mulberry32` synthetic workload generators,
 // 5-dimensional hardware profilers (CPU, Heap/GC pause, I/O), and Chaos Monkey fault injectors.
 package plugintest
 
@@ -10,55 +9,7 @@ import (
 	"strings"
 )
 
-// Scale mirrors frontend `MockScale` in `apps/workbench/shared/mock-scale.ts`.
-type Scale struct {
-	Rounds               int
-	Tools                int
-	LiveTools            int
-	OutputLines          int
-	Conversations        int
-	Projects             int
-	ProjectConversations int
-	Files                int
-	GitChanges           int
-	Commits              int
-	Branches             int
-	PullRequests         int
-	PRFiles              int
-	TerminalLines        int
-	Unique               int
-	Fuzz                 int
-}
-
-// Preset returns the exact scale configuration matching frontend light / heavy / extreme presets.
-func Preset(name string) Scale {
-	switch name {
-	case "light":
-		return Scale{
-			Rounds: 200, Tools: 20, LiveTools: 0, OutputLines: 200,
-			Conversations: 500, Projects: 20, ProjectConversations: 50,
-			Files: 5_000, GitChanges: 500, Commits: 1_000, Branches: 50,
-			PullRequests: 50, PRFiles: 300, TerminalLines: 20_000, Unique: 0, Fuzz: 0,
-		}
-	case "extreme":
-		return Scale{
-			Rounds: 5_000, Tools: 100, LiveTools: 3_000, OutputLines: 20_000,
-			Conversations: 20_000, Projects: 1_000, ProjectConversations: 200,
-			Files: 200_000, GitChanges: 30_000, Commits: 100_000, Branches: 3_000,
-			PullRequests: 3_000, PRFiles: 20_000, TerminalLines: 1_000_000, Unique: 1, Fuzz: 0,
-		}
-	default: // "heavy"
-		return Scale{
-			Rounds: 2_000, Tools: 50, LiveTools: 400, OutputLines: 2_000,
-			Conversations: 5_000, Projects: 200, ProjectConversations: 100,
-			Files: 50_000, GitChanges: 5_000, Commits: 20_000, Branches: 500,
-			PullRequests: 500, PRFiles: 3_000, TerminalLines: 200_000, Unique: 1, Fuzz: 0,
-		}
-	}
-}
-
-// SeededRandom implements the exact `mulberry32` PRNG used by frontend `seededRandom(seed)` in `mock-scale.ts`,
-// producing bit-identical IEEE-754 float64 values in [0, 1) for any uint32 seed.
+// SeededRandom is the `mulberry32` generator: the same seed gives the same float64 values in [0, 1).
 func SeededRandom(seed uint32) func() float64 {
 	state := seed
 	return func() float64 {
@@ -95,7 +46,7 @@ var (
 	}
 )
 
-// StressPath produces the exact deterministic synthetic path for index n as `stressPath(n)` in `mock-scale.ts`.
+// StressPath produces the same synthetic path for the same index n.
 func StressPath(n int) string {
 	// Match JS `(n * 2654435761) >>> 0` (exact for n up to 2^53 / 2654435761 ≈ 3.39e6)
 	seed := uint32(uint64(n) * 2654435761)
@@ -324,7 +275,7 @@ func fuzzQuote(rng func() float64, depth int) []string {
 	return lines
 }
 
-// FuzzMarkdown mirrors `fuzzMarkdown` in `apps/workbench/plugins/conversation-data/mock-markdown-fuzz.ts`.
+// FuzzMarkdown makes random Markdown covering every block the conversation renders.
 func FuzzMarkdown(rng func() float64) string {
 	count := 1
 	if rng() >= 0.3 {
@@ -357,7 +308,7 @@ func FuzzMarkdown(rng func() float64) string {
 	return strings.Join(blocks, "\n\n")
 }
 
-// FuzzUserMessage mirrors `fuzzUserMessage` in `mock-markdown-fuzz.ts`.
+// FuzzUserMessage makes up a message a user could have written.
 func FuzzUserMessage(rng func() float64) string {
 	r := rng()
 	switch {

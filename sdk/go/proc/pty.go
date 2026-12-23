@@ -3,6 +3,7 @@ package proc
 import (
 	"context"
 	"io"
+	"os"
 	"sync"
 )
 
@@ -101,9 +102,19 @@ func StartPTY(ctx context.Context, spec PTYSpec) (*ManagedPTY, error) {
 	return pt, nil
 }
 
-// StartDetached launches an independent background daemon (e.g. `vantaloom-pty`) that survives
-// caller process / JobObject termination without flashing any console window.
+// StartDetached launches a program that outlives this process, without flashing a console window. On Windows a plugin
+// needs the "daemon" grant for that; without it the program ends with the plugin.
+//
+// It starts in the user's home directory unless spec.Dir says otherwise, never in this process's: a plugin runs in its
+// own folder, and Windows does not let a folder be renamed or deleted while a program has it as its working directory.
 func StartDetached(spec Spec) (int, error) {
+	if spec.Dir == "" {
+		home, err := os.UserHomeDir()
+		if err != nil {
+			return 0, err
+		}
+		spec.Dir = home
+	}
 	return startDetachedPlatform(spec)
 }
 

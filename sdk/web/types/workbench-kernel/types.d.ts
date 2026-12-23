@@ -7,18 +7,17 @@ export interface SlotItem<TContext = void> {
     render: (context: TContext) => React.ReactNode;
 }
 export type SeamWrapper<P = Record<string, unknown>> = (Original: React.ComponentType<P>, props: P) => React.ReactElement | null;
+/** 显示给用户的名字。给函数就每次现取，跟着界面语言走，如 `() => t(NS, "title")`。 */
+export type LabelText = string | (() => string);
 export type RailSection = "primary" | "pinned" | "footer";
 export type RailIconSource = React.ReactNode | ((state: {
     active: boolean;
 }) => React.ReactNode);
 export interface RailItemOption {
     id: string;
-    label: string;
-    /** 注册该项的插件 i18n 命名空间（消除左轨组件硬编码插件 id 查表的耦合）。 */
-    i18nNs?: string;
+    label: LabelText;
     section: RailSection;
     order?: number;
-    shortcut?: string;
     badge?: string;
     /** nav：带面板的按钮，点了展开 / 收起内侧栏的这块面板（不切主画布）；action：点了只跑 onSelect（开弹窗之类）。 */
     kind?: "nav" | "action" | "more";
@@ -32,83 +31,18 @@ export interface RailItemOption {
  */
 export interface CompanionItemOption {
     id: string;
-    label: string;
-    /** 注册该项的插件 i18n 命名空间（消除伴随卡片栏硬编码插件 id 查表的耦合）。 */
-    i18nNs?: string;
+    label: LabelText;
     order?: number;
-    shortcut?: string;
     /** 按钮右上角的小点（有新内容）。 */
     badge?: boolean;
     icon: RailIconSource;
     panel: () => React.ReactNode;
 }
-export interface FleetMachine {
-    id: string;
-    name: string;
-    role: string;
-    os: string;
-    isSelf: boolean;
-    online: boolean;
-    transport: "local" | "lan" | "p2p" | "direct" | "mesh" | "relay" | "offline";
-    statusText: string;
-    latencyMs?: number;
-}
-export interface FleetSummary {
-    hub: {
-        loggedIn: boolean;
-        connected: boolean;
-        overlay: boolean;
-        lastCheckedAt: string;
-        lastError?: string;
-    };
-    totals: {
-        online: number;
-        machines: number;
-    };
-    machines: FleetMachine[];
-}
-export interface HubProblem {
-    severity: "error" | "warn";
-    text: string;
-}
-export interface SelfUpdateState {
-    preferredSource?: string;
-    availableSources?: string[];
-    phase: "idle" | "downloading" | "staged" | "installing" | "error" | "waiting" | "switching" | "completed" | "failed" | "rolledBack";
-    canInstall?: boolean;
-    errorMessage?: string;
-    checking?: boolean;
-    pluginCount?: number;
-    /** 有插件正在安装或更新（下载、等待、切换）。 */
-    pluginBusy?: boolean;
-    /** 正在替换某个插件的文件，这一刻不能开始桌面更新。 */
-    pluginSwitching?: boolean;
-    /** 检查插件更新没成功的原因。 */
-    pluginError?: string;
-    /** 有插件没装上或没更新成，原因在它的任务里。 */
-    pluginFailed?: boolean;
-    /** 已下载的字节数。 */
-    completed?: number;
-    total?: number;
-    currentVersion: string;
-    latestVersion: string;
-    stagedVersion?: string;
-    installQueued: boolean;
-    percent?: number;
-}
-export interface BootstrapPayload {
-    scenario: string;
-    updatedAt: string;
-    fleet: FleetSummary;
-    hubProblems: HubProblem[];
-    selfUpdate: SelfUpdateState;
-}
 export interface PluginDescriptor {
     id: string;
-    name: string;
-    description: string;
-    /** 给用户看的一句话（插件列表里名字下面那行，十来个字）；description 是写给开发者的。 */
-    summary?: string;
+    name: LabelText;
+    /** 给用户看的一句话，十来个字（插件列表里名字旁边那行）。 */
+    summary?: LabelText;
     /** 插件列表里的图标（lucide 之类的图标组件）；不给按类别用默认的。 */
     icon?: React.ComponentType<{
         className?: string;
@@ -139,12 +73,13 @@ export interface KernelPluginState {
      * 用户要的启停：被取代 / 熔断的插件内核报 enabled = false，但用户没关它，这里仍是 true；只有被关掉的才是 false。
      */
     wanted: boolean;
+    /** 它在内核里提供的能力。要找「能做某件事的插件」时按能力找，不按插件 id。 */
+    provides: readonly string[];
 }
 export interface ManagedPluginSnapshot {
     id: string;
-    name: string;
-    description: string;
-    summary?: string;
+    name: LabelText;
+    summary?: LabelText;
     icon?: React.ComponentType<{
         className?: string;
     }>;

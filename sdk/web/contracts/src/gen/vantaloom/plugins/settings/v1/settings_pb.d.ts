@@ -29,22 +29,28 @@ export declare type GeneralSettings = Message<"vantaloom.plugins.settings.v1.Gen
   sendKeyMode: SendKeyMode;
 
   /**
-   * @generated from field: bool desktop_notifications = 3;
+   * 下面四项从来没有生效过，也没有界面。
+   *
+   * @generated from field: bool desktop_notifications = 3 [deprecated = true];
+   * @deprecated
    */
   desktopNotifications: boolean;
 
   /**
-   * @generated from field: bool sound_on_complete = 4;
+   * @generated from field: bool sound_on_complete = 4 [deprecated = true];
+   * @deprecated
    */
   soundOnComplete: boolean;
 
   /**
-   * @generated from field: uint32 auto_lock_minutes = 5;
+   * @generated from field: uint32 auto_lock_minutes = 5 [deprecated = true];
+   * @deprecated
    */
   autoLockMinutes: number;
 
   /**
-   * @generated from field: bool restore_windows_on_launch = 6;
+   * @generated from field: bool restore_windows_on_launch = 6 [deprecated = true];
+   * @deprecated
    */
   restoreWindowsOnLaunch: boolean;
 };
@@ -67,12 +73,14 @@ export declare type AppearanceSettings = Message<"vantaloom.plugins.settings.v1.
   colorMode: ColorMode;
 
   /**
-   * @generated from field: uint32 ui_scale_percent = 2;
+   * @generated from field: uint32 ui_scale_percent = 2 [deprecated = true];
+   * @deprecated
    */
   uiScalePercent: number;
 
   /**
-   * @generated from field: uint32 code_font_size_px = 3;
+   * @generated from field: uint32 code_font_size_px = 3 [deprecated = true];
+   * @deprecated
    */
   codeFontSizePx: number;
 
@@ -82,7 +90,10 @@ export declare type AppearanceSettings = Message<"vantaloom.plugins.settings.v1.
   pinInnerSidebar: boolean;
 
   /**
-   * @generated from field: bool show_window_chrome = 5;
+   * 总是 true：1.0.11 的页面拿不到它就不画窗口按钮。
+   *
+   * @generated from field: bool show_window_chrome = 5 [deprecated = true];
+   * @deprecated
    */
   showWindowChrome: boolean;
 };
@@ -94,7 +105,7 @@ export declare type AppearanceSettings = Message<"vantaloom.plugins.settings.v1.
 export declare const AppearanceSettingsSchema: GenMessage<AppearanceSettings>;
 
 /**
- * 单项快捷键绑定。
+ * 用户改过的一个快捷键。默认的键由登记动作的界面插件给出。
  *
  * @generated from message vantaloom.plugins.settings.v1.ShortcutBinding
  */
@@ -105,7 +116,8 @@ export declare type ShortcutBinding = Message<"vantaloom.plugins.settings.v1.Sho
   actionId: string;
 
   /**
-   * @generated from field: string default_keys = 2;
+   * @generated from field: string default_keys = 2 [deprecated = true];
+   * @deprecated
    */
   defaultKeys: string;
 
@@ -122,7 +134,7 @@ export declare type ShortcutBinding = Message<"vantaloom.plugins.settings.v1.Sho
 export declare const ShortcutBindingSchema: GenMessage<ShortcutBinding>;
 
 /**
- * 诊断采集策略。
+ * 请求与错误的诊断记录没有界面，1.0.12 起不再采集。
  *
  * @generated from message vantaloom.plugins.settings.v1.DiagnosticsPolicy
  */
@@ -171,12 +183,15 @@ export declare type SettingsSnapshot = Message<"vantaloom.plugins.settings.v1.Se
   appearance?: AppearanceSettings | undefined;
 
   /**
+   * 只有用户改过的。
+   *
    * @generated from field: repeated vantaloom.plugins.settings.v1.ShortcutBinding shortcuts = 4;
    */
   shortcuts: ShortcutBinding[];
 
   /**
-   * @generated from field: vantaloom.plugins.settings.v1.DiagnosticsPolicy diagnostics_policy = 5;
+   * @generated from field: vantaloom.plugins.settings.v1.DiagnosticsPolicy diagnostics_policy = 5 [deprecated = true];
+   * @deprecated
    */
   diagnosticsPolicy?: DiagnosticsPolicy | undefined;
 };
@@ -1405,6 +1420,7 @@ export declare const SettingsService: GenService<{
   },
   /**
    * @generated from rpc vantaloom.plugins.settings.v1.SettingsService.UpdateDiagnosticsPolicy
+   * @deprecated
    */
   updateDiagnosticsPolicy: {
     methodKind: "unary";
@@ -1413,6 +1429,7 @@ export declare const SettingsService: GenService<{
   },
   /**
    * @generated from rpc vantaloom.plugins.settings.v1.SettingsService.RecordDiagnostic
+   * @deprecated
    */
   recordDiagnostic: {
     methodKind: "unary";
@@ -1421,6 +1438,7 @@ export declare const SettingsService: GenService<{
   },
   /**
    * @generated from rpc vantaloom.plugins.settings.v1.SettingsService.ListDiagnostics
+   * @deprecated
    */
   listDiagnostics: {
     methodKind: "unary";
@@ -1429,6 +1447,7 @@ export declare const SettingsService: GenService<{
   },
   /**
    * @generated from rpc vantaloom.plugins.settings.v1.SettingsService.ClearDiagnostics
+   * @deprecated
    */
   clearDiagnostics: {
     methodKind: "unary";
@@ -1493,6 +1512,7 @@ export declare const SettingsService: GenService<{
   },
   /**
    * @generated from rpc vantaloom.plugins.settings.v1.SettingsService.GetPresetStatus
+   * @deprecated
    */
   getPresetStatus: {
     methodKind: "unary";
@@ -1501,6 +1521,7 @@ export declare const SettingsService: GenService<{
   },
   /**
    * @generated from rpc vantaloom.plugins.settings.v1.SettingsService.EnsureDefaultPreset
+   * @deprecated
    */
   ensureDefaultPreset: {
     methodKind: "unary";
@@ -1509,6 +1530,7 @@ export declare const SettingsService: GenService<{
   },
   /**
    * @generated from rpc vantaloom.plugins.settings.v1.SettingsService.RestorePresetBackup
+   * @deprecated
    */
   restorePresetBackup: {
     methodKind: "unary";

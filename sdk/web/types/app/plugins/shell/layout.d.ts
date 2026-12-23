@@ -1,3 +1,4 @@
+import "cordis"
 import { type Context, Service, type ShellSnapshot } from "@vantaloom/workbench-kernel";
 export declare const SHELL_LAYOUT_SERVICE = "shellLayout";
 /** 左内侧边栏固定展开时占的宽度。 */

@@ -4,7 +4,7 @@ export interface OptionSelectOption {
     label: React.ReactNode;
     disabled?: boolean;
 }
-/** 按选项数组画的下拉框（Radix Select）。 */
+/** 按选项数组画的下拉框（Radix Select）。选项的值可以是空字符串；`value` 不在选项里时显示 `placeholder`。 */
 declare function OptionSelect({ value, onValueChange, options, placeholder, disabled, size, className, contentClassName, id, "aria-label": ariaLabel, }: {
     value: string;
     onValueChange: (value: string) => void;

@@ -78,32 +78,7 @@
   "cordis": {
    "values": [
     "Context",
-    "CordisError",
-    "DisposableList",
-    "EventsService",
-    "Fiber",
-    "FiberState",
-    "Inject",
-    "Logger",
-    "LoggerLevel",
-    "LoggerService",
-    "RegistryService",
-    "Service",
-    "ValidationError",
-    "buildStack",
-    "c16",
-    "c256",
-    "composeError",
-    "createCallable",
-    "getPropertyDescriptor",
-    "getTraceable",
-    "isBailed",
-    "isConstructor",
-    "isObject",
-    "joinPrototype",
-    "resolveConfig",
-    "symbols",
-    "withProps"
+    "Service"
    ],
    "types": []
   },
@@ -165,89 +140,6 @@
     "SubscriptionView"
    ]
   },
-  "@vantaloom/plugin-sdk/plugins/acp/api": {
-   "values": [
-    "AGENT_RUNTIMES_SERVICE",
-    "AcpAdapterSettingsPage",
-    "AvailableModelsDialog",
-    "BRAND_ICON_PRESET_KEYS",
-    "RuntimeBrandIcon",
-    "buildConversationLaunchSnapshot",
-    "computeConnectionPoolKey",
-    "conversationRuntimeId",
-    "createAcpAgentPlugin",
-    "createLobeAgentBrandIcon",
-    "getAcpRuntimeIconComponent",
-    "getComposerVisibleRuntimePoolModels",
-    "getEnabledRuntimePoolModels",
-    "parseConversationLaunchSnapshot",
-    "registerAcpAgentKindAndSettings",
-    "resolveInitialConversationPool",
-    "resolveRuntimeDefaultTrackMode",
-    "serializeConversationLaunchSnapshot",
-    "useAcpRuntimeOverrides",
-    "useAgentRuntimeList",
-    "useAgentRuntimes",
-    "useBrandIconPresetKeys",
-    "useConversationTrackMode",
-    "useRuntimeName"
-   ],
-   "types": [
-    "AcpAgentPluginInit",
-    "AcpOfficialModel",
-    "AcpQuotaWindow",
-    "AcpRuntimeOverride",
-    "AcpRuntimeQuotaSnapshot",
-    "AcpTrackMode",
-    "AgentInstallSourceInfo",
-    "AgentRuntime",
-    "AgentRuntimesService",
-    "AvailableModelsPatch",
-    "AvailableModelsValue",
-    "ConversationLaunchSnapshot",
-    "LobeBrandIconComp",
-    "RuntimeDownloadOptions",
-    "RuntimeDownloadResolution",
-    "RuntimeInstallBlocker",
-    "RuntimeInstallCheck",
-    "RuntimeInstallOptions",
-    "RuntimeInstallResult"
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/acp/contract": {
-   "values": [
-    "computeConnectionPoolKey",
-    "conversationRuntimeId",
-    "parseConversationLaunchSnapshot",
-    "resolveRuntimeDefaultTrackMode",
-    "serializeConversationLaunchSnapshot"
-   ],
-   "types": [
-    "AcpRuntimeOverride",
-    "AcpTrackMode",
-    "AgentRuntime",
-    "ConversationLaunchSnapshot"
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/acp/extension-points": {
-   "values": [
-    "ACP_AGENT_KINDS",
-    "pickAcpAgentKind",
-    "resolveAcpBaseRuntimeId"
-   ],
-   "types": [
-    "AcpAgentKindEntry",
-    "AcpPoolEffortSpec",
-    "AcpSubagentModelCapability"
-   ],
-   "points": [
-    {
-     "name": "ACP_AGENT_KINDS",
-     "id": "acp.agent-kinds",
-     "doc": ""
-    }
-   ]
-  },
   "@vantaloom/plugin-sdk/plugins/appearance/extension-points": {
    "values": [
     "APPEARANCE_SLOTS"
@@ -261,187 +153,12 @@
     }
    ]
   },
-  "@vantaloom/plugin-sdk/plugins/auto-approval/api": {
-   "values": [
-    "AUTO_APPROVAL_PLUGIN_ID"
-   ],
-   "types": []
-  },
   "@vantaloom/plugin-sdk/plugins/brand-loader/api": {
    "values": [
     "BrandLiquidLoadingState",
     "BrandLiquidLogo"
    ],
    "types": []
-  },
-  "@vantaloom/plugin-sdk/plugins/browser-sessions/api": {
-   "values": [
-    "BROWSER_SESSIONS_SERVICE",
-    "BUILTIN_SEARCH_ENGINES",
-    "MODIFIER",
-    "currentSearchEngine",
-    "displayUrl",
-    "hostOf",
-    "pageTitle",
-    "searchEnginesOf",
-    "searchUrl",
-    "siteOf",
-    "useBrowserPage",
-    "useBrowserSessions",
-    "useBrowserSettings",
-    "useBrowserValue",
-    "useSearchEngine",
-    "useShareFor"
-   ],
-   "types": [
-    "BrowserAgentAction",
-    "BrowserControl",
-    "BrowserDownload",
-    "BrowserFrame",
-    "BrowserInput",
-    "BrowserKernel",
-    "BrowserNode",
-    "BrowserOpenOptions",
-    "BrowserPage",
-    "BrowserPageEvent",
-    "BrowserPointInfo",
-    "BrowserPopup",
-    "BrowserPopupAnswer",
-    "BrowserProfile",
-    "BrowserSecurity",
-    "BrowserSessionsService",
-    "BrowserSettings",
-    "BrowserShare",
-    "BrowserSuggestion",
-    "BrowserTransportStats",
-    "SearchEngine"
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/companion-chat/extension-points": {
-   "values": [
-    "CHAT_PANEL_SEAM"
-   ],
-   "types": [],
-   "points": [
-    {
-     "name": "CHAT_PANEL_SEAM",
-     "id": "companion.panel.chat",
-     "doc": "缝：对话面板整块。"
-    }
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/companion-files/extension-points": {
-   "values": [
-    "FILES_EVENTS",
-    "FILES_PANEL_SEAM",
-    "FILES_SLOTS",
-    "FILE_NODE_ACTIONS"
-   ],
-   "types": [
-    "FileNodeActionContext",
-    "FileNodeActionEntry",
-    "FilesToolbarContext"
-   ],
-   "points": [
-    {
-     "name": "FILES_PANEL_SEAM",
-     "id": "companion.panel.files",
-     "doc": "缝：文件面板整块。"
-    },
-    {
-     "name": "FILE_NODE_ACTIONS",
-     "id": "companion.files.node-actions",
-     "doc": ""
-    },
-    {
-     "name": "FILES_SLOTS.toolbar",
-     "id": "companion.files.toolbar",
-     "doc": "搜索框右边的按钮。context: FilesToolbarContext。"
-    },
-    {
-     "name": "FILES_EVENTS.reveal",
-     "id": "companion-files/reveal",
-     "doc": "在「文件」卡片里定位到这一项（打开卡片、展开上面的文件夹、选中它）。路径相对工作根，或带工作根的完整路径。"
-    }
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/companion-git/extension-points": {
-   "values": [
-    "GIT_PANEL_SEAM"
-   ],
-   "types": [],
-   "points": [
-    {
-     "name": "GIT_PANEL_SEAM",
-     "id": "companion.panel.git",
-     "doc": "缝：Git 面板整块。"
-    }
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/companion-trace/api": {
-   "values": [
-    "CopyButton",
-    "TraceCodeBlock",
-    "TraceDetailSection",
-    "TraceDiffBlock",
-    "TraceEmpty",
-    "TraceFileList",
-    "TraceGenericDetail",
-    "TraceKeyValues",
-    "firstLine",
-    "formatDuration",
-    "traceStatus"
-   ],
-   "types": [
-    "TraceStatus"
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/companion-trace/extension-points": {
-   "values": [
-    "TRACE_EVENTS",
-    "TRACE_KINDS",
-    "TRACE_KIND_ANY",
-    "TRACE_PANEL_SEAM",
-    "TRACE_SLOTS",
-    "pickTraceKind"
-   ],
-   "types": [
-    "TraceDetailProps",
-    "TraceKindEntry",
-    "TraceToolbarContext"
-   ],
-   "points": [
-    {
-     "name": "TRACE_PANEL_SEAM",
-     "id": "companion.panel.trace",
-     "doc": "缝：轨迹面板整块。"
-    },
-    {
-     "name": "TRACE_KINDS",
-     "id": "companion.trace.kinds",
-     "doc": "贡献列表：一种调用在轨迹里的样子。"
-    },
-    {
-     "name": "TRACE_KIND_ANY",
-     "id": "*",
-     "doc": "kinds 里写它 = 认任何事件 kind（再用 match 细分），排在认具体 kind 的条目后面。"
-    },
-    {
-     "name": "TRACE_SLOTS.toolbar",
-     "id": "companion.trace.toolbar",
-     "doc": "搜索框右边的按钮（筛选、跟随最新之后）。context: TraceToolbarContext。"
-    },
-    {
-     "name": "TRACE_SLOTS.detailFooter",
-     "id": "companion.trace.detailFooter",
-     "doc": "工具详情最下面（详情之后、同一块滚动里），比如这条调用的审批记录（L75）。context: TraceDetailProps。"
-    },
-    {
-     "name": "TRACE_EVENTS.reveal",
-     "id": "companion-trace/reveal",
-     "doc": "打开右侧「轨迹」卡片，选中这个会话里的这一条事件（对话流里计划调用那一行点了就发这个）。"
-    }
-   ]
   },
   "@vantaloom/plugin-sdk/plugins/companion/api": {
    "values": [
@@ -480,696 +197,6 @@
     }
    ]
   },
-  "@vantaloom/plugin-sdk/plugins/composer-context-chips/api": {
-   "values": [
-    "CONTEXT_CHIP_CLASS"
-   ],
-   "types": []
-  },
-  "@vantaloom/plugin-sdk/plugins/composer/api": {
-   "values": [
-    "useComposerMenu"
-   ],
-   "types": [
-    "AgentInputAttachment",
-    "AgentInputComposerProps",
-    "AgentInputComposerSubmitPayload",
-    "AgentInputContextSegment",
-    "AgentInputContextUsage",
-    "AgentInputOption",
-    "AgentInputPendingSettings",
-    "AgentInputQuota",
-    "PromptCommandItem",
-    "PromptCommandProviders"
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/composer/extension-points": {
-   "values": [
-    "COMPOSER_DROP_ATTR",
-    "COMPOSER_DROP_TARGET_ID",
-    "isComposerDropHit"
-   ],
-   "types": [
-    "ComposerDropData"
-   ],
-   "points": [
-    {
-     "name": "COMPOSER_DROP_ATTR",
-     "id": "data-vtl-drop-composer",
-     "doc": ""
-    },
-    {
-     "name": "COMPOSER_DROP_TARGET_ID",
-     "id": "composer",
-     "doc": ""
-    }
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/conversation-data/api": {
-   "values": [
-    "CONVERSATIONS_SERVICE",
-    "forkAndOpen",
-    "useArtifactContent",
-    "useConversation",
-    "useConversationArtifacts",
-    "useConversationArtifactsReady",
-    "useConversationEvents",
-    "useConversationFolders",
-    "useConversationList",
-    "useConversationListStatus",
-    "useConversationTags",
-    "useConversationTimeline",
-    "useConversations",
-    "useHomeConversationId"
-   ],
-   "types": [
-    "ArtifactContentState",
-    "ConversationArtifact",
-    "ConversationCreateOptions",
-    "ConversationFolder",
-    "ConversationForkStatus",
-    "ConversationLoadPhase",
-    "ConversationRecord",
-    "ConversationRecoveryAction",
-    "ConversationSendOptions",
-    "ConversationService",
-    "ConversationSnapshot",
-    "ConversationTimelineTick",
-    "ConversationTrackMode",
-    "ForkConversationOptions",
-    "ForkHandoffDepth",
-    "ForkRequest",
-    "InboxItemKind",
-    "QueuedMessage",
-    "RemoteWorkspaceMount",
-    "RollbackInput",
-    "SendAttachment",
-    "SendTrigger",
-    "SubagentStatus",
-    "UpsertFolderOptions"
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/conversation-data/extension-points": {
-   "values": [
-    "CONVERSATION_DELETE_GUARDS"
-   ],
-   "types": [
-    "ConversationDeleteGuard",
-    "ConversationDeletePlan"
-   ],
-   "points": [
-    {
-     "name": "CONVERSATION_DELETE_GUARDS",
-     "id": "conversation-data.delete-guards",
-     "doc": "删会话之前的关卡（贡献列表）：每个关卡看一眼这个会话，可以先问用户（L62：会话名下还开着终端时先弹窗）。\r\n关卡按 order 依次问；有一个给 null 就不删了。都放行时按它们的计划删。"
-    }
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/conversation-flow/api": {
-   "values": [
-    "AgentMarkdown",
-    "COLLAPSED_CHANGE_FILES_THRESHOLD",
-    "ChangeFilesDialog",
-    "DeliverableImage",
-    "EXPANDED_TOOL_DETAIL_CLASS",
-    "ExpandableEventLine",
-    "FadeText",
-    "FlowIdentityContext",
-    "FlowLineButton",
-    "FlowLocationContext",
-    "FlowNestedContext",
-    "FlowRowActionItems",
-    "FlowRowActionsContext",
-    "FlowRowLeadPrefix",
-    "FlowRunningContext",
-    "FlowSideActionsContext",
-    "LazyRoundLoaderContext",
-    "MermaidDiagram",
-    "NotePeekRow",
-    "ShellCommandText",
-    "ShellOutputView",
-    "ThoughtScrollBox",
-    "ToolResultView",
-    "ToolRunElapsed",
-    "UserAttachmentChip",
-    "browserCategoryAction",
-    "changeTotals",
-    "foldPlans",
-    "getFileDisplayName",
-    "isRunningToolEvent",
-    "loadKatex",
-    "orchestrationHint",
-    "planCategoryAction",
-    "stripPlanGlyph",
-    "useHighlightedCode",
-    "useRowOpen"
-   ],
-   "types": [
-    "AgentConversationFlowApprovalRequest",
-    "AgentConversationFlowContextEdit",
-    "AgentConversationFlowEvent",
-    "AgentConversationFlowEventKind",
-    "AgentConversationFlowFile",
-    "AgentConversationFlowGoal",
-    "AgentConversationFlowHandle",
-    "AgentConversationFlowItemMenuEntry",
-    "AgentConversationFlowProps",
-    "AgentConversationFlowRowActions",
-    "AgentConversationFlowShellMeta",
-    "AgentConversationFlowSubagent",
-    "AgentConversationFlowToolDiagnostics",
-    "AgentDeliverableContext",
-    "AgentSessionLinks",
-    "ConversationEventProps",
-    "FlowIdentity",
-    "FlowLocation",
-    "FlowRollbackAction",
-    "FlowSideActions",
-    "SessionLink",
-    "ShellOutputReader"
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/conversation-flow/extension-points": {
-   "values": [
-    "FLOW_EVENT_FILTERS",
-    "FLOW_ROUND_LAYOUTS",
-    "FLOW_ROWS",
-    "FLOW_ROW_ACTIONS",
-    "FLOW_ROW_ANY",
-    "FLOW_SLOTS",
-    "pickFlowRow"
-   ],
-   "types": [
-    "ConversationEventProps",
-    "FlowEventFilterEntry",
-    "FlowRoundBlock",
-    "FlowRoundInfo",
-    "FlowRoundLayoutEntry",
-    "FlowRowActionContext",
-    "FlowRowActionEntry",
-    "FlowRowEntry",
-    "RoundHeadContext"
-   ],
-   "points": [
-    {
-     "name": "FLOW_ROWS",
-     "id": "conversation.flow-rows",
-     "doc": ""
-    },
-    {
-     "name": "FLOW_EVENT_FILTERS",
-     "id": "conversation.flow-event-filters",
-     "doc": "不在对话流里单独占行的事件（由别的行代为展示——比如提问工具的调用由提问那一行展示）；轨迹里照常可见。\nentry: FlowEventFilterEntry"
-    },
-    {
-     "name": "FLOW_ROW_ANY",
-     "id": "*",
-     "doc": "写在 kinds 里表示「任何 kind」：在所有按 kind 登记的条目之后才试。"
-    },
-    {
-     "name": "FLOW_ROUND_LAYOUTS",
-     "id": "conversation.flow-round-layouts",
-     "doc": "每一轮（一条用户消息到下一条之间）里各块排在哪。按 order 从小到大依次交给每个登记的插件，后一个拿到前一个的结果。\nentry: FlowRoundLayoutEntry\n\n例：把「工作中」放到最后一句话下面——\n  arrange: (blocks) => [...blocks.filter((b) => b.part !== \"status\"), ...blocks.filter((b) => b.part === \"status\")]"
-    },
-    {
-     "name": "FLOW_ROW_ACTIONS",
-     "id": "conversation.flow-row-actions",
-     "doc": "右键对话流里一行时的菜单项（贡献列表）：接在那一行自己的菜单后面（提问、回复、命令结果）。内置的「引用进消息」\n也是这么登记的；fork、回退、检查调用、翻译这类由提供它们的插件各自登记。同 group 的挨在一起，组与组之间一道分隔线；\n同 id 后登记的取代先登记的。"
-    },
-    {
-     "name": "FLOW_SLOTS.roundHeadInline",
-     "id": "conversation-flow.round-head.inline",
-     "doc": "组头那一行后面的小件（计划的「◯ 步骤 x/y」）。context: RoundHeadContext"
-    },
-    {
-     "name": "FLOW_SLOTS.roundHeadBelow",
-     "id": "conversation-flow.round-head.below",
-     "doc": "组头下面、组内容上面的一块（计划的任务卡）；组收起时也在。context: RoundHeadContext"
-    }
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/conversation-list/api": {
-   "values": [
-    "ConversationAgentGlyph",
-    "NewConversationButton",
-    "NewConversationContextSubMenu",
-    "openConversation",
-    "useNewConversationMenuPrimitives"
-   ],
-   "types": [
-    "NewConversationMenuPrimitives",
-    "OpenableConversation"
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/conversation-list/contract": {
-   "values": [
-    "EMPTY_PROJECTS",
-    "conversationNeedsInput",
-    "projectStats"
-   ],
-   "types": [
-    "SidebarConversation",
-    "SidebarFolder",
-    "SidebarProject"
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/conversation-list/extension-points": {
-   "values": [
-    "CONVERSATIONS_RAIL_ID",
-    "CONVERSATION_CATEGORIES",
-    "CONVERSATION_LIST_SEAMS",
-    "CONVERSATION_LIST_SLOTS",
-    "DEFAULT_ROW_APPEARANCE",
-    "pickRowAppearance"
-   ],
-   "types": [
-    "AgentRuntimeItemMenuContext",
-    "AgentRuntimeItemsProps",
-    "ConversationCategoryEntry",
-    "ConversationMenuContext",
-    "ConversationRowActions",
-    "ConversationRowAppearance",
-    "ConversationRowProps",
-    "ConversationTitleAfterContext",
-    "MenuItemComponent",
-    "NewConversationMenuProps",
-    "NewConversationTarget",
-    "ProjectContext",
-    "ProjectMenuContext",
-    "ProjectsPanelMenuContext",
-    "SidebarConversation",
-    "SidebarProject"
-   ],
-   "points": [
-    {
-     "name": "CONVERSATION_LIST_SEAMS.conversationsPanel",
-     "id": "sidebar.panel.conversations",
-     "doc": "面板整块（override 即可换掉一整块面板）。"
-    },
-    {
-     "name": "CONVERSATION_LIST_SEAMS.projectsPanel",
-     "id": "sidebar.panel.projects",
-     "doc": ""
-    },
-    {
-     "name": "CONVERSATION_LIST_SEAMS.conversationRow",
-     "id": "sidebar.conversation.row",
-     "doc": "会话行（会话面板与工程里的会话共用）。props: ConversationRowProps"
-    },
-    {
-     "name": "CONVERSATION_LIST_SEAMS.newConversationMenu",
-     "id": "sidebar.new-conversation.menu",
-     "doc": "「新建对话」「新建自定义智能体」两个加号点开的下拉菜单的内容。props: NewConversationMenuProps\n默认：本机的 agent 运行时（缝 agentRuntimeItems）；多机互联把它换成「选机器 ▸ 那台的运行时」。"
-    },
-    {
-     "name": "CONVERSATION_LIST_SEAMS.agentRuntimeItems",
-     "id": "sidebar.new-conversation.runtimes",
-     "doc": "一台机器上能选的 agent 运行时（一项项 DropdownMenuItem），选了调 pick。props: AgentRuntimeItemsProps\n默认只有 Vantaloom 自己；ACP 插件把它换成 Vantaloom + 那台机器上经 ACP 接的（Claude Code / Codex …）。"
-    },
-    {
-     "name": "CONVERSATIONS_RAIL_ID",
-     "id": "home",
-     "doc": "会话面板在左轨上的按钮 id（内核 shell 的 activePanelRailId / hoveredRailId 是它时，内侧栏正显示会话面板）。"
-    },
-    {
-     "name": "CONVERSATION_LIST_SLOTS.conversationsHeaderTitle",
-     "id": "sidebar.conversations.header-title",
-     "doc": "会话面板标题「会话」右边紧挨着的小图标按钮（收件箱）。用 HeaderIconButton。context: void"
-    },
-    {
-     "name": "CONVERSATION_LIST_SLOTS.conversationsHeaderActions",
-     "id": "sidebar.conversations.header-actions",
-     "doc": "会话面板标题行右侧的图标按钮（核心：新建自定义智能体 / 新建对话）。用 HeaderIconButton。context: void"
-    },
-    {
-     "name": "CONVERSATION_LIST_SLOTS.conversationsViewMenu",
-     "id": "sidebar.conversations.view-menu",
-     "doc": "会话面板「…」视图菜单里「操作」一节的附加项（DropdownMenuItem）。context: void"
-    },
-    {
-     "name": "CONVERSATION_LIST_SLOTS.projectsHeaderActions",
-     "id": "sidebar.projects.header-actions",
-     "doc": "工程面板标题行右侧的图标按钮（builtin.projects：新建工程）。用 HeaderIconButton。context: void"
-    },
-    {
-     "name": "CONVERSATION_LIST_SLOTS.projectsViewMenu",
-     "id": "sidebar.projects.view-menu",
-     "doc": "工程面板「…」视图菜单里「操作」一节的附加项（DropdownMenuItem）。context: void"
-    },
-    {
-     "name": "CONVERSATION_LIST_SLOTS.projectsPanelMenu",
-     "id": "sidebar.projects.panel-menu",
-     "doc": "工程面板空白处右键菜单最前面的项（builtin.projects：新建工程）。context: ProjectsPanelMenuContext"
-    },
-    {
-     "name": "CONVERSATION_LIST_SLOTS.projectActions",
-     "id": "sidebar.project.actions",
-     "doc": "工程行右侧、鼠标悬停才出现的按钮（builtin.projects：工程名右边的「+」在工程里新建会话）。\n用 RowHoverButton。context: ProjectContext"
-    },
-    {
-     "name": "CONVERSATION_LIST_SLOTS.projectMenu",
-     "id": "sidebar.project.menu",
-     "doc": "工程的菜单（行尾悬停的 ··· 与右键菜单共用一份；builtin.projects：工程设置、删除工程）。\ncontext: ProjectMenuContext（用里面的 Item / Separator 写菜单项）"
-    },
-    {
-     "name": "CONVERSATION_LIST_SLOTS.conversationMenu",
-     "id": "sidebar.conversation.menu",
-     "doc": "会话行的 ··· 菜单与右键菜单（两处共用一份）。context: ConversationMenuContext"
-    },
-    {
-     "name": "CONVERSATION_LIST_SLOTS.conversationTitleAfter",
-     "id": "sidebar.conversation.title-after",
-     "doc": "会话行里紧跟在会话名后面的小标（与字同高，例如占用很高的提醒图标）。context: ConversationTitleAfterContext"
-    },
-    {
-     "name": "CONVERSATION_LIST_SLOTS.agentRuntimeItemMenu",
-     "id": "sidebar.new-conversation.runtime-item-menu",
-     "doc": "新建会话菜单里一个智能体项的右键菜单（例如「新建临时会话」）。只有「新建对话」那个加号的菜单带（NewConversationButton\n的 runtimeItemMenu）；没有贡献时智能体项不带右键菜单。context: AgentRuntimeItemMenuContext"
-    },
-    {
-     "name": "CONVERSATION_CATEGORIES",
-     "id": "sidebar.conversation.categories",
-     "doc": "贡献列表：会话面板里另列一栏的一类会话（L65 临时会话）。命中的会话不进「正在运行 / 置顶 / 最近」，在自己的一栏里按文件夹树 + 散放列出\n（没归档的；归档的照旧只在「已归档」里）；子会话跟着父会话。各栏排在「最近」之后、「已归档」之前，没有会话时不出现。\n文件夹里有某一栏的会话就在那一栏出现；「最近」只列有普通会话或一个会话都没有的文件夹。entry: ConversationCategoryEntry"
-    }
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/conversation-settings/api": {
-   "values": [
-    "ConversationSettingsCard",
-    "ConversationSettingsRow",
-    "formatConversationSettingsTime"
-   ],
-   "types": [
-    "ConversationSettingsSectionId"
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/conversation-settings/extension-points": {
-   "values": [
-    "CONVERSATION_SETTINGS_EVENTS",
-    "CONVERSATION_SETTINGS_PAGES"
-   ],
-   "types": [
-    "ConversationSettingsPageEntry"
-   ],
-   "points": [
-    {
-     "name": "CONVERSATION_SETTINGS_PAGES",
-     "id": "conversation-settings.pages",
-     "doc": ""
-    },
-    {
-     "name": "CONVERSATION_SETTINGS_EVENTS.open",
-     "id": "conversation-settings/open",
-     "doc": ""
-    },
-    {
-     "name": "CONVERSATION_SETTINGS_EVENTS.close",
-     "id": "conversation-settings/close",
-     "doc": ""
-    }
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/conversation-timeline/api": {
-   "values": [
-    "ROUND_JUMP_WAIT_MS",
-    "requestRoundJump"
-   ],
-   "types": []
-  },
-  "@vantaloom/plugin-sdk/plugins/conversation/api": {
-   "values": [
-    "CONVERSATION_TAB_KIND",
-    "conversationIdFromRoute",
-    "useCurrentConversationId",
-    "useCurrentMachineName"
-   ],
-   "types": [
-    "ConversationTabParams"
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/conversation/extension-points": {
-   "values": [
-    "CONVERSATION_EVENTS",
-    "CONVERSATION_LISTS",
-    "CONVERSATION_SEAMS",
-    "CONVERSATION_SLOTS",
-    "SESSION_SECTIONS"
-   ],
-   "types": [
-    "ComposerCommandSource",
-    "ComposerLockEntry",
-    "ComposerOptionEntry",
-    "ComposerSlotContext",
-    "ConversationEventProps",
-    "ConversationHeaderContext",
-    "ConversationIdentityEntry",
-    "ConversationPaneProps",
-    "ConversationTitleProps",
-    "ConversationViewProps",
-    "FileRefRequest",
-    "FlowFooterContext",
-    "FlowNavigator",
-    "FlowOverlayContext",
-    "LocalImageLoaderEntry",
-    "OpenArtifactRequest",
-    "OpenCommandRequest",
-    "PermissionModeEntry",
-    "RollbackActionContext",
-    "RollbackActionEntry",
-    "SessionActionContext",
-    "SessionActionEntry",
-    "SessionMenuBadgeEntry",
-    "SessionMenuSectionEntry",
-    "SessionStatEntry"
-   ],
-   "points": [
-    {
-     "name": "CONVERSATION_SEAMS.view",
-     "id": "conversation.view",
-     "doc": "整个主画布视图（对话 + 分隔线 + 标签页区）。props: ConversationViewProps"
-    },
-    {
-     "name": "CONVERSATION_SEAMS.header",
-     "id": "conversation.header",
-     "doc": "对话这半边的顶栏。props: ConversationPaneProps"
-    },
-    {
-     "name": "CONVERSATION_SEAMS.title",
-     "id": "conversation.header.title",
-     "doc": "顶栏左边的标题（默认：单击就地改名）。props: ConversationTitleProps"
-    },
-    {
-     "name": "CONVERSATION_SEAMS.panel",
-     "id": "conversation.panel",
-     "doc": "对话流 + 输入框（旧版拼装层）。props: ConversationPaneProps"
-    },
-    {
-     "name": "CONVERSATION_SEAMS.flow",
-     "id": "conversation.flow",
-     "doc": "对话流本身（默认 = 旧版 AgentConversationFlow）。props: 它自己的 props（含 ref）"
-    },
-    {
-     "name": "CONVERSATION_SEAMS.row",
-     "id": "conversation.row",
-     "doc": "对话流里的一行（默认 = 按登记表 FLOW_ROWS 挑行来画）。props: ConversationEventProps"
-    },
-    {
-     "name": "CONVERSATION_SEAMS.composer",
-     "id": "conversation.composer",
-     "doc": "输入框（默认 = 旧版 AgentInputComposer）。props: 它自己的 props"
-    },
-    {
-     "name": "CONVERSATION_SLOTS.headerBadges",
-     "id": "conversation.header.badges",
-     "doc": "顶栏标题紧后面的小标（默认：「已完成」）。context: ConversationHeaderContext"
-    },
-    {
-     "name": "CONVERSATION_SLOTS.headerMeta",
-     "id": "conversation.header.meta",
-     "doc": "顶栏标题后面的小件（关联 PR、分支…）。context: ConversationPaneProps"
-    },
-    {
-     "name": "CONVERSATION_SLOTS.headerActions",
-     "id": "conversation.header.actions",
-     "doc": "顶栏右侧的图标按钮（属性 / 「…」之前）。用 shared/pane-icon-button。context: ConversationPaneProps"
-    },
-    {
-     "name": "CONVERSATION_SLOTS.headerMenu",
-     "id": "conversation.header.menu",
-     "doc": "「…」菜单「更多」里的附加项（DropdownMenuItem）。context: ConversationPaneProps"
-    },
-    {
-     "name": "CONVERSATION_SLOTS.headerProperties",
-     "id": "conversation.header.properties",
-     "doc": "属性菜单里的一行（DropdownMenuItem / DropdownMenuSub）。context: ConversationHeaderContext"
-    },
-    {
-     "name": "CONVERSATION_SLOTS.composerContextBar",
-     "id": "conversation.composer.context-bar",
-     "doc": "输入框上方的芯片条（默认：旧版的「本机 / workspace / 加文件夹」）。context: ComposerSlotContext"
-    },
-    {
-     "name": "CONVERSATION_SLOTS.composerCorner",
-     "id": "conversation.composer.corner",
-     "doc": "输入框右上角的浮层（默认：旧版的桌宠）。context: ComposerSlotContext"
-    },
-    {
-     "name": "CONVERSATION_SLOTS.composerDock",
-     "id": "conversation.composer.dock",
-     "doc": "停靠在输入框正上方的卡片（需要用户回应的请求、后台命令面板……）：贴着输入框、宽度同输入框，多个时按 order 从上往下叠；\r\n卡片自己负责进出场（DockPop）。旁问的窄版输入框上方也有。context: ComposerSlotContext"
-    },
-    {
-     "name": "CONVERSATION_SLOTS.composerToolbar",
-     "id": "conversation.composer.toolbar",
-     "doc": "输入框工具栏的附加按钮（旧版是插件命令的位置）。context: ComposerSlotContext"
-    },
-    {
-     "name": "CONVERSATION_SLOTS.flowOverlay",
-     "id": "conversation.flow.overlay",
-     "doc": "盖在对话流上的浮层（默认：右侧的轮次时间轴）：贴着对话这一块、不随内容滚动，下边让开输入框；浮层本身不接\r\n指针事件，里面要点的部分自己打开 pointer-events。窄版（旁问）不画。context: FlowOverlayContext"
-    },
-    {
-     "name": "CONVERSATION_SLOTS.flowFooter",
-     "id": "conversation.flow.footer",
-     "doc": "对话流最下面、跟着内容滚动的一块（默认：收件箱里还没交给智能体的插话、条件发送的消息、通知）。\r\ncontext: FlowFooterContext"
-    },
-    {
-     "name": "CONVERSATION_LISTS.models",
-     "id": "conversation.models",
-     "doc": "输入框能选的模型（第一项是新会话的默认）。entry: ComposerOptionEntry"
-    },
-    {
-     "name": "CONVERSATION_LISTS.efforts",
-     "id": "conversation.efforts",
-     "doc": "输入框的思考强度档位。entry: ComposerOptionEntry"
-    },
-    {
-     "name": "CONVERSATION_LISTS.permissionModes",
-     "id": "conversation.permission-modes",
-     "doc": "输入框的权限模式（审批 / 自动 / 危险……，由提供会话数据的插件登记）。entry: PermissionModeEntry"
-    },
-    {
-     "name": "CONVERSATION_LISTS.commandSources",
-     "id": "conversation.command-sources",
-     "doc": "输入框里「/」「@」弹出的补全从哪来（技能、文件、会话……各插件一条）；一条都没有时不弹。entry: ComposerCommandSource"
-    },
-    {
-     "name": "CONVERSATION_LISTS.identity",
-     "id": "conversation.identity",
-     "doc": "每条回复挂的头像与名字颜色（取第一个）。entry: ConversationIdentityEntry"
-    },
-    {
-     "name": "CONVERSATION_LISTS.sessionSections",
-     "id": "conversation.session-sections",
-     "doc": "「…」会话菜单的分区（平铺一段 / 一个二级菜单）。entry: SessionMenuSectionEntry"
-    },
-    {
-     "name": "CONVERSATION_LISTS.sessionActions",
-     "id": "conversation.session-actions",
-     "doc": "「…」会话菜单的条目（按 section 归到分区里，能被菜单顶上的搜索搜到；同 id 后登记的取代先登记的）。entry: SessionActionEntry"
-    },
-    {
-     "name": "CONVERSATION_LISTS.sessionStats",
-     "id": "conversation.session-stats",
-     "doc": "「…」会话菜单最底下的统计行。entry: SessionStatEntry"
-    },
-    {
-     "name": "CONVERSATION_LISTS.sessionMenuBadges",
-     "id": "conversation.session-menu-badges",
-     "doc": "「…」按钮右上角的提醒红点（资源占用很高之类）：外部存储，哪个会话该亮、提示气泡里写什么；任何一条亮就画红点，\r\n各条的提示依次接在按钮名字后面。entry: SessionMenuBadgeEntry"
-    },
-    {
-     "name": "CONVERSATION_LISTS.rollbackActions",
-     "id": "conversation.rollback-actions",
-     "doc": "用户消息「回退」菜单里的动作（点回退按钮弹出、每项长按确认）。内置「回退上下文」；经 Git 回退、经快照引擎同时回退\r\n文件之类由各自的插件登记。entry: RollbackActionEntry"
-    },
-    {
-     "name": "CONVERSATION_LISTS.composerLocks",
-     "id": "conversation.composer-locks",
-     "doc": "谁能把输入框锁上（锁着时不能输入、不能发送、不能加附件；草稿原样留着）。智能体在等这个会话回答提问时由\r\n「需要你的输入」锁上（H3）。entry: ComposerLockEntry"
-    },
-    {
-     "name": "CONVERSATION_LISTS.localImageLoaders",
-     "id": "conversation.local-image-loaders",
-     "doc": "对话流行内图片（![alt](target) / 图片链接）指向本机或工作区 / 智能体目录路径时的异步读取器（L88）。\r\nentry: LocalImageLoaderEntry"
-    },
-    {
-     "name": "SESSION_SECTIONS.main",
-     "id": "main",
-     "doc": ""
-    },
-    {
-     "name": "SESSION_SECTIONS.openIn",
-     "id": "open-in",
-     "doc": ""
-    },
-    {
-     "name": "SESSION_SECTIONS.copy",
-     "id": "copy",
-     "doc": ""
-    },
-    {
-     "name": "SESSION_SECTIONS.more",
-     "id": "more",
-     "doc": ""
-    },
-    {
-     "name": "SESSION_SECTIONS.feedback",
-     "id": "feedback",
-     "doc": ""
-    },
-    {
-     "name": "SESSION_SECTIONS.insight",
-     "id": "insight",
-     "doc": ""
-    },
-    {
-     "name": "CONVERSATION_EVENTS.openFile",
-     "id": "conversation/open-file",
-     "doc": "文件名 → 右侧「文件」标签。"
-    },
-    {
-     "name": "CONVERSATION_EVENTS.openDiff",
-     "id": "conversation/open-diff",
-     "doc": "编辑行的「+N −M」→ 右侧「改动」标签，选中这份文件。"
-    },
-    {
-     "name": "CONVERSATION_EVENTS.openCommand",
-     "id": "conversation/open-command",
-     "doc": "命令卡片的「在侧边打开」→ 一条命令一个标签。"
-    },
-    {
-     "name": "CONVERSATION_EVENTS.openFolder",
-     "id": "conversation/open-folder",
-     "doc": "探索的文件夹 → 右外栏「文件」卡片。"
-    },
-    {
-     "name": "CONVERSATION_EVENTS.openPullRequest",
-     "id": "conversation/open-pull-request",
-     "doc": "顶栏的关联 PR → 「拉取请求」标签。"
-    },
-    {
-     "name": "CONVERSATION_EVENTS.insertIntoComposer",
-     "id": "conversation/insert-into-composer",
-     "doc": "往这一组（= 会话）的输入框里加一段文字（接在草稿后面、隔一个空格），再把光标放到末尾。\r\n文件标签的「在对话框内引用」发 `@\"路径\"`（输入框认得的文件引用写法）。"
-    },
-    {
-     "name": "CONVERSATION_EVENTS.openFileRef",
-     "id": "conversation/open-file-ref",
-     "doc": "回复里的文件引用（L68）：点的时候才去找（工作文件夹、草稿区），找到在标签页打开（带行号跳到那一行），找不到提示。"
-    },
-    {
-     "name": "CONVERSATION_EVENTS.revealFileRef",
-     "id": "conversation/reveal-file-ref",
-     "doc": "文件引用 / 产物的源文件：「文件」卡片里定位（展开上层文件夹、选中）；不在工作文件夹里或找不到时提示。"
-    },
-    {
-     "name": "CONVERSATION_EVENTS.openArtifact",
-     "id": "conversation/open-artifact",
-     "doc": "产物标记 / 产物卡片（L68）：侧边打开这个产物的预览标签页。"
-    }
-   ]
-  },
   "@vantaloom/plugin-sdk/plugins/downloads/api": {
    "values": [
     "DOWNLOADS_SERVICE",
@@ -1186,22 +213,6 @@
     "StartPeerUploadInput"
    ]
   },
-  "@vantaloom/plugin-sdk/plugins/downloads/extension-points": {
-   "values": [
-    "DOWNLOAD_PEERS"
-   ],
-   "types": [
-    "DownloadPeer",
-    "DownloadPeersEntry"
-   ],
-   "points": [
-    {
-     "name": "DOWNLOAD_PEERS",
-     "id": "downloads.peers",
-     "doc": "贡献列表：还有哪些设备（多机互联登记一条）。有它时能看到别的设备上的下载、能和它们互传文件；没有时只管本机，也不出互传的入口。\nentry: DownloadPeersEntry"
-    }
-   ]
-  },
   "@vantaloom/plugin-sdk/plugins/drag-drop/api": {
    "values": [
     "DRAG_SERVICE",
@@ -1210,6 +221,8 @@
     "IDLE_DRAG_SNAPSHOT",
     "IDLE_DROP_HIT",
     "asFolderTreeDrop",
+    "collectFolderSubtreeIds",
+    "computeReorderedSortOrders",
     "folderTreeDropTarget",
     "folderTreeHitKey",
     "folderTreeTargetId",
@@ -1312,232 +325,6 @@
     }
    ]
   },
-  "@vantaloom/plugin-sdk/plugins/file-viewer/api": {
-   "values": [
-    "DiffBlock",
-    "DiffStat",
-    "FilePreview"
-   ],
-   "types": [
-    "DiffView"
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/file-viewer/extension-points": {
-   "values": [
-    "FILE_PREVIEWERS",
-    "FILE_QUICK_LISTS",
-    "FILE_VIEWER_EVENTS",
-    "FILE_VIEWER_SLOTS"
-   ],
-   "types": [
-    "FilePreviewProps",
-    "FilePreviewerEntry",
-    "FileQuickListArgs",
-    "FileQuickListEntry",
-    "FileTabContext",
-    "OpenDiffTabRequest"
-   ],
-   "points": [
-    {
-     "name": "FILE_PREVIEWERS",
-     "id": "file-viewer.previewers",
-     "doc": ""
-    },
-    {
-     "name": "FILE_QUICK_LISTS",
-     "id": "file-viewer.quick-lists",
-     "doc": ""
-    },
-    {
-     "name": "FILE_VIEWER_SLOTS.headerActions",
-     "id": "file-viewer.header-actions",
-     "doc": "表头右边的按钮。context: FileTabContext。"
-    },
-    {
-     "name": "FILE_VIEWER_EVENTS.openDiffTab",
-     "id": "file-viewer/open-diff-tab",
-     "doc": "在多标签栏里新建一个独立的单文件差异标签页（从右侧 Git 面板或改动面板右键打开）。"
-    }
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/flow-rows-plan/api": {
-   "values": [
-    "GoalBadge",
-    "PlanStepList",
-    "PlanStepsBadge",
-    "ProgressRing",
-    "goalRingModel",
-    "planProgress"
-   ],
-   "types": [
-    "GoalRingModel",
-    "GoalRingMotion",
-    "GoalRingTone",
-    "PlanStep"
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/flow-rows-plan/extension-points": {
-   "values": [
-    "PLAN_VIEWERS"
-   ],
-   "types": [
-    "PlanViewKind",
-    "PlanViewRequest",
-    "PlanViewerEntry"
-   ],
-   "points": [
-    {
-     "name": "PLAN_VIEWERS",
-     "id": "flow-rows-plan.viewers",
-     "doc": ""
-    }
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/git-repos/api": {
-   "values": [
-    "GIT_OPERATION_LABEL",
-    "GIT_REPOS_SERVICE",
-    "GIT_STATUS_LETTER",
-    "useGitRepos",
-    "useGitValue"
-   ],
-   "types": [
-    "GitBranch",
-    "GitCommit",
-    "GitCommitDetail",
-    "GitFileChange",
-    "GitFileStatus",
-    "GitLogProgress",
-    "GitOperation",
-    "GitPerson",
-    "GitRef",
-    "GitRemote",
-    "GitRepo",
-    "GitReposService",
-    "GitScan",
-    "GitStatus"
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/inbox/extension-points": {
-   "values": [
-    "INBOX_LISTS"
-   ],
-   "types": [
-    "InboxItem",
-    "InboxSource"
-   ],
-   "points": [
-    {
-     "name": "INBOX_LISTS.sources",
-     "id": "inbox.sources",
-     "doc": "通知从哪来。entry: InboxSource"
-    }
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/input-requests/extension-points": {
-   "values": [
-    "INPUT_REQUEST_LISTS"
-   ],
-   "types": [
-    "InputRequest",
-    "InputRequestBodyProps",
-    "InputRequestDecision",
-    "InputRequestDescription",
-    "InputRequestSource",
-    "PendingEvent",
-    "PendingEventFeed"
-   ],
-   "points": [
-    {
-     "name": "INPUT_REQUEST_LISTS.sources",
-     "id": "input-requests.sources",
-     "doc": "待用户回应的请求从哪来。entry: InputRequestSource"
-    },
-    {
-     "name": "INPUT_REQUEST_LISTS.feeds",
-     "id": "input-requests.feeds",
-     "doc": "跨会话「现在在等用户的事件」从哪来（主会话的卡里排子代理的请求、收件箱都靠它，不去翻每个会话的事件）。\r\nentry: PendingEventFeed。本插件自带一条：acp-host 与 harness 的主题（远端机器按需拉 RPC）。"
-    }
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/loomnet/api": {
-   "values": [
-    "LOOMNET_OVERLAY_PAGE",
-    "LOOMNET_SERVICE",
-    "LOOMNET_SETTINGS_PAGE",
-    "MachineTabs",
-    "SELF_ONLY",
-    "machineDotClass",
-    "machineIcon",
-    "machineNameOf",
-    "mapProtoTransport",
-    "useLoomnet",
-    "useLoomnetValue",
-    "useMachines"
-   ],
-   "types": [
-    "LoomHubLink",
-    "LoomMachine",
-    "LoomTransport",
-    "LoomnetService"
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/loomnet/extension-points": {
-   "values": [
-    "LOOMNET_TRANSPORT_PANELS",
-    "SettingsCard"
-   ],
-   "types": [
-    "LoomnetTransportPanelEntry",
-    "LoomnetTransportPanelProps"
-   ],
-   "points": [
-    {
-     "name": "LOOMNET_TRANSPORT_PANELS",
-     "id": "loomnet.transport-panels",
-     "doc": ""
-    }
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/machine-files/api": {
-   "values": [
-    "MACHINE_FILES_SERVICE",
-    "baseNameOf",
-    "formatModified",
-    "formatSize",
-    "joinPath",
-    "parentPath",
-    "pathSegments",
-    "useDirectory",
-    "useDirectoryError",
-    "useDirectoryLoading",
-    "useMachineFiles"
-   ],
-   "types": [
-    "FsEntry",
-    "FsPlace",
-    "MachineFileContent",
-    "MachineFilesService",
-    "MachineRef"
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/model-gateway/api": {
-   "values": [
-    "MODEL_GATEWAY_SERVICE",
-    "useModelGateway",
-    "useModelGatewayValue"
-   ],
-   "types": [
-    "FlatGatewayUsableModel",
-    "GatewayRetrySettings",
-    "ModelGatewayFrontendService",
-    "RetryPolicyDraft",
-    "RetryPolicyOverrideView",
-    "RetryRuleDraft",
-    "TestChannelModelInput",
-    "UpsertChannelPatch"
-   ]
-  },
   "@vantaloom/plugin-sdk/plugins/network-proxy/api": {
    "values": [
     "NETWORK_PROXY_SERVICE",
@@ -1562,18 +349,13 @@
     "MARKET_PERMISSION_LABEL",
     "PLUGIN_MARKET_SERVICE",
     "PluginTaskStatus",
-    "SYSTEM_PACK_NAMES",
     "formatDaysAgo",
     "formatInstalls",
     "formatSize",
     "isGitUrl",
     "isGithubUrl",
-    "isSystemPackId",
-    "isWorkbenchPluginId",
-    "packClaims",
     "repoNameOf",
     "shortGitUrl",
-    "systemPackDisplay",
     "usePluginMarket",
     "usePluginMarketValue"
    ],
@@ -1590,96 +372,7 @@
     "PackMemberResult",
     "PluginMarketService",
     "PluginTask",
-    "SuitePlugin",
-    "SystemPackDisplay"
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/projects/api": {
-   "values": [
-    "EMPTY_TEMPLATE",
-    "PROJECTS_SERVICE",
-    "useLiveProjectIds",
-    "useProjectList",
-    "useProjectsService"
-   ],
-   "types": [
-    "ProjectPatch",
-    "ProjectRecord",
-    "ProjectSessionsChoice",
-    "ProjectTemplate",
-    "ProjectsService"
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/projects/contract": {
-   "values": [
-    "EMPTY_TEMPLATE",
-    "formatMachineWorkspaceUri",
-    "parseMachineWorkspaceUri"
-   ],
-   "types": [
-    "ProjectMachineRootMeta",
-    "ProjectPatch",
-    "ProjectRecord",
-    "ProjectSessionsChoice",
-    "ProjectTemplate"
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/pull-request/api": {
-   "values": [
-    "PrDocument",
-    "PrOverview",
-    "PrSidePanel"
-   ],
-   "types": [
-    "PrDocumentHandle"
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/pull-requests/api": {
-   "values": [
-    "MERGE_METHOD_LABEL",
-    "PR_STATUS_LABEL",
-    "PULL_REQUESTS_SERVICE",
-    "REVIEW_STATE_LABEL",
-    "reviewRoute",
-    "usePullRequest",
-    "usePullRequests",
-    "usePullRequestsValue"
-   ],
-   "types": [
-    "PrAutoFix",
-    "PrBug",
-    "PrCheck",
-    "PrComment",
-    "PrCommit",
-    "PrFile",
-    "PrFileStatus",
-    "PrMergeMethod",
-    "PrPart",
-    "PrPerson",
-    "PrReview",
-    "PrReviewKind",
-    "PrReviewState",
-    "PrStatus",
-    "PullRequest",
-    "PullRequestsService"
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/review/api": {
-   "values": [
-    "openReviewSettings"
-   ],
-   "types": []
-  },
-  "@vantaloom/plugin-sdk/plugins/session-files/api": {
-   "values": [
-    "SESSION_FILES_SERVICE",
-    "useComposerDraft",
-    "useSessionFiles"
-   ],
-   "types": [
-    "ComposerDraft",
-    "ComposerOptions",
-    "SessionFilesService"
+    "SuitePlugin"
    ]
   },
   "@vantaloom/plugin-sdk/plugins/settings/api": {
@@ -1695,8 +388,8 @@
     "toggleListItem",
     "useCoreSettingsService",
     "useCoreSettingsState",
-    "useSettingsPinnedPlugins",
-    "useToggleSettingsPinned",
+    "usePins",
+    "useSettingsPins",
     "useUiState",
     "useUiStateHandle",
     "useUiStateService"
@@ -1705,18 +398,10 @@
     "AppearancePrefs",
     "CoreSettingsService",
     "CoreSettingsState",
-    "DiagnosticRecord",
-    "DiagnosticsPolicyPrefs",
-    "DiagnosticsView",
     "GeneralPrefs",
-    "RuntimeMemoryView",
     "SendKeyPreference",
     "SettingsWindowGroup",
     "SettingsWindowPage",
-    "ShortcutItem",
-    "StorageBucketItem",
-    "StorageTierKey",
-    "StorageUsageView",
     "UiStateBinding",
     "UiStateEntries",
     "UiStateHandle",
@@ -1726,6 +411,7 @@
   },
   "@vantaloom/plugin-sdk/plugins/settings/contract": {
    "values": [
+    "CORE_SETTINGS_SERVICE",
     "SETTINGS_REVISIONS_TOPIC",
     "UI_STATE_SERVICE",
     "createUiStateHandleForTests",
@@ -1819,6 +505,10 @@
   "@vantaloom/plugin-sdk/plugins/shell/api": {
    "values": [
     "INNER_SIDEBAR_WIDTH",
+    "KEYBINDINGS_SERVICE",
+    "MACHINES_SERVICE",
+    "MachineMenuLabel",
+    "MachineTabs",
     "SHELL_LAYOUT_SERVICE",
     "STAGE_GAP",
     "STAGE_MIN_WIDTH",
@@ -1827,18 +517,29 @@
     "isInnerSidebarDocked",
     "isInnerSidebarFlyout",
     "isInnerSidebarPinnedShown",
+    "keysOf",
+    "keysText",
+    "machineNameOf",
     "matchesKeys",
     "stageFits",
+    "useCustomKeys",
+    "useKeyLabel",
+    "useMachineConnectPage",
+    "useMachines",
     "useShellLayout",
     "useShellLayoutValue"
    ],
    "types": [
+    "KeybindingsService",
+    "Machine",
+    "MachinesService",
     "ShellLayoutPlan"
    ]
   },
   "@vantaloom/plugin-sdk/plugins/shell/extension-points": {
    "values": [
     "KEYBINDINGS",
+    "MACHINE_SOURCES",
     "SEARCH_PROVIDERS",
     "SHELL_SEAMS",
     "SHELL_SLOTS",
@@ -1846,6 +547,8 @@
    ],
    "types": [
     "KeybindingEntry",
+    "Machine",
+    "MachineSourceEntry",
     "SearchHit",
     "SearchProviderEntry",
     "StageViewEntry"
@@ -1959,25 +662,17 @@
     {
      "name": "KEYBINDINGS",
      "id": "shell.keybindings",
-     "doc": "全局快捷键（外框只挂一个监听）。按键写法：修饰键 Ctrl / Alt / Shift / Meta / Mod（Ctrl 或 ⌘）加一个键，用 + 连起来，\r\n键是字母、数字、Space、\\、[、] 之类（按物理键位比，和输入法、大小写无关），如 \"Mod+K\"、\"Alt+Shift+\\\"。\r\n修饰键要完全一致。同 id 后登记的取代先登记的——改键 = 用同一个 id 再登记一条。"
+     "doc": "全局快捷键（外框只挂一个监听）。按键写法：修饰键 Ctrl / Alt / Shift / Meta / Mod（Ctrl 或 ⌘）加一个键，用 + 连起来，\r\n键是字母、数字、\\、[、] 之类，或键位名（Space、Enter、F5、ArrowUp、Delete……），按物理键位比，和输入法、大小写无关，\r\n如 \"Mod+K\"、\"Alt+Shift+\\\"。\r\n修饰键要完全一致。同 id 后登记的取代先登记的。用户改过的键见 api.ts 的 useCustomKeys / useKeyLabel。"
     },
     {
      "name": "STAGE_VIEWS",
      "id": "stage.views",
      "doc": "主画布按路由挑一个视图（第一个 match 的）；都不认就显示路由占位。"
-    }
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/sidebar-panels/extension-points": {
-   "values": [
-    "REVIEW_PANEL_SEAM"
-   ],
-   "types": [],
-   "points": [
+    },
     {
-     "name": "REVIEW_PANEL_SEAM",
-     "id": "sidebar.panel.review",
-     "doc": "缝：审查面板整块。"
+     "name": "MACHINE_SOURCES",
+     "id": "shell.machine-sources",
+     "doc": "能连到的机器从哪来（取第一条）：登记以后，选机器的地方都出现那些机器。读取一律用服务 `machines`。"
     }
    ]
   },
@@ -2032,34 +727,6 @@
      "id": "sidebar.account.menu",
      "doc": "账号栏下拉菜单（主题项之前）。context: void，内容用 DropdownMenuItem"
     }
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/storage/extension-points": {
-   "values": [
-    "STORAGE_SLOTS"
-   ],
-   "types": [],
-   "points": [
-    {
-     "name": "STORAGE_SLOTS.cards",
-     "id": "storage.page.cards",
-     "doc": "存储页上、占用总览下面的设置卡片（与腾空间有关的设置，例如临时会话的清理天数，L65）。用 SettingsCard。context: void"
-    }
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/syntax-highlight/api": {
-   "values": [
-    "SYNTAX_HIGHLIGHT_SERVICE",
-    "SYNTAX_HIGHLIGHT_SETTINGS_PAGE",
-    "useSyntaxHighlightService",
-    "useSyntaxHighlightState"
-   ],
-   "types": [
-    "SyntaxHighlightService",
-    "SyntaxHighlightState",
-    "SyntaxThemeId",
-    "SyntaxThemePair",
-    "SyntaxTokenPalette"
    ]
   },
   "@vantaloom/plugin-sdk/plugins/tabs/api": {
@@ -2140,167 +807,6 @@
     }
    ]
   },
-  "@vantaloom/plugin-sdk/plugins/terminal-sessions/api": {
-   "values": [
-    "TERMINAL_SESSIONS_SERVICE",
-    "applyConversationChange",
-    "isAgentTerminal",
-    "isLive",
-    "statusLabel",
-    "terminalBelongsTo",
-    "terminalName",
-    "useMachineShells",
-    "useTerminalSession",
-    "useTerminalSessions"
-   ],
-   "types": [
-    "TerminalConversationChange",
-    "TerminalCreateOptions",
-    "TerminalSession",
-    "TerminalSessionsService",
-    "TerminalShell",
-    "TerminalStatus"
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/terminal-sessions/contract": {
-   "values": [
-    "applyConversationChange",
-    "isAgentTerminal",
-    "isLive",
-    "terminalBelongsTo",
-    "terminalName"
-   ],
-   "types": [
-    "TerminalConversationChange"
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/terminal-station/extension-points": {
-   "values": [
-    "TERMINAL_STATION_SEAMS"
-   ],
-   "types": [
-    "NewTerminalMenuProps"
-   ],
-   "points": [
-    {
-     "name": "TERMINAL_STATION_SEAMS.panel",
-     "id": "terminal-station.panel",
-     "doc": "左轨「终端」的内侧栏面板。props: 无"
-    },
-    {
-     "name": "TERMINAL_STATION_SEAMS.stage",
-     "id": "terminal-station.stage",
-     "doc": "主画布的终端页（一个终端，或一组分屏）。props: { route: string }"
-    },
-    {
-     "name": "TERMINAL_STATION_SEAMS.newMenu",
-     "id": "terminal-station.new-menu",
-     "doc": "「新建终端」下拉菜单（左栏标题行的加号、分屏里的「新终端」子菜单）的内容：一项项 DropdownMenuItem（可以有子菜单），\n选了调 open(…) 开一个。props: NewTerminalMenuProps"
-    }
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/terminal/api": {
-   "values": [
-    "TerminalPane"
-   ],
-   "types": [
-    "TerminalPaneProps"
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/terminal/extension-points": {
-   "values": [
-    "TERMINAL_EVENTS",
-    "TERMINAL_HOST_DROP_ATTR",
-    "TERMINAL_PANE_DROP_ATTR",
-    "TERMINAL_SPLIT_DROP_TARGET_ID"
-   ],
-   "types": [
-    "TerminalSplitIntoEvent"
-   ],
-   "points": [
-    {
-     "name": "TERMINAL_HOST_DROP_ATTR",
-     "id": "data-vtl-drop-terminal-host",
-     "doc": ""
-    },
-    {
-     "name": "TERMINAL_PANE_DROP_ATTR",
-     "id": "data-vtl-drop-terminal-pane",
-     "doc": ""
-    },
-    {
-     "name": "TERMINAL_SPLIT_DROP_TARGET_ID",
-     "id": "terminal-split",
-     "doc": ""
-    },
-    {
-     "name": "TERMINAL_EVENTS.splitInto",
-     "id": "terminal/split-into",
-     "doc": ""
-    }
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/updater/api": {
-   "values": [
-    "EMPTY_UPDATE",
-    "UPDATE_PAGE",
-    "marketWritesBlocked",
-    "updateBusy",
-    "updateFailed",
-    "useMarketWritesBlocked"
-   ],
-   "types": []
-  },
-  "@vantaloom/plugin-sdk/plugins/workspace-files/api": {
-   "values": [
-    "FileTypeIcon",
-    "FolderTypeIcon",
-    "WORKING_VERSION",
-    "WORKSPACE_FILES_SERVICE",
-    "fileTypeIcon",
-    "useWorkspaceFiles",
-    "useWorkspaceFilesValue"
-   ],
-   "types": [
-    "FileChange",
-    "FileChangeStatus",
-    "FileContent",
-    "FileContentKind",
-    "FileDiff",
-    "FileDiffOptions",
-    "FileEntry",
-    "FileVersion",
-    "GitChangeScope",
-    "WorkspaceFilesService",
-    "WorkspaceLoadStatus",
-    "WorkspaceRoot"
-   ]
-  },
-  "@vantaloom/plugin-sdk/plugins/workspace-files/extension-points": {
-   "values": [
-    "FILE_CHANGE_SOURCES",
-    "FILE_VERSION_SOURCES"
-   ],
-   "types": [
-    "FileChangeSourceArgs",
-    "FileChangeSourceEntry",
-    "FileDiffArgs",
-    "FileVersionArgs",
-    "FileVersionSourceEntry"
-   ],
-   "points": [
-    {
-     "name": "FILE_CHANGE_SOURCES",
-     "id": "workspace.change-sources",
-     "doc": ""
-    },
-    {
-     "name": "FILE_VERSION_SOURCES",
-     "id": "workspace.version-sources",
-     "doc": "贡献列表 FILE_VERSION_SOURCES：文件标签的版本下拉里，除了工作区与 Git 提交以外的版本从哪来（比如会话文件夹插件的文件历史：\n智能体每次改这个文件之前 / 之后的样子）。版本 kind 为 \"history\"、sourceId 为来源 id。"
-    }
-   ]
-  },
   "@vantaloom/plugin-sdk/shared/chunked-rows": {
    "values": [
     "ChunkedRows"
@@ -2317,7 +823,6 @@
    "values": [
     "GlobalContextMenuHost",
     "SelectionContextItems",
-    "readSelectedText",
     "useSelectionQuoteTarget"
    ],
    "types": []
@@ -2387,26 +892,9 @@
     "HintSide"
    ]
   },
-  "@vantaloom/plugin-sdk/shared/hold-confirm-controller": {
-   "values": [
-    "HOLD_MS",
-    "createHoldConfirmController",
-    "isHoldTriggerKey",
-    "resolveInlineRollbackMode",
-    "shouldStartHoldOnPointerDown"
-   ],
-   "types": [
-    "HoldConfirmController",
-    "HoldConfirmControllerOptions"
-   ]
-  },
   "@vantaloom/plugin-sdk/shared/hold-confirm-item": {
    "values": [
-    "HOLD_MS",
-    "HoldConfirmButton",
-    "HoldConfirmItem",
-    "resolveInlineRollbackMode",
-    "useHoldConfirm"
+    "HoldConfirmItem"
    ],
    "types": []
   },
@@ -2415,11 +903,10 @@
     "getLocale",
     "registerMessages",
     "setLocale",
+    "subscribeLocale",
     "t",
     "tLabel",
-    "tPluginMeta",
     "useLocale",
-    "usePluginMeta",
     "useT",
     "useTranslateLabel"
    ],
@@ -2430,24 +917,11 @@
     "TFunction"
    ]
   },
-  "@vantaloom/plugin-sdk/shared/line-diff": {
-   "values": [
-    "diffLines",
-    "lineDiffStats",
-    "toUnifiedDiff"
-   ],
-   "types": [
-    "LineDiffLine",
-    "LineDiffOptions",
-    "LineDiffType"
-   ]
-  },
   "@vantaloom/plugin-sdk/shared/loading-state": {
    "values": [
     "CodeDiffSkeleton",
     "DefaultPanelLoadingState",
     "LOADING_SEAMS",
-    "LoadingProgressBar",
     "OverlayLoadingBar",
     "PanelLoadingState",
     "useDelayedReveal"
@@ -2470,46 +944,6 @@
     "ImageLightboxProps"
    ]
   },
-  "@vantaloom/plugin-sdk/shared/media/image-view": {
-   "values": [
-    "INITIAL_VIEW",
-    "MAX_SCALE",
-    "PAN_STEP",
-    "ZOOM_STEPS",
-    "anchorInFrame",
-    "canZoomIn",
-    "canZoomOut",
-    "clampOffset",
-    "clampScale",
-    "displayScale",
-    "doubleClickScale",
-    "fitScale",
-    "frameOf",
-    "imageRect",
-    "isPannable",
-    "originTransform",
-    "panBy",
-    "quarterTurns",
-    "rectContains",
-    "rotateView",
-    "rotatedSize",
-    "stepScale",
-    "stepZoom",
-    "toggleZoomAt",
-    "viewCursor",
-    "wheelZoomFactor",
-    "zoomTo"
-   ],
-   "types": [
-    "Frame",
-    "ImageView",
-    "Insets",
-    "Point",
-    "Rect",
-    "Size",
-    "ViewGeometry"
-   ]
-  },
   "@vantaloom/plugin-sdk/shared/media/image-viewer": {
    "values": [
     "ImageViewer",
@@ -2521,24 +955,6 @@
     "ImageViewerProps"
    ]
   },
-  "@vantaloom/plugin-sdk/shared/media/media-chrome": {
-   "values": [
-    "MEDIA_TEXT_BUTTON_CLASS",
-    "MediaBadge",
-    "MediaButton",
-    "MediaDivider",
-    "MediaFailure",
-    "MediaSpinner",
-    "MediaToolbar",
-    "SPINNER_DELAY_MS",
-    "STOP_REACT_BUBBLING",
-    "controlOf",
-    "downloadMedia"
-   ],
-   "types": [
-    "MediaTone"
-   ]
-  },
   "@vantaloom/plugin-sdk/shared/media/media-format": {
    "values": [
     "SIZELESS_SVG_WIDTH",
@@ -2548,47 +964,6 @@
    ],
    "types": []
   },
-  "@vantaloom/plugin-sdk/shared/media/media-keys": {
-   "values": [
-    "SEEK_STEP_SECONDS",
-    "VOLUME_STEP",
-    "imageKeyAction",
-    "keyBelongsToControl",
-    "videoKeyAction"
-   ],
-   "types": [
-    "ImageKeyAction",
-    "KeyLike",
-    "VideoKeyAction"
-   ]
-  },
-  "@vantaloom/plugin-sdk/shared/media/use-video-playback": {
-   "values": [
-    "useVideoPlayback"
-   ],
-   "types": [
-    "Playback"
-   ]
-  },
-  "@vantaloom/plugin-sdk/shared/media/video-playback": {
-   "values": [
-    "CONTROLS_IDLE_MS",
-    "PLAYBACK_RATES",
-    "bufferedEnd",
-    "clampTime",
-    "formatMediaTime",
-    "formatRate",
-    "mediaErrorKind",
-    "nextVolume",
-    "pointerRatio",
-    "volumeLevel"
-   ],
-   "types": [
-    "MediaErrorKind",
-    "TimeRangesLike",
-    "VolumeLevel"
-   ]
-  },
   "@vantaloom/plugin-sdk/shared/media/video-player": {
    "values": [
     "VideoPlayer"
@@ -2597,33 +972,16 @@
     "VideoPlayerProps"
    ]
   },
-  "@vantaloom/plugin-sdk/shared/media/video-sliders": {
-   "values": [
-    "VideoSeekBar",
-    "VideoVolumeSlider"
-   ],
-   "types": []
-  },
   "@vantaloom/plugin-sdk/shared/menu": {
    "values": [
     "ContextMenuKit",
     "MENU_CONTENT_CLASS",
     "Menu",
     "MenuCheckBox",
-    "MenuSwitch",
     "MenuValue"
    ],
    "types": [
     "MenuChoiceOption"
-   ]
-  },
-  "@vantaloom/plugin-sdk/shared/model-icon": {
-   "values": [
-    "RecognizedModelIcon",
-    "isModelIconRecognized"
-   ],
-   "types": [
-    "ModelIconComponent"
    ]
   },
   "@vantaloom/plugin-sdk/shared/pane-icon-button": {
@@ -2649,113 +1007,17 @@
     "PrStatus"
    ]
   },
-  "@vantaloom/plugin-sdk/shared/prompt-token-parse": {
-   "values": [
-    "BARE_AT_REGEX",
-    "CANVAS_COMMAND_REGEX",
-    "CHAT_REF_PREFIX",
-    "COMMAND_TOKEN_REGEX",
-    "HEAD_COMMAND_REGEX",
-    "MODEL_COMMAND_REGEX",
-    "QUOTED_FILE_REGEX",
-    "SKILL_COMMAND_REGEX",
-    "absorbTokenDelimiters",
-    "chatIdTail",
-    "chatTokenRaw",
-    "fileTokenRaw",
-    "gitTokenRaw",
-    "insertNeedsTrailingDelimiter",
-    "isBareAtChipBody",
-    "isFolderPath",
-    "parsePromptSegments",
-    "pathDisplayName",
-    "tokenNeedsLeadingBoundary",
-    "tokenNeedsTrailingDelimiter",
-    "tokenSegmentMark",
-    "tokenSegmentNamespaceLabel",
-    "tokenSegmentTone"
-   ],
-   "types": [
-    "PromptSegment",
-    "PromptTokenAttachmentMeta",
-    "PromptTokenKind",
-    "PromptTokenQuoteMeta",
-    "PromptTokenSegment"
-   ]
-  },
-  "@vantaloom/plugin-sdk/shared/prompt-tokens": {
-   "values": [
-    "BARE_AT_REGEX",
-    "CANVAS_COMMAND_REGEX",
-    "COMMAND_TOKEN_REGEX",
-    "HEAD_COMMAND_REGEX",
-    "PROMPT_TOKEN_CLASS",
-    "PROMPT_TOKEN_ICON_CLASS",
-    "PROMPT_TOKEN_MARK_CLASS",
-    "PROMPT_TOKEN_NAME_CLASS",
-    "PromptTokenChips",
-    "QUOTED_FILE_REGEX",
-    "SKILL_COMMAND_REGEX",
-    "TokenImagePreview",
-    "TokenPreviewPopover",
-    "TokenQuotePreview",
-    "absorbTokenDelimiters",
-    "attachTokenIsImage",
-    "chatIdTail",
-    "chatTokenRaw",
-    "fileTokenRaw",
-    "insertNeedsTrailingDelimiter",
-    "isBareAtChipBody",
-    "isFolderPath",
-    "parsePromptSegments",
-    "pathDisplayName",
-    "tokenNeedsLeadingBoundary",
-    "tokenNeedsTrailingDelimiter",
-    "tokenSegmentDisplayName",
-    "tokenSegmentMark",
-    "tokenSegmentNamespaceLabel",
-    "tokenSegmentTone"
-   ],
-   "types": [
-    "PromptSegment",
-    "PromptTokenAttachmentMeta",
-    "PromptTokenKind",
-    "PromptTokenQuoteMeta",
-    "PromptTokenSegment"
-   ]
-  },
   "@vantaloom/plugin-sdk/shared/reveal": {
    "values": [
     "Reveal"
    ],
    "types": []
   },
-  "@vantaloom/plugin-sdk/shared/round-cut": {
-   "values": [
-    "isRoundCutUserEvent"
-   ],
-   "types": []
-  },
-  "@vantaloom/plugin-sdk/shared/row-open-state": {
-   "values": [
-    "FlowRowOpenContext",
-    "createFlowRowOpenStore",
-    "useRowOpen"
-   ],
-   "types": [
-    "FlowRowOpenStore"
-   ]
-  },
   "@vantaloom/plugin-sdk/shared/sidebar-icons": {
    "values": [
-    "AgentsGlyph",
     "RailExtensionsGlyph",
     "RailHelpGlyph",
-    "RailHomeGlyph",
-    "RailProjectFolderGlyph",
-    "RailReviewGlyph",
-    "RailSettingsGlyph",
-    "RailTerminalGlyph"
+    "RailSettingsGlyph"
    ],
    "types": [
     "StatefulGlyphProps"
@@ -2784,22 +1046,6 @@
     "TabStripProps"
    ]
   },
-  "@vantaloom/plugin-sdk/shared/terminal-split-tree": {
-   "values": [
-    "buildRowSplitTree",
-    "listSplitSessionIds",
-    "pruneSplitTree",
-    "removeSessionsFromTree",
-    "splitTreeAtLeaf",
-    "swapAdjacentSplitLeaves",
-    "updateSplitBranchRatio"
-   ],
-   "types": [
-    "SplitDirection",
-    "SplitSide",
-    "SplitTreeNode"
-   ]
-  },
   "@vantaloom/plugin-sdk/shared/time-ago": {
    "values": [
     "dateBucket",
@@ -2817,19 +1063,14 @@
    "values": [
     "LONG_PRESS_MOVE_TOLERANCE_PX",
     "LONG_PRESS_MS",
-    "collectFolderSubtreeIds",
     "computeMatchedCornerRadiiFromBoxes",
-    "computeQuadrantSplitSide",
-    "computeReorderedSortOrders",
-    "computeSplitPreviewRect",
     "isPointInRect",
     "measureMatchedStageRadii",
     "toRectBox",
     "useStageMatchedRadius"
    ],
    "types": [
-    "RectBox",
-    "SplitSide"
+    "RectBox"
    ]
   },
   "@vantaloom/ui": {
@@ -2868,13 +1109,6 @@
     "Textarea",
     "cn",
     "toast"
-   ],
-   "types": []
-  },
-  "@vantaloom/ui/components/agent-message": {
-   "values": [
-    "AgentMessageAction",
-    "AgentMessageActions"
    ],
    "types": []
   },
@@ -2967,16 +1201,15 @@
    ],
    "types": []
   },
-  "@vantaloom/ui/components/dock-pop": {
+  "@vantaloom/ui/components/diff-stat": {
    "values": [
-    "DockPop"
+    "DiffStat"
    ],
    "types": []
   },
-  "@vantaloom/ui/components/dot-matrix-loader": {
+  "@vantaloom/ui/components/dock-pop": {
    "values": [
-    "DotMatrixLoader",
-    "dotMatrixLoaderVariants"
+    "DockPop"
    ],
    "types": []
   },
@@ -3101,19 +1334,6 @@
    ],
    "types": []
   },
-  "@vantaloom/ui/components/terminal-tab-group": {
-   "values": [
-    "TerminalTabSurface",
-    "createTerminalTheme"
-   ],
-   "types": [
-    "TerminalTabSession",
-    "TerminalTabStatus",
-    "TerminalTabSurfaceApi",
-    "TerminalTabSurfaceLabels",
-    "TerminalTabSurfaceProps"
-   ]
-  },
   "@vantaloom/ui/components/textarea": {
    "values": [
     "Textarea"
@@ -3129,15 +1349,6 @@
    ],
    "types": []
   },
-  "@vantaloom/ui/hooks/flip-plan": {
-   "values": [
-    "planFlip",
-    "translateY"
-   ],
-   "types": [
-    "FlipMeasure"
-   ]
-  },
   "@vantaloom/ui/hooks/use-exit-transition": {
    "values": [
     "useExitTransition",
@@ -3145,14 +1356,6 @@
    ],
    "types": [
     "ExitTransitionPhase"
-   ]
-  },
-  "@vantaloom/ui/hooks/use-flip-list": {
-   "values": [
-    "useFlipList"
-   ],
-   "types": [
-    "FlipListOptions"
    ]
   },
   "@vantaloom/ui/hooks/use-mac-like": {
@@ -3165,26 +1368,6 @@
    "values": [
     "activatableProps",
     "activatableRowProps"
-   ],
-   "types": []
-  },
-  "@vantaloom/ui/lib/ansi": {
-   "values": [
-    "parseAnsi",
-    "shellOutputAnchorOffset",
-    "shellOutputText",
-    "stripAnsi"
-   ],
-   "types": [
-    "AnsiSegment",
-    "AnsiStyle"
-   ]
-  },
-  "@vantaloom/ui/lib/attachment-bytes": {
-   "values": [
-    "decodeStrictText",
-    "formatAttachmentBytes",
-    "readFileAsStrictText"
    ],
    "types": []
   },
@@ -3226,15 +1409,6 @@
    "types": [
     "CodeEditorCallbacks",
     "CodeEditorOptions"
-   ]
-  },
-  "@vantaloom/ui/lib/composer-send-key": {
-   "values": [
-    "COMPOSER_SEND_KEY_LABELS",
-    "isComposerSubmitKey"
-   ],
-   "types": [
-    "ComposerSendKeyMode"
    ]
   },
   "@vantaloom/ui/lib/json-syntax-error": {
@@ -3281,42 +1455,18 @@
   },
   "@vantaloom/workbench-kernel": {
    "values": [
-    "BackendService",
     "COMPANION_DEFAULT_WIDTH",
     "COMPANION_MIN_WIDTH",
-    "ConnectMuxClient",
     "Context",
     "KERNEL_TOPICS",
-    "MUX_FLAG",
-    "MUX_HEADER_LEN",
-    "MUX_KIND",
-    "MUX_MAGIC",
-    "NODE_ID_HEADER",
-    "PluginManagerService",
     "PluginViewErrorBoundary",
-    "RemotePluginManagerView",
     "Seam",
     "Service",
-    "ShellService",
     "Slot",
     "SlotItemErrorBoundary",
     "TABS_DEFAULT_RATIO",
-    "TabsService",
-    "UIService",
     "WorkbenchProvider",
-    "WorkbenchTransport",
-    "createWorkbenchKernel",
-    "decodeMuxErrorPayload",
-    "encodeMuxFrame",
-    "encodeMuxOpenPayload",
-    "extractRoutingHeaders",
-    "latestById",
-    "mapConnectCodeString",
-    "normalizeKernelPluginState",
-    "normalizeKernelPluginStates",
-    "qosNumberToPriority",
-    "qosTierToRawPriority",
-    "useBackendState",
+    "ask",
     "useBackendTopic",
     "useConnectionState",
     "useContributionOwners",
@@ -3329,32 +1479,27 @@
     "useTabGroup",
     "useTabKinds",
     "useTabsLayout",
-    "useUIVersion",
     "useWorkbench"
    ],
    "types": [
-    "BackendSnapshot",
-    "BootstrapPayload",
+    "BackendService",
     "CompanionItemOption",
-    "ConnectMuxClientOptions",
     "ContributionEntry",
     "ExternalPluginDescriptor",
-    "FleetMachine",
-    "FleetSummary",
-    "HubProblem",
     "KernelPluginState",
+    "LabelText",
     "ManagedPluginSnapshot",
     "OpenTabOptions",
     "PluginDescriptor",
+    "PluginManagerService",
     "PluginViewErrorBoundaryProps",
     "PluginViewFallbackProps",
     "RailIconSource",
     "RailItemOption",
     "RailSection",
-    "RemotePluginErrorReporter",
     "SeamWrapper",
-    "SelfUpdateState",
     "ShellActivityEntry",
+    "ShellService",
     "ShellSnapshot",
     "SlotItem",
     "TabCloseBlock",
@@ -3363,14 +1508,12 @@
     "TabKindOption",
     "TabRenderProps",
     "TabsLayoutSnapshot",
-    "TabsPersistedLayout",
+    "TabsService",
     "TopicDeliveryEvent",
-    "TransportClock",
-    "TransportWireMode",
-    "WebSocketLike",
+    "UIService",
     "WorkbenchConnectionPhase",
     "WorkbenchConnectionSnapshot",
-    "WorkbenchTransportOptions"
+    "WorkbenchTransport"
    ]
   }
  },
@@ -3381,23 +1524,8 @@
    "doc": ""
   },
   {
-   "name": "agentRuntimes",
-   "type": "AgentRuntimesService",
-   "doc": ""
-  },
-  {
    "name": "backend",
    "type": "BackendService",
-   "doc": ""
-  },
-  {
-   "name": "browserSessions",
-   "type": "BrowserSessionsService",
-   "doc": ""
-  },
-  {
-   "name": "conversations",
-   "type": "ConversationService",
    "doc": ""
   },
   {
@@ -3421,23 +1549,13 @@
    "doc": ""
   },
   {
-   "name": "gitRepos",
-   "type": "GitReposService",
+   "name": "keybindings",
+   "type": "KeybindingsService",
    "doc": ""
   },
   {
-   "name": "loomnet",
-   "type": "LoomnetService",
-   "doc": ""
-  },
-  {
-   "name": "machineFiles",
-   "type": "MachineFilesService",
-   "doc": ""
-  },
-  {
-   "name": "modelGateway",
-   "type": "ModelGatewayFrontendService",
+   "name": "machines",
+   "type": "MachinesService",
    "doc": ""
   },
   {
@@ -3456,21 +1574,6 @@
    "doc": ""
   },
   {
-   "name": "projects",
-   "type": "ProjectsService",
-   "doc": ""
-  },
-  {
-   "name": "pullRequests",
-   "type": "PullRequestsService",
-   "doc": ""
-  },
-  {
-   "name": "sessionFiles",
-   "type": "SessionFilesService",
-   "doc": ""
-  },
-  {
    "name": "shell",
    "type": "ShellService",
    "doc": ""
@@ -3481,19 +1584,8 @@
    "doc": ""
   },
   {
-   "name": "syntaxHighlight",
-   "type": "SyntaxHighlightService",
-   "optional": true,
-   "doc": ""
-  },
-  {
    "name": "tabs",
    "type": "TabsService",
-   "doc": ""
-  },
-  {
-   "name": "terminalSessions",
-   "type": "TerminalSessionsService",
    "doc": ""
   },
   {
@@ -3505,97 +1597,12 @@
    "name": "uiState",
    "type": "UiStateService",
    "doc": ""
-  },
-  {
-   "name": "workspaceFiles",
-   "type": "WorkspaceFilesService",
-   "doc": ""
   }
  ],
  "events": [
   {
    "name": "backend/account-switched",
    "type": "(nextAccountKey: string, previousAccountKey: string) => void",
-   "doc": ""
-  },
-  {
-   "name": "browser/page-closed",
-   "type": "(pageId: string, page?: BrowserPage) => void",
-   "doc": "一个网页被后端关掉了（agent 调用 vantaloom_browser_close、网页 JS window.close()、或快照对账发现已销毁）： 界面同步关掉所有指向它的浏览器侧边标签（含当前不活跃会话组里的标签），绝不退化成空白起始页。"
-  },
-  {
-   "name": "browser/page-opened",
-   "type": "(page: BrowserPage, options: { activate: boolean; restore?: boolean }) => void",
-   "doc": "一个网页被开出来了（agent 开的，或网页里 target=_blank / window.open 开的）：界面给它开一个标签。 restore = 这个窗口刚连上时补开已经开着的网页（新开的窗口、刷新）：只补标签，不激活、不展开右侧栏。"
-  },
-  {
-   "name": "companion-files/reveal",
-   "type": "(path: string) => void",
-   "doc": ""
-  },
-  {
-   "name": "companion-trace/reveal",
-   "type": "(conversationId: string, eventId: string) => void",
-   "doc": ""
-  },
-  {
-   "name": "conversation-settings/close",
-   "type": "() => void",
-   "doc": ""
-  },
-  {
-   "name": "conversation-settings/open",
-   "type": "(conversationId: string, section?: string) => void",
-   "doc": ""
-  },
-  {
-   "name": "conversation/insert-into-composer",
-   "type": "(groupId: string, text: string) => void",
-   "doc": ""
-  },
-  {
-   "name": "conversation/open-artifact",
-   "type": "(groupId: string, artifact: OpenArtifactRequest) => void",
-   "doc": ""
-  },
-  {
-   "name": "conversation/open-command",
-   "type": "(request: OpenCommandRequest) => void",
-   "doc": ""
-  },
-  {
-   "name": "conversation/open-diff",
-   "type": "(groupId: string, file: AgentConversationFlowFile) => void",
-   "doc": ""
-  },
-  {
-   "name": "conversation/open-file",
-   "type": "(groupId: string, file: AgentConversationFlowFile) => void",
-   "doc": ""
-  },
-  {
-   "name": "conversation/open-file-ref",
-   "type": "(groupId: string, ref: FileRefRequest) => void",
-   "doc": ""
-  },
-  {
-   "name": "conversation/open-folder",
-   "type": "(groupId: string, path: string) => void",
-   "doc": ""
-  },
-  {
-   "name": "conversation/open-pull-request",
-   "type": "(groupId: string, number: number) => void",
-   "doc": ""
-  },
-  {
-   "name": "conversation/reveal-file-ref",
-   "type": "(groupId: string, ref: FileRefRequest) => void",
-   "doc": ""
-  },
-  {
-   "name": "file-viewer/open-diff-tab",
-   "type": "(groupId: string, request: OpenDiffTabRequest) => void",
    "doc": ""
   },
   {
@@ -3627,11 +1634,6 @@
    "name": "tabs/focus-launcher",
    "type": "(groupId: string) => void",
    "doc": "显示标签目录（「+」/ Alt+T）时请求对应 groupId 的搜索框聚焦。"
-  },
-  {
-   "name": "terminal/split-into",
-   "type": "(event: TerminalSplitIntoEvent) => void",
-   "doc": ""
   }
  ]
 }

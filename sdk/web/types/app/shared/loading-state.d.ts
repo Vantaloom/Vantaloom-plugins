@@ -17,11 +17,6 @@ export interface RegionLoadingProps {
     className?: string;
 }
 export declare function useDelayedReveal(delayMs: number): boolean;
-export declare function LoadingProgressBar({ loaded, total, className, }: {
-    loaded?: number;
-    total?: number;
-    className?: string;
-}): React.JSX.Element;
 /**
  * 零布局位移的顶边细加载条：常驻绝对定位在父容器（需 `relative`）顶部，以透明度显隐，
  * 绝不把下方文件树、表格或历史行向下推挤再弹回。

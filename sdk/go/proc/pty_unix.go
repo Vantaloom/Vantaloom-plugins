@@ -68,17 +68,3 @@ func startPTYPlatform(spec PTYSpec) (*ManagedPTY, error) {
 		},
 	}, nil
 }
-
-func startDetachedPlatform(spec Spec) (int, error) {
-	cmd := exec.Command(spec.Path, spec.Args...)
-	cmd.Dir = spec.Dir
-	cmd.Env = spec.Env
-	cmd.SysProcAttr = &syscall.SysProcAttr{Setsid: true}
-	if err := cmd.Start(); err != nil {
-		return 0, err
-	}
-	pid := cmd.Process.Pid
-	// Reap exited children while this parent is running. Setsid still lets the child outlive it.
-	go func() { _ = cmd.Wait() }()
-	return pid, nil
-}

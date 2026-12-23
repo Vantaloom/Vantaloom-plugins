@@ -6,7 +6,7 @@ import (
 )
 
 // base 是底座自己的插件：没有它们就装不了、更新不了别的插件，也出不了问题时的救援界面。它们只随 Vantaloom 一起更新，
-// 市场不显示也不安装，外来的包不许用这些 id。界面那部分的目录在 scripts/base-plugins.mjs，两边由工作台的 check:plugins 核对。
+// 市场不显示也不安装，外来的包不许用这些 id。主仓里的插件就是这些，由工作台的 check:plugins 核对。
 var base = []string{
 	"core.settings",
 	"core.plugin-market",

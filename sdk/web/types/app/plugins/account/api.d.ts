@@ -1,3 +1,4 @@
+import "cordis"
 export declare const ACCOUNT_SERVICE: "account";
 export declare const ACCOUNT_SETTINGS_PAGES: {
     readonly account: "account";

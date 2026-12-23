@@ -42,6 +42,8 @@ type AESVault struct {
 
 var _ Vault = (*AESVault)(nil)
 
+const vaultAdvice = "有备份就放回备份；没有的话，把同一个文件夹里的 vault.key 和 vault.json 都改名，再启动，然后重新填写保存过的密钥"
+
 // OpenAESVault opens or initializes an owner-only (`0700`/`0600`) AES-256-GCM Vault inside vaultDir.
 func OpenAESVault(vaultDir string) (*AESVault, error) {
 	if err := os.MkdirAll(vaultDir, 0o700); err != nil {
@@ -66,7 +68,7 @@ func OpenAESVault(vaultDir string) (*AESVault, error) {
 	if raw, rErr := os.ReadFile(storePath); rErr == nil {
 		var vf aesVaultFile
 		if err := json.Unmarshal(raw, &vf); err != nil {
-			return nil, fmt.Errorf("%w: corrupt vault store: %w", ErrVaultCorrupt, err)
+			return nil, fmt.Errorf("%w：%s：%w。%s", ErrVaultCorrupt, storePath, err, vaultAdvice)
 		}
 		if vf.Entries != nil {
 			entries = vf.Entries
@@ -86,12 +88,12 @@ func loadOrCreateAESKey(path string) ([]byte, error) {
 	raw, err := os.ReadFile(path)
 	if err == nil {
 		if len(raw) != aesVaultKeyBytes {
-			return nil, fmt.Errorf("%w: %s has %d bytes (expected %d)", ErrVaultCorrupt, path, len(raw), aesVaultKeyBytes)
+			return nil, fmt.Errorf("%w：%s 有 %d 字节，应当是 %d。%s", ErrVaultCorrupt, path, len(raw), aesVaultKeyBytes, vaultAdvice)
 		}
 		return raw, nil
 	}
 	if !errors.Is(err, os.ErrNotExist) {
-		return nil, fmt.Errorf("%w: failed reading %s: %w", ErrVaultCorrupt, path, err)
+		return nil, fmt.Errorf("读取密钥库 %s：%w", path, err)
 	}
 	key := make([]byte, aesVaultKeyBytes)
 	if _, err := rand.Read(key); err != nil {

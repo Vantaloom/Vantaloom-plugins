@@ -87,7 +87,7 @@ jobs:
           node-version: "24"
           package-manager-cache: false
       - run: npm install --prefix Vantaloom-ui/sdk/web --ignore-scripts --no-audit --no-fund
-      - name: Type-check and build the interface
+      - name: Check and build the interface
         working-directory: ${{ env.PLUGIN }}
         run: python3 ../../Vantaloom-ui/release.py web "$GITHUB_REF_NAME" "$RUNNER_TEMP/work"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -98,7 +98,11 @@ jobs:
 
   release:
     needs: [plan, build, web]
-    if: ${{ !cancelled() && !failure() && needs.plan.result == 'success' }}
+    # 逐个核对结果：排不到机器的任务不算 failure()，只看它会带着缺一个平台的程序继续。
+    if: >-
+      ${{ !cancelled() && needs.plan.result == 'success'
+      && contains(fromJSON('["success", "skipped"]'), needs.build.result)
+      && contains(fromJSON('["success", "skipped"]'), needs.web.result) }}
     runs-on: ubuntu-latest
     permissions:
       contents: write

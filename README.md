@@ -14,7 +14,7 @@
 
 ```bash
 python scripts/plugin_sdk.py check         # 快照是否与主仓当前提交一致，各插件工作流是否都取本分支
-python scripts/plugin_sdk.py verify        # 用当前提交的快照逐个编译独立 Go 插件，可在后面写插件名只查几个
+python scripts/plugin_sdk.py verify        # 用当前提交的快照逐个检查独立插件的 Go 代码和界面，可在后面写插件名只查几个
 python scripts/plugin_sdk.py sync          # 预览变化的文件
 python scripts/plugin_sdk.py sync --push   # 获授权后推送到公开仓
 ```

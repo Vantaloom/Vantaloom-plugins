@@ -1,0 +1,84 @@
+import * as React from "react";
+import type { FlowRollbackAction } from "../agent-conversation-flow/types";
+import { type TopAnchor } from "../agent-conversation-flow/earlier-prefetch";
+import type { ShellOutputReader } from "../agent-conversation-flow/shell-output-window";
+import type { AgentConversationFlowContextEdit, AgentConversationFlowEvent, AgentConversationFlowFile, AgentConversationFlowLabels, AgentDeliverableContext, FlowArtifact } from "../agent-conversation-flow/types";
+import { type FlowVirtualRow } from "./scroll-memory";
+export type AgentConversationFlowProps = {
+    events: AgentConversationFlowEvent[];
+    labels?: AgentConversationFlowLabels;
+    contextEdit?: AgentConversationFlowContextEdit | null;
+    running?: boolean;
+    modelOutputAt?: number | null;
+    modelActivity?: string | null;
+    readShellOutput?: ShellOutputReader;
+    runStartedAt?: number;
+    bottomInset?: number;
+    className?: string;
+    contentClassName?: string;
+    hasEarlier?: boolean;
+    loadingEarlier?: boolean;
+    onLoadEarlier?: (reason?: {
+        userInitiated: boolean;
+    }) => void;
+    hasMore?: boolean;
+    loadingLater?: boolean;
+    onLoadLater?: () => void;
+    onOpenFile?: (file: AgentConversationFlowFile) => void;
+    replyScrollTop?: boolean;
+    deliverable?: AgentDeliverableContext;
+    rollbackActions?: readonly FlowRollbackAction[];
+    onBranchAssistantMessage?: (event: AgentConversationFlowEvent) => void;
+    onRetry?: (event: AgentConversationFlowEvent) => void;
+    onContinue?: () => void;
+    onActiveEventChange?: (eventId: string | undefined) => void;
+    anchorEventIds?: ReadonlySet<string>;
+    onAtBottomChange?: (atBottom: boolean) => void;
+    footer?: React.ReactNode;
+    arrowKeyNav?: boolean;
+    scrollRestoreKey?: string;
+    shellOutputKey?: string;
+    tailOverscroll?: number;
+    roundTokens?: ReadonlyMap<string, number>;
+    /** 这个会话的产物（L68）：每轮交付的挂成那一轮最后一行下面的卡片行。 */
+    artifacts?: readonly FlowArtifact[];
+};
+export declare function useFlowViewport({ tailOverscroll, hasMore, onAtBottomChange, }: {
+    tailOverscroll?: number;
+    hasMore?: boolean;
+    onAtBottomChange?: (atBottom: boolean) => void;
+}): {
+    viewportRef: React.RefObject<HTMLDivElement | null>;
+    contentRef: React.RefObject<HTMLDivElement | null>;
+    measureContentTopRef: React.RefObject<() => number>;
+    virtualRowsRef: React.RefObject<FlowVirtualRow[]>;
+    topAnchorRef: React.RefObject<TopAnchor | null>;
+    windowTopShiftRef: React.RefObject<{
+        amount: number;
+        at: number;
+    }>;
+    contentTopCacheRef: React.RefObject<number>;
+    ownWriteRef: React.RefObject<{
+        value: number;
+        at: number;
+    }>;
+    ownScrollDebtRef: React.RefObject<number>;
+    writeScrollTop: (viewport: HTMLElement, top: number) => void;
+    shownOverscroll: number;
+    overscrollRef: React.RefObject<number>;
+    shouldFollowBottomRef: React.RefObject<boolean>;
+    lastAtBottomRef: React.RefObject<boolean | null>;
+    onAtBottomChangeRef: React.RefObject<((atBottom: boolean) => void) | undefined>;
+    scrollTop: number;
+    setScrollTop: React.Dispatch<React.SetStateAction<number>>;
+    scrollSpeedRef: React.RefObject<number>;
+    lastScrollTopRef: React.RefObject<number>;
+    lastScrollHeightRef: React.RefObject<number>;
+    scrollDirectionRef: React.RefObject<number>;
+    lastUserScrollAtRef: React.RefObject<number>;
+    fastScrollStreakRef: React.RefObject<number>;
+    viewportHeight: number;
+    windowHeight: number;
+    measureContentTop: () => number;
+    reportAtBottom: () => void;
+};

@@ -1,0 +1,6 @@
+import "./plugins/builtin.git-repos/ui/modules/git-repos/api"
+import "./plugins/builtin.machine-files/ui/modules/machine-files/api"
+import "./plugins/builtin.pull-requests/ui/modules/pull-requests/api"
+import "./plugins/builtin.workspace-files/ui/modules/companion-files/extension-points"
+import "./plugins/builtin.workspace-files/ui/modules/file-viewer/extension-points"
+import "./plugins/builtin.workspace-files/ui/modules/workspace-files/api"

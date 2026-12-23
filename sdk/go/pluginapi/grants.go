@@ -15,4 +15,7 @@ const (
 	GrantDaemon = "daemon"
 	// GrantHubMachines：经账号访问 Hub 上的设备登记。
 	GrantHubMachines = "hub-machines"
+	// GrantHubPath 后面接 Hub 接口的路径，如 "hub:/api/telemetry"，经账号以当前用户的身份访问它。以 / 结尾的包括下面的全部路径。
+	// 登录、密码、兑换和管理接口不给任何插件。
+	GrantHubPath = "hub:"
 )

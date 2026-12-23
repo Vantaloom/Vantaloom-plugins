@@ -4,7 +4,7 @@
 //
 // ⚠️ The context, the questions, the state field order and the default thresholds were measured TOGETHER
 // (legacy probe, 86 samples, re-measured 2026-10-19 at 25/45). Swapping `command` and `context` moved mid-range
-// scores by 0.15–0.25. Changing a word means re-running the live probe (plugins/jev, VTL_JEV_LIVE_PROBE).
+// scores by 0.15–0.25. Changing a word means re-running the live probe (plugin-approval, VTL_JEV_LIVE_PROBE).
 //
 // Two plugins use it and must not import each other: builtin.jev sends it to the JEV channel, and
 // builtin.auto-approval asks the approval model the same questions when JEV is absent (the stand-in scorer).

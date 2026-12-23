@@ -12,6 +12,34 @@ import type { CommandMeta, NodeTarget, ResourceMeta } from "../../../common/v1/c
 export declare const file_vantaloom_plugins_plugin_market_v1_plugin_market: GenFile;
 
 /**
+ * 清单里另一种语言的名字和说明；没写的用原文。
+ *
+ * @generated from message vantaloom.plugins.plugin_market.v1.PluginText
+ */
+export declare type PluginText = Message<"vantaloom.plugins.plugin_market.v1.PluginText"> & {
+  /**
+   * @generated from field: string name = 1;
+   */
+  name: string;
+
+  /**
+   * @generated from field: string summary = 2;
+   */
+  summary: string;
+
+  /**
+   * @generated from field: string description = 3;
+   */
+  description: string;
+};
+
+/**
+ * Describes the message vantaloom.plugins.plugin_market.v1.PluginText.
+ * Use `create(PluginTextSchema)` to create a new message.
+ */
+export declare const PluginTextSchema: GenMessage<PluginText>;
+
+/**
  * @generated from message vantaloom.plugins.plugin_market.v1.MarketPluginItem
  */
 export declare type MarketPluginItem = Message<"vantaloom.plugins.plugin_market.v1.MarketPluginItem"> & {
@@ -144,6 +172,13 @@ export declare type MarketPluginItem = Message<"vantaloom.plugins.plugin_market.
    * @generated from field: repeated string members = 25;
    */
   members: string[];
+
+  /**
+   * 键是语言（"en"）。
+   *
+   * @generated from field: map<string, vantaloom.plugins.plugin_market.v1.PluginText> translations = 26;
+   */
+  translations: { [key: string]: PluginText };
 };
 
 /**
@@ -199,6 +234,11 @@ export declare type InstalledSuitePlugin = Message<"vantaloom.plugins.plugin_mar
    * @generated from field: string problem = 8;
    */
   problem: string;
+
+  /**
+   * @generated from field: map<string, vantaloom.plugins.plugin_market.v1.PluginText> translations = 9;
+   */
+  translations: { [key: string]: PluginText };
 };
 
 /**
@@ -274,9 +314,10 @@ export declare type InstalledMarketPluginItem = Message<"vantaloom.plugins.plugi
   members: string[];
 
   /**
-   * L71：来源。"" = 从市场装的；"system" = 随应用自带的系统插件包（只出现在 MarketSnapshot.system_packs 里，不能卸载、停用、更新）。
+   * 1.0.12 起总是空的（以前 "system" 标系统插件包）。
    *
-   * @generated from field: string source = 13;
+   * @generated from field: string source = 13 [deprecated = true];
+   * @deprecated
    */
   source: string;
 
@@ -322,6 +363,11 @@ export declare type InstalledMarketPluginItem = Message<"vantaloom.plugins.plugi
    * @generated from field: repeated vantaloom.plugins.plugin_market.v1.InstalledSuitePlugin plugins = 20;
    */
   plugins: InstalledSuitePlugin[];
+
+  /**
+   * @generated from field: map<string, vantaloom.plugins.plugin_market.v1.PluginText> translations = 21;
+   */
+  translations: { [key: string]: PluginText };
 };
 
 /**
@@ -488,9 +534,10 @@ export declare type MarketSnapshot = Message<"vantaloom.plugins.plugin_market.v1
   sources: MarketSourceItem[];
 
   /**
-   * L71：随应用自带的系统插件包（kind = "pack"、source = "system"），和已装的市场插件包一起认领成员。
+   * 1.0.12 起总是空的：插件按领域包归在一起，不再另列系统插件包。
    *
-   * @generated from field: repeated vantaloom.plugins.plugin_market.v1.InstalledMarketPluginItem system_packs = 5;
+   * @generated from field: repeated vantaloom.plugins.plugin_market.v1.InstalledMarketPluginItem system_packs = 5 [deprecated = true];
+   * @deprecated
    */
   systemPacks: InstalledMarketPluginItem[];
 

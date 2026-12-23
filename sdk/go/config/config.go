@@ -10,6 +10,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"log"
 	"os"
 	"path/filepath"
 	"strings"
@@ -23,7 +24,7 @@ var (
 	ErrRevisionMismatch = errors.New("config: optimistic concurrency revision mismatch")
 	ErrInvalidSecretRef = errors.New("config: invalid vault secret reference")
 	ErrSecretNotFound   = errors.New("config: secret not found in vault")
-	ErrVaultCorrupt     = errors.New("config: corrupt vault key or store")
+	ErrVaultCorrupt     = errors.New("密钥库已损坏")
 )
 
 // SecretRef references an encrypted credential stored inside Kernel's VaultService (`vault://<scope>/<key>`),
@@ -133,7 +134,14 @@ func cloneStoreValue[T any](v T) T {
 	return cp
 }
 
-// LoadStore initializes a Store from path, falling back to defaults if the file does not yet exist.
+// SetAside renames a file that cannot be read, so that what is in it is not lost, and returns its new name.
+func SetAside(path string) (string, error) {
+	aside := fmt.Sprintf("%s.corrupt-%d", path, time.Now().UnixNano())
+	return aside, os.Rename(path, aside)
+}
+
+// LoadStore initializes a Store from path, or with defaults if the file does not yet exist. One damaged file must not
+// keep the program from starting: it is set aside, the log says so, and the defaults count.
 func LoadStore[T any](path string, defaults T) (*Store[T], error) {
 	s := &Store[T]{
 		path:     path,
@@ -149,7 +157,12 @@ func LoadStore[T any](path string, defaults T) (*Store[T], error) {
 	}
 	var env persistedEnvelope[T]
 	if err := json.Unmarshal(raw, &env); err != nil {
-		return nil, fmt.Errorf("config: corrupt config file %s: %w", path, err)
+		aside, asideErr := SetAside(path)
+		if asideErr != nil {
+			return nil, fmt.Errorf("配置文件 %s 已损坏：%w", path, errors.Join(err, asideErr))
+		}
+		log.Printf("[config] %s is damaged (kept as %s), starting with the defaults: %v", path, aside, err)
+		return s, nil
 	}
 	s.revision = env.Revision
 	s.updatedAt = env.UpdatedAt

@@ -95,9 +95,13 @@ type SettingsServiceClient interface {
 	UpdateGeneralSettings(context.Context, *connect.Request[v1.UpdateGeneralSettingsRequest]) (*connect.Response[v1.UpdateGeneralSettingsResponse], error)
 	UpdateAppearanceSettings(context.Context, *connect.Request[v1.UpdateAppearanceSettingsRequest]) (*connect.Response[v1.UpdateAppearanceSettingsResponse], error)
 	UpdateShortcuts(context.Context, *connect.Request[v1.UpdateShortcutsRequest]) (*connect.Response[v1.UpdateShortcutsResponse], error)
+	// Deprecated: do not use.
 	UpdateDiagnosticsPolicy(context.Context, *connect.Request[v1.UpdateDiagnosticsPolicyRequest]) (*connect.Response[v1.UpdateDiagnosticsPolicyResponse], error)
+	// Deprecated: do not use.
 	RecordDiagnostic(context.Context, *connect.Request[v1.RecordDiagnosticRequest]) (*connect.Response[v1.RecordDiagnosticResponse], error)
+	// Deprecated: do not use.
 	ListDiagnostics(context.Context, *connect.Request[v1.ListDiagnosticsRequest]) (*connect.Response[v1.ListDiagnosticsResponse], error)
+	// Deprecated: do not use.
 	ClearDiagnostics(context.Context, *connect.Request[v1.ClearDiagnosticsRequest]) (*connect.Response[v1.ClearDiagnosticsResponse], error)
 	GetStorageUsage(context.Context, *connect.Request[v1.GetStorageUsageRequest]) (*connect.Response[v1.GetStorageUsageResponse], error)
 	CleanStorage(context.Context, *connect.Request[v1.CleanStorageRequest]) (*connect.Response[v1.CleanStorageResponse], error)
@@ -106,8 +110,11 @@ type SettingsServiceClient interface {
 	GetUiState(context.Context, *connect.Request[v1.GetUiStateRequest]) (*connect.Response[v1.GetUiStateResponse], error)
 	UpdateUiState(context.Context, *connect.Request[v1.UpdateUiStateRequest]) (*connect.Response[v1.UpdateUiStateResponse], error)
 	ImportUiState(context.Context, *connect.Request[v1.ImportUiStateRequest]) (*connect.Response[v1.ImportUiStateResponse], error)
+	// Deprecated: do not use.
 	GetPresetStatus(context.Context, *connect.Request[v1.GetPresetStatusRequest]) (*connect.Response[v1.GetPresetStatusResponse], error)
+	// Deprecated: do not use.
 	EnsureDefaultPreset(context.Context, *connect.Request[v1.EnsureDefaultPresetRequest]) (*connect.Response[v1.EnsureDefaultPresetResponse], error)
+	// Deprecated: do not use.
 	RestorePresetBackup(context.Context, *connect.Request[v1.RestorePresetBackupRequest]) (*connect.Response[v1.RestorePresetBackupResponse], error)
 }
 
@@ -279,21 +286,29 @@ func (c *settingsServiceClient) UpdateShortcuts(ctx context.Context, req *connec
 
 // UpdateDiagnosticsPolicy calls
 // vantaloom.plugins.settings.v1.SettingsService.UpdateDiagnosticsPolicy.
+//
+// Deprecated: do not use.
 func (c *settingsServiceClient) UpdateDiagnosticsPolicy(ctx context.Context, req *connect.Request[v1.UpdateDiagnosticsPolicyRequest]) (*connect.Response[v1.UpdateDiagnosticsPolicyResponse], error) {
 	return c.updateDiagnosticsPolicy.CallUnary(ctx, req)
 }
 
 // RecordDiagnostic calls vantaloom.plugins.settings.v1.SettingsService.RecordDiagnostic.
+//
+// Deprecated: do not use.
 func (c *settingsServiceClient) RecordDiagnostic(ctx context.Context, req *connect.Request[v1.RecordDiagnosticRequest]) (*connect.Response[v1.RecordDiagnosticResponse], error) {
 	return c.recordDiagnostic.CallUnary(ctx, req)
 }
 
 // ListDiagnostics calls vantaloom.plugins.settings.v1.SettingsService.ListDiagnostics.
+//
+// Deprecated: do not use.
 func (c *settingsServiceClient) ListDiagnostics(ctx context.Context, req *connect.Request[v1.ListDiagnosticsRequest]) (*connect.Response[v1.ListDiagnosticsResponse], error) {
 	return c.listDiagnostics.CallUnary(ctx, req)
 }
 
 // ClearDiagnostics calls vantaloom.plugins.settings.v1.SettingsService.ClearDiagnostics.
+//
+// Deprecated: do not use.
 func (c *settingsServiceClient) ClearDiagnostics(ctx context.Context, req *connect.Request[v1.ClearDiagnosticsRequest]) (*connect.Response[v1.ClearDiagnosticsResponse], error) {
 	return c.clearDiagnostics.CallUnary(ctx, req)
 }
@@ -334,16 +349,22 @@ func (c *settingsServiceClient) ImportUiState(ctx context.Context, req *connect.
 }
 
 // GetPresetStatus calls vantaloom.plugins.settings.v1.SettingsService.GetPresetStatus.
+//
+// Deprecated: do not use.
 func (c *settingsServiceClient) GetPresetStatus(ctx context.Context, req *connect.Request[v1.GetPresetStatusRequest]) (*connect.Response[v1.GetPresetStatusResponse], error) {
 	return c.getPresetStatus.CallUnary(ctx, req)
 }
 
 // EnsureDefaultPreset calls vantaloom.plugins.settings.v1.SettingsService.EnsureDefaultPreset.
+//
+// Deprecated: do not use.
 func (c *settingsServiceClient) EnsureDefaultPreset(ctx context.Context, req *connect.Request[v1.EnsureDefaultPresetRequest]) (*connect.Response[v1.EnsureDefaultPresetResponse], error) {
 	return c.ensureDefaultPreset.CallUnary(ctx, req)
 }
 
 // RestorePresetBackup calls vantaloom.plugins.settings.v1.SettingsService.RestorePresetBackup.
+//
+// Deprecated: do not use.
 func (c *settingsServiceClient) RestorePresetBackup(ctx context.Context, req *connect.Request[v1.RestorePresetBackupRequest]) (*connect.Response[v1.RestorePresetBackupResponse], error) {
 	return c.restorePresetBackup.CallUnary(ctx, req)
 }
@@ -355,9 +376,13 @@ type SettingsServiceHandler interface {
 	UpdateGeneralSettings(context.Context, *connect.Request[v1.UpdateGeneralSettingsRequest]) (*connect.Response[v1.UpdateGeneralSettingsResponse], error)
 	UpdateAppearanceSettings(context.Context, *connect.Request[v1.UpdateAppearanceSettingsRequest]) (*connect.Response[v1.UpdateAppearanceSettingsResponse], error)
 	UpdateShortcuts(context.Context, *connect.Request[v1.UpdateShortcutsRequest]) (*connect.Response[v1.UpdateShortcutsResponse], error)
+	// Deprecated: do not use.
 	UpdateDiagnosticsPolicy(context.Context, *connect.Request[v1.UpdateDiagnosticsPolicyRequest]) (*connect.Response[v1.UpdateDiagnosticsPolicyResponse], error)
+	// Deprecated: do not use.
 	RecordDiagnostic(context.Context, *connect.Request[v1.RecordDiagnosticRequest]) (*connect.Response[v1.RecordDiagnosticResponse], error)
+	// Deprecated: do not use.
 	ListDiagnostics(context.Context, *connect.Request[v1.ListDiagnosticsRequest]) (*connect.Response[v1.ListDiagnosticsResponse], error)
+	// Deprecated: do not use.
 	ClearDiagnostics(context.Context, *connect.Request[v1.ClearDiagnosticsRequest]) (*connect.Response[v1.ClearDiagnosticsResponse], error)
 	GetStorageUsage(context.Context, *connect.Request[v1.GetStorageUsageRequest]) (*connect.Response[v1.GetStorageUsageResponse], error)
 	CleanStorage(context.Context, *connect.Request[v1.CleanStorageRequest]) (*connect.Response[v1.CleanStorageResponse], error)
@@ -366,8 +391,11 @@ type SettingsServiceHandler interface {
 	GetUiState(context.Context, *connect.Request[v1.GetUiStateRequest]) (*connect.Response[v1.GetUiStateResponse], error)
 	UpdateUiState(context.Context, *connect.Request[v1.UpdateUiStateRequest]) (*connect.Response[v1.UpdateUiStateResponse], error)
 	ImportUiState(context.Context, *connect.Request[v1.ImportUiStateRequest]) (*connect.Response[v1.ImportUiStateResponse], error)
+	// Deprecated: do not use.
 	GetPresetStatus(context.Context, *connect.Request[v1.GetPresetStatusRequest]) (*connect.Response[v1.GetPresetStatusResponse], error)
+	// Deprecated: do not use.
 	EnsureDefaultPreset(context.Context, *connect.Request[v1.EnsureDefaultPresetRequest]) (*connect.Response[v1.EnsureDefaultPresetResponse], error)
+	// Deprecated: do not use.
 	RestorePresetBackup(context.Context, *connect.Request[v1.RestorePresetBackupRequest]) (*connect.Response[v1.RestorePresetBackupResponse], error)
 }
 

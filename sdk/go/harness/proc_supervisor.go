@@ -119,18 +119,6 @@ func resolveShellCommand(command string, args []string) (string, []string) {
 	return shellInvocation(command)
 }
 
-func scrubSensitiveEnv(env []string) []string {
-	out := make([]string, 0, len(env))
-	for _, kv := range env {
-		k, _, _ := strings.Cut(kv, "=")
-		if strings.EqualFold(strings.TrimSpace(k), "VTL_INTERNAL_TOKEN") {
-			continue
-		}
-		out = append(out, kv)
-	}
-	return out
-}
-
 // Start launches a supervised command and waits up to `spec.WaitDuration`.
 func (ps *ProcessSupervisor) Start(parentCtx context.Context, spec ExecSpec) (ExecSnapshot, error) {
 	if parentCtx == nil {
@@ -167,7 +155,7 @@ func (ps *ProcessSupervisor) Start(parentCtx context.Context, spec ExecSpec) (Ex
 	}
 
 	bin, args := resolveShellCommand(spec.Command, spec.Args)
-	env := os.Environ()
+	env := proc.UserEnviron()
 	if len(spec.Env) > 0 {
 		env = append(env, spec.Env...)
 	}
@@ -177,7 +165,7 @@ func (ps *ProcessSupervisor) Start(parentCtx context.Context, spec ExecSpec) (Ex
 	if dir := strings.TrimSpace(spec.PrependPathDir); dir != "" {
 		env = proc.PrependPathEnv(env, dir)
 	}
-	env = scrubSensitiveEnv(utf8ChildEnv(env))
+	env = utf8ChildEnv(env)
 
 	procCtx, cancel := context.WithCancel(context.Background())
 	inR, inW := io.Pipe()

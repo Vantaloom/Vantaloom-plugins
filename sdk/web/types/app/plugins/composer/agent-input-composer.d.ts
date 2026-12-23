@@ -1,5 +1,0 @@
-import * as React from "react";
-import { attachmentBlocksSend, attachmentsFromFiles, nextAttachmentLabel } from "@vantaloom/plugin-sdk/plugins/composer/agent-input-composer/helpers";
-import type { AgentInputAttachment, AgentInputAttachmentUpload, AgentInputChip, AgentInputComposerLabels, AgentInputComposerProps, AgentInputComposerSubmitPayload, AgentInputContextSegment, AgentInputContextUsage, AgentInputOption, AgentInputPendingSettings, AgentInputQuota, PromptCommandItem, PromptCommandProviders } from "@vantaloom/plugin-sdk/plugins/composer/agent-input-composer/types";
-declare function AgentInputComposer(props: AgentInputComposerProps): React.JSX.Element;
-export { AgentInputComposer, attachmentsFromFiles, nextAttachmentLabel, attachmentBlocksSend, type AgentInputChip, type AgentInputAttachment, type AgentInputAttachmentUpload, type AgentInputComposerLabels, type AgentInputComposerProps, type AgentInputComposerSubmitPayload, type AgentInputContextUsage, type AgentInputContextSegment, type AgentInputQuota, type AgentInputOption, type AgentInputPendingSettings, type PromptCommandItem, type PromptCommandProviders, };

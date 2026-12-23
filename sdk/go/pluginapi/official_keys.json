@@ -1,0 +1,17 @@
+{
+  "roots": [
+    "O+ZGCjcPi8Gqe2idD9eVd5fncVC769vZzDV5xhegEhY="
+  ],
+  "pinned": {
+    "official.acp-antigravity": "ELLIYwX6g54trFK8u5i1vgqzYr1wGHOBx6cgiuW2zRg=",
+    "official.acp-claude-code": "Wca/tkXyfnSyAwcQK4QxQrWpJhbXYPHJOFi67P3Q+qU=",
+    "official.acp-codex": "IA+YLZSMnn18EXQvntgEhf10dWLNU3tKOSEBfAuh4ZQ=",
+    "official.acp-pi": "AxkvluVYYgthHRpuDgs9PILwRPsW4AiQ/+obUfcf5/Q=",
+    "official.community": "5eIS6BW38/gjBYojFwR5exIZNU0w36OLMm0oOgrMMlk=",
+    "official.context-guardian": "1PFsLVSjaYbH0U+qYIPh7z2mo6NFvuZKWffurnTND1I=",
+    "official.desktop-shell": "mtb75qLwT48Bmo5tDFyq0jH3yDHwfNC0SAv6jKS6knc=",
+    "official.system-tray": "VFNxQC2PUQU+eknvQf12wJ9Nkw6I5ClbL1rfDM6OHdI=",
+    "official.vmh": "6K/Fg4UGO+63wHu53Zpwn5gyjk5mAT7RLTo0TBKnf70="
+  },
+  "revoked": []
+}

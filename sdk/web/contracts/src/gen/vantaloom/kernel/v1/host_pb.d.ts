@@ -111,6 +111,13 @@ export declare type HostEnvironmentSnapshot = Message<"vantaloom.kernel.v1.HostE
    * @generated from field: uint32 cached_old_plugin_versions_count = 12;
    */
   cachedOldPluginVersionsCount: number;
+
+  /**
+   * 选定了、但现在没有网卡持有的监听地址。网卡回来后自动用上，在那之前只有本机能访问。
+   *
+   * @generated from field: string awaited_listen_host = 13;
+   */
+  awaitedListenHost: string;
 };
 
 /**
@@ -433,7 +440,7 @@ export declare const GetBootstrapStateResponseSchema: GenMessage<GetBootstrapSta
  */
 export declare type ControlBootstrapRequest = Message<"vantaloom.kernel.v1.ControlBootstrapRequest"> & {
   /**
-   * "start" | "retry" | "switch_source" | "switch_proxy"
+   * "start" | "retry" | "switch_source" | "switch_proxy" | "skip" (go on without what could not be downloaded)
    *
    * @generated from field: string action = 1;
    */

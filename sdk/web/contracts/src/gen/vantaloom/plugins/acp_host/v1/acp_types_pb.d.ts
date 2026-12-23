@@ -474,6 +474,13 @@ export declare type AgentRuntimeDescriptor = Message<"vantaloom.plugins.acp_host
    * @generated from field: string node_id = 65;
    */
   nodeId: string;
+
+  /**
+   * 上下文守护插件能管这个智能体（网关与直连档）：它收得下提醒，也用 vantaloom_compact_context 压缩自己的上下文。
+   *
+   * @generated from field: bool accepts_context_guardian = 66;
+   */
+  acceptsContextGuardian: boolean;
 };
 
 /**

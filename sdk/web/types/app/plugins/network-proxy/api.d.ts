@@ -1,3 +1,4 @@
+import "cordis"
 import * as React from "react";
 import type { BatchImportFailure, ClashNodeSummary, ProxyItem, SelectableProxyOption, UnparsedSubscriptionProxy } from "@vantaloom/contracts";
 import { normalizeProxyBinding, type ProxyOptionLabels } from "./proxy-list-model";

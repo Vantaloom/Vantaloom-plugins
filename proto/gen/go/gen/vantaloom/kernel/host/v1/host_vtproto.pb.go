@@ -55,6 +55,7 @@ func (m *HostEnvironmentSnapshot) CloneVT() *HostEnvironmentSnapshot {
 	r.HubPrimaryBound = m.HubPrimaryBound
 	r.CachedOldPluginVersionsBytes = m.CachedOldPluginVersionsBytes
 	r.CachedOldPluginVersionsCount = m.CachedOldPluginVersionsCount
+	r.AwaitedListenHost = m.AwaitedListenHost
 	if rhs := m.Resource; rhs != nil {
 		if vtpb, ok := interface{}(rhs).(interface{ CloneVT() *v1.ResourceMeta }); ok {
 			r.Resource = vtpb.CloneVT()
@@ -646,6 +647,9 @@ func (this *HostEnvironmentSnapshot) EqualVT(that *HostEnvironmentSnapshot) bool
 		return false
 	}
 	if this.CachedOldPluginVersionsCount != that.CachedOldPluginVersionsCount {
+		return false
+	}
+	if this.AwaitedListenHost != that.AwaitedListenHost {
 		return false
 	}
 	return string(this.unknownFields) == string(that.unknownFields)
@@ -1409,6 +1413,13 @@ func (m *HostEnvironmentSnapshot) MarshalToSizedBufferVT(dAtA []byte) (int, erro
 	if m.unknownFields != nil {
 		i -= len(m.unknownFields)
 		copy(dAtA[i:], m.unknownFields)
+	}
+	if len(m.AwaitedListenHost) > 0 {
+		i -= len(m.AwaitedListenHost)
+		copy(dAtA[i:], m.AwaitedListenHost)
+		i = protohelpers.EncodeVarint(dAtA, i, uint64(len(m.AwaitedListenHost)))
+		i--
+		dAtA[i] = 0x6a
 	}
 	if m.CachedOldPluginVersionsCount != 0 {
 		i = protohelpers.EncodeVarint(dAtA, i, uint64(m.CachedOldPluginVersionsCount))
@@ -2973,6 +2984,10 @@ func (m *HostEnvironmentSnapshot) SizeVT() (n int) {
 	if m.CachedOldPluginVersionsCount != 0 {
 		n += 1 + protohelpers.SizeOfVarint(uint64(m.CachedOldPluginVersionsCount))
 	}
+	l = len(m.AwaitedListenHost)
+	if l > 0 {
+		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
+	}
 	n += len(m.unknownFields)
 	return n
 }
@@ -4024,6 +4039,38 @@ func (m *HostEnvironmentSnapshot) UnmarshalVT(dAtA []byte) error {
 					break
 				}
 			}
+		case 13:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field AwaitedListenHost", wireType)
+			}
+			var stringLen uint64
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				stringLen |= uint64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			intStringLen := int(stringLen)
+			if intStringLen < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.AwaitedListenHost = string(dAtA[iNdEx:postIndex])
+			iNdEx = postIndex
 		default:
 			iNdEx = preIndex
 			skippy, err := protohelpers.Skip(dAtA[iNdEx:])

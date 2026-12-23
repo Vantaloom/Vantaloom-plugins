@@ -1,5 +1,5 @@
 // Package adapterkit provides a clean, reusable SDK foundation for building standalone ACP client
-// adapter plugins (`plugins/acp-*`), mirroring how `llmwire` powers standalone `plugins/llm-*` dialect plugins.
+// adapter plugins, mirroring how `llmwire` powers the model dialect plugins.
 package adapterkit
 
 import (
@@ -123,6 +123,9 @@ type Spec struct {
 	// run by the host as child conversations), not with sub-agents of its own; the host sends it the sub-agent model
 	// notice instead of writing sub-agent models into its config.
 	DispatchesHostSubagents bool
+	// AcceptsContextGuardian: the context guardian plugin may watch this agent. It takes the reminder, and compacts its
+	// own context with vantaloom_compact_context.
+	AcceptsContextGuardian bool
 	// HasNativeGoal (L82): the agent has its own goal / auto-continuation mode (Claude Code /goal, Codex Goals);
 	// official subscription and direct endpoint keeping native tools use the agent's own instead of Vantaloom Task Mode.
 	HasNativeGoal bool

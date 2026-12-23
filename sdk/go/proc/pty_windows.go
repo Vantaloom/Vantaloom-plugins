@@ -252,7 +252,8 @@ func startDetachedPlatform(spec Spec) (int, error) {
 			windows.CREATE_BREAKAWAY_FROM_JOB,
 	}
 	if err := cmd.Start(); err != nil {
-		// Fallback without CREATE_BREAKAWAY_FROM_JOB if parent is not inside any JobObject
+		// The job this process is in does not let programs leave it: a plugin without the grant, or Vantaloom itself
+		// started by a program that keeps its children together.
 		cmd2 := exec.Command(spec.Path, spec.Args...)
 		cmd2.Dir = spec.Dir
 		cmd2.Env = spec.Env

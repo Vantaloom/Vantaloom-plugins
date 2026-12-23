@@ -1,3 +1,4 @@
+import "@vantaloom/plugin-sdk/plugins/drag-drop/extension-points"
 import type * as React from "react";
 import type { OpenTabOptions, TabInstance } from "@vantaloom/workbench-kernel";
 import type { WorkbenchDropHit } from "@vantaloom/plugin-sdk/plugins/drag-drop/extension-points";
@@ -83,7 +84,7 @@ export interface TabsDropData {
     groupId: string;
 }
 export declare function isTabsDropHit(hit: WorkbenchDropHit, groupId: string): boolean;
-declare module "@/plugins/drag-drop/extension-points" {
+declare module "@vantaloom/plugin-sdk/plugins/drag-drop/extension-points" {
     interface WorkbenchDragPayload {
         /** 若为 true，允许拖入多标签页区域并触发 onDropToTabs。 */
         canDropOnTabs?: boolean;

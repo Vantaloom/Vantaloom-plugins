@@ -1,3 +1,4 @@
+import "cordis"
 import type { DownloadConfig, DownloadTask, ParsedUrlMetadata } from "@vantaloom/contracts";
 export declare const DOWNLOADS_SERVICE = "downloads";
 export interface PluginDownloadDraft {

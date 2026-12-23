@@ -23,7 +23,8 @@ from urllib.request import urlopen
 HERE = Path(__file__).resolve().parent
 SDK = HERE if (HERE / "sdk").is_dir() else HERE.parent  # 快照的根目录，或者主仓
 MANIFEST = Path("plugin.json")
-SIGNING = Path("signing.json")  # 公钥和证书，提交进仓库
+SIGNING = Path("signing.json")  # 公钥和证书，提交进仓库。有证书之前就在用的密钥由底座直接认，没有这个文件
+OFFICIAL_KEYS = SDK / "sdk/go/pluginapi/official_keys.json"  # 底座认哪些密钥
 PLATFORMS = ("windows-amd64", "windows-arm64", "linux-amd64", "linux-arm64", "darwin-amd64", "darwin-arm64")
 RUST = {
     "windows-amd64": ("windows-latest", "x86_64-pc-windows-msvc"),
@@ -104,6 +105,10 @@ def interfaces():
 def check_manifest(doc):
     missing = [key for key in ("id", "name", "version", "api", "publisher", "summary", "description", "category") if not doc.get(key)]
     require(not missing, "plugin.json 缺少 " + "、".join(missing))
+    for folder, manifest in {Path("."): doc, **members()}.items():
+        english = manifest.get("translations", {}).get("en", {})
+        missing = [key for key in ("name", "summary", "description") if not english.get(key)]
+        require(not missing, f"{(folder / 'plugin.json').as_posix()} 的 translations.en 缺少 " + "、".join(missing))
     require(isinstance(doc.get("permissions"), list), "plugin.json 的 permissions 要写成数组，没有就写 []")
     require(doc["publisher"] == "Vantaloom" and doc.get("official") is True, "publisher 应为 Vantaloom，official 应为 true")
     require(Path("LICENSE").is_file(), "缺少 LICENSE")
@@ -139,15 +144,19 @@ def tag_release(repo, tag, apply):
         url = git("remote", "get-url", *args, "origin")
         require(url.removesuffix(".git").replace(":", "/").endswith("github.com/" + repo),
                 "origin 与插件仓不一致")
+    check_signing_key(read(MANIFEST)["id"])
     head = git("rev-parse", "HEAD")
     refs = git("ls-remote", "--refs", "origin", "refs/heads/main", "refs/tags/v*")
     remote = {ref: sha for sha, ref in (line.split() for line in refs.splitlines())}
     require(remote.get("refs/heads/main") == head, "本地与远端 main 不一致")
-    for ref in remote:
-        version = ref.removeprefix("refs/tags/v")
-        if SEMVER.fullmatch(version):
-            require(tuple(map(int, version.split("."))) < tuple(map(int, tag[1:].split("."))),
-                    f"远端已有同版或更高版本 {version}")
+    released = {tuple(map(int, ref.removeprefix("refs/tags/v").split("."))): ref for ref in remote
+                if SEMVER.fullmatch(ref.removeprefix("refs/tags/v"))}
+    if released:
+        last = max(released)
+        require(last < tuple(map(int, tag[1:].split("."))), "远端已有同版或更高版本 " + ".".join(map(str, last)))
+        if interfaces():  # 别的插件引用着的模块不能少东西
+            git("fetch", "--quiet", "--no-tags", "origin", released[last])
+            run("node", SDK / "sdk/web/check.mjs", "--since", remote[released[last]])
     print(repo, tag, head)
     # 从主仓运行时，先让公开的 SDK 快照跟上，CI 用的才是本机验证过的那份。
     if (HERE / "plugin_sdk.py").is_file():
@@ -173,6 +182,15 @@ def issue_key(repo, plugin, apply):
                        encoding="utf-8", newline="\n")
 
 
+def check_signing_key(plugin):
+    """签名底座不认的话，用户装不上。打标签之前就要发现。"""
+    signing = read(SIGNING) if SIGNING.is_file() else {}
+    checked = subprocess.run(["go", "run", ".", "trusted", "-keys", str(OFFICIAL_KEYS.resolve()), "-id", plugin,
+                              "-pub", signing.get("publicKey", ""), "-certificate", signing.get("certificate", "")],
+                             cwd=SDK / "tools/vtlx-pack", env=dict(os.environ, GOWORK="off"), capture_output=True, encoding="utf-8")
+    require(checked.returncode == 0, f"{plugin} 的签名密钥底座不认，先运行 key：{checked.stderr.strip()}")
+
+
 # --- 编译 ---
 
 def plan():
@@ -181,7 +199,11 @@ def plan():
         return []
     if Path("go.mod").is_file():
         return [{"name": "all", "os": "ubuntu-latest", "language": "go", "platforms": " ".join(PLATFORMS), "target": ""}]
-    return [{"name": p, "os": system, "language": "rust", "platforms": p, "target": target} for p, (system, target) in RUST.items()]
+    machines = {}
+    for platform, (system, _) in RUST.items():  # 两个 macOS 版本用同一台 Mac，GitHub 上的 Mac 经常排不到
+        machines.setdefault(system, []).append(platform)
+    return [{"name": "-".join(platforms), "os": system, "language": "rust", "platforms": " ".join(platforms),
+             "target": ",".join(RUST[p][1] for p in platforms)} for system, platforms in machines.items()]
 
 
 def build(work, platforms):
@@ -199,7 +221,8 @@ def build(work, platforms):
     require(os.getenv("GITHUB_ACTIONS"), "Rust 插件只在 GitHub Actions 编译")
     for platform in platforms:
         target = RUST[platform][1]
-        run("cargo", "test", "--locked", *([] if platform == "darwin-amd64" else ["--target", target]))
+        if platform != "darwin-amd64":  # Mac 是 arm64 的，测试由 darwin-arm64 跑
+            run("cargo", "test", "--locked", "--target", target)
         run("cargo", "build", "--release", "--locked", "--target", target)
         metadata = json.loads(output("cargo", "metadata", "--no-deps", "--format-version", "1", "--locked"))
         built = [t["name"] for package in metadata["packages"] for t in package["targets"] if "bin" in t["kind"]]
@@ -221,6 +244,10 @@ def build_web(work):
     require((tools / "node_modules").is_dir(), f"先运行 npm install --prefix {tools}")
     if Path("package-lock.json").is_file():
         run(shutil.which("npm"), "ci", "--ignore-scripts")
+    tests = sorted(file for folder in (Path("."), *interfaces()) for file in (folder / "ui").rglob("*.test.ts"))
+    if tests:
+        run("node", "--import", (tools / "test.mjs").as_uri(), "--test", *dict.fromkeys(tests))
+    run("node", tools / "check.mjs")
     for folder in interfaces():
         run("node", tools / "node_modules/typescript/bin/tsc", "-p", folder)
         run("node", tools / "build.mjs", cwd=folder)
@@ -231,7 +258,7 @@ def build_web(work):
 
 def pack(work, slug, tag):
     require(os.environ.get("VTLX_SIGNING_PRIVATE_KEY"), "缺少 VTLX_SIGNING_PRIVATE_KEY")
-    signing = read(SIGNING) if SIGNING.is_file() else {}  # 有证书之前就在用的密钥由底座直接认，没有这个文件
+    signing = read(SIGNING) if SIGNING.is_file() else {}
     env = dict(os.environ, GOWORK="off")
     packer = work / ("pack.exe" if os.name == "nt" else "pack")
     run("go", "build", "-trimpath", "-o", packer, ".", cwd=SDK / "tools/vtlx-pack", env=env)
@@ -260,9 +287,18 @@ def pack(work, slug, tag):
         file = out / f"{slug}-{tag}-{platform}.vtlx"
         report = json.loads(output(packer, "pack", "-src", stage, "-out", file, "-certificate", signing.get("certificate", "")))
         require(signing.get("publicKey", report["signerPublicKey"]) == report["signerPublicKey"], f"签名密钥和 {SIGNING} 对不上")
-        run(packer, "verify", "-file", file, "-pub", report["signerPublicKey"], stdout=subprocess.DEVNULL)
+        run(packer, "verify", "-file", file, "-keys", OFFICIAL_KEYS, stdout=subprocess.DEVNULL)
         print(file.name, report["sha256"])
-    shutil.copyfile(MANIFEST, out / "plugin.json")
+    (out / "plugin.json").write_text(json.dumps(release_manifest(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+
+
+def release_manifest():
+    """Release 附件里的清单。领域包另外写明整个包提供什么能力、还要别处提供什么，初始化时按它排安装顺序。"""
+    doc = read(MANIFEST)
+    if doc.get("kind") == "suite":
+        provides, needs = ({name for m in members().values() for name in m.get(key, [])} for key in ("provides", "inject"))
+        doc.update(provides=sorted(provides), inject=sorted(needs - provides))
+    return doc
 
 
 def brand_windows_programs(folder, env):

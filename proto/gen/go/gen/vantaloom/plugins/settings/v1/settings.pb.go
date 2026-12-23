@@ -125,13 +125,19 @@ func (ColorMode) EnumDescriptor() ([]byte, []int) {
 
 // 通用偏好设置。
 type GeneralSettings struct {
-	state                  protoimpl.MessageState `protogen:"open.v1"`
-	Locale                 string                 `protobuf:"bytes,1,opt,name=locale,proto3" json:"locale,omitempty"`
-	SendKeyMode            SendKeyMode            `protobuf:"varint,2,opt,name=send_key_mode,json=sendKeyMode,proto3,enum=vantaloom.plugins.settings.v1.SendKeyMode" json:"send_key_mode,omitempty"`
-	DesktopNotifications   bool                   `protobuf:"varint,3,opt,name=desktop_notifications,json=desktopNotifications,proto3" json:"desktop_notifications,omitempty"`
-	SoundOnComplete        bool                   `protobuf:"varint,4,opt,name=sound_on_complete,json=soundOnComplete,proto3" json:"sound_on_complete,omitempty"`
-	AutoLockMinutes        uint32                 `protobuf:"varint,5,opt,name=auto_lock_minutes,json=autoLockMinutes,proto3" json:"auto_lock_minutes,omitempty"`
-	RestoreWindowsOnLaunch bool                   `protobuf:"varint,6,opt,name=restore_windows_on_launch,json=restoreWindowsOnLaunch,proto3" json:"restore_windows_on_launch,omitempty"`
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	Locale      string                 `protobuf:"bytes,1,opt,name=locale,proto3" json:"locale,omitempty"`
+	SendKeyMode SendKeyMode            `protobuf:"varint,2,opt,name=send_key_mode,json=sendKeyMode,proto3,enum=vantaloom.plugins.settings.v1.SendKeyMode" json:"send_key_mode,omitempty"`
+	// 下面四项从来没有生效过，也没有界面。
+	//
+	// Deprecated: Marked as deprecated in vantaloom/plugins/settings/v1/settings.proto.
+	DesktopNotifications bool `protobuf:"varint,3,opt,name=desktop_notifications,json=desktopNotifications,proto3" json:"desktop_notifications,omitempty"`
+	// Deprecated: Marked as deprecated in vantaloom/plugins/settings/v1/settings.proto.
+	SoundOnComplete bool `protobuf:"varint,4,opt,name=sound_on_complete,json=soundOnComplete,proto3" json:"sound_on_complete,omitempty"`
+	// Deprecated: Marked as deprecated in vantaloom/plugins/settings/v1/settings.proto.
+	AutoLockMinutes uint32 `protobuf:"varint,5,opt,name=auto_lock_minutes,json=autoLockMinutes,proto3" json:"auto_lock_minutes,omitempty"`
+	// Deprecated: Marked as deprecated in vantaloom/plugins/settings/v1/settings.proto.
+	RestoreWindowsOnLaunch bool `protobuf:"varint,6,opt,name=restore_windows_on_launch,json=restoreWindowsOnLaunch,proto3" json:"restore_windows_on_launch,omitempty"`
 	unknownFields          protoimpl.UnknownFields
 	sizeCache              protoimpl.SizeCache
 }
@@ -180,6 +186,7 @@ func (x *GeneralSettings) GetSendKeyMode() SendKeyMode {
 	return SendKeyMode_SEND_KEY_MODE_UNSPECIFIED
 }
 
+// Deprecated: Marked as deprecated in vantaloom/plugins/settings/v1/settings.proto.
 func (x *GeneralSettings) GetDesktopNotifications() bool {
 	if x != nil {
 		return x.DesktopNotifications
@@ -187,6 +194,7 @@ func (x *GeneralSettings) GetDesktopNotifications() bool {
 	return false
 }
 
+// Deprecated: Marked as deprecated in vantaloom/plugins/settings/v1/settings.proto.
 func (x *GeneralSettings) GetSoundOnComplete() bool {
 	if x != nil {
 		return x.SoundOnComplete
@@ -194,6 +202,7 @@ func (x *GeneralSettings) GetSoundOnComplete() bool {
 	return false
 }
 
+// Deprecated: Marked as deprecated in vantaloom/plugins/settings/v1/settings.proto.
 func (x *GeneralSettings) GetAutoLockMinutes() uint32 {
 	if x != nil {
 		return x.AutoLockMinutes
@@ -201,6 +210,7 @@ func (x *GeneralSettings) GetAutoLockMinutes() uint32 {
 	return 0
 }
 
+// Deprecated: Marked as deprecated in vantaloom/plugins/settings/v1/settings.proto.
 func (x *GeneralSettings) GetRestoreWindowsOnLaunch() bool {
 	if x != nil {
 		return x.RestoreWindowsOnLaunch
@@ -210,12 +220,17 @@ func (x *GeneralSettings) GetRestoreWindowsOnLaunch() bool {
 
 // 外观偏好设置。
 type AppearanceSettings struct {
-	state            protoimpl.MessageState `protogen:"open.v1"`
-	ColorMode        ColorMode              `protobuf:"varint,1,opt,name=color_mode,json=colorMode,proto3,enum=vantaloom.plugins.settings.v1.ColorMode" json:"color_mode,omitempty"`
-	UiScalePercent   uint32                 `protobuf:"varint,2,opt,name=ui_scale_percent,json=uiScalePercent,proto3" json:"ui_scale_percent,omitempty"`
-	CodeFontSizePx   uint32                 `protobuf:"varint,3,opt,name=code_font_size_px,json=codeFontSizePx,proto3" json:"code_font_size_px,omitempty"`
-	PinInnerSidebar  bool                   `protobuf:"varint,4,opt,name=pin_inner_sidebar,json=pinInnerSidebar,proto3" json:"pin_inner_sidebar,omitempty"`
-	ShowWindowChrome bool                   `protobuf:"varint,5,opt,name=show_window_chrome,json=showWindowChrome,proto3" json:"show_window_chrome,omitempty"`
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	ColorMode ColorMode              `protobuf:"varint,1,opt,name=color_mode,json=colorMode,proto3,enum=vantaloom.plugins.settings.v1.ColorMode" json:"color_mode,omitempty"`
+	// Deprecated: Marked as deprecated in vantaloom/plugins/settings/v1/settings.proto.
+	UiScalePercent uint32 `protobuf:"varint,2,opt,name=ui_scale_percent,json=uiScalePercent,proto3" json:"ui_scale_percent,omitempty"`
+	// Deprecated: Marked as deprecated in vantaloom/plugins/settings/v1/settings.proto.
+	CodeFontSizePx  uint32 `protobuf:"varint,3,opt,name=code_font_size_px,json=codeFontSizePx,proto3" json:"code_font_size_px,omitempty"`
+	PinInnerSidebar bool   `protobuf:"varint,4,opt,name=pin_inner_sidebar,json=pinInnerSidebar,proto3" json:"pin_inner_sidebar,omitempty"`
+	// 总是 true：1.0.11 的页面拿不到它就不画窗口按钮。
+	//
+	// Deprecated: Marked as deprecated in vantaloom/plugins/settings/v1/settings.proto.
+	ShowWindowChrome bool `protobuf:"varint,5,opt,name=show_window_chrome,json=showWindowChrome,proto3" json:"show_window_chrome,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -257,6 +272,7 @@ func (x *AppearanceSettings) GetColorMode() ColorMode {
 	return ColorMode_COLOR_MODE_UNSPECIFIED
 }
 
+// Deprecated: Marked as deprecated in vantaloom/plugins/settings/v1/settings.proto.
 func (x *AppearanceSettings) GetUiScalePercent() uint32 {
 	if x != nil {
 		return x.UiScalePercent
@@ -264,6 +280,7 @@ func (x *AppearanceSettings) GetUiScalePercent() uint32 {
 	return 0
 }
 
+// Deprecated: Marked as deprecated in vantaloom/plugins/settings/v1/settings.proto.
 func (x *AppearanceSettings) GetCodeFontSizePx() uint32 {
 	if x != nil {
 		return x.CodeFontSizePx
@@ -278,6 +295,7 @@ func (x *AppearanceSettings) GetPinInnerSidebar() bool {
 	return false
 }
 
+// Deprecated: Marked as deprecated in vantaloom/plugins/settings/v1/settings.proto.
 func (x *AppearanceSettings) GetShowWindowChrome() bool {
 	if x != nil {
 		return x.ShowWindowChrome
@@ -285,12 +303,13 @@ func (x *AppearanceSettings) GetShowWindowChrome() bool {
 	return false
 }
 
-// 单项快捷键绑定。
+// 用户改过的一个快捷键。默认的键由登记动作的界面插件给出。
 type ShortcutBinding struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	ActionId      string                 `protobuf:"bytes,1,opt,name=action_id,json=actionId,proto3" json:"action_id,omitempty"`
-	DefaultKeys   string                 `protobuf:"bytes,2,opt,name=default_keys,json=defaultKeys,proto3" json:"default_keys,omitempty"`
-	CustomKeys    string                 `protobuf:"bytes,3,opt,name=custom_keys,json=customKeys,proto3" json:"custom_keys,omitempty"`
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	ActionId string                 `protobuf:"bytes,1,opt,name=action_id,json=actionId,proto3" json:"action_id,omitempty"`
+	// Deprecated: Marked as deprecated in vantaloom/plugins/settings/v1/settings.proto.
+	DefaultKeys   string `protobuf:"bytes,2,opt,name=default_keys,json=defaultKeys,proto3" json:"default_keys,omitempty"`
+	CustomKeys    string `protobuf:"bytes,3,opt,name=custom_keys,json=customKeys,proto3" json:"custom_keys,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -332,6 +351,7 @@ func (x *ShortcutBinding) GetActionId() string {
 	return ""
 }
 
+// Deprecated: Marked as deprecated in vantaloom/plugins/settings/v1/settings.proto.
 func (x *ShortcutBinding) GetDefaultKeys() string {
 	if x != nil {
 		return x.DefaultKeys
@@ -346,7 +366,7 @@ func (x *ShortcutBinding) GetCustomKeys() string {
 	return ""
 }
 
-// 诊断采集策略。
+// 请求与错误的诊断记录没有界面，1.0.12 起不再采集。
 type DiagnosticsPolicy struct {
 	state                protoimpl.MessageState `protogen:"open.v1"`
 	CaptureRequests      bool                   `protobuf:"varint,1,opt,name=capture_requests,json=captureRequests,proto3" json:"capture_requests,omitempty"`
@@ -409,12 +429,14 @@ func (x *DiagnosticsPolicy) GetSlowThresholdMs() uint32 {
 
 // 完整全局设置快照。
 type SettingsSnapshot struct {
-	state             protoimpl.MessageState `protogen:"open.v1"`
-	Resource          *v1.ResourceMeta       `protobuf:"bytes,1,opt,name=resource,proto3" json:"resource,omitempty"`
-	General           *GeneralSettings       `protobuf:"bytes,2,opt,name=general,proto3" json:"general,omitempty"`
-	Appearance        *AppearanceSettings    `protobuf:"bytes,3,opt,name=appearance,proto3" json:"appearance,omitempty"`
-	Shortcuts         []*ShortcutBinding     `protobuf:"bytes,4,rep,name=shortcuts,proto3" json:"shortcuts,omitempty"`
-	DiagnosticsPolicy *DiagnosticsPolicy     `protobuf:"bytes,5,opt,name=diagnostics_policy,json=diagnosticsPolicy,proto3" json:"diagnostics_policy,omitempty"`
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	Resource   *v1.ResourceMeta       `protobuf:"bytes,1,opt,name=resource,proto3" json:"resource,omitempty"`
+	General    *GeneralSettings       `protobuf:"bytes,2,opt,name=general,proto3" json:"general,omitempty"`
+	Appearance *AppearanceSettings    `protobuf:"bytes,3,opt,name=appearance,proto3" json:"appearance,omitempty"`
+	// 只有用户改过的。
+	Shortcuts []*ShortcutBinding `protobuf:"bytes,4,rep,name=shortcuts,proto3" json:"shortcuts,omitempty"`
+	// Deprecated: Marked as deprecated in vantaloom/plugins/settings/v1/settings.proto.
+	DiagnosticsPolicy *DiagnosticsPolicy `protobuf:"bytes,5,opt,name=diagnostics_policy,json=diagnosticsPolicy,proto3" json:"diagnostics_policy,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
@@ -477,6 +499,7 @@ func (x *SettingsSnapshot) GetShortcuts() []*ShortcutBinding {
 	return nil
 }
 
+// Deprecated: Marked as deprecated in vantaloom/plugins/settings/v1/settings.proto.
 func (x *SettingsSnapshot) GetDiagnosticsPolicy() *DiagnosticsPolicy {
 	if x != nil {
 		return x.DiagnosticsPolicy
@@ -2980,38 +3003,38 @@ var File_vantaloom_plugins_settings_v1_settings_proto protoreflect.FileDescripto
 
 const file_vantaloom_plugins_settings_v1_settings_proto_rawDesc = "" +
 	"\n" +
-	",vantaloom/plugins/settings/v1/settings.proto\x12\x1dvantaloom.plugins.settings.v1\x1a vantaloom/common/v1/common.proto\x1a(vantaloom/storage/v1/storage_usage.proto\"\xc1\x02\n" +
+	",vantaloom/plugins/settings/v1/settings.proto\x12\x1dvantaloom.plugins.settings.v1\x1a vantaloom/common/v1/common.proto\x1a(vantaloom/storage/v1/storage_usage.proto\"\xd1\x02\n" +
 	"\x0fGeneralSettings\x12\x16\n" +
 	"\x06locale\x18\x01 \x01(\tR\x06locale\x12N\n" +
-	"\rsend_key_mode\x18\x02 \x01(\x0e2*.vantaloom.plugins.settings.v1.SendKeyModeR\vsendKeyMode\x123\n" +
-	"\x15desktop_notifications\x18\x03 \x01(\bR\x14desktopNotifications\x12*\n" +
-	"\x11sound_on_complete\x18\x04 \x01(\bR\x0fsoundOnComplete\x12*\n" +
-	"\x11auto_lock_minutes\x18\x05 \x01(\rR\x0fautoLockMinutes\x129\n" +
-	"\x19restore_windows_on_launch\x18\x06 \x01(\bR\x16restoreWindowsOnLaunch\"\x8c\x02\n" +
+	"\rsend_key_mode\x18\x02 \x01(\x0e2*.vantaloom.plugins.settings.v1.SendKeyModeR\vsendKeyMode\x127\n" +
+	"\x15desktop_notifications\x18\x03 \x01(\bB\x02\x18\x01R\x14desktopNotifications\x12.\n" +
+	"\x11sound_on_complete\x18\x04 \x01(\bB\x02\x18\x01R\x0fsoundOnComplete\x12.\n" +
+	"\x11auto_lock_minutes\x18\x05 \x01(\rB\x02\x18\x01R\x0fautoLockMinutes\x12=\n" +
+	"\x19restore_windows_on_launch\x18\x06 \x01(\bB\x02\x18\x01R\x16restoreWindowsOnLaunch\"\x98\x02\n" +
 	"\x12AppearanceSettings\x12G\n" +
 	"\n" +
-	"color_mode\x18\x01 \x01(\x0e2(.vantaloom.plugins.settings.v1.ColorModeR\tcolorMode\x12(\n" +
-	"\x10ui_scale_percent\x18\x02 \x01(\rR\x0euiScalePercent\x12)\n" +
-	"\x11code_font_size_px\x18\x03 \x01(\rR\x0ecodeFontSizePx\x12*\n" +
-	"\x11pin_inner_sidebar\x18\x04 \x01(\bR\x0fpinInnerSidebar\x12,\n" +
-	"\x12show_window_chrome\x18\x05 \x01(\bR\x10showWindowChrome\"r\n" +
+	"color_mode\x18\x01 \x01(\x0e2(.vantaloom.plugins.settings.v1.ColorModeR\tcolorMode\x12,\n" +
+	"\x10ui_scale_percent\x18\x02 \x01(\rB\x02\x18\x01R\x0euiScalePercent\x12-\n" +
+	"\x11code_font_size_px\x18\x03 \x01(\rB\x02\x18\x01R\x0ecodeFontSizePx\x12*\n" +
+	"\x11pin_inner_sidebar\x18\x04 \x01(\bR\x0fpinInnerSidebar\x120\n" +
+	"\x12show_window_chrome\x18\x05 \x01(\bB\x02\x18\x01R\x10showWindowChrome\"v\n" +
 	"\x0fShortcutBinding\x12\x1b\n" +
-	"\taction_id\x18\x01 \x01(\tR\bactionId\x12!\n" +
-	"\fdefault_keys\x18\x02 \x01(\tR\vdefaultKeys\x12\x1f\n" +
+	"\taction_id\x18\x01 \x01(\tR\bactionId\x12%\n" +
+	"\fdefault_keys\x18\x02 \x01(\tB\x02\x18\x01R\vdefaultKeys\x12\x1f\n" +
 	"\vcustom_keys\x18\x03 \x01(\tR\n" +
 	"customKeys\"\xa0\x01\n" +
 	"\x11DiagnosticsPolicy\x12)\n" +
 	"\x10capture_requests\x18\x01 \x01(\bR\x0fcaptureRequests\x124\n" +
 	"\x16report_crash_summaries\x18\x02 \x01(\bR\x14reportCrashSummaries\x12*\n" +
-	"\x11slow_threshold_ms\x18\x03 \x01(\rR\x0fslowThresholdMs\"\x9d\x03\n" +
+	"\x11slow_threshold_ms\x18\x03 \x01(\rR\x0fslowThresholdMs\"\xa1\x03\n" +
 	"\x10SettingsSnapshot\x12=\n" +
 	"\bresource\x18\x01 \x01(\v2!.vantaloom.common.v1.ResourceMetaR\bresource\x12H\n" +
 	"\ageneral\x18\x02 \x01(\v2..vantaloom.plugins.settings.v1.GeneralSettingsR\ageneral\x12Q\n" +
 	"\n" +
 	"appearance\x18\x03 \x01(\v21.vantaloom.plugins.settings.v1.AppearanceSettingsR\n" +
 	"appearance\x12L\n" +
-	"\tshortcuts\x18\x04 \x03(\v2..vantaloom.plugins.settings.v1.ShortcutBindingR\tshortcuts\x12_\n" +
-	"\x12diagnostics_policy\x18\x05 \x01(\v20.vantaloom.plugins.settings.v1.DiagnosticsPolicyR\x11diagnosticsPolicy\"M\n" +
+	"\tshortcuts\x18\x04 \x03(\v2..vantaloom.plugins.settings.v1.ShortcutBindingR\tshortcuts\x12c\n" +
+	"\x12diagnostics_policy\x18\x05 \x01(\v20.vantaloom.plugins.settings.v1.DiagnosticsPolicyB\x02\x18\x01R\x11diagnosticsPolicy\"M\n" +
 	"\x12GetSettingsRequest\x127\n" +
 	"\x06target\x18\x01 \x01(\v2\x1f.vantaloom.common.v1.NodeTargetR\x06target\"b\n" +
 	"\x13GetSettingsResponse\x12K\n" +
@@ -3201,16 +3224,16 @@ const file_vantaloom_plugins_settings_v1_settings_proto_rawDesc = "" +
 	"\tColorMode\x12\x1a\n" +
 	"\x16COLOR_MODE_UNSPECIFIED\x10\x00\x12\x13\n" +
 	"\x0fCOLOR_MODE_DARK\x10\x01\x12\x14\n" +
-	"\x10COLOR_MODE_LIGHT\x10\x022\xfe\x12\n" +
+	"\x10COLOR_MODE_LIGHT\x10\x022\xa1\x13\n" +
 	"\x0fSettingsService\x12t\n" +
 	"\vGetSettings\x121.vantaloom.plugins.settings.v1.GetSettingsRequest\x1a2.vantaloom.plugins.settings.v1.GetSettingsResponse\x12\x92\x01\n" +
 	"\x15UpdateGeneralSettings\x12;.vantaloom.plugins.settings.v1.UpdateGeneralSettingsRequest\x1a<.vantaloom.plugins.settings.v1.UpdateGeneralSettingsResponse\x12\x9b\x01\n" +
 	"\x18UpdateAppearanceSettings\x12>.vantaloom.plugins.settings.v1.UpdateAppearanceSettingsRequest\x1a?.vantaloom.plugins.settings.v1.UpdateAppearanceSettingsResponse\x12\x80\x01\n" +
-	"\x0fUpdateShortcuts\x125.vantaloom.plugins.settings.v1.UpdateShortcutsRequest\x1a6.vantaloom.plugins.settings.v1.UpdateShortcutsResponse\x12\x98\x01\n" +
-	"\x17UpdateDiagnosticsPolicy\x12=.vantaloom.plugins.settings.v1.UpdateDiagnosticsPolicyRequest\x1a>.vantaloom.plugins.settings.v1.UpdateDiagnosticsPolicyResponse\x12\x83\x01\n" +
-	"\x10RecordDiagnostic\x126.vantaloom.plugins.settings.v1.RecordDiagnosticRequest\x1a7.vantaloom.plugins.settings.v1.RecordDiagnosticResponse\x12\x80\x01\n" +
-	"\x0fListDiagnostics\x125.vantaloom.plugins.settings.v1.ListDiagnosticsRequest\x1a6.vantaloom.plugins.settings.v1.ListDiagnosticsResponse\x12\x83\x01\n" +
-	"\x10ClearDiagnostics\x126.vantaloom.plugins.settings.v1.ClearDiagnosticsRequest\x1a7.vantaloom.plugins.settings.v1.ClearDiagnosticsResponse\x12\x80\x01\n" +
+	"\x0fUpdateShortcuts\x125.vantaloom.plugins.settings.v1.UpdateShortcutsRequest\x1a6.vantaloom.plugins.settings.v1.UpdateShortcutsResponse\x12\x9d\x01\n" +
+	"\x17UpdateDiagnosticsPolicy\x12=.vantaloom.plugins.settings.v1.UpdateDiagnosticsPolicyRequest\x1a>.vantaloom.plugins.settings.v1.UpdateDiagnosticsPolicyResponse\"\x03\x88\x02\x01\x12\x88\x01\n" +
+	"\x10RecordDiagnostic\x126.vantaloom.plugins.settings.v1.RecordDiagnosticRequest\x1a7.vantaloom.plugins.settings.v1.RecordDiagnosticResponse\"\x03\x88\x02\x01\x12\x85\x01\n" +
+	"\x0fListDiagnostics\x125.vantaloom.plugins.settings.v1.ListDiagnosticsRequest\x1a6.vantaloom.plugins.settings.v1.ListDiagnosticsResponse\"\x03\x88\x02\x01\x12\x88\x01\n" +
+	"\x10ClearDiagnostics\x126.vantaloom.plugins.settings.v1.ClearDiagnosticsRequest\x1a7.vantaloom.plugins.settings.v1.ClearDiagnosticsResponse\"\x03\x88\x02\x01\x12\x80\x01\n" +
 	"\x0fGetStorageUsage\x125.vantaloom.plugins.settings.v1.GetStorageUsageRequest\x1a6.vantaloom.plugins.settings.v1.GetStorageUsageResponse\x12w\n" +
 	"\fCleanStorage\x122.vantaloom.plugins.settings.v1.CleanStorageRequest\x1a3.vantaloom.plugins.settings.v1.CleanStorageResponse\x12\x80\x01\n" +
 	"\x0fGetPluginConfig\x125.vantaloom.plugins.settings.v1.GetPluginConfigRequest\x1a6.vantaloom.plugins.settings.v1.GetPluginConfigResponse\x12\x89\x01\n" +
@@ -3218,10 +3241,10 @@ const file_vantaloom_plugins_settings_v1_settings_proto_rawDesc = "" +
 	"\n" +
 	"GetUiState\x120.vantaloom.plugins.settings.v1.GetUiStateRequest\x1a1.vantaloom.plugins.settings.v1.GetUiStateResponse\x12z\n" +
 	"\rUpdateUiState\x123.vantaloom.plugins.settings.v1.UpdateUiStateRequest\x1a4.vantaloom.plugins.settings.v1.UpdateUiStateResponse\x12z\n" +
-	"\rImportUiState\x123.vantaloom.plugins.settings.v1.ImportUiStateRequest\x1a4.vantaloom.plugins.settings.v1.ImportUiStateResponse\x12\x80\x01\n" +
-	"\x0fGetPresetStatus\x125.vantaloom.plugins.settings.v1.GetPresetStatusRequest\x1a6.vantaloom.plugins.settings.v1.GetPresetStatusResponse\x12\x8c\x01\n" +
-	"\x13EnsureDefaultPreset\x129.vantaloom.plugins.settings.v1.EnsureDefaultPresetRequest\x1a:.vantaloom.plugins.settings.v1.EnsureDefaultPresetResponse\x12\x8c\x01\n" +
-	"\x13RestorePresetBackup\x129.vantaloom.plugins.settings.v1.RestorePresetBackupRequest\x1a:.vantaloom.plugins.settings.v1.RestorePresetBackupResponseB\x8b\x02\n" +
+	"\rImportUiState\x123.vantaloom.plugins.settings.v1.ImportUiStateRequest\x1a4.vantaloom.plugins.settings.v1.ImportUiStateResponse\x12\x85\x01\n" +
+	"\x0fGetPresetStatus\x125.vantaloom.plugins.settings.v1.GetPresetStatusRequest\x1a6.vantaloom.plugins.settings.v1.GetPresetStatusResponse\"\x03\x88\x02\x01\x12\x91\x01\n" +
+	"\x13EnsureDefaultPreset\x129.vantaloom.plugins.settings.v1.EnsureDefaultPresetRequest\x1a:.vantaloom.plugins.settings.v1.EnsureDefaultPresetResponse\"\x03\x88\x02\x01\x12\x91\x01\n" +
+	"\x13RestorePresetBackup\x129.vantaloom.plugins.settings.v1.RestorePresetBackupRequest\x1a:.vantaloom.plugins.settings.v1.RestorePresetBackupResponse\"\x03\x88\x02\x01B\x8b\x02\n" +
 	"!com.vantaloom.plugins.settings.v1B\rSettingsProtoP\x01Z@vantaloom.dev/proto/gen/vantaloom/plugins/settings/v1;settingsv1\xa2\x02\x03VPS\xaa\x02\x1dVantaloom.Plugins.Settings.V1\xca\x02\x1dVantaloom\\Plugins\\Settings\\V1\xe2\x02)Vantaloom\\Plugins\\Settings\\V1\\GPBMetadata\xea\x02 Vantaloom::Plugins::Settings::V1b\x06proto3"
 
 var (

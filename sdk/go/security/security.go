@@ -175,11 +175,16 @@ func (l *AuditLedger) Append(rec AuditRecord) (AuditRecord, error) {
 	}
 	line = append(line, '\n')
 
-	if _, err := l.file.Write(line); err != nil {
+	end, err := l.file.Seek(0, io.SeekEnd)
+	if err != nil {
 		return AuditRecord{}, err
 	}
-	if err := l.file.Sync(); err != nil {
-		return AuditRecord{}, err
+	if _, err = l.file.Write(line); err == nil {
+		err = l.file.Sync()
+	}
+	if err != nil { // A full disk leaves half a line, and the next record behind it would break the chain.
+		_, seekErr := l.file.Seek(end, io.SeekStart)
+		return AuditRecord{}, errors.Join(err, l.file.Truncate(end), seekErr)
 	}
 
 	l.lastSeq = rec.Seq
@@ -227,7 +232,7 @@ func verifyBytes(raw []byte) (uint64, string, error) {
 		prevHash = rec.EntryHash
 	}
 	if err := scanner.Err(); err != nil {
-		return 0, "", err
+		return 0, "", fmt.Errorf("%w: %v", ErrAuditChainTampered, err)
 	}
 	return expectedSeq, prevHash, nil
 }

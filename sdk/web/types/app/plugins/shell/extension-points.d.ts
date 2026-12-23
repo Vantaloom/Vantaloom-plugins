@@ -67,18 +67,25 @@ export interface SearchProviderEntry {
     order?: number;
     /** 分组标题（渲染时现取，跟着语言走）。 */
     title: () => string;
-    /** 按输入的字给结果；输入为空时可以给「最近」之类的，或者不给。 */
-    search: (query: string) => readonly SearchHit[];
+    /**
+     * 按输入的字给结果，可以是异步的；输入为空时可以给「最近」之类的，或者不给。
+     * 又输入了别的字时 signal 中止，之后的结果不会显示。
+     */
+    search: (query: string, signal: AbortSignal) => readonly SearchHit[] | Promise<readonly SearchHit[]>;
 }
 /**
  * 全局快捷键（外框只挂一个监听）。按键写法：修饰键 Ctrl / Alt / Shift / Meta / Mod（Ctrl 或 ⌘）加一个键，用 + 连起来，
- * 键是字母、数字、Space、\、[、] 之类（按物理键位比，和输入法、大小写无关），如 "Mod+K"、"Alt+Shift+\"。
- * 修饰键要完全一致。同 id 后登记的取代先登记的——改键 = 用同一个 id 再登记一条。
+ * 键是字母、数字、\、[、] 之类，或键位名（Space、Enter、F5、ArrowUp、Delete……），按物理键位比，和输入法、大小写无关，
+ * 如 "Mod+K"、"Alt+Shift+\"。
+ * 修饰键要完全一致。同 id 后登记的取代先登记的。用户改过的键见 api.ts 的 useCustomKeys / useKeyLabel。
  */
 export declare const KEYBINDINGS = "shell.keybindings";
 export interface KeybindingEntry {
+    /** 用户改的键按它记，以后别改名。 */
     id: string;
     order?: number;
+    /** 动作的名字（渲染时现取，跟着语言走）。给了就列在设置的「快捷键」页，用户可以改键。 */
+    label?: () => string;
     /** 一个或几个按键写法，按下任一个都算。 */
     keys: string | readonly string[];
     /** 不给 = 总生效；给了且返回 false 时这个按键不拦、照常往下传。 */
@@ -92,4 +99,27 @@ export interface StageViewEntry {
     order?: number;
     match: (route: string) => boolean;
     render: (route: string) => React.ReactNode;
+}
+/** 能连到的机器从哪来（取第一条）：登记以后，选机器的地方都出现那些机器。读取一律用服务 `machines`。 */
+export declare const MACHINE_SOURCES = "shell.machine-sources";
+export interface Machine {
+    id: string;
+    /** 同一台机器的另一个写法（记录里存的可能是它）。 */
+    canonicalId?: string;
+    name: string;
+    /** GOOS 开头，如 "windows"、"darwin"、"linux"；不知道时为空。 */
+    os: string;
+    /** 用户给它写的用途。 */
+    role?: string;
+    isSelf: boolean;
+    online: boolean;
+    statusText: string;
+}
+export interface MachineSourceEntry {
+    id: string;
+    /** 全部机器，本机排第一；没变时给回同一个数组。还没取到时给空的，别给一份只有本机的。 */
+    machines: () => readonly Machine[];
+    subscribe: (listener: () => void) => () => void;
+    /** 去哪一页连接别的机器（「定制与扩展」弹窗里的页 id）。 */
+    settingsPage: string;
 }

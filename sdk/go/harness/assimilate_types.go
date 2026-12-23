@@ -113,7 +113,7 @@ type HandoffItem struct {
 }
 
 // BuildPayloadJSON serializes `AssimilatedToolEvent` into `ConversationEventItem.PayloadJson` so
-// `apps/workbench/plugins/conversation-data` (`mapProtoEvent`) hydrates `files`,
+// the conversations package's `ui/data` (`mapProtoEvent`) hydrates `files`,
 // `diff`, `additions`, `deletions`, `shellMeta`, and `toolDiagnostics` / `toolMeta` seamlessly.
 func (a AssimilatedToolEvent) BuildPayloadJSON(callID, runtimeID, trackMode, rawInput string) string {
 	payload := map[string]any{

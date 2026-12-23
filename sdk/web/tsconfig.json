@@ -68,6 +68,141 @@
       "@vantaloom/contracts/plugins/plugin_market/v1": [
         "./contracts/src/gen/vantaloom/plugins/plugin_market/v1/plugin_market_pb.d.ts"
       ],
+      "@vantaloom/plugin-sdk/plugins/acp/api": [
+        "./types/packages/official.conversations/plugins/builtin.acp/ui/modules/acp/api.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/acp/contract": [
+        "./types/packages/official.conversations/plugins/builtin.acp/ui/modules/acp/contract.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/acp/extension-points": [
+        "./types/packages/official.conversations/plugins/builtin.acp/ui/modules/acp/extension-points.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/companion-chat/extension-points": [
+        "./types/packages/official.conversations/plugins/builtin.conversations/ui/modules/companion-chat/extension-points.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/companion-files/extension-points": [
+        "./types/packages/official.files/plugins/builtin.workspace-files/ui/modules/companion-files/extension-points.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/companion-git/extension-points": [
+        "./types/packages/official.files/plugins/builtin.git-repos/ui/modules/companion-git/extension-points.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/companion-trace/api": [
+        "./types/packages/official.conversations/plugins/builtin.companion-trace/ui/modules/companion-trace/api.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/companion-trace/extension-points": [
+        "./types/packages/official.conversations/plugins/builtin.companion-trace/ui/modules/companion-trace/extension-points.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/composer/api": [
+        "./types/packages/official.conversations/plugins/builtin.conversations/ui/modules/composer/api.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/composer/extension-points": [
+        "./types/packages/official.conversations/plugins/builtin.conversations/ui/modules/composer/extension-points.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/composer/prompt-token-parse": [
+        "./types/packages/official.conversations/plugins/builtin.conversations/ui/modules/composer/prompt-token-parse.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/composer/prompt-tokens": [
+        "./types/packages/official.conversations/plugins/builtin.conversations/ui/modules/composer/prompt-tokens.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/conversation-data/api": [
+        "./types/packages/official.conversations/plugins/builtin.conversations/ui/modules/conversation-data/api.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/conversation-data/extension-points": [
+        "./types/packages/official.conversations/plugins/builtin.conversations/ui/modules/conversation-data/extension-points.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/conversation-data/round-cut": [
+        "./types/packages/official.conversations/plugins/builtin.conversations/ui/modules/conversation-data/round-cut.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/conversation-flow/api": [
+        "./types/packages/official.conversations/plugins/builtin.conversations/ui/modules/conversation-flow/api.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/conversation-flow/extension-points": [
+        "./types/packages/official.conversations/plugins/builtin.conversations/ui/modules/conversation-flow/extension-points.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/conversation-flow/row-open-state": [
+        "./types/packages/official.conversations/plugins/builtin.conversations/ui/modules/conversation-flow/row-open-state.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/conversation-list/api": [
+        "./types/packages/official.conversations/plugins/builtin.conversations/ui/modules/conversation-list/api.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/conversation-list/contract": [
+        "./types/packages/official.conversations/plugins/builtin.conversations/ui/modules/conversation-list/contract.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/conversation-list/extension-points": [
+        "./types/packages/official.conversations/plugins/builtin.conversations/ui/modules/conversation-list/extension-points.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/conversation-settings/api": [
+        "./types/packages/official.conversations/plugins/builtin.conversations/ui/modules/conversation-settings/api.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/conversation-settings/extension-points": [
+        "./types/packages/official.conversations/plugins/builtin.conversations/ui/modules/conversation-settings/extension-points.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/conversation-timeline/api": [
+        "./types/packages/official.conversations/plugins/builtin.conversation-timeline/ui/modules/conversation-timeline/api.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/conversation/api": [
+        "./types/packages/official.conversations/plugins/builtin.conversations/ui/modules/conversation/api.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/conversation/extension-points": [
+        "./types/packages/official.conversations/plugins/builtin.conversations/ui/modules/conversation/extension-points.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/file-viewer/api": [
+        "./types/packages/official.files/plugins/builtin.workspace-files/ui/modules/file-viewer/api.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/file-viewer/extension-points": [
+        "./types/packages/official.files/plugins/builtin.workspace-files/ui/modules/file-viewer/extension-points.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/flow-rows-plan/api": [
+        "./types/packages/official.conversations/plugins/builtin.conversations/ui/modules/flow-rows-plan/api.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/flow-rows-plan/extension-points": [
+        "./types/packages/official.conversations/plugins/builtin.conversations/ui/modules/flow-rows-plan/extension-points.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/git-repos/api": [
+        "./types/packages/official.files/plugins/builtin.git-repos/ui/modules/git-repos/api.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/inbox/extension-points": [
+        "./types/packages/official.conversations/plugins/builtin.inbox/ui/modules/inbox/extension-points.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/input-requests/extension-points": [
+        "./types/packages/official.conversations/plugins/builtin.conversations/ui/modules/input-requests/extension-points.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/machine-files/api": [
+        "./types/packages/official.files/plugins/builtin.machine-files/ui/modules/machine-files/api.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/model-gateway/api": [
+        "./types/packages/official.models/plugins/core.model-gateway/ui/modules/model-gateway/api.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/model-gateway/model-icon": [
+        "./types/packages/official.models/plugins/core.model-gateway/ui/modules/model-gateway/model-icon.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/projects/api": [
+        "./types/packages/official.conversations/plugins/builtin.projects/ui/modules/projects/api.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/projects/contract": [
+        "./types/packages/official.conversations/plugins/builtin.projects/ui/modules/projects/contract.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/pull-requests/api": [
+        "./types/packages/official.files/plugins/builtin.pull-requests/ui/modules/pull-requests/api.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/session-files/api": [
+        "./types/packages/official.conversations/plugins/builtin.session-files/ui/modules/session-files/api.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/sidebar-panels/extension-points": [
+        "./types/packages/official.files/plugins/builtin.pull-requests/ui/modules/sidebar-panels/extension-points.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/storage/extension-points": [
+        "./types/packages/official.conversations/plugins/builtin.conversations/ui/modules/storage/extension-points.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/syntax-highlight/api": [
+        "./types/packages/official.conversations/plugins/builtin.syntax-highlight/ui/modules/syntax-highlight/api.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/workspace-files/api": [
+        "./types/packages/official.files/plugins/builtin.workspace-files/ui/modules/workspace-files/api.d.ts"
+      ],
+      "@vantaloom/plugin-sdk/plugins/workspace-files/extension-points": [
+        "./types/packages/official.files/plugins/builtin.workspace-files/ui/modules/workspace-files/extension-points.d.ts"
+      ],
       "*": [
         "./node_modules/@types/*",
         "./node_modules/*"

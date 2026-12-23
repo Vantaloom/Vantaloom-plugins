@@ -89,6 +89,7 @@ func (h *Handler) DescribeAdapter(
 			HasBuiltinAcpBridge:          h.spec.HasBuiltinACPBridge,
 			NativeToolsLocked:            h.spec.NativeToolsLocked,
 			DispatchesHostSubagents:      h.spec.DispatchesHostSubagents,
+			AcceptsContextGuardian:       h.spec.AcceptsContextGuardian,
 			HasNativeGoal:                h.spec.HasNativeGoal,
 			QuotaFromAdapter:             h.spec.QueryOfficialQuota != nil,
 			SupportsDirectEndpoint:       h.spec.SupportsDirectEndpoint || h.spec.SupportsGatewayOverride,

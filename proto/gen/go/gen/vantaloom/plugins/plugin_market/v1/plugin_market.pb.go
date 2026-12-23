@@ -22,6 +22,67 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// 清单里另一种语言的名字和说明；没写的用原文。
+type PluginText struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Summary       string                 `protobuf:"bytes,2,opt,name=summary,proto3" json:"summary,omitempty"`
+	Description   string                 `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PluginText) Reset() {
+	*x = PluginText{}
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PluginText) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PluginText) ProtoMessage() {}
+
+func (x *PluginText) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PluginText.ProtoReflect.Descriptor instead.
+func (*PluginText) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *PluginText) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *PluginText) GetSummary() string {
+	if x != nil {
+		return x.Summary
+	}
+	return ""
+}
+
+func (x *PluginText) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
 type MarketPluginItem struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
 	Id                string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -49,15 +110,17 @@ type MarketPluginItem struct {
 	StyleEntry        string                 `protobuf:"bytes,23,opt,name=style_entry,json=styleEntry,proto3" json:"style_entry,omitempty"`
 	// L39：「plugin」（普通插件）或「pack」（插件包：不运行任何东西，只列 members——一个核心功能要的那几个插件的 id，
 	// 市场插件 id 或工作台自带插件 id builtin.* / core.*）。「suite」（领域包）：members 是包里自带的插件，跟着包一起装。
-	Kind          string   `protobuf:"bytes,24,opt,name=kind,proto3" json:"kind,omitempty"`
-	Members       []string `protobuf:"bytes,25,rep,name=members,proto3" json:"members,omitempty"`
+	Kind    string   `protobuf:"bytes,24,opt,name=kind,proto3" json:"kind,omitempty"`
+	Members []string `protobuf:"bytes,25,rep,name=members,proto3" json:"members,omitempty"`
+	// 键是语言（"en"）。
+	Translations  map[string]*PluginText `protobuf:"bytes,26,rep,name=translations,proto3" json:"translations,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *MarketPluginItem) Reset() {
 	*x = MarketPluginItem{}
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[0]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -69,7 +132,7 @@ func (x *MarketPluginItem) String() string {
 func (*MarketPluginItem) ProtoMessage() {}
 
 func (x *MarketPluginItem) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[0]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -82,7 +145,7 @@ func (x *MarketPluginItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarketPluginItem.ProtoReflect.Descriptor instead.
 func (*MarketPluginItem) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{0}
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *MarketPluginItem) GetId() string {
@@ -260,6 +323,13 @@ func (x *MarketPluginItem) GetMembers() []string {
 	return nil
 }
 
+func (x *MarketPluginItem) GetTranslations() map[string]*PluginText {
+	if x != nil {
+		return x.Translations
+	}
+	return nil
+}
+
 // 领域包里的一个插件：跟着包一起安装、更新、回退、卸载，开关各自一个。
 type InstalledSuitePlugin struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
@@ -271,14 +341,15 @@ type InstalledSuitePlugin struct {
 	FrontendJsUrl  string                 `protobuf:"bytes,6,opt,name=frontend_js_url,json=frontendJsUrl,proto3" json:"frontend_js_url,omitempty"`
 	FrontendCssUrl string                 `protobuf:"bytes,7,opt,name=frontend_css_url,json=frontendCssUrl,proto3" json:"frontend_css_url,omitempty"`
 	// 同 InstalledMarketPluginItem.problem。
-	Problem       string `protobuf:"bytes,8,opt,name=problem,proto3" json:"problem,omitempty"`
+	Problem       string                 `protobuf:"bytes,8,opt,name=problem,proto3" json:"problem,omitempty"`
+	Translations  map[string]*PluginText `protobuf:"bytes,9,rep,name=translations,proto3" json:"translations,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *InstalledSuitePlugin) Reset() {
 	*x = InstalledSuitePlugin{}
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[1]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -290,7 +361,7 @@ func (x *InstalledSuitePlugin) String() string {
 func (*InstalledSuitePlugin) ProtoMessage() {}
 
 func (x *InstalledSuitePlugin) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[1]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -303,7 +374,7 @@ func (x *InstalledSuitePlugin) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstalledSuitePlugin.ProtoReflect.Descriptor instead.
 func (*InstalledSuitePlugin) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{1}
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *InstalledSuitePlugin) GetId() string {
@@ -362,6 +433,13 @@ func (x *InstalledSuitePlugin) GetProblem() string {
 	return ""
 }
 
+func (x *InstalledSuitePlugin) GetTranslations() map[string]*PluginText {
+	if x != nil {
+		return x.Translations
+	}
+	return nil
+}
+
 type InstalledMarketPluginItem struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
 	Id                string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -377,7 +455,9 @@ type InstalledMarketPluginItem struct {
 	// L39：同 MarketPluginItem。装上的插件包认领它的成员：工作台的已安装页按成员清单把它们收进插件包里。
 	Kind    string   `protobuf:"bytes,11,opt,name=kind,proto3" json:"kind,omitempty"`
 	Members []string `protobuf:"bytes,12,rep,name=members,proto3" json:"members,omitempty"`
-	// L71：来源。"" = 从市场装的；"system" = 随应用自带的系统插件包（只出现在 MarketSnapshot.system_packs 里，不能卸载、停用、更新）。
+	// 1.0.12 起总是空的（以前 "system" 标系统插件包）。
+	//
+	// Deprecated: Marked as deprecated in vantaloom/plugins/plugin_market/v1/plugin_market.proto.
 	Source string `protobuf:"bytes,13,opt,name=source,proto3" json:"source,omitempty"`
 	NodeId string `protobuf:"bytes,14,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
 	// L101：本地 runtime/store/<pluginId>/ 中已缓存可供离线秒级回退的历史版本列表（按时间倒序，默认最多保留 3 个旧版本）。
@@ -390,13 +470,14 @@ type InstalledMarketPluginItem struct {
 	Problem string `protobuf:"bytes,19,opt,name=problem,proto3" json:"problem,omitempty"`
 	// kind = "suite" 时，包里的各个插件。
 	Plugins       []*InstalledSuitePlugin `protobuf:"bytes,20,rep,name=plugins,proto3" json:"plugins,omitempty"`
+	Translations  map[string]*PluginText  `protobuf:"bytes,21,rep,name=translations,proto3" json:"translations,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *InstalledMarketPluginItem) Reset() {
 	*x = InstalledMarketPluginItem{}
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[2]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -408,7 +489,7 @@ func (x *InstalledMarketPluginItem) String() string {
 func (*InstalledMarketPluginItem) ProtoMessage() {}
 
 func (x *InstalledMarketPluginItem) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[2]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -421,7 +502,7 @@ func (x *InstalledMarketPluginItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstalledMarketPluginItem.ProtoReflect.Descriptor instead.
 func (*InstalledMarketPluginItem) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{2}
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *InstalledMarketPluginItem) GetId() string {
@@ -508,6 +589,7 @@ func (x *InstalledMarketPluginItem) GetMembers() []string {
 	return nil
 }
 
+// Deprecated: Marked as deprecated in vantaloom/plugins/plugin_market/v1/plugin_market.proto.
 func (x *InstalledMarketPluginItem) GetSource() string {
 	if x != nil {
 		return x.Source
@@ -564,6 +646,13 @@ func (x *InstalledMarketPluginItem) GetPlugins() []*InstalledSuitePlugin {
 	return nil
 }
 
+func (x *InstalledMarketPluginItem) GetTranslations() map[string]*PluginText {
+	if x != nil {
+		return x.Translations
+	}
+	return nil
+}
+
 // 一个正在安装、更新、回退或卸载的插件。下载可以几个同时进行，切换一次一个；没做成的留在这里，直到重试或用户关掉。
 type MarketTask struct {
 	state    protoimpl.MessageState `protogen:"open.v1"`
@@ -588,7 +677,7 @@ type MarketTask struct {
 
 func (x *MarketTask) Reset() {
 	*x = MarketTask{}
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[3]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -600,7 +689,7 @@ func (x *MarketTask) String() string {
 func (*MarketTask) ProtoMessage() {}
 
 func (x *MarketTask) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[3]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -613,7 +702,7 @@ func (x *MarketTask) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarketTask.ProtoReflect.Descriptor instead.
 func (*MarketTask) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{3}
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *MarketTask) GetPluginId() string {
@@ -705,7 +794,7 @@ type MarketSourceItem struct {
 
 func (x *MarketSourceItem) Reset() {
 	*x = MarketSourceItem{}
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[4]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -717,7 +806,7 @@ func (x *MarketSourceItem) String() string {
 func (*MarketSourceItem) ProtoMessage() {}
 
 func (x *MarketSourceItem) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[4]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -730,7 +819,7 @@ func (x *MarketSourceItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarketSourceItem.ProtoReflect.Descriptor instead.
 func (*MarketSourceItem) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{4}
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *MarketSourceItem) GetId() string {
@@ -802,7 +891,9 @@ type MarketSnapshot struct {
 	Catalog   []*MarketPluginItem          `protobuf:"bytes,2,rep,name=catalog,proto3" json:"catalog,omitempty"`
 	Installed []*InstalledMarketPluginItem `protobuf:"bytes,3,rep,name=installed,proto3" json:"installed,omitempty"`
 	Sources   []*MarketSourceItem          `protobuf:"bytes,4,rep,name=sources,proto3" json:"sources,omitempty"`
-	// L71：随应用自带的系统插件包（kind = "pack"、source = "system"），和已装的市场插件包一起认领成员。
+	// 1.0.12 起总是空的：插件按领域包归在一起，不再另列系统插件包。
+	//
+	// Deprecated: Marked as deprecated in vantaloom/plugins/plugin_market/v1/plugin_market.proto.
 	SystemPacks []*InstalledMarketPluginItem `protobuf:"bytes,5,rep,name=system_packs,json=systemPacks,proto3" json:"system_packs,omitempty"`
 	// 正在进行和没做成的，先来的在前。
 	Tasks []*MarketTask `protobuf:"bytes,6,rep,name=tasks,proto3" json:"tasks,omitempty"`
@@ -814,7 +905,7 @@ type MarketSnapshot struct {
 
 func (x *MarketSnapshot) Reset() {
 	*x = MarketSnapshot{}
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[5]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -826,7 +917,7 @@ func (x *MarketSnapshot) String() string {
 func (*MarketSnapshot) ProtoMessage() {}
 
 func (x *MarketSnapshot) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[5]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -839,7 +930,7 @@ func (x *MarketSnapshot) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MarketSnapshot.ProtoReflect.Descriptor instead.
 func (*MarketSnapshot) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{5}
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *MarketSnapshot) GetResource() *v1.ResourceMeta {
@@ -870,6 +961,7 @@ func (x *MarketSnapshot) GetSources() []*MarketSourceItem {
 	return nil
 }
 
+// Deprecated: Marked as deprecated in vantaloom/plugins/plugin_market/v1/plugin_market.proto.
 func (x *MarketSnapshot) GetSystemPacks() []*InstalledMarketPluginItem {
 	if x != nil {
 		return x.SystemPacks
@@ -900,7 +992,7 @@ type GetMarketSnapshotRequest struct {
 
 func (x *GetMarketSnapshotRequest) Reset() {
 	*x = GetMarketSnapshotRequest{}
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[6]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -912,7 +1004,7 @@ func (x *GetMarketSnapshotRequest) String() string {
 func (*GetMarketSnapshotRequest) ProtoMessage() {}
 
 func (x *GetMarketSnapshotRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[6]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -925,7 +1017,7 @@ func (x *GetMarketSnapshotRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMarketSnapshotRequest.ProtoReflect.Descriptor instead.
 func (*GetMarketSnapshotRequest) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{6}
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *GetMarketSnapshotRequest) GetTarget() *v1.NodeTarget {
@@ -944,7 +1036,7 @@ type GetMarketSnapshotResponse struct {
 
 func (x *GetMarketSnapshotResponse) Reset() {
 	*x = GetMarketSnapshotResponse{}
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[7]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -956,7 +1048,7 @@ func (x *GetMarketSnapshotResponse) String() string {
 func (*GetMarketSnapshotResponse) ProtoMessage() {}
 
 func (x *GetMarketSnapshotResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[7]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -969,7 +1061,7 @@ func (x *GetMarketSnapshotResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMarketSnapshotResponse.ProtoReflect.Descriptor instead.
 func (*GetMarketSnapshotResponse) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{7}
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *GetMarketSnapshotResponse) GetSnapshot() *MarketSnapshot {
@@ -997,7 +1089,7 @@ type InstallMarketPluginRequest struct {
 
 func (x *InstallMarketPluginRequest) Reset() {
 	*x = InstallMarketPluginRequest{}
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[8]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1009,7 +1101,7 @@ func (x *InstallMarketPluginRequest) String() string {
 func (*InstallMarketPluginRequest) ProtoMessage() {}
 
 func (x *InstallMarketPluginRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[8]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1022,7 +1114,7 @@ func (x *InstallMarketPluginRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstallMarketPluginRequest.ProtoReflect.Descriptor instead.
 func (*InstallMarketPluginRequest) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{8}
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *InstallMarketPluginRequest) GetMeta() *v1.CommandMeta {
@@ -1086,7 +1178,7 @@ type InstallMarketPluginResponse struct {
 
 func (x *InstallMarketPluginResponse) Reset() {
 	*x = InstallMarketPluginResponse{}
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[9]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1098,7 +1190,7 @@ func (x *InstallMarketPluginResponse) String() string {
 func (*InstallMarketPluginResponse) ProtoMessage() {}
 
 func (x *InstallMarketPluginResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[9]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1111,7 +1203,7 @@ func (x *InstallMarketPluginResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstallMarketPluginResponse.ProtoReflect.Descriptor instead.
 func (*InstallMarketPluginResponse) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{9}
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *InstallMarketPluginResponse) GetOk() bool {
@@ -1154,7 +1246,7 @@ type UninstallMarketPluginRequest struct {
 
 func (x *UninstallMarketPluginRequest) Reset() {
 	*x = UninstallMarketPluginRequest{}
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[10]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1166,7 +1258,7 @@ func (x *UninstallMarketPluginRequest) String() string {
 func (*UninstallMarketPluginRequest) ProtoMessage() {}
 
 func (x *UninstallMarketPluginRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[10]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1179,7 +1271,7 @@ func (x *UninstallMarketPluginRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UninstallMarketPluginRequest.ProtoReflect.Descriptor instead.
 func (*UninstallMarketPluginRequest) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{10}
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *UninstallMarketPluginRequest) GetMeta() *v1.CommandMeta {
@@ -1214,7 +1306,7 @@ type UninstallMarketPluginResponse struct {
 
 func (x *UninstallMarketPluginResponse) Reset() {
 	*x = UninstallMarketPluginResponse{}
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[11]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1226,7 +1318,7 @@ func (x *UninstallMarketPluginResponse) String() string {
 func (*UninstallMarketPluginResponse) ProtoMessage() {}
 
 func (x *UninstallMarketPluginResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[11]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1239,7 +1331,7 @@ func (x *UninstallMarketPluginResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UninstallMarketPluginResponse.ProtoReflect.Descriptor instead.
 func (*UninstallMarketPluginResponse) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{11}
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *UninstallMarketPluginResponse) GetOk() bool {
@@ -1274,7 +1366,7 @@ type SetMarketPluginEnabledRequest struct {
 
 func (x *SetMarketPluginEnabledRequest) Reset() {
 	*x = SetMarketPluginEnabledRequest{}
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[12]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1286,7 +1378,7 @@ func (x *SetMarketPluginEnabledRequest) String() string {
 func (*SetMarketPluginEnabledRequest) ProtoMessage() {}
 
 func (x *SetMarketPluginEnabledRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[12]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1299,7 +1391,7 @@ func (x *SetMarketPluginEnabledRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetMarketPluginEnabledRequest.ProtoReflect.Descriptor instead.
 func (*SetMarketPluginEnabledRequest) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{12}
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *SetMarketPluginEnabledRequest) GetMeta() *v1.CommandMeta {
@@ -1332,7 +1424,7 @@ type SetMarketPluginEnabledResponse struct {
 
 func (x *SetMarketPluginEnabledResponse) Reset() {
 	*x = SetMarketPluginEnabledResponse{}
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[13]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1344,7 +1436,7 @@ func (x *SetMarketPluginEnabledResponse) String() string {
 func (*SetMarketPluginEnabledResponse) ProtoMessage() {}
 
 func (x *SetMarketPluginEnabledResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[13]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1357,7 +1449,7 @@ func (x *SetMarketPluginEnabledResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetMarketPluginEnabledResponse.ProtoReflect.Descriptor instead.
 func (*SetMarketPluginEnabledResponse) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{13}
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *SetMarketPluginEnabledResponse) GetSnapshot() *MarketSnapshot {
@@ -1379,7 +1471,7 @@ type UpdateMarketPluginRequest struct {
 
 func (x *UpdateMarketPluginRequest) Reset() {
 	*x = UpdateMarketPluginRequest{}
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[14]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1391,7 +1483,7 @@ func (x *UpdateMarketPluginRequest) String() string {
 func (*UpdateMarketPluginRequest) ProtoMessage() {}
 
 func (x *UpdateMarketPluginRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[14]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1404,7 +1496,7 @@ func (x *UpdateMarketPluginRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateMarketPluginRequest.ProtoReflect.Descriptor instead.
 func (*UpdateMarketPluginRequest) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{14}
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *UpdateMarketPluginRequest) GetMeta() *v1.CommandMeta {
@@ -1440,7 +1532,7 @@ type UpdateMarketPluginResponse struct {
 
 func (x *UpdateMarketPluginResponse) Reset() {
 	*x = UpdateMarketPluginResponse{}
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[15]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1452,7 +1544,7 @@ func (x *UpdateMarketPluginResponse) String() string {
 func (*UpdateMarketPluginResponse) ProtoMessage() {}
 
 func (x *UpdateMarketPluginResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[15]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1465,7 +1557,7 @@ func (x *UpdateMarketPluginResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateMarketPluginResponse.ProtoReflect.Descriptor instead.
 func (*UpdateMarketPluginResponse) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{15}
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *UpdateMarketPluginResponse) GetOk() bool {
@@ -1506,7 +1598,7 @@ type CheckMarketUpdatesRequest struct {
 
 func (x *CheckMarketUpdatesRequest) Reset() {
 	*x = CheckMarketUpdatesRequest{}
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[16]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1518,7 +1610,7 @@ func (x *CheckMarketUpdatesRequest) String() string {
 func (*CheckMarketUpdatesRequest) ProtoMessage() {}
 
 func (x *CheckMarketUpdatesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[16]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1531,7 +1623,7 @@ func (x *CheckMarketUpdatesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckMarketUpdatesRequest.ProtoReflect.Descriptor instead.
 func (*CheckMarketUpdatesRequest) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{16}
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *CheckMarketUpdatesRequest) GetTarget() *v1.NodeTarget {
@@ -1558,7 +1650,7 @@ type CheckMarketUpdatesResponse struct {
 
 func (x *CheckMarketUpdatesResponse) Reset() {
 	*x = CheckMarketUpdatesResponse{}
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[17]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1570,7 +1662,7 @@ func (x *CheckMarketUpdatesResponse) String() string {
 func (*CheckMarketUpdatesResponse) ProtoMessage() {}
 
 func (x *CheckMarketUpdatesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[17]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1583,7 +1675,7 @@ func (x *CheckMarketUpdatesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckMarketUpdatesResponse.ProtoReflect.Descriptor instead.
 func (*CheckMarketUpdatesResponse) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{17}
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *CheckMarketUpdatesResponse) GetUpdatesAvailable() uint32 {
@@ -1612,7 +1704,7 @@ type AddMarketSourceRequest struct {
 
 func (x *AddMarketSourceRequest) Reset() {
 	*x = AddMarketSourceRequest{}
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[18]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1624,7 +1716,7 @@ func (x *AddMarketSourceRequest) String() string {
 func (*AddMarketSourceRequest) ProtoMessage() {}
 
 func (x *AddMarketSourceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[18]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1637,7 +1729,7 @@ func (x *AddMarketSourceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddMarketSourceRequest.ProtoReflect.Descriptor instead.
 func (*AddMarketSourceRequest) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{18}
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *AddMarketSourceRequest) GetMeta() *v1.CommandMeta {
@@ -1678,7 +1770,7 @@ type AddMarketSourceResponse struct {
 
 func (x *AddMarketSourceResponse) Reset() {
 	*x = AddMarketSourceResponse{}
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[19]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1690,7 +1782,7 @@ func (x *AddMarketSourceResponse) String() string {
 func (*AddMarketSourceResponse) ProtoMessage() {}
 
 func (x *AddMarketSourceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[19]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1703,7 +1795,7 @@ func (x *AddMarketSourceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddMarketSourceResponse.ProtoReflect.Descriptor instead.
 func (*AddMarketSourceResponse) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{19}
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *AddMarketSourceResponse) GetSource() *MarketSourceItem {
@@ -1735,7 +1827,7 @@ type UpdateMarketSourceRequest struct {
 
 func (x *UpdateMarketSourceRequest) Reset() {
 	*x = UpdateMarketSourceRequest{}
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[20]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1747,7 +1839,7 @@ func (x *UpdateMarketSourceRequest) String() string {
 func (*UpdateMarketSourceRequest) ProtoMessage() {}
 
 func (x *UpdateMarketSourceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[20]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1760,7 +1852,7 @@ func (x *UpdateMarketSourceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateMarketSourceRequest.ProtoReflect.Descriptor instead.
 func (*UpdateMarketSourceRequest) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{20}
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *UpdateMarketSourceRequest) GetMeta() *v1.CommandMeta {
@@ -1821,7 +1913,7 @@ type UpdateMarketSourceResponse struct {
 
 func (x *UpdateMarketSourceResponse) Reset() {
 	*x = UpdateMarketSourceResponse{}
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[21]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1833,7 +1925,7 @@ func (x *UpdateMarketSourceResponse) String() string {
 func (*UpdateMarketSourceResponse) ProtoMessage() {}
 
 func (x *UpdateMarketSourceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[21]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1846,7 +1938,7 @@ func (x *UpdateMarketSourceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateMarketSourceResponse.ProtoReflect.Descriptor instead.
 func (*UpdateMarketSourceResponse) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{21}
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *UpdateMarketSourceResponse) GetSnapshot() *MarketSnapshot {
@@ -1866,7 +1958,7 @@ type RemoveMarketSourceRequest struct {
 
 func (x *RemoveMarketSourceRequest) Reset() {
 	*x = RemoveMarketSourceRequest{}
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[22]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1878,7 +1970,7 @@ func (x *RemoveMarketSourceRequest) String() string {
 func (*RemoveMarketSourceRequest) ProtoMessage() {}
 
 func (x *RemoveMarketSourceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[22]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1891,7 +1983,7 @@ func (x *RemoveMarketSourceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveMarketSourceRequest.ProtoReflect.Descriptor instead.
 func (*RemoveMarketSourceRequest) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{22}
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *RemoveMarketSourceRequest) GetMeta() *v1.CommandMeta {
@@ -1917,7 +2009,7 @@ type RemoveMarketSourceResponse struct {
 
 func (x *RemoveMarketSourceResponse) Reset() {
 	*x = RemoveMarketSourceResponse{}
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[23]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1929,7 +2021,7 @@ func (x *RemoveMarketSourceResponse) String() string {
 func (*RemoveMarketSourceResponse) ProtoMessage() {}
 
 func (x *RemoveMarketSourceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[23]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1942,7 +2034,7 @@ func (x *RemoveMarketSourceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveMarketSourceResponse.ProtoReflect.Descriptor instead.
 func (*RemoveMarketSourceResponse) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{23}
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *RemoveMarketSourceResponse) GetSnapshot() *MarketSnapshot {
@@ -1964,7 +2056,7 @@ type CompletePluginPackRequest struct {
 
 func (x *CompletePluginPackRequest) Reset() {
 	*x = CompletePluginPackRequest{}
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[24]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1976,7 +2068,7 @@ func (x *CompletePluginPackRequest) String() string {
 func (*CompletePluginPackRequest) ProtoMessage() {}
 
 func (x *CompletePluginPackRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[24]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1989,7 +2081,7 @@ func (x *CompletePluginPackRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CompletePluginPackRequest.ProtoReflect.Descriptor instead.
 func (*CompletePluginPackRequest) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{24}
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *CompletePluginPackRequest) GetMeta() *v1.CommandMeta {
@@ -2019,7 +2111,7 @@ type PluginPackMemberResult struct {
 
 func (x *PluginPackMemberResult) Reset() {
 	*x = PluginPackMemberResult{}
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[25]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2031,7 +2123,7 @@ func (x *PluginPackMemberResult) String() string {
 func (*PluginPackMemberResult) ProtoMessage() {}
 
 func (x *PluginPackMemberResult) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[25]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2044,7 +2136,7 @@ func (x *PluginPackMemberResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PluginPackMemberResult.ProtoReflect.Descriptor instead.
 func (*PluginPackMemberResult) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{25}
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *PluginPackMemberResult) GetPluginId() string {
@@ -2083,7 +2175,7 @@ type CompletePluginPackResponse struct {
 
 func (x *CompletePluginPackResponse) Reset() {
 	*x = CompletePluginPackResponse{}
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[26]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2095,7 +2187,7 @@ func (x *CompletePluginPackResponse) String() string {
 func (*CompletePluginPackResponse) ProtoMessage() {}
 
 func (x *CompletePluginPackResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[26]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2108,7 +2200,7 @@ func (x *CompletePluginPackResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CompletePluginPackResponse.ProtoReflect.Descriptor instead.
 func (*CompletePluginPackResponse) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{26}
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *CompletePluginPackResponse) GetResult() *PluginPackMemberResult {
@@ -2150,7 +2242,7 @@ type SyncMarketSourcesRequest struct {
 
 func (x *SyncMarketSourcesRequest) Reset() {
 	*x = SyncMarketSourcesRequest{}
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[27]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2162,7 +2254,7 @@ func (x *SyncMarketSourcesRequest) String() string {
 func (*SyncMarketSourcesRequest) ProtoMessage() {}
 
 func (x *SyncMarketSourcesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[27]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2175,7 +2267,7 @@ func (x *SyncMarketSourcesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SyncMarketSourcesRequest.ProtoReflect.Descriptor instead.
 func (*SyncMarketSourcesRequest) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{27}
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *SyncMarketSourcesRequest) GetMeta() *v1.CommandMeta {
@@ -2203,7 +2295,7 @@ type SyncMarketSourcesResponse struct {
 
 func (x *SyncMarketSourcesResponse) Reset() {
 	*x = SyncMarketSourcesResponse{}
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[28]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2215,7 +2307,7 @@ func (x *SyncMarketSourcesResponse) String() string {
 func (*SyncMarketSourcesResponse) ProtoMessage() {}
 
 func (x *SyncMarketSourcesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[28]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2228,7 +2320,7 @@ func (x *SyncMarketSourcesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SyncMarketSourcesResponse.ProtoReflect.Descriptor instead.
 func (*SyncMarketSourcesResponse) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{28}
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *SyncMarketSourcesResponse) GetOk() bool {
@@ -2265,7 +2357,7 @@ type RollbackMarketPluginRequest struct {
 
 func (x *RollbackMarketPluginRequest) Reset() {
 	*x = RollbackMarketPluginRequest{}
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[29]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2277,7 +2369,7 @@ func (x *RollbackMarketPluginRequest) String() string {
 func (*RollbackMarketPluginRequest) ProtoMessage() {}
 
 func (x *RollbackMarketPluginRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[29]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2290,7 +2382,7 @@ func (x *RollbackMarketPluginRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RollbackMarketPluginRequest.ProtoReflect.Descriptor instead.
 func (*RollbackMarketPluginRequest) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{29}
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *RollbackMarketPluginRequest) GetMeta() *v1.CommandMeta {
@@ -2333,7 +2425,7 @@ type RollbackMarketPluginResponse struct {
 
 func (x *RollbackMarketPluginResponse) Reset() {
 	*x = RollbackMarketPluginResponse{}
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[30]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2345,7 +2437,7 @@ func (x *RollbackMarketPluginResponse) String() string {
 func (*RollbackMarketPluginResponse) ProtoMessage() {}
 
 func (x *RollbackMarketPluginResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[30]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2358,7 +2450,7 @@ func (x *RollbackMarketPluginResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RollbackMarketPluginResponse.ProtoReflect.Descriptor instead.
 func (*RollbackMarketPluginResponse) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{30}
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *RollbackMarketPluginResponse) GetOk() bool {
@@ -2401,7 +2493,7 @@ type ControlMarketTaskRequest struct {
 
 func (x *ControlMarketTaskRequest) Reset() {
 	*x = ControlMarketTaskRequest{}
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[31]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2413,7 +2505,7 @@ func (x *ControlMarketTaskRequest) String() string {
 func (*ControlMarketTaskRequest) ProtoMessage() {}
 
 func (x *ControlMarketTaskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[31]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2426,7 +2518,7 @@ func (x *ControlMarketTaskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ControlMarketTaskRequest.ProtoReflect.Descriptor instead.
 func (*ControlMarketTaskRequest) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{31}
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *ControlMarketTaskRequest) GetMeta() *v1.CommandMeta {
@@ -2459,7 +2551,7 @@ type ControlMarketTaskResponse struct {
 
 func (x *ControlMarketTaskResponse) Reset() {
 	*x = ControlMarketTaskResponse{}
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[32]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2471,7 +2563,7 @@ func (x *ControlMarketTaskResponse) String() string {
 func (*ControlMarketTaskResponse) ProtoMessage() {}
 
 func (x *ControlMarketTaskResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[32]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2484,7 +2576,7 @@ func (x *ControlMarketTaskResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ControlMarketTaskResponse.ProtoReflect.Descriptor instead.
 func (*ControlMarketTaskResponse) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{32}
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *ControlMarketTaskResponse) GetSnapshot() *MarketSnapshot {
@@ -2505,7 +2597,7 @@ type PrunePluginStoreCacheRequest struct {
 
 func (x *PrunePluginStoreCacheRequest) Reset() {
 	*x = PrunePluginStoreCacheRequest{}
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[33]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2517,7 +2609,7 @@ func (x *PrunePluginStoreCacheRequest) String() string {
 func (*PrunePluginStoreCacheRequest) ProtoMessage() {}
 
 func (x *PrunePluginStoreCacheRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[33]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2530,7 +2622,7 @@ func (x *PrunePluginStoreCacheRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PrunePluginStoreCacheRequest.ProtoReflect.Descriptor instead.
 func (*PrunePluginStoreCacheRequest) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{33}
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *PrunePluginStoreCacheRequest) GetMeta() *v1.CommandMeta {
@@ -2558,7 +2650,7 @@ type PrunePluginStoreCacheResponse struct {
 
 func (x *PrunePluginStoreCacheResponse) Reset() {
 	*x = PrunePluginStoreCacheResponse{}
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[34]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2570,7 +2662,7 @@ func (x *PrunePluginStoreCacheResponse) String() string {
 func (*PrunePluginStoreCacheResponse) ProtoMessage() {}
 
 func (x *PrunePluginStoreCacheResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[34]
+	mi := &file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2583,7 +2675,7 @@ func (x *PrunePluginStoreCacheResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PrunePluginStoreCacheResponse.ProtoReflect.Descriptor instead.
 func (*PrunePluginStoreCacheResponse) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{34}
+	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *PrunePluginStoreCacheResponse) GetRemovedVersions() uint32 {
@@ -2611,7 +2703,12 @@ var File_vantaloom_plugins_plugin_market_v1_plugin_market_proto protoreflect.Fil
 
 const file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDesc = "" +
 	"\n" +
-	"6vantaloom/plugins/plugin_market/v1/plugin_market.proto\x12\"vantaloom.plugins.plugin_market.v1\x1a vantaloom/common/v1/common.proto\"\x8a\x06\n" +
+	"6vantaloom/plugins/plugin_market/v1/plugin_market.proto\x12\"vantaloom.plugins.plugin_market.v1\x1a vantaloom/common/v1/common.proto\"\\\n" +
+	"\n" +
+	"PluginText\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x18\n" +
+	"\asummary\x18\x02 \x01(\tR\asummary\x12 \n" +
+	"\vdescription\x18\x03 \x01(\tR\vdescription\"\xe7\a\n" +
 	"\x10MarketPluginItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1c\n" +
@@ -2639,7 +2736,11 @@ const file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDesc = "" +
 	"\vstyle_entry\x18\x17 \x01(\tR\n" +
 	"styleEntry\x12\x12\n" +
 	"\x04kind\x18\x18 \x01(\tR\x04kind\x12\x18\n" +
-	"\amembers\x18\x19 \x03(\tR\amembers\"\xfd\x01\n" +
+	"\amembers\x18\x19 \x03(\tR\amembers\x12j\n" +
+	"\ftranslations\x18\x1a \x03(\v2F.vantaloom.plugins.plugin_market.v1.MarketPluginItem.TranslationsEntryR\ftranslations\x1ao\n" +
+	"\x11TranslationsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12D\n" +
+	"\x05value\x18\x02 \x01(\v2..vantaloom.plugins.plugin_market.v1.PluginTextR\x05value:\x028\x01\"\xde\x03\n" +
 	"\x14InstalledSuitePlugin\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x18\n" +
@@ -2648,7 +2749,11 @@ const file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDesc = "" +
 	"\fhas_settings\x18\x05 \x01(\bR\vhasSettings\x12&\n" +
 	"\x0ffrontend_js_url\x18\x06 \x01(\tR\rfrontendJsUrl\x12(\n" +
 	"\x10frontend_css_url\x18\a \x01(\tR\x0efrontendCssUrl\x12\x18\n" +
-	"\aproblem\x18\b \x01(\tR\aproblem\"\xeb\x05\n" +
+	"\aproblem\x18\b \x01(\tR\aproblem\x12n\n" +
+	"\ftranslations\x18\t \x03(\v2J.vantaloom.plugins.plugin_market.v1.InstalledSuitePlugin.TranslationsEntryR\ftranslations\x1ao\n" +
+	"\x11TranslationsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12D\n" +
+	"\x05value\x18\x02 \x01(\v2..vantaloom.plugins.plugin_market.v1.PluginTextR\x05value:\x028\x01\"\xd5\a\n" +
 	"\x19InstalledMarketPluginItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x18\n" +
@@ -2662,15 +2767,19 @@ const file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDesc = "" +
 	"\x14installed_at_unix_ms\x18\n" +
 	" \x01(\x03R\x11installedAtUnixMs\x12\x12\n" +
 	"\x04kind\x18\v \x01(\tR\x04kind\x12\x18\n" +
-	"\amembers\x18\f \x03(\tR\amembers\x12\x16\n" +
-	"\x06source\x18\r \x01(\tR\x06source\x12\x17\n" +
+	"\amembers\x18\f \x03(\tR\amembers\x12\x1a\n" +
+	"\x06source\x18\r \x01(\tB\x02\x18\x01R\x06source\x12\x17\n" +
 	"\anode_id\x18\x0e \x01(\tR\x06nodeId\x12+\n" +
 	"\x11rollback_versions\x18\x0f \x03(\tR\x10rollbackVersions\x12-\n" +
 	"\x12official_updatable\x18\x10 \x01(\bR\x11officialUpdatable\x123\n" +
 	"\x15development_directory\x18\x11 \x01(\tR\x14developmentDirectory\x12'\n" +
 	"\x0frestore_version\x18\x12 \x01(\tR\x0erestoreVersion\x12\x18\n" +
 	"\aproblem\x18\x13 \x01(\tR\aproblem\x12R\n" +
-	"\aplugins\x18\x14 \x03(\v28.vantaloom.plugins.plugin_market.v1.InstalledSuitePluginR\aplugins\"\xbd\x02\n" +
+	"\aplugins\x18\x14 \x03(\v28.vantaloom.plugins.plugin_market.v1.InstalledSuitePluginR\aplugins\x12s\n" +
+	"\ftranslations\x18\x15 \x03(\v2O.vantaloom.plugins.plugin_market.v1.InstalledMarketPluginItem.TranslationsEntryR\ftranslations\x1ao\n" +
+	"\x11TranslationsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12D\n" +
+	"\x05value\x18\x02 \x01(\v2..vantaloom.plugins.plugin_market.v1.PluginTextR\x05value:\x028\x01\"\xbd\x02\n" +
 	"\n" +
 	"MarketTask\x12\x1b\n" +
 	"\tplugin_id\x18\x01 \x01(\tR\bpluginId\x12\x12\n" +
@@ -2697,13 +2806,13 @@ const file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDesc = "" +
 	"last_error\x18\a \x01(\tR\tlastError\x124\n" +
 	"\x16direct_binary_unlocked\x18\b \x01(\bR\x14directBinaryUnlocked\x12\x1f\n" +
 	"\vsource_kind\x18\t \x01(\tR\n" +
-	"sourceKind\"\x99\x04\n" +
+	"sourceKind\"\x9d\x04\n" +
 	"\x0eMarketSnapshot\x12=\n" +
 	"\bresource\x18\x01 \x01(\v2!.vantaloom.common.v1.ResourceMetaR\bresource\x12N\n" +
 	"\acatalog\x18\x02 \x03(\v24.vantaloom.plugins.plugin_market.v1.MarketPluginItemR\acatalog\x12[\n" +
 	"\tinstalled\x18\x03 \x03(\v2=.vantaloom.plugins.plugin_market.v1.InstalledMarketPluginItemR\tinstalled\x12N\n" +
-	"\asources\x18\x04 \x03(\v24.vantaloom.plugins.plugin_market.v1.MarketSourceItemR\asources\x12`\n" +
-	"\fsystem_packs\x18\x05 \x03(\v2=.vantaloom.plugins.plugin_market.v1.InstalledMarketPluginItemR\vsystemPacks\x12D\n" +
+	"\asources\x18\x04 \x03(\v24.vantaloom.plugins.plugin_market.v1.MarketSourceItemR\asources\x12d\n" +
+	"\fsystem_packs\x18\x05 \x03(\v2=.vantaloom.plugins.plugin_market.v1.InstalledMarketPluginItemB\x02\x18\x01R\vsystemPacks\x12D\n" +
 	"\x05tasks\x18\x06 \x03(\v2..vantaloom.plugins.plugin_market.v1.MarketTaskR\x05tasks\x12#\n" +
 	"\rcatalog_error\x18\a \x01(\tR\fcatalogError\"S\n" +
 	"\x18GetMarketSnapshotRequest\x127\n" +
@@ -2856,121 +2965,131 @@ func file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescGZIP() [
 	return file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDescData
 }
 
-var file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes = make([]protoimpl.MessageInfo, 35)
+var file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_msgTypes = make([]protoimpl.MessageInfo, 39)
 var file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_goTypes = []any{
-	(*MarketPluginItem)(nil),               // 0: vantaloom.plugins.plugin_market.v1.MarketPluginItem
-	(*InstalledSuitePlugin)(nil),           // 1: vantaloom.plugins.plugin_market.v1.InstalledSuitePlugin
-	(*InstalledMarketPluginItem)(nil),      // 2: vantaloom.plugins.plugin_market.v1.InstalledMarketPluginItem
-	(*MarketTask)(nil),                     // 3: vantaloom.plugins.plugin_market.v1.MarketTask
-	(*MarketSourceItem)(nil),               // 4: vantaloom.plugins.plugin_market.v1.MarketSourceItem
-	(*MarketSnapshot)(nil),                 // 5: vantaloom.plugins.plugin_market.v1.MarketSnapshot
-	(*GetMarketSnapshotRequest)(nil),       // 6: vantaloom.plugins.plugin_market.v1.GetMarketSnapshotRequest
-	(*GetMarketSnapshotResponse)(nil),      // 7: vantaloom.plugins.plugin_market.v1.GetMarketSnapshotResponse
-	(*InstallMarketPluginRequest)(nil),     // 8: vantaloom.plugins.plugin_market.v1.InstallMarketPluginRequest
-	(*InstallMarketPluginResponse)(nil),    // 9: vantaloom.plugins.plugin_market.v1.InstallMarketPluginResponse
-	(*UninstallMarketPluginRequest)(nil),   // 10: vantaloom.plugins.plugin_market.v1.UninstallMarketPluginRequest
-	(*UninstallMarketPluginResponse)(nil),  // 11: vantaloom.plugins.plugin_market.v1.UninstallMarketPluginResponse
-	(*SetMarketPluginEnabledRequest)(nil),  // 12: vantaloom.plugins.plugin_market.v1.SetMarketPluginEnabledRequest
-	(*SetMarketPluginEnabledResponse)(nil), // 13: vantaloom.plugins.plugin_market.v1.SetMarketPluginEnabledResponse
-	(*UpdateMarketPluginRequest)(nil),      // 14: vantaloom.plugins.plugin_market.v1.UpdateMarketPluginRequest
-	(*UpdateMarketPluginResponse)(nil),     // 15: vantaloom.plugins.plugin_market.v1.UpdateMarketPluginResponse
-	(*CheckMarketUpdatesRequest)(nil),      // 16: vantaloom.plugins.plugin_market.v1.CheckMarketUpdatesRequest
-	(*CheckMarketUpdatesResponse)(nil),     // 17: vantaloom.plugins.plugin_market.v1.CheckMarketUpdatesResponse
-	(*AddMarketSourceRequest)(nil),         // 18: vantaloom.plugins.plugin_market.v1.AddMarketSourceRequest
-	(*AddMarketSourceResponse)(nil),        // 19: vantaloom.plugins.plugin_market.v1.AddMarketSourceResponse
-	(*UpdateMarketSourceRequest)(nil),      // 20: vantaloom.plugins.plugin_market.v1.UpdateMarketSourceRequest
-	(*UpdateMarketSourceResponse)(nil),     // 21: vantaloom.plugins.plugin_market.v1.UpdateMarketSourceResponse
-	(*RemoveMarketSourceRequest)(nil),      // 22: vantaloom.plugins.plugin_market.v1.RemoveMarketSourceRequest
-	(*RemoveMarketSourceResponse)(nil),     // 23: vantaloom.plugins.plugin_market.v1.RemoveMarketSourceResponse
-	(*CompletePluginPackRequest)(nil),      // 24: vantaloom.plugins.plugin_market.v1.CompletePluginPackRequest
-	(*PluginPackMemberResult)(nil),         // 25: vantaloom.plugins.plugin_market.v1.PluginPackMemberResult
-	(*CompletePluginPackResponse)(nil),     // 26: vantaloom.plugins.plugin_market.v1.CompletePluginPackResponse
-	(*SyncMarketSourcesRequest)(nil),       // 27: vantaloom.plugins.plugin_market.v1.SyncMarketSourcesRequest
-	(*SyncMarketSourcesResponse)(nil),      // 28: vantaloom.plugins.plugin_market.v1.SyncMarketSourcesResponse
-	(*RollbackMarketPluginRequest)(nil),    // 29: vantaloom.plugins.plugin_market.v1.RollbackMarketPluginRequest
-	(*RollbackMarketPluginResponse)(nil),   // 30: vantaloom.plugins.plugin_market.v1.RollbackMarketPluginResponse
-	(*ControlMarketTaskRequest)(nil),       // 31: vantaloom.plugins.plugin_market.v1.ControlMarketTaskRequest
-	(*ControlMarketTaskResponse)(nil),      // 32: vantaloom.plugins.plugin_market.v1.ControlMarketTaskResponse
-	(*PrunePluginStoreCacheRequest)(nil),   // 33: vantaloom.plugins.plugin_market.v1.PrunePluginStoreCacheRequest
-	(*PrunePluginStoreCacheResponse)(nil),  // 34: vantaloom.plugins.plugin_market.v1.PrunePluginStoreCacheResponse
-	(*v1.ResourceMeta)(nil),                // 35: vantaloom.common.v1.ResourceMeta
-	(*v1.NodeTarget)(nil),                  // 36: vantaloom.common.v1.NodeTarget
-	(*v1.CommandMeta)(nil),                 // 37: vantaloom.common.v1.CommandMeta
+	(*PluginText)(nil),                     // 0: vantaloom.plugins.plugin_market.v1.PluginText
+	(*MarketPluginItem)(nil),               // 1: vantaloom.plugins.plugin_market.v1.MarketPluginItem
+	(*InstalledSuitePlugin)(nil),           // 2: vantaloom.plugins.plugin_market.v1.InstalledSuitePlugin
+	(*InstalledMarketPluginItem)(nil),      // 3: vantaloom.plugins.plugin_market.v1.InstalledMarketPluginItem
+	(*MarketTask)(nil),                     // 4: vantaloom.plugins.plugin_market.v1.MarketTask
+	(*MarketSourceItem)(nil),               // 5: vantaloom.plugins.plugin_market.v1.MarketSourceItem
+	(*MarketSnapshot)(nil),                 // 6: vantaloom.plugins.plugin_market.v1.MarketSnapshot
+	(*GetMarketSnapshotRequest)(nil),       // 7: vantaloom.plugins.plugin_market.v1.GetMarketSnapshotRequest
+	(*GetMarketSnapshotResponse)(nil),      // 8: vantaloom.plugins.plugin_market.v1.GetMarketSnapshotResponse
+	(*InstallMarketPluginRequest)(nil),     // 9: vantaloom.plugins.plugin_market.v1.InstallMarketPluginRequest
+	(*InstallMarketPluginResponse)(nil),    // 10: vantaloom.plugins.plugin_market.v1.InstallMarketPluginResponse
+	(*UninstallMarketPluginRequest)(nil),   // 11: vantaloom.plugins.plugin_market.v1.UninstallMarketPluginRequest
+	(*UninstallMarketPluginResponse)(nil),  // 12: vantaloom.plugins.plugin_market.v1.UninstallMarketPluginResponse
+	(*SetMarketPluginEnabledRequest)(nil),  // 13: vantaloom.plugins.plugin_market.v1.SetMarketPluginEnabledRequest
+	(*SetMarketPluginEnabledResponse)(nil), // 14: vantaloom.plugins.plugin_market.v1.SetMarketPluginEnabledResponse
+	(*UpdateMarketPluginRequest)(nil),      // 15: vantaloom.plugins.plugin_market.v1.UpdateMarketPluginRequest
+	(*UpdateMarketPluginResponse)(nil),     // 16: vantaloom.plugins.plugin_market.v1.UpdateMarketPluginResponse
+	(*CheckMarketUpdatesRequest)(nil),      // 17: vantaloom.plugins.plugin_market.v1.CheckMarketUpdatesRequest
+	(*CheckMarketUpdatesResponse)(nil),     // 18: vantaloom.plugins.plugin_market.v1.CheckMarketUpdatesResponse
+	(*AddMarketSourceRequest)(nil),         // 19: vantaloom.plugins.plugin_market.v1.AddMarketSourceRequest
+	(*AddMarketSourceResponse)(nil),        // 20: vantaloom.plugins.plugin_market.v1.AddMarketSourceResponse
+	(*UpdateMarketSourceRequest)(nil),      // 21: vantaloom.plugins.plugin_market.v1.UpdateMarketSourceRequest
+	(*UpdateMarketSourceResponse)(nil),     // 22: vantaloom.plugins.plugin_market.v1.UpdateMarketSourceResponse
+	(*RemoveMarketSourceRequest)(nil),      // 23: vantaloom.plugins.plugin_market.v1.RemoveMarketSourceRequest
+	(*RemoveMarketSourceResponse)(nil),     // 24: vantaloom.plugins.plugin_market.v1.RemoveMarketSourceResponse
+	(*CompletePluginPackRequest)(nil),      // 25: vantaloom.plugins.plugin_market.v1.CompletePluginPackRequest
+	(*PluginPackMemberResult)(nil),         // 26: vantaloom.plugins.plugin_market.v1.PluginPackMemberResult
+	(*CompletePluginPackResponse)(nil),     // 27: vantaloom.plugins.plugin_market.v1.CompletePluginPackResponse
+	(*SyncMarketSourcesRequest)(nil),       // 28: vantaloom.plugins.plugin_market.v1.SyncMarketSourcesRequest
+	(*SyncMarketSourcesResponse)(nil),      // 29: vantaloom.plugins.plugin_market.v1.SyncMarketSourcesResponse
+	(*RollbackMarketPluginRequest)(nil),    // 30: vantaloom.plugins.plugin_market.v1.RollbackMarketPluginRequest
+	(*RollbackMarketPluginResponse)(nil),   // 31: vantaloom.plugins.plugin_market.v1.RollbackMarketPluginResponse
+	(*ControlMarketTaskRequest)(nil),       // 32: vantaloom.plugins.plugin_market.v1.ControlMarketTaskRequest
+	(*ControlMarketTaskResponse)(nil),      // 33: vantaloom.plugins.plugin_market.v1.ControlMarketTaskResponse
+	(*PrunePluginStoreCacheRequest)(nil),   // 34: vantaloom.plugins.plugin_market.v1.PrunePluginStoreCacheRequest
+	(*PrunePluginStoreCacheResponse)(nil),  // 35: vantaloom.plugins.plugin_market.v1.PrunePluginStoreCacheResponse
+	nil,                                    // 36: vantaloom.plugins.plugin_market.v1.MarketPluginItem.TranslationsEntry
+	nil,                                    // 37: vantaloom.plugins.plugin_market.v1.InstalledSuitePlugin.TranslationsEntry
+	nil,                                    // 38: vantaloom.plugins.plugin_market.v1.InstalledMarketPluginItem.TranslationsEntry
+	(*v1.ResourceMeta)(nil),                // 39: vantaloom.common.v1.ResourceMeta
+	(*v1.NodeTarget)(nil),                  // 40: vantaloom.common.v1.NodeTarget
+	(*v1.CommandMeta)(nil),                 // 41: vantaloom.common.v1.CommandMeta
 }
 var file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_depIdxs = []int32{
-	1,  // 0: vantaloom.plugins.plugin_market.v1.InstalledMarketPluginItem.plugins:type_name -> vantaloom.plugins.plugin_market.v1.InstalledSuitePlugin
-	35, // 1: vantaloom.plugins.plugin_market.v1.MarketSnapshot.resource:type_name -> vantaloom.common.v1.ResourceMeta
-	0,  // 2: vantaloom.plugins.plugin_market.v1.MarketSnapshot.catalog:type_name -> vantaloom.plugins.plugin_market.v1.MarketPluginItem
-	2,  // 3: vantaloom.plugins.plugin_market.v1.MarketSnapshot.installed:type_name -> vantaloom.plugins.plugin_market.v1.InstalledMarketPluginItem
-	4,  // 4: vantaloom.plugins.plugin_market.v1.MarketSnapshot.sources:type_name -> vantaloom.plugins.plugin_market.v1.MarketSourceItem
-	2,  // 5: vantaloom.plugins.plugin_market.v1.MarketSnapshot.system_packs:type_name -> vantaloom.plugins.plugin_market.v1.InstalledMarketPluginItem
-	3,  // 6: vantaloom.plugins.plugin_market.v1.MarketSnapshot.tasks:type_name -> vantaloom.plugins.plugin_market.v1.MarketTask
-	36, // 7: vantaloom.plugins.plugin_market.v1.GetMarketSnapshotRequest.target:type_name -> vantaloom.common.v1.NodeTarget
-	5,  // 8: vantaloom.plugins.plugin_market.v1.GetMarketSnapshotResponse.snapshot:type_name -> vantaloom.plugins.plugin_market.v1.MarketSnapshot
-	37, // 9: vantaloom.plugins.plugin_market.v1.InstallMarketPluginRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	2,  // 10: vantaloom.plugins.plugin_market.v1.InstallMarketPluginResponse.installed:type_name -> vantaloom.plugins.plugin_market.v1.InstalledMarketPluginItem
-	5,  // 11: vantaloom.plugins.plugin_market.v1.InstallMarketPluginResponse.snapshot:type_name -> vantaloom.plugins.plugin_market.v1.MarketSnapshot
-	37, // 12: vantaloom.plugins.plugin_market.v1.UninstallMarketPluginRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	5,  // 13: vantaloom.plugins.plugin_market.v1.UninstallMarketPluginResponse.snapshot:type_name -> vantaloom.plugins.plugin_market.v1.MarketSnapshot
-	37, // 14: vantaloom.plugins.plugin_market.v1.SetMarketPluginEnabledRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	5,  // 15: vantaloom.plugins.plugin_market.v1.SetMarketPluginEnabledResponse.snapshot:type_name -> vantaloom.plugins.plugin_market.v1.MarketSnapshot
-	37, // 16: vantaloom.plugins.plugin_market.v1.UpdateMarketPluginRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	2,  // 17: vantaloom.plugins.plugin_market.v1.UpdateMarketPluginResponse.updated:type_name -> vantaloom.plugins.plugin_market.v1.InstalledMarketPluginItem
-	5,  // 18: vantaloom.plugins.plugin_market.v1.UpdateMarketPluginResponse.snapshot:type_name -> vantaloom.plugins.plugin_market.v1.MarketSnapshot
-	36, // 19: vantaloom.plugins.plugin_market.v1.CheckMarketUpdatesRequest.target:type_name -> vantaloom.common.v1.NodeTarget
-	5,  // 20: vantaloom.plugins.plugin_market.v1.CheckMarketUpdatesResponse.snapshot:type_name -> vantaloom.plugins.plugin_market.v1.MarketSnapshot
-	37, // 21: vantaloom.plugins.plugin_market.v1.AddMarketSourceRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	4,  // 22: vantaloom.plugins.plugin_market.v1.AddMarketSourceResponse.source:type_name -> vantaloom.plugins.plugin_market.v1.MarketSourceItem
-	5,  // 23: vantaloom.plugins.plugin_market.v1.AddMarketSourceResponse.snapshot:type_name -> vantaloom.plugins.plugin_market.v1.MarketSnapshot
-	37, // 24: vantaloom.plugins.plugin_market.v1.UpdateMarketSourceRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	5,  // 25: vantaloom.plugins.plugin_market.v1.UpdateMarketSourceResponse.snapshot:type_name -> vantaloom.plugins.plugin_market.v1.MarketSnapshot
-	37, // 26: vantaloom.plugins.plugin_market.v1.RemoveMarketSourceRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	5,  // 27: vantaloom.plugins.plugin_market.v1.RemoveMarketSourceResponse.snapshot:type_name -> vantaloom.plugins.plugin_market.v1.MarketSnapshot
-	37, // 28: vantaloom.plugins.plugin_market.v1.CompletePluginPackRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	25, // 29: vantaloom.plugins.plugin_market.v1.CompletePluginPackResponse.result:type_name -> vantaloom.plugins.plugin_market.v1.PluginPackMemberResult
-	5,  // 30: vantaloom.plugins.plugin_market.v1.CompletePluginPackResponse.snapshot:type_name -> vantaloom.plugins.plugin_market.v1.MarketSnapshot
-	37, // 31: vantaloom.plugins.plugin_market.v1.SyncMarketSourcesRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	5,  // 32: vantaloom.plugins.plugin_market.v1.SyncMarketSourcesResponse.snapshot:type_name -> vantaloom.plugins.plugin_market.v1.MarketSnapshot
-	37, // 33: vantaloom.plugins.plugin_market.v1.RollbackMarketPluginRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	2,  // 34: vantaloom.plugins.plugin_market.v1.RollbackMarketPluginResponse.installed:type_name -> vantaloom.plugins.plugin_market.v1.InstalledMarketPluginItem
-	5,  // 35: vantaloom.plugins.plugin_market.v1.RollbackMarketPluginResponse.snapshot:type_name -> vantaloom.plugins.plugin_market.v1.MarketSnapshot
-	37, // 36: vantaloom.plugins.plugin_market.v1.ControlMarketTaskRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	5,  // 37: vantaloom.plugins.plugin_market.v1.ControlMarketTaskResponse.snapshot:type_name -> vantaloom.plugins.plugin_market.v1.MarketSnapshot
-	37, // 38: vantaloom.plugins.plugin_market.v1.PrunePluginStoreCacheRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	5,  // 39: vantaloom.plugins.plugin_market.v1.PrunePluginStoreCacheResponse.snapshot:type_name -> vantaloom.plugins.plugin_market.v1.MarketSnapshot
-	6,  // 40: vantaloom.plugins.plugin_market.v1.PluginMarketService.GetMarketSnapshot:input_type -> vantaloom.plugins.plugin_market.v1.GetMarketSnapshotRequest
-	8,  // 41: vantaloom.plugins.plugin_market.v1.PluginMarketService.InstallMarketPlugin:input_type -> vantaloom.plugins.plugin_market.v1.InstallMarketPluginRequest
-	10, // 42: vantaloom.plugins.plugin_market.v1.PluginMarketService.UninstallMarketPlugin:input_type -> vantaloom.plugins.plugin_market.v1.UninstallMarketPluginRequest
-	12, // 43: vantaloom.plugins.plugin_market.v1.PluginMarketService.SetMarketPluginEnabled:input_type -> vantaloom.plugins.plugin_market.v1.SetMarketPluginEnabledRequest
-	14, // 44: vantaloom.plugins.plugin_market.v1.PluginMarketService.UpdateMarketPlugin:input_type -> vantaloom.plugins.plugin_market.v1.UpdateMarketPluginRequest
-	29, // 45: vantaloom.plugins.plugin_market.v1.PluginMarketService.RollbackMarketPlugin:input_type -> vantaloom.plugins.plugin_market.v1.RollbackMarketPluginRequest
-	33, // 46: vantaloom.plugins.plugin_market.v1.PluginMarketService.PrunePluginStoreCache:input_type -> vantaloom.plugins.plugin_market.v1.PrunePluginStoreCacheRequest
-	31, // 47: vantaloom.plugins.plugin_market.v1.PluginMarketService.ControlMarketTask:input_type -> vantaloom.plugins.plugin_market.v1.ControlMarketTaskRequest
-	16, // 48: vantaloom.plugins.plugin_market.v1.PluginMarketService.CheckMarketUpdates:input_type -> vantaloom.plugins.plugin_market.v1.CheckMarketUpdatesRequest
-	18, // 49: vantaloom.plugins.plugin_market.v1.PluginMarketService.AddMarketSource:input_type -> vantaloom.plugins.plugin_market.v1.AddMarketSourceRequest
-	20, // 50: vantaloom.plugins.plugin_market.v1.PluginMarketService.UpdateMarketSource:input_type -> vantaloom.plugins.plugin_market.v1.UpdateMarketSourceRequest
-	22, // 51: vantaloom.plugins.plugin_market.v1.PluginMarketService.RemoveMarketSource:input_type -> vantaloom.plugins.plugin_market.v1.RemoveMarketSourceRequest
-	27, // 52: vantaloom.plugins.plugin_market.v1.PluginMarketService.SyncMarketSources:input_type -> vantaloom.plugins.plugin_market.v1.SyncMarketSourcesRequest
-	24, // 53: vantaloom.plugins.plugin_market.v1.PluginMarketService.CompletePluginPack:input_type -> vantaloom.plugins.plugin_market.v1.CompletePluginPackRequest
-	7,  // 54: vantaloom.plugins.plugin_market.v1.PluginMarketService.GetMarketSnapshot:output_type -> vantaloom.plugins.plugin_market.v1.GetMarketSnapshotResponse
-	9,  // 55: vantaloom.plugins.plugin_market.v1.PluginMarketService.InstallMarketPlugin:output_type -> vantaloom.plugins.plugin_market.v1.InstallMarketPluginResponse
-	11, // 56: vantaloom.plugins.plugin_market.v1.PluginMarketService.UninstallMarketPlugin:output_type -> vantaloom.plugins.plugin_market.v1.UninstallMarketPluginResponse
-	13, // 57: vantaloom.plugins.plugin_market.v1.PluginMarketService.SetMarketPluginEnabled:output_type -> vantaloom.plugins.plugin_market.v1.SetMarketPluginEnabledResponse
-	15, // 58: vantaloom.plugins.plugin_market.v1.PluginMarketService.UpdateMarketPlugin:output_type -> vantaloom.plugins.plugin_market.v1.UpdateMarketPluginResponse
-	30, // 59: vantaloom.plugins.plugin_market.v1.PluginMarketService.RollbackMarketPlugin:output_type -> vantaloom.plugins.plugin_market.v1.RollbackMarketPluginResponse
-	34, // 60: vantaloom.plugins.plugin_market.v1.PluginMarketService.PrunePluginStoreCache:output_type -> vantaloom.plugins.plugin_market.v1.PrunePluginStoreCacheResponse
-	32, // 61: vantaloom.plugins.plugin_market.v1.PluginMarketService.ControlMarketTask:output_type -> vantaloom.plugins.plugin_market.v1.ControlMarketTaskResponse
-	17, // 62: vantaloom.plugins.plugin_market.v1.PluginMarketService.CheckMarketUpdates:output_type -> vantaloom.plugins.plugin_market.v1.CheckMarketUpdatesResponse
-	19, // 63: vantaloom.plugins.plugin_market.v1.PluginMarketService.AddMarketSource:output_type -> vantaloom.plugins.plugin_market.v1.AddMarketSourceResponse
-	21, // 64: vantaloom.plugins.plugin_market.v1.PluginMarketService.UpdateMarketSource:output_type -> vantaloom.plugins.plugin_market.v1.UpdateMarketSourceResponse
-	23, // 65: vantaloom.plugins.plugin_market.v1.PluginMarketService.RemoveMarketSource:output_type -> vantaloom.plugins.plugin_market.v1.RemoveMarketSourceResponse
-	28, // 66: vantaloom.plugins.plugin_market.v1.PluginMarketService.SyncMarketSources:output_type -> vantaloom.plugins.plugin_market.v1.SyncMarketSourcesResponse
-	26, // 67: vantaloom.plugins.plugin_market.v1.PluginMarketService.CompletePluginPack:output_type -> vantaloom.plugins.plugin_market.v1.CompletePluginPackResponse
-	54, // [54:68] is the sub-list for method output_type
-	40, // [40:54] is the sub-list for method input_type
-	40, // [40:40] is the sub-list for extension type_name
-	40, // [40:40] is the sub-list for extension extendee
-	0,  // [0:40] is the sub-list for field type_name
+	36, // 0: vantaloom.plugins.plugin_market.v1.MarketPluginItem.translations:type_name -> vantaloom.plugins.plugin_market.v1.MarketPluginItem.TranslationsEntry
+	37, // 1: vantaloom.plugins.plugin_market.v1.InstalledSuitePlugin.translations:type_name -> vantaloom.plugins.plugin_market.v1.InstalledSuitePlugin.TranslationsEntry
+	2,  // 2: vantaloom.plugins.plugin_market.v1.InstalledMarketPluginItem.plugins:type_name -> vantaloom.plugins.plugin_market.v1.InstalledSuitePlugin
+	38, // 3: vantaloom.plugins.plugin_market.v1.InstalledMarketPluginItem.translations:type_name -> vantaloom.plugins.plugin_market.v1.InstalledMarketPluginItem.TranslationsEntry
+	39, // 4: vantaloom.plugins.plugin_market.v1.MarketSnapshot.resource:type_name -> vantaloom.common.v1.ResourceMeta
+	1,  // 5: vantaloom.plugins.plugin_market.v1.MarketSnapshot.catalog:type_name -> vantaloom.plugins.plugin_market.v1.MarketPluginItem
+	3,  // 6: vantaloom.plugins.plugin_market.v1.MarketSnapshot.installed:type_name -> vantaloom.plugins.plugin_market.v1.InstalledMarketPluginItem
+	5,  // 7: vantaloom.plugins.plugin_market.v1.MarketSnapshot.sources:type_name -> vantaloom.plugins.plugin_market.v1.MarketSourceItem
+	3,  // 8: vantaloom.plugins.plugin_market.v1.MarketSnapshot.system_packs:type_name -> vantaloom.plugins.plugin_market.v1.InstalledMarketPluginItem
+	4,  // 9: vantaloom.plugins.plugin_market.v1.MarketSnapshot.tasks:type_name -> vantaloom.plugins.plugin_market.v1.MarketTask
+	40, // 10: vantaloom.plugins.plugin_market.v1.GetMarketSnapshotRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	6,  // 11: vantaloom.plugins.plugin_market.v1.GetMarketSnapshotResponse.snapshot:type_name -> vantaloom.plugins.plugin_market.v1.MarketSnapshot
+	41, // 12: vantaloom.plugins.plugin_market.v1.InstallMarketPluginRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	3,  // 13: vantaloom.plugins.plugin_market.v1.InstallMarketPluginResponse.installed:type_name -> vantaloom.plugins.plugin_market.v1.InstalledMarketPluginItem
+	6,  // 14: vantaloom.plugins.plugin_market.v1.InstallMarketPluginResponse.snapshot:type_name -> vantaloom.plugins.plugin_market.v1.MarketSnapshot
+	41, // 15: vantaloom.plugins.plugin_market.v1.UninstallMarketPluginRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	6,  // 16: vantaloom.plugins.plugin_market.v1.UninstallMarketPluginResponse.snapshot:type_name -> vantaloom.plugins.plugin_market.v1.MarketSnapshot
+	41, // 17: vantaloom.plugins.plugin_market.v1.SetMarketPluginEnabledRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	6,  // 18: vantaloom.plugins.plugin_market.v1.SetMarketPluginEnabledResponse.snapshot:type_name -> vantaloom.plugins.plugin_market.v1.MarketSnapshot
+	41, // 19: vantaloom.plugins.plugin_market.v1.UpdateMarketPluginRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	3,  // 20: vantaloom.plugins.plugin_market.v1.UpdateMarketPluginResponse.updated:type_name -> vantaloom.plugins.plugin_market.v1.InstalledMarketPluginItem
+	6,  // 21: vantaloom.plugins.plugin_market.v1.UpdateMarketPluginResponse.snapshot:type_name -> vantaloom.plugins.plugin_market.v1.MarketSnapshot
+	40, // 22: vantaloom.plugins.plugin_market.v1.CheckMarketUpdatesRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	6,  // 23: vantaloom.plugins.plugin_market.v1.CheckMarketUpdatesResponse.snapshot:type_name -> vantaloom.plugins.plugin_market.v1.MarketSnapshot
+	41, // 24: vantaloom.plugins.plugin_market.v1.AddMarketSourceRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	5,  // 25: vantaloom.plugins.plugin_market.v1.AddMarketSourceResponse.source:type_name -> vantaloom.plugins.plugin_market.v1.MarketSourceItem
+	6,  // 26: vantaloom.plugins.plugin_market.v1.AddMarketSourceResponse.snapshot:type_name -> vantaloom.plugins.plugin_market.v1.MarketSnapshot
+	41, // 27: vantaloom.plugins.plugin_market.v1.UpdateMarketSourceRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	6,  // 28: vantaloom.plugins.plugin_market.v1.UpdateMarketSourceResponse.snapshot:type_name -> vantaloom.plugins.plugin_market.v1.MarketSnapshot
+	41, // 29: vantaloom.plugins.plugin_market.v1.RemoveMarketSourceRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	6,  // 30: vantaloom.plugins.plugin_market.v1.RemoveMarketSourceResponse.snapshot:type_name -> vantaloom.plugins.plugin_market.v1.MarketSnapshot
+	41, // 31: vantaloom.plugins.plugin_market.v1.CompletePluginPackRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	26, // 32: vantaloom.plugins.plugin_market.v1.CompletePluginPackResponse.result:type_name -> vantaloom.plugins.plugin_market.v1.PluginPackMemberResult
+	6,  // 33: vantaloom.plugins.plugin_market.v1.CompletePluginPackResponse.snapshot:type_name -> vantaloom.plugins.plugin_market.v1.MarketSnapshot
+	41, // 34: vantaloom.plugins.plugin_market.v1.SyncMarketSourcesRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	6,  // 35: vantaloom.plugins.plugin_market.v1.SyncMarketSourcesResponse.snapshot:type_name -> vantaloom.plugins.plugin_market.v1.MarketSnapshot
+	41, // 36: vantaloom.plugins.plugin_market.v1.RollbackMarketPluginRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	3,  // 37: vantaloom.plugins.plugin_market.v1.RollbackMarketPluginResponse.installed:type_name -> vantaloom.plugins.plugin_market.v1.InstalledMarketPluginItem
+	6,  // 38: vantaloom.plugins.plugin_market.v1.RollbackMarketPluginResponse.snapshot:type_name -> vantaloom.plugins.plugin_market.v1.MarketSnapshot
+	41, // 39: vantaloom.plugins.plugin_market.v1.ControlMarketTaskRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	6,  // 40: vantaloom.plugins.plugin_market.v1.ControlMarketTaskResponse.snapshot:type_name -> vantaloom.plugins.plugin_market.v1.MarketSnapshot
+	41, // 41: vantaloom.plugins.plugin_market.v1.PrunePluginStoreCacheRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	6,  // 42: vantaloom.plugins.plugin_market.v1.PrunePluginStoreCacheResponse.snapshot:type_name -> vantaloom.plugins.plugin_market.v1.MarketSnapshot
+	0,  // 43: vantaloom.plugins.plugin_market.v1.MarketPluginItem.TranslationsEntry.value:type_name -> vantaloom.plugins.plugin_market.v1.PluginText
+	0,  // 44: vantaloom.plugins.plugin_market.v1.InstalledSuitePlugin.TranslationsEntry.value:type_name -> vantaloom.plugins.plugin_market.v1.PluginText
+	0,  // 45: vantaloom.plugins.plugin_market.v1.InstalledMarketPluginItem.TranslationsEntry.value:type_name -> vantaloom.plugins.plugin_market.v1.PluginText
+	7,  // 46: vantaloom.plugins.plugin_market.v1.PluginMarketService.GetMarketSnapshot:input_type -> vantaloom.plugins.plugin_market.v1.GetMarketSnapshotRequest
+	9,  // 47: vantaloom.plugins.plugin_market.v1.PluginMarketService.InstallMarketPlugin:input_type -> vantaloom.plugins.plugin_market.v1.InstallMarketPluginRequest
+	11, // 48: vantaloom.plugins.plugin_market.v1.PluginMarketService.UninstallMarketPlugin:input_type -> vantaloom.plugins.plugin_market.v1.UninstallMarketPluginRequest
+	13, // 49: vantaloom.plugins.plugin_market.v1.PluginMarketService.SetMarketPluginEnabled:input_type -> vantaloom.plugins.plugin_market.v1.SetMarketPluginEnabledRequest
+	15, // 50: vantaloom.plugins.plugin_market.v1.PluginMarketService.UpdateMarketPlugin:input_type -> vantaloom.plugins.plugin_market.v1.UpdateMarketPluginRequest
+	30, // 51: vantaloom.plugins.plugin_market.v1.PluginMarketService.RollbackMarketPlugin:input_type -> vantaloom.plugins.plugin_market.v1.RollbackMarketPluginRequest
+	34, // 52: vantaloom.plugins.plugin_market.v1.PluginMarketService.PrunePluginStoreCache:input_type -> vantaloom.plugins.plugin_market.v1.PrunePluginStoreCacheRequest
+	32, // 53: vantaloom.plugins.plugin_market.v1.PluginMarketService.ControlMarketTask:input_type -> vantaloom.plugins.plugin_market.v1.ControlMarketTaskRequest
+	17, // 54: vantaloom.plugins.plugin_market.v1.PluginMarketService.CheckMarketUpdates:input_type -> vantaloom.plugins.plugin_market.v1.CheckMarketUpdatesRequest
+	19, // 55: vantaloom.plugins.plugin_market.v1.PluginMarketService.AddMarketSource:input_type -> vantaloom.plugins.plugin_market.v1.AddMarketSourceRequest
+	21, // 56: vantaloom.plugins.plugin_market.v1.PluginMarketService.UpdateMarketSource:input_type -> vantaloom.plugins.plugin_market.v1.UpdateMarketSourceRequest
+	23, // 57: vantaloom.plugins.plugin_market.v1.PluginMarketService.RemoveMarketSource:input_type -> vantaloom.plugins.plugin_market.v1.RemoveMarketSourceRequest
+	28, // 58: vantaloom.plugins.plugin_market.v1.PluginMarketService.SyncMarketSources:input_type -> vantaloom.plugins.plugin_market.v1.SyncMarketSourcesRequest
+	25, // 59: vantaloom.plugins.plugin_market.v1.PluginMarketService.CompletePluginPack:input_type -> vantaloom.plugins.plugin_market.v1.CompletePluginPackRequest
+	8,  // 60: vantaloom.plugins.plugin_market.v1.PluginMarketService.GetMarketSnapshot:output_type -> vantaloom.plugins.plugin_market.v1.GetMarketSnapshotResponse
+	10, // 61: vantaloom.plugins.plugin_market.v1.PluginMarketService.InstallMarketPlugin:output_type -> vantaloom.plugins.plugin_market.v1.InstallMarketPluginResponse
+	12, // 62: vantaloom.plugins.plugin_market.v1.PluginMarketService.UninstallMarketPlugin:output_type -> vantaloom.plugins.plugin_market.v1.UninstallMarketPluginResponse
+	14, // 63: vantaloom.plugins.plugin_market.v1.PluginMarketService.SetMarketPluginEnabled:output_type -> vantaloom.plugins.plugin_market.v1.SetMarketPluginEnabledResponse
+	16, // 64: vantaloom.plugins.plugin_market.v1.PluginMarketService.UpdateMarketPlugin:output_type -> vantaloom.plugins.plugin_market.v1.UpdateMarketPluginResponse
+	31, // 65: vantaloom.plugins.plugin_market.v1.PluginMarketService.RollbackMarketPlugin:output_type -> vantaloom.plugins.plugin_market.v1.RollbackMarketPluginResponse
+	35, // 66: vantaloom.plugins.plugin_market.v1.PluginMarketService.PrunePluginStoreCache:output_type -> vantaloom.plugins.plugin_market.v1.PrunePluginStoreCacheResponse
+	33, // 67: vantaloom.plugins.plugin_market.v1.PluginMarketService.ControlMarketTask:output_type -> vantaloom.plugins.plugin_market.v1.ControlMarketTaskResponse
+	18, // 68: vantaloom.plugins.plugin_market.v1.PluginMarketService.CheckMarketUpdates:output_type -> vantaloom.plugins.plugin_market.v1.CheckMarketUpdatesResponse
+	20, // 69: vantaloom.plugins.plugin_market.v1.PluginMarketService.AddMarketSource:output_type -> vantaloom.plugins.plugin_market.v1.AddMarketSourceResponse
+	22, // 70: vantaloom.plugins.plugin_market.v1.PluginMarketService.UpdateMarketSource:output_type -> vantaloom.plugins.plugin_market.v1.UpdateMarketSourceResponse
+	24, // 71: vantaloom.plugins.plugin_market.v1.PluginMarketService.RemoveMarketSource:output_type -> vantaloom.plugins.plugin_market.v1.RemoveMarketSourceResponse
+	29, // 72: vantaloom.plugins.plugin_market.v1.PluginMarketService.SyncMarketSources:output_type -> vantaloom.plugins.plugin_market.v1.SyncMarketSourcesResponse
+	27, // 73: vantaloom.plugins.plugin_market.v1.PluginMarketService.CompletePluginPack:output_type -> vantaloom.plugins.plugin_market.v1.CompletePluginPackResponse
+	60, // [60:74] is the sub-list for method output_type
+	46, // [46:60] is the sub-list for method input_type
+	46, // [46:46] is the sub-list for extension type_name
+	46, // [46:46] is the sub-list for extension extendee
+	0,  // [0:46] is the sub-list for field type_name
 }
 
 func init() { file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_init() }
@@ -2984,7 +3103,7 @@ func file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDesc), len(file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   35,
+			NumMessages:   39,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

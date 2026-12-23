@@ -1836,8 +1836,11 @@ type ReportCallbackResultRequest struct {
 	// "processing" | "succeeded" | "failed"
 	CallbackStatus  string `protobuf:"bytes,3,opt,name=callback_status,json=callbackStatus,proto3" json:"callback_status,omitempty"`
 	CallbackMessage string `protobuf:"bytes,4,opt,name=callback_message,json=callbackMessage,proto3" json:"callback_message,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// "processing" is how a window takes the callback on, and only one gets it: once taken or finished, another request is
+	// refused with FAILED_PRECONDITION. Set this to take it on anyway, to finish what a closed window left or to try again.
+	Resume        bool `protobuf:"varint,5,opt,name=resume,proto3" json:"resume,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ReportCallbackResultRequest) Reset() {
@@ -1896,6 +1899,13 @@ func (x *ReportCallbackResultRequest) GetCallbackMessage() string {
 		return x.CallbackMessage
 	}
 	return ""
+}
+
+func (x *ReportCallbackResultRequest) GetResume() bool {
+	if x != nil {
+		return x.Resume
+	}
+	return false
 }
 
 type ReportCallbackResultResponse struct {
@@ -2786,12 +2796,13 @@ const file_vantaloom_plugins_downloads_v1_downloads_proto_rawDesc = "" +
 	"\x17ControlDownloadResponse\x12=\n" +
 	"\bresource\x18\x01 \x01(\v2!.vantaloom.common.v1.ResourceMetaR\bresource\x12@\n" +
 	"\x04task\x18\x02 \x01(\v2,.vantaloom.plugins.downloads.v1.DownloadTaskR\x04task\x12\x18\n" +
-	"\aremoved\x18\x03 \x01(\bR\aremoved\"\xc0\x01\n" +
+	"\aremoved\x18\x03 \x01(\bR\aremoved\"\xd8\x01\n" +
 	"\x1bReportCallbackResultRequest\x124\n" +
 	"\x04meta\x18\x01 \x01(\v2 .vantaloom.common.v1.CommandMetaR\x04meta\x12\x17\n" +
 	"\atask_id\x18\x02 \x01(\tR\x06taskId\x12'\n" +
 	"\x0fcallback_status\x18\x03 \x01(\tR\x0ecallbackStatus\x12)\n" +
-	"\x10callback_message\x18\x04 \x01(\tR\x0fcallbackMessage\"\x9f\x01\n" +
+	"\x10callback_message\x18\x04 \x01(\tR\x0fcallbackMessage\x12\x16\n" +
+	"\x06resume\x18\x05 \x01(\bR\x06resume\"\x9f\x01\n" +
 	"\x1cReportCallbackResultResponse\x12=\n" +
 	"\bresource\x18\x01 \x01(\v2!.vantaloom.common.v1.ResourceMetaR\bresource\x12@\n" +
 	"\x04task\x18\x02 \x01(\v2,.vantaloom.plugins.downloads.v1.DownloadTaskR\x04task\"P\n" +

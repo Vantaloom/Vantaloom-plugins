@@ -9,5 +9,11 @@
   "summary": "把「工作中」放到智能体最后一句话下面",
   "description": "只有界面的插件：重排对话里每一轮的几块。",
   "permissions": [],
-  "frontend": { "entry": "web/index.mjs", "css": "web/style.css" }
+  "requires": {
+    "official.conversations": "3.2.0"
+  },
+  "frontend": {
+    "entry": "web/index.mjs",
+    "css": "web/style.css"
+  }
 }

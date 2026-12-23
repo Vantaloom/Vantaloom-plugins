@@ -1,6 +1,7 @@
 import * as React from "react";
 import { asFolderTreeDrop, DRAG_SERVICE, type DragService, type DragSidebarScope, DROP_TARGETS, type DropBadge, type DropGhostEffect, type DropHitResult, type DropTargetEntry, FOLDER_TREE_DRAG_ATTRS, type FolderTreeDropData, folderTreeHitKey, folderTreeTargetId, IDLE_DRAG_SNAPSHOT, IDLE_DROP_HIT, type SidebarDropTarget, type WorkbenchDragPayload, type WorkbenchDragSnapshot, type WorkbenchDropHit } from "./extension-points";
 import { folderTreeDropTarget } from "./folder-tree-target";
+export { collectFolderSubtreeIds, computeReorderedSortOrders } from "./folder-tree-order";
 export { asFolderTreeDrop, DRAG_SERVICE, type DragService, type DragSidebarScope, DROP_TARGETS, type DropBadge, type DropGhostEffect, type DropHitResult, type DropTargetEntry, FOLDER_TREE_DRAG_ATTRS, type FolderTreeDropData, folderTreeDropTarget, folderTreeHitKey, folderTreeTargetId, IDLE_DRAG_SNAPSHOT, IDLE_DROP_HIT, type SidebarDropTarget, type WorkbenchDragPayload, type WorkbenchDragSnapshot, type WorkbenchDropHit, };
 export declare function useDragService(): DragService | undefined;
 export declare function useWorkbenchDragSnapshot(): WorkbenchDragSnapshot;

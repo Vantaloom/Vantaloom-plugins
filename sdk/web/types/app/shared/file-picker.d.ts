@@ -1,3 +1,4 @@
+import "cordis"
 export declare const FILE_PICKER_SERVICE = "filePicker";
 export interface FilePickerFilter {
     label: string;
