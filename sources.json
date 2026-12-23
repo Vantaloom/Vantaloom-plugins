@@ -3,9 +3,22 @@
   "https://github.com/Vantaloom/plugin-acp-claude-code",
   "https://github.com/Vantaloom/plugin-acp-codex",
   "https://github.com/Vantaloom/plugin-acp-pi",
+  "https://github.com/Vantaloom/plugin-acp-vantaloom",
+  "https://github.com/Vantaloom/plugin-agent-capabilities",
+  "https://github.com/Vantaloom/plugin-approval",
+  "https://github.com/Vantaloom/plugin-browser",
   "https://github.com/Vantaloom/plugin-community",
   "https://github.com/Vantaloom/plugin-context-guardian",
+  "https://github.com/Vantaloom/plugin-conversations",
+  "https://github.com/Vantaloom/plugin-danger-reflection",
   "https://github.com/Vantaloom/plugin-desktop-shell",
+  "https://github.com/Vantaloom/plugin-files",
+  "https://github.com/Vantaloom/plugin-llm-systemone",
+  "https://github.com/Vantaloom/plugin-loomnet",
+  "https://github.com/Vantaloom/plugin-models",
   "https://github.com/Vantaloom/plugin-system-tray",
-  "https://github.com/Vantaloom/plugin-vmh"
+  "https://github.com/Vantaloom/plugin-task-manager",
+  "https://github.com/Vantaloom/plugin-terminal",
+  "https://github.com/Vantaloom/plugin-vmh",
+  "https://github.com/Vantaloom/plugin-web-search"
 ]
