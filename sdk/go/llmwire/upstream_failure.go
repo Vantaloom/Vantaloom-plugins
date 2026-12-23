@@ -156,6 +156,14 @@ func ClassifyUpstreamFailure(f UpstreamFailure) FailureClass {
 	if status == http.StatusTooManyRequests || has(code, "rate_limit", "too_many_requests", "ratelimit") {
 		return FailureRateLimit
 	}
+	// Relays can accept the stream before reserving an account slot. Match
+	// the specific codes, not "limit" in a generic failure or its message.
+	for _, token := range f.CodeTokens() {
+		switch strings.ToLower(token) {
+		case "gateway_concurrency_limit", "gateway_queue_full":
+			return FailureRateLimit
+		}
+	}
 	if status == 529 || status == http.StatusServiceUnavailable || has(code, "overloaded") {
 		return FailureOverloaded
 	}
@@ -169,6 +177,13 @@ func ClassifyUpstreamFailure(f UpstreamFailure) FailureClass {
 	if status == http.StatusBadRequest || status == http.StatusRequestEntityTooLarge || status == http.StatusUnprocessableEntity ||
 		has(code, "invalid_request", "invalid_prompt", "bad_request", "invalid_encrypted_content", "previous_response_not_found", "invalid_argument") {
 		return FailureInvalidRequest
+	}
+	// A relay can report invalid_type alongside a generic upstream_error in a 200 body.
+	// Match the structured token only, never a fragment of a server message.
+	for _, token := range f.CodeTokens() {
+		if strings.EqualFold(token, "invalid_type") {
+			return FailureInvalidRequest
+		}
 	}
 	return FailureServer
 }
