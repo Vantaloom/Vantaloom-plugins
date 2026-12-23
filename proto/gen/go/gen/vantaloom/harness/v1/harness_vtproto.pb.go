@@ -601,6 +601,7 @@ func (m *CheckActionGrantRequest) CloneVT() *CheckActionGrantRequest {
 	r.RiskLevel = m.RiskLevel
 	r.ModeId = m.ModeId
 	r.TargetNodeId = m.TargetNodeId
+	r.UserDecides = m.UserDecides
 	if rhs := m.Meta; rhs != nil {
 		if vtpb, ok := interface{}(rhs).(interface{ CloneVT() *v1.CommandMeta }); ok {
 			r.Meta = vtpb.CloneVT()
@@ -1788,6 +1789,9 @@ func (this *CheckActionGrantRequest) EqualVT(that *CheckActionGrantRequest) bool
 		return false
 	}
 	if this.TargetNodeId != that.TargetNodeId {
+		return false
+	}
+	if this.UserDecides != that.UserDecides {
 		return false
 	}
 	return string(this.unknownFields) == string(that.unknownFields)
@@ -3824,6 +3828,16 @@ func (m *CheckActionGrantRequest) MarshalToSizedBufferVT(dAtA []byte) (int, erro
 		i -= len(m.unknownFields)
 		copy(dAtA[i:], m.unknownFields)
 	}
+	if m.UserDecides {
+		i--
+		if m.UserDecides {
+			dAtA[i] = 1
+		} else {
+			dAtA[i] = 0
+		}
+		i--
+		dAtA[i] = 0x48
+	}
 	if len(m.TargetNodeId) > 0 {
 		i -= len(m.TargetNodeId)
 		copy(dAtA[i:], m.TargetNodeId)
@@ -5325,6 +5339,9 @@ func (m *CheckActionGrantRequest) SizeVT() (n int) {
 	l = len(m.TargetNodeId)
 	if l > 0 {
 		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
+	}
+	if m.UserDecides {
+		n += 2
 	}
 	n += len(m.unknownFields)
 	return n
@@ -10648,6 +10665,26 @@ func (m *CheckActionGrantRequest) UnmarshalVT(dAtA []byte) error {
 			}
 			m.TargetNodeId = string(dAtA[iNdEx:postIndex])
 			iNdEx = postIndex
+		case 9:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field UserDecides", wireType)
+			}
+			var v int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				v |= int(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			m.UserDecides = bool(v != 0)
 		default:
 			iNdEx = preIndex
 			skippy, err := protohelpers.Skip(dAtA[iNdEx:])

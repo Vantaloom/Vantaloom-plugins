@@ -335,6 +335,7 @@ func (h *Handler) PrepareLaunch(
 			RestartOnModelChange:    draft.RestartOnModelChange,
 			AgentNativeAutoMode:     draft.NativeAutoMode,
 			NativeDirs:              draft.NativeDirs,
+			DispatchesHostSubagents: draft.DispatchesHostSubagents,
 		},
 	}), nil
 }

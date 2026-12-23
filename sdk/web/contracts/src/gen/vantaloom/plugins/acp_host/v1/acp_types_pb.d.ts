@@ -988,6 +988,14 @@ export declare type AcpLaunchPlan = Message<"vantaloom.plugins.acp_host.v1.AcpLa
    * @generated from field: repeated vantaloom.plugins.acp_host.v1.AcpNativeDirSpec native_dirs = 26;
    */
   nativeDirs: AcpNativeDirSpec[];
+
+  /**
+   * 这次启动由宿主派子代理（含义同 AgentRuntimeDescriptor 的同名字段）。同一个智能体各档不同时写在这里：Codex 只有剥离原生工具的
+   * 那一档用宿主的 spawn_subagent，其余档用它自己的。两处有一处为真就算。
+   *
+   * @generated from field: bool dispatches_host_subagents = 27;
+   */
+  dispatchesHostSubagents: boolean;
 };
 
 /**

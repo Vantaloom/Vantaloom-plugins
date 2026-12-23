@@ -941,6 +941,14 @@ export declare type CheckActionGrantRequest = Message<"vantaloom.harness.v1.Chec
    * @generated from field: string target_node_id = 8;
    */
   targetNodeId: string;
+
+  /**
+   * 任何权限模式下都由用户本人决定（装插件、调试插件）：危险模式、自动审批、白名单和「始终允许」都不能替用户点同意，
+   * 倒计时到了也不放行。用户自己写的拒绝规则照旧生效。
+   *
+   * @generated from field: bool user_decides = 9;
+   */
+  userDecides: boolean;
 };
 
 /**

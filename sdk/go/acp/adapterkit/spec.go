@@ -72,6 +72,9 @@ type LaunchDraft struct {
 	NativeAutoMode bool
 	// NativeDirs (L88): per-session native scratchpad / artifact folders declared by the adapter (may contain `{acp_session_id}`).
 	NativeDirs []*acphostv1.AcpNativeDirSpec
+	// DispatchesHostSubagents: this launch dispatches sub-agents through the host, for an agent where only some tracks do
+	// (Codex with its own tools stripped). An agent that always does sets Spec.DispatchesHostSubagents instead.
+	DispatchesHostSubagents bool
 }
 
 // Spec defines an independent ACP client adapter plugin (`provides: ["acp.adapter.<ID>"]`).

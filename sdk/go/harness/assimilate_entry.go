@@ -313,6 +313,10 @@ func AssimilateToolUpdateWithProfile(
 			ev.CanonicalArgsJSON = rawOrEmptyObject(rawInputBytes)
 			break
 		}
+		if title, ok := namedToolTitle(canonicalTool, inputObj); ok {
+			ev.Title, ev.CanonicalArgsJSON = title, rawOrEmptyObject(rawInputBytes)
+			break
+		}
 		if canonicalTool == installMCPServerToolName {
 			ev.Title = firstNonEmptyStr(firstMapString(inputObj, "name"), cleanDisplayTitleWithProfile(profile, u.Title, rawTool, "MCP"))
 			ev.CanonicalArgsJSON = rawOrEmptyObject(rawInputBytes)

@@ -1747,9 +1747,12 @@ type AcpLaunchPlan struct {
 	AgentNativeAutoMode bool `protobuf:"varint,25,opt,name=agent_native_auto_mode,json=agentNativeAutoMode,proto3" json:"agent_native_auto_mode,omitempty"`
 	// L88：智能体本会话自己的原生草稿区 / 产物目录（如 Antigravity 的 brain/{acp_session_id}、Codex 的 generated_images）；
 	// path 可带 `{acp_session_id}` 占位符，宿主在 session/new 拿到会话 id 后替换并在目录出现时注册到工作区文件插件。
-	NativeDirs    []*AcpNativeDirSpec `protobuf:"bytes,26,rep,name=native_dirs,json=nativeDirs,proto3" json:"native_dirs,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	NativeDirs []*AcpNativeDirSpec `protobuf:"bytes,26,rep,name=native_dirs,json=nativeDirs,proto3" json:"native_dirs,omitempty"`
+	// 这次启动由宿主派子代理（含义同 AgentRuntimeDescriptor 的同名字段）。同一个智能体各档不同时写在这里：Codex 只有剥离原生工具的
+	// 那一档用宿主的 spawn_subagent，其余档用它自己的。两处有一处为真就算。
+	DispatchesHostSubagents bool `protobuf:"varint,27,opt,name=dispatches_host_subagents,json=dispatchesHostSubagents,proto3" json:"dispatches_host_subagents,omitempty"`
+	unknownFields           protoimpl.UnknownFields
+	sizeCache               protoimpl.SizeCache
 }
 
 func (x *AcpLaunchPlan) Reset() {
@@ -1962,6 +1965,13 @@ func (x *AcpLaunchPlan) GetNativeDirs() []*AcpNativeDirSpec {
 		return x.NativeDirs
 	}
 	return nil
+}
+
+func (x *AcpLaunchPlan) GetDispatchesHostSubagents() bool {
+	if x != nil {
+		return x.DispatchesHostSubagents
+	}
+	return false
 }
 
 type AcpNativeDirSpec struct {
@@ -3179,7 +3189,7 @@ const file_vantaloom_plugins_acp_host_v1_acp_types_proto_rawDesc = "" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12%\n" +
 	"\x0etransport_type\x18\x02 \x01(\tR\rtransportType\x12\x10\n" +
 	"\x03url\x18\x03 \x01(\tR\x03url\x12E\n" +
-	"\aheaders\x18\x04 \x03(\v2+.vantaloom.plugins.acp_host.v1.AcpMcpHeaderR\aheaders\"\x9d\v\n" +
+	"\aheaders\x18\x04 \x03(\v2+.vantaloom.plugins.acp_host.v1.AcpMcpHeaderR\aheaders\"\xd9\v\n" +
 	"\rAcpLaunchPlan\x12'\n" +
 	"\x0fexecutable_path\x18\x01 \x01(\tR\x0eexecutablePath\x12\x12\n" +
 	"\x04args\x18\x02 \x03(\tR\x04args\x12\x10\n" +
@@ -3208,7 +3218,8 @@ const file_vantaloom_plugins_acp_host_v1_acp_types_proto_rawDesc = "" +
 	"\x12error_reply_marker\x18\x18 \x01(\tR\x10errorReplyMarker\x123\n" +
 	"\x16agent_native_auto_mode\x18\x19 \x01(\bR\x13agentNativeAutoMode\x12P\n" +
 	"\vnative_dirs\x18\x1a \x03(\v2/.vantaloom.plugins.acp_host.v1.AcpNativeDirSpecR\n" +
-	"nativeDirs\"Y\n" +
+	"nativeDirs\x12:\n" +
+	"\x19dispatches_host_subagents\x18\x1b \x01(\bR\x17dispatchesHostSubagents\"Y\n" +
 	"\x10AcpNativeDirSpec\x12\x12\n" +
 	"\x04path\x18\x01 \x01(\tR\x04path\x12\x14\n" +
 	"\x05label\x18\x02 \x01(\tR\x05label\x12\x1b\n" +

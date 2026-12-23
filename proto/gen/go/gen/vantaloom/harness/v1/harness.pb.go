@@ -1968,7 +1968,10 @@ type CheckActionGrantRequest struct {
 	RiskLevel      CapabilityRiskLevel    `protobuf:"varint,6,opt,name=risk_level,json=riskLevel,proto3,enum=vantaloom.harness.v1.CapabilityRiskLevel" json:"risk_level,omitempty"`
 	ModeId         string                 `protobuf:"bytes,7,opt,name=mode_id,json=modeId,proto3" json:"mode_id,omitempty"`
 	// L96-R1：远端机器上的能力（如浏览器登录共享）向会话所在主机器请求授权时标明来源执行机器。
-	TargetNodeId  string `protobuf:"bytes,8,opt,name=target_node_id,json=targetNodeId,proto3" json:"target_node_id,omitempty"`
+	TargetNodeId string `protobuf:"bytes,8,opt,name=target_node_id,json=targetNodeId,proto3" json:"target_node_id,omitempty"`
+	// 任何权限模式下都由用户本人决定（装插件、调试插件）：危险模式、自动审批、白名单和「始终允许」都不能替用户点同意，
+	// 倒计时到了也不放行。用户自己写的拒绝规则照旧生效。
+	UserDecides   bool `protobuf:"varint,9,opt,name=user_decides,json=userDecides,proto3" json:"user_decides,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2057,6 +2060,13 @@ func (x *CheckActionGrantRequest) GetTargetNodeId() string {
 		return x.TargetNodeId
 	}
 	return ""
+}
+
+func (x *CheckActionGrantRequest) GetUserDecides() bool {
+	if x != nil {
+		return x.UserDecides
+	}
+	return false
 }
 
 type CheckActionGrantResponse struct {
@@ -2854,7 +2864,7 @@ const file_vantaloom_harness_v1_harness_proto_rawDesc = "" +
 	"\x04diff\x18\x03 \x01(\v2(.vantaloom.harness.v1.CapabilityToolDiffR\x04diff\x12J\n" +
 	"\tlocations\x18\x04 \x03(\v2,.vantaloom.harness.v1.CapabilityToolLocationR\tlocations\x12A\n" +
 	"\x06images\x18\x05 \x03(\v2).vantaloom.harness.v1.CapabilityToolImageR\x06images\x12H\n" +
-	"\achanges\x18\x06 \x03(\v2..vantaloom.harness.v1.CapabilityToolFileChangeR\achanges\"\xcc\x02\n" +
+	"\achanges\x18\x06 \x03(\v2..vantaloom.harness.v1.CapabilityToolFileChangeR\achanges\"\xef\x02\n" +
 	"\x17CheckActionGrantRequest\x124\n" +
 	"\x04meta\x18\x01 \x01(\v2 .vantaloom.common.v1.CommandMetaR\x04meta\x12'\n" +
 	"\x0fconversation_id\x18\x02 \x01(\tR\x0econversationId\x12\x1b\n" +
@@ -2864,7 +2874,8 @@ const file_vantaloom_harness_v1_harness_proto_rawDesc = "" +
 	"\n" +
 	"risk_level\x18\x06 \x01(\x0e2).vantaloom.harness.v1.CapabilityRiskLevelR\triskLevel\x12\x17\n" +
 	"\amode_id\x18\a \x01(\tR\x06modeId\x12$\n" +
-	"\x0etarget_node_id\x18\b \x01(\tR\ftargetNodeId\"L\n" +
+	"\x0etarget_node_id\x18\b \x01(\tR\ftargetNodeId\x12!\n" +
+	"\fuser_decides\x18\t \x01(\bR\vuserDecides\"L\n" +
 	"\x18CheckActionGrantResponse\x12\x18\n" +
 	"\aallowed\x18\x01 \x01(\bR\aallowed\x12\x16\n" +
 	"\x06reason\x18\x02 \x01(\tR\x06reason\"\xf3\x01\n" +

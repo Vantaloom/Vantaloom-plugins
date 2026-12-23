@@ -406,6 +406,7 @@ func (m *AcpLaunchPlan) CloneVT() *AcpLaunchPlan {
 	r.RestartOnModelChange = m.RestartOnModelChange
 	r.ErrorReplyMarker = m.ErrorReplyMarker
 	r.AgentNativeAutoMode = m.AgentNativeAutoMode
+	r.DispatchesHostSubagents = m.DispatchesHostSubagents
 	if rhs := m.Args; rhs != nil {
 		tmpContainer := make([]string, len(rhs))
 		copy(tmpContainer, rhs)
@@ -1598,6 +1599,9 @@ func (this *AcpLaunchPlan) EqualVT(that *AcpLaunchPlan) bool {
 				return false
 			}
 		}
+	}
+	if this.DispatchesHostSubagents != that.DispatchesHostSubagents {
+		return false
 	}
 	return string(this.unknownFields) == string(that.unknownFields)
 }
@@ -3645,6 +3649,18 @@ func (m *AcpLaunchPlan) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 		i -= len(m.unknownFields)
 		copy(dAtA[i:], m.unknownFields)
 	}
+	if m.DispatchesHostSubagents {
+		i--
+		if m.DispatchesHostSubagents {
+			dAtA[i] = 1
+		} else {
+			dAtA[i] = 0
+		}
+		i--
+		dAtA[i] = 0x1
+		i--
+		dAtA[i] = 0xd8
+	}
 	if len(m.NativeDirs) > 0 {
 		for iNdEx := len(m.NativeDirs) - 1; iNdEx >= 0; iNdEx-- {
 			size, err := m.NativeDirs[iNdEx].MarshalToSizedBufferVT(dAtA[:i])
@@ -5563,6 +5579,9 @@ func (m *AcpLaunchPlan) SizeVT() (n int) {
 			l = e.SizeVT()
 			n += 2 + l + protohelpers.SizeOfVarint(uint64(l))
 		}
+	}
+	if m.DispatchesHostSubagents {
+		n += 3
 	}
 	n += len(m.unknownFields)
 	return n
@@ -10818,6 +10837,26 @@ func (m *AcpLaunchPlan) UnmarshalVT(dAtA []byte) error {
 				return err
 			}
 			iNdEx = postIndex
+		case 27:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field DispatchesHostSubagents", wireType)
+			}
+			var v int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				v |= int(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			m.DispatchesHostSubagents = bool(v != 0)
 		default:
 			iNdEx = preIndex
 			skippy, err := protohelpers.Skip(dAtA[iNdEx:])

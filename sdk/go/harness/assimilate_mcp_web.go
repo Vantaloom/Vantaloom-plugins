@@ -59,10 +59,15 @@ func UnwrapToolNameWithProfile(profile *ToolAssimilationProfile, raw string) str
 	return s
 }
 
-// Cross-agent Vantaloom tools (builtin.agent-memory / builtin.agent-mcp / builtin.web-search) that get dedicated rows.
+// Cross-agent Vantaloom tools (of the agent-capabilities, conversations and web-search repositories) that get dedicated
+// rows.
 const (
 	updateMemoryToolName     = "vantaloom_update_memory"
 	installMCPServerToolName = "vantaloom_install_mcp_server"
+	addFolderToolName        = "vantaloom_add_folder"
+	findPluginsToolName      = "vantaloom_find_plugins"
+	installPluginToolName    = "vantaloom_install_plugin"
+	debugPluginToolName      = "vantaloom_debug_plugin"
 	webSearchToolName        = "vantaloom_web_search"
 	webReadToolName          = "vantaloom_web_read"
 	deliverArtifactToolName  = "vantaloom_deliver_artifact"
@@ -151,6 +156,14 @@ func ClassifyToolWithProfile(
 		return "memory", "记忆", "edit", updateMemoryToolName, ToolTraitNone
 	case installMCPServerToolName:
 		return "tool", "安装 MCP 服务", "other", installMCPServerToolName, ToolTraitNone
+	case addFolderToolName:
+		return "tool", "添加文件夹", "other", lower, ToolTraitNone
+	case findPluginsToolName:
+		return "tool", "查找插件", "other", lower, ToolTraitNone
+	case installPluginToolName:
+		return "tool", "安装插件", "other", lower, ToolTraitNone
+	case debugPluginToolName:
+		return "tool", "调试插件", "other", lower, ToolTraitNone
 
 	case "spawn_subagent", "send_message", "finish_subagent", "stop_subagent":
 		return "subagent", "子代理", "think", clean, ToolTraitNone

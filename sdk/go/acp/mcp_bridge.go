@@ -37,6 +37,9 @@ type ToolAnnotations struct {
 // MetaAlwaysLoad is the `_meta` key with which MCP clients list a tool up front (not deferred behind ToolSearch).
 const MetaAlwaysLoad = "anthropic/alwaysLoad"
 
+// metaToolUseID is the `_meta` key of a tools/call in which Claude Code gives its own id for the call.
+const metaToolUseID = "claudecode/toolUseId"
+
 // ToolCallContext carries correlation metadata from ACP (`MCP-over-ACP`, Loopback HTTP MCP, or `vtl` CLI) into Vantaloom's Harness.
 type ToolCallContext struct {
 	ServerID       string
@@ -304,9 +307,13 @@ func (b *MCPBridge) dispatchMCPMethod(ctx context.Context, tc ToolCallContext, m
 		var callParams struct {
 			Name      string          `json:"name"`
 			Arguments json.RawMessage `json:"arguments"`
+			Meta      map[string]any  `json:"_meta"`
 		}
 		if err := json.Unmarshal(rawParams, &callParams); err != nil || strings.TrimSpace(callParams.Name) == "" {
 			return nil, &RPCError{Code: CodeInvalidParams, Message: "tools/call requires tool name"}
+		}
+		if tc.ToolCallID == "" {
+			tc.ToolCallID, _ = callParams.Meta[metaToolUseID].(string)
 		}
 		res, err := b.invoker.CallTool(ctx, tc, callParams.Name, callParams.Arguments)
 		if err != nil {
