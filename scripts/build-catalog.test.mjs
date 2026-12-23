@@ -22,7 +22,7 @@ test("takes the latest release of each official repository and keeps what it can
   const sources = [repo("plugin-files"), repo("plugin-gone"), repo("plugin-partial"), repo("plugin-new-gone"), "https://github.com/someone/plugin-notes"]
   const previous = [{ id: "official.gone", version: "1.0.0", repositoryUrl: repo("plugin-gone") }, { id: "official.removed", repositoryUrl: repo("plugin-removed") }]
   const { catalog, problems } = await buildCatalog(sources, previous, github({
-    "plugin-files": { id: "official.files", version: "3.3.0", kind: "suite", plugins: ["builtin.git-repos"], replaces: ["official.git"] },
+    "plugin-files": { id: "official.files", version: "3.3.0", kind: "suite", plugins: ["builtin.git-repos"], replaces: ["official.git"], translations: { en: { name: "Files" } } },
     "plugin-partial": { id: "official.partial", version: "1.0.0", platforms: 5 },
   }))
   assert.deepEqual(catalog.plugins.map(p => p.id), ["official.files", "official.gone"])
@@ -31,4 +31,5 @@ test("takes the latest release of each official repository and keeps what it can
   assert.equal(files.platformAssets["linux-arm64"], "https://github.com/Vantaloom/plugin-files/releases/download/v3.3.0/plugin-files-v3.3.0-linux-arm64.vtlx")
   assert.equal(files.platformSha256["darwin-amd64"], "a".repeat(64))
   assert.deepEqual([files.kind, files.plugins, files.replaces, files.official], ["suite", ["builtin.git-repos"], ["official.git"], true])
+  assert.equal(files.translations.en.name, "Files")
 })
