@@ -1,4 +1,3 @@
-import * as React from "react";
 export interface PluginCrashCardProps {
     title: string;
     detail: string;
@@ -9,4 +8,4 @@ export interface PluginCrashCardProps {
     compact?: boolean;
     className?: string;
 }
-export declare function PluginCrashCard({ title, detail, retryLabel, manageLabel, onRetry, onManage, compact, className, }: PluginCrashCardProps): React.JSX.Element;
+export declare function PluginCrashCard({ title, detail, retryLabel, manageLabel, onRetry, onManage, compact, className, }: PluginCrashCardProps): import("react").JSX.Element;

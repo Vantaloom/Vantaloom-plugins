@@ -124,6 +124,7 @@ export type AgentConversationFlowEvent = {
     isTailError?: boolean;
     repeatCount?: number;
     retryAttempt?: number;
+    retryAtMs?: number;
     retryMax?: number;
     httpStatus?: number;
     mode?: string;

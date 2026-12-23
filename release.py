@@ -30,8 +30,9 @@ RUST = {
     "windows-arm64": ("windows-11-arm", "aarch64-pc-windows-msvc"),
     "linux-amd64": ("ubuntu-22.04", "x86_64-unknown-linux-gnu"),
     "linux-arm64": ("ubuntu-24.04-arm", "aarch64-unknown-linux-gnu"),
-    "darwin-amd64": ("macos-latest", "x86_64-apple-darwin"),
-    "darwin-arm64": ("macos-latest", "aarch64-apple-darwin"),
+    # 一台 Intel Mac 测试原生目标并交叉编译 arm64，避免依赖 ARM 队列容量。
+    "darwin-amd64": ("macos-26-intel", "x86_64-apple-darwin"),
+    "darwin-arm64": ("macos-26-intel", "aarch64-apple-darwin"),
 }
 NPM_PLATFORM = {"windows": "win32", "linux": "linux", "darwin": "darwin", "amd64": "x64", "arm64": "arm64"}
 VERSION = r"(?:0|[1-9]\d*)"
@@ -219,7 +220,7 @@ def build(work, platforms):
     require(os.getenv("GITHUB_ACTIONS"), "Rust 插件只在 GitHub Actions 编译")
     for platform in platforms:
         target = RUST[platform][1]
-        if platform != "darwin-amd64":  # Mac 是 arm64 的，测试由 darwin-arm64 跑
+        if platform != "darwin-arm64":  # 两个 macOS 包共用一台 Intel Mac，只运行原生测试
             run("cargo", "test", "--locked", "--target", target)
         run("cargo", "build", "--release", "--locked", "--target", target)
         metadata = json.loads(output("cargo", "metadata", "--no-deps", "--format-version", "1", "--locked"))

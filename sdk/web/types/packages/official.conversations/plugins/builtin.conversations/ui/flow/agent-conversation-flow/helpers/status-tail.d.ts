@@ -8,7 +8,8 @@ export type StatusTailActivity = "thinking" | "working" | "executing";
 export type ConversationStatusTailState = {
     mode: "retry";
     retryAttempt: number;
-    retryMax: number;
+    retryMax?: number;
+    retryAtMs?: number;
     errorDetail: string;
     httpStatus?: number;
 } | {
