@@ -1,0 +1,46 @@
+name: Build Plugin Catalog
+# 每小时把各官方插件仓的最新正式版整理成一份目录，放在 catalog 分支。Hub 连不上时，Vantaloom 从那里查新版本。
+on:
+  schedule:
+    - cron: "17 * * * *"
+  push:
+    branches: [main]
+    paths: [sources.json, scripts/build-catalog.mjs, .github/workflows/catalog.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalog
+
+jobs:
+  build:
+    if: github.repository == 'Vantaloom/Vantaloom-plugins'
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --test scripts/build-catalog.test.mjs
+      - run: |
+          mkdir -p "$RUNNER_TEMP/catalog"
+          node scripts/build-catalog.mjs "$RUNNER_TEMP/catalog/plugins.json"
+      - name: Publish when it changed
+        working-directory: ${{ runner.temp }}/catalog
+        run: |
+          remote="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git init --quiet --initial-branch=catalog .
+          if git fetch --quiet --depth=1 "$remote" catalog && cmp --silent <(git show FETCH_HEAD:plugins.json) plugins.json; then
+            echo "Unchanged"
+            exit 0
+          fi
+          git add plugins.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit --quiet -m "Update the plugin catalog"
+          git push --quiet --force "$remote" catalog

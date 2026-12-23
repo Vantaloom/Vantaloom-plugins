@@ -15,6 +15,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - run: node --test scripts/build-catalog.test.mjs
       - run: node scripts/validate-registry.mjs --check-public
         env:
           GITHUB_TOKEN: ${{ github.token }}
