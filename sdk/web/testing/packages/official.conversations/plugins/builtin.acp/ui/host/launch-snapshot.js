@@ -26,7 +26,8 @@ function parseConversationLaunchSnapshot(raw) {
       launchAlias: (parsed.launchAlias ?? "").trim(),
       proxyId: (parsed.proxyId ?? "").trim(),
       preserveNativeToolsInGateway: typeof parsed.preserveNativeToolsInGateway === "boolean" ? parsed.preserveNativeToolsInGateway : true,
-      directBaseUrl: (parsed.directBaseUrl ?? "").trim(),
+      directBaseUrl: "",
+      // Ignore endpoints frozen by older versions.
       permissionModeId: typeof parsed.permissionModeId === "string" && parsed.permissionModeId.trim() ? parsed.permissionModeId.trim() : void 0
     };
   } catch {
@@ -34,7 +35,7 @@ function parseConversationLaunchSnapshot(raw) {
   }
 }
 function serializeConversationLaunchSnapshot(snap) {
-  return JSON.stringify(snap);
+  return JSON.stringify({ ...snap, directBaseUrl: void 0 });
 }
 function computeConnectionPoolKey(runtimeId, trackMode) {
   return trackMode === "custom" ? "gateway" : `${trackMode}:${runtimeId}`;
