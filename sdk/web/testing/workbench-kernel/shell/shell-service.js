@@ -51,6 +51,8 @@ class ShellService extends Service {
       this.searchOpen = false;
       this.companionOpenId = null;
       this.companionPeek = false;
+      this.preferredRailId = this.activeRailId = this.activePanelRailId = "home";
+      this.sidebarOpen = true;
       this.history = ["/factory/overview"];
       this.historyIndex = 0;
       this.activities = [];
@@ -129,10 +131,6 @@ class ShellService extends Service {
       return () => {
         const idx = this.companionRecords.indexOf(rec);
         if (idx >= 0) this.companionRecords.splice(idx, 1);
-        if (this.companionOpenId === rec.id && !this.companions().some((c) => c.id === rec.id)) {
-          this.companionOpenId = null;
-          this.companionPeek = false;
-        }
         this.emitChange();
       };
     }, `shell.companion(${option.id})`);
@@ -349,7 +347,14 @@ class ShellService extends Service {
    * @internal
    */
   savePlace() {
-    const place = { history: this.history, historyIndex: this.historyIndex, rail: this.preferredRailId };
+    const start = Math.max(0, this.historyIndex - 64);
+    const place = {
+      history: this.history.slice(start, start + 96).map((route) => route.split(/[?#]/)[0] || "/"),
+      historyIndex: this.historyIndex - start,
+      rail: this.preferredRailId,
+      sidebarOpen: this.sidebarOpen,
+      companion: this.companionOpenId
+    };
     return JSON.stringify(place);
   }
   /**
@@ -357,7 +362,21 @@ class ShellService extends Service {
    * @internal
    */
   restorePlace(saved) {
-    const place = JSON.parse(saved);
+    let place;
+    try {
+      place = JSON.parse(saved);
+    } catch {
+      return;
+    }
+    if (!Array.isArray(place?.history) || !place.history.every((route) => typeof route === "string" && route.startsWith("/")) || !Number.isInteger(place.historyIndex) || !place.history[place.historyIndex] || typeof place.rail !== "string") return;
+    this.sidebarOpen = place.sidebarOpen !== false;
+    this.companionOpenId = typeof place.companion === "string" ? place.companion : null;
+    this.companionPeek = false;
+    const rail = this.rails().find((r) => r.id === place.rail);
+    if (rail) {
+      this.activeRailId = rail.id;
+      if (rail.panel) this.activePanelRailId = rail.id;
+    }
     this.history = place.history;
     this.historyIndex = place.historyIndex;
     this.preferredRailId = place.rail;

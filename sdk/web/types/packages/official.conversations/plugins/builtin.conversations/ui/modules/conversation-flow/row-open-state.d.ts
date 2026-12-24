@@ -12,7 +12,7 @@ type FlowRowOpenStore = {
      * 等到父的副作用才换桶，行已经按默认值量过一次高度了（回来的那一帧会闪）。
      * 因此它只做静默替换，广播留给 flushRebind 在副作用里补。同键重复调用无效。
      */
-    rebind(memoryKey: string | undefined): void;
+    rebind(memoryKey: string | undefined, saved?: ReadonlyMap<string, boolean>): void;
     /** 把 rebind 欠下的那次广播补掉（在布局副作用里调用）。 */
     flushRebind(): void;
     /** 展开/收起发生时的回调（容器用它抓展开锚）。传 undefined 解绑。 */

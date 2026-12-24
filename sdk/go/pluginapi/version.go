@@ -11,7 +11,7 @@ import (
 )
 
 // Version 是这一版底座提供的接口。
-const Version = "1.1"
+const Version = "1.2"
 
 // Undeclared 是没写 "api" 的插件按哪一版算：字段从 1.1 才有。
 const Undeclared = "1.0"

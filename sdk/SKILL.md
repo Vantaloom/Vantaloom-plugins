@@ -329,3 +329,9 @@ jobs:
 - [ ] Go 插件通过 `node scripts/check-go-boundaries.mjs` 与各自模块 `go test ./...`
 - [ ] 改动涉及 SDK 或协议时，`python scripts/plugin_sdk.py verify` 确认全部独立插件仍能编译、合规范
 - [ ] 独立仓 6 平台 GitHub Actions Release 全绿且 `node scripts/external-plugins.mjs prefetch` 校验通过
+
+## 界面状态保存
+
+用户选定的页面、面板、标签顺序与焦点、树展开、阅读位置、排序和视图偏好都通过 `ctx.uiState.use` 或 `useUiState` 保存到后端。按账号及相应机器、工作区或会话隔离。浏览器存储只做首屏缓存，资源引用使用 `backendOnly`。组件内存只用于临时交互和测量缓存。
+
+标签在 `registerKind` 中声明 `persistParams`，只列恢复所需的定位字段。自行补开的终端或网页还要提供 `resourceIds`。不要存凭据、命令输出、文件或差异正文。恢复和远端同步不触发关闭资源的回调。验证刷新、主动关闭、异步注册和切换账号。

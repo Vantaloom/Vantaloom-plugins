@@ -58,6 +58,10 @@ export interface TabKindOption {
      * 旧的收掉，由新版重新开。
      */
     reopensItself?: boolean;
+    /** 只保存列出的资源定位参数和 key。正文、命令、认证信息、标题留在内存。 */
+    persistParams?: readonly string[];
+    /** 自行补开的标签只在资源真正到达时占回原位，不能从历史记录新建进程。 */
+    resourceIds?: (tab: TabInstance) => readonly string[];
     /**
      * 这个标签现在关不得（比如 agent 正在用这个网页）：给原因与「先放开它」的那个动作；能关给 null。
      */
@@ -97,6 +101,15 @@ declare module "cordis" {
         "tabs/focus-launcher"(groupId: string): void;
     }
 }
+type WorkspaceTab = TabInstance & {
+    resources?: readonly string[];
+};
+type WorkspaceGroup = {
+    groupId: string;
+    tabs: WorkspaceTab[];
+    activeId: string | null;
+    recent: string[];
+};
 export declare class TabsService extends Service {
     static provide: string;
     private listeners;
@@ -105,6 +118,8 @@ export declare class TabsService extends Service {
     private kinds;
     private kindsSnapshot;
     private groups;
+    private readonly dormant;
+    private readonly workspaceListeners;
     private focusedGroup;
     /** 有几处正收着标签（holdTabs）。 */
     private holding;
@@ -120,6 +135,10 @@ export declare class TabsService extends Service {
     /** 关掉种类已经没人提供的标签。 */
     private closeOrphans;
     private storable;
+    onWorkspaceChange: (listener: (id: string) => void) => (() => void);
+    workspaceGroup: (groupId: string, retiring?: TabKindOption) => WorkspaceGroup;
+    /** 远端快照只更新界面，不触发 onClose。资源若先到，沿用本窗口的实例与归属。 */
+    applyWorkspace: (saved: WorkspaceGroup[], first: boolean) => void;
     getKinds: () => ReadonlyArray<TabKindOption>;
     getKind: (kindId: string) => TabKindOption | undefined;
     titleOf: (tab: TabInstance) => string;

@@ -22,6 +22,8 @@ export type UiStateEntries = Readonly<Record<string, unknown>>;
 export interface UiStateBinding {
     /** 命名空间 = 拥有这份状态的前端插件 id。 */
     readonly namespace: string;
+    /** 仅从后端加载，跳过浏览器首屏缓存与跨账号迁移。 */
+    readonly backendOnly?: boolean;
     readonly legacy?: UiStateLegacy;
 }
 /** 一个命名空间的句柄。值都是 JSON 能表示的东西；不存在的键给 undefined。 */

@@ -12,6 +12,8 @@ class TabsService extends Service {
   kinds = [];
   kindsSnapshot = [];
   groups = /* @__PURE__ */ new Map();
+  dormant = /* @__PURE__ */ new Set();
+  workspaceListeners = /* @__PURE__ */ new Set();
   focusedGroup = null;
   /** 有几处正收着标签（holdTabs）。 */
   holding = 0;
@@ -26,14 +28,11 @@ class TabsService extends Service {
       onChange: () => this.emit(),
       log: this.log
     });
-    ctx.on("backend/account-switched", (_next, prev) => {
-      if (prev !== "local") {
-        this.resetAllGroups();
-      }
-    });
+    ctx.on("backend/account-switched", () => this.resetAllGroups());
   }
   resetAllGroups = () => {
     this.groups.clear();
+    this.dormant.clear();
     this.awaiting.clear();
     this.focusedGroup = null;
     this.layoutStore.restore({ open: false, maximized: false, ratio: TABS_DEFAULT_RATIO });
@@ -47,6 +46,7 @@ class TabsService extends Service {
     if (groupId) {
       const group = this.groups.get(groupId);
       if (group) group.snapshot = null;
+      for (const listener of this.workspaceListeners) listener(groupId);
     }
     tellAll(this.listeners, "the tabs");
   }
@@ -66,7 +66,19 @@ class TabsService extends Service {
         const idx = this.kinds.indexOf(rec);
         if (idx >= 0) this.kinds.splice(idx, 1);
         this.kindsSnapshot = latestById(this.kinds, (k) => k.id);
-        if (this.holding > 0 && !rec.reopensItself) for (const group of this.groups.values()) group.snapshot = null;
+        if (this.holding > 0) for (const [id, group] of this.groups) {
+          if (rec.reopensItself) {
+            const saved = this.workspaceGroup(id, rec);
+            group.tabs = group.tabs.flatMap((tab) => {
+              if (tab.kind !== rec.id) return [tab];
+              const slot = saved.tabs.find((item) => item.id === tab.id);
+              if (!slot) return [];
+              this.dormant.add(tab.id);
+              return [slot];
+            });
+          }
+          group.snapshot = null;
+        }
         else this.closeOrphans((kind) => kind === rec.id);
         this.emit();
       };
@@ -132,6 +144,84 @@ class TabsService extends Service {
     }
     this.emit();
   }
+  onWorkspaceChange = (listener) => {
+    this.workspaceListeners.add(listener);
+    return () => this.workspaceListeners.delete(listener);
+  };
+  workspaceGroup = (groupId, retiring) => {
+    const group = this.group(groupId);
+    const tabs = [];
+    for (const tab of group.tabs) {
+      const kind = retiring?.id === tab.kind ? retiring : this.getKind(tab.kind);
+      if (this.dormant.has(tab.id) || this.awaiting.has(tab.id) && !kind) {
+        tabs.push(tab);
+        continue;
+      }
+      if (!kind?.persistParams) continue;
+      const resources = kind.resourceIds?.(tab);
+      if (kind.reopensItself && !resources?.length) continue;
+      const params = Object.fromEntries(kind.persistParams.filter((key) => tab.params?.[key] !== void 0).map((key) => [key, tab.params[key]]));
+      tabs.push({ id: tab.id, kind: tab.kind, key: tab.key, params, resources });
+    }
+    const ids = new Set(tabs.map((tab) => tab.id));
+    return {
+      groupId,
+      tabs,
+      activeId: group.activeId && ids.has(group.activeId) ? group.activeId : null,
+      recent: group.recent.filter((id) => ids.has(id))
+    };
+  };
+  /** 远端快照只更新界面，不触发 onClose。资源若先到，沿用本窗口的实例与归属。 */
+  applyWorkspace = (saved, first) => {
+    const seen = /* @__PURE__ */ new Set();
+    for (const row of saved) {
+      if (!row || typeof row.groupId !== "string" || !Array.isArray(row.tabs) || !Array.isArray(row.recent)) continue;
+      const group = this.group(row.groupId);
+      seen.add(row.groupId);
+      const local = group.tabs.filter((tab) => !this.dormant.has(tab.id) && !this.awaiting.has(tab.id));
+      const taken = /* @__PURE__ */ new Set();
+      const ids = /* @__PURE__ */ new Map();
+      const tabs = [];
+      for (const tab of group.tabs) {
+        this.dormant.delete(tab.id);
+        this.awaiting.delete(tab.id);
+      }
+      for (const tab of row.tabs) {
+        if (!tab || typeof tab.id !== "string" || typeof tab.kind !== "string" || ids.has(tab.id)) continue;
+        const kind = this.getKind(tab.kind);
+        const resources = Array.isArray(tab.resources) ? tab.resources.filter((id2) => typeof id2 === "string") : [];
+        if (kind?.reopensItself && !resources.length) continue;
+        const matches = local.filter((item) => item.kind === tab.kind && !taken.has(item.id) && (resources.length ? kind?.resourceIds?.(item).some((id2) => resources.includes(id2)) : item.id === tab.id || first && tab.key !== void 0 && tab.key === item.key));
+        for (const match of matches) taken.add(match.id);
+        const current = matches[0];
+        const id = current?.id ?? tab.id;
+        ids.set(tab.id, id);
+        if (!kind) this.awaiting.add(id);
+        if (resources.length && !current) this.dormant.add(id);
+        const params = current ? { ...current.params, ...tab.params } : tab.params;
+        tabs.push({ ...tab, id, params, title: current?.title });
+      }
+      for (const tab of local) {
+        if (!taken.has(tab.id) && (first || !this.getKind(tab.kind)?.persistParams || this.getKind(tab.kind)?.reopensItself)) tabs.push(tab);
+      }
+      group.tabs = tabs;
+      group.activeId = (row.activeId && ids.get(row.activeId)) ?? null;
+      group.recent = row.recent.flatMap((id) => ids.get(id) ?? []);
+      group.snapshot = null;
+    }
+    if (!first) for (const [id, group] of this.groups) {
+      if (seen.has(id)) continue;
+      group.tabs = group.tabs.filter((tab) => {
+        const kind = this.getKind(tab.kind);
+        this.awaiting.delete(tab.id);
+        if (this.dormant.delete(tab.id)) return false;
+        return kind && (!kind.persistParams || kind.reopensItself);
+      });
+      if (!group.tabs.some((tab) => tab.id === group.activeId)) group.activeId = null;
+      group.snapshot = null;
+    }
+    this.emit();
+  };
   getKinds = () => this.kindsSnapshot;
   getKind = (kindId) => this.kindsSnapshot.find((k) => k.id === kindId);
   titleOf = (tab) => {
@@ -153,7 +243,7 @@ class TabsService extends Service {
     const group = this.groups.get(groupId);
     if (!group) return EMPTY_GROUP;
     if (!group.snapshot) {
-      const tabs = group.tabs.filter((tab) => this.getKind(tab.kind));
+      const tabs = group.tabs.filter((tab) => this.getKind(tab.kind) && !this.dormant.has(tab.id));
       const shown = (id) => tabs.some((tab) => tab.id === id);
       const activeId = group.activeId === null || shown(group.activeId) ? group.activeId : group.recent.find(shown) ?? null;
       group.snapshot = { tabs, activeId };
@@ -183,6 +273,16 @@ class TabsService extends Service {
     if (!kind || kind.disabled) return null;
     const group = this.group(groupId);
     const activate = options.activate ?? true;
+    if (kind.resourceIds) {
+      const ids = kind.resourceIds({ id: "", kind: kindId, params: options.params });
+      const slot = ids.length && group.tabs.find((tab2) => tab2.kind === kindId && kind.resourceIds(tab2).some((id) => ids.includes(id)));
+      if (slot) {
+        this.dormant.delete(slot.id);
+        if (activate) this.setActive(group, slot.id);
+        this.emit(groupId);
+        return slot.id;
+      }
+    }
     const existing = group.tabs.find(
       (t) => t.kind === kindId && (options.key !== void 0 ? t.key === options.key : kind.singleton !== false)
     );
@@ -228,7 +328,7 @@ class TabsService extends Service {
     if (idx < 0) return;
     const [removed] = group.tabs.splice(idx, 1);
     group.recent = group.recent.filter((id) => id !== tabId);
-    if (removed) this.notifyClosed(groupId, removed);
+    if (removed && !this.dormant.delete(removed.id)) this.notifyClosed(groupId, removed);
     if (group.activeId === tabId) {
       const back = group.recent.find((id) => group.tabs.some((t) => t.id === id));
       const neighbor = group.tabs[idx] ?? group.tabs[idx - 1];
@@ -294,16 +394,18 @@ class TabsService extends Service {
     this.emit(groupId);
   };
   activateAt = (groupId, index) => {
-    const group = this.groups.get(groupId);
-    const tab = group?.tabs[Math.min(index, (group?.tabs.length ?? 1) - 1)];
+    const visible = this.getGroup(groupId).tabs;
+    const tab = visible[Math.min(index, visible.length - 1)];
     if (tab) this.activate(groupId, tab.id);
   };
   cycle = (groupId, delta) => {
     const group = this.groups.get(groupId);
     if (!group || group.tabs.length === 0) return;
-    const idx = group.tabs.findIndex((t) => t.id === group.activeId);
+    const visible = this.getGroup(groupId).tabs;
+    if (!visible.length) return;
+    const idx = visible.findIndex((t) => t.id === group.activeId);
     const from = idx < 0 ? delta > 0 ? -1 : 0 : idx;
-    const next = group.tabs[(from + delta + group.tabs.length) % group.tabs.length];
+    const next = visible[(from + delta + visible.length) % visible.length];
     if (next) this.activate(groupId, next.id);
   };
   move = (groupId, tabId, toIndex) => {
