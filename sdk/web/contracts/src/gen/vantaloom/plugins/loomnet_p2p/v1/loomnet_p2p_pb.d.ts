@@ -497,6 +497,11 @@ export declare type P2pAttempt = Message<"vantaloom.plugins.loomnet_p2p.v1.P2pAt
    * @generated from field: string send_error = 17;
    */
   sendError: string;
+
+  /**
+   * @generated from field: vantaloom.plugins.loomnet_p2p.v1.P2pProbeWindow probe_window = 18;
+   */
+  probeWindow?: P2pProbeWindow | undefined;
 };
 
 /**
@@ -504,6 +509,108 @@ export declare type P2pAttempt = Message<"vantaloom.plugins.loomnet_p2p.v1.P2pAt
  * Use `create(P2pAttemptSchema)` to create a new message.
  */
 export declare const P2pAttemptSchema: GenMessage<P2pAttempt>;
+
+/**
+ * Counters on the primary socket during this attempt. Unmatched packets
+ * cannot be attributed to a peer. Never include addresses or session tags.
+ *
+ * @generated from message vantaloom.plugins.loomnet_p2p.v1.P2pProbeWindow
+ */
+export declare type P2pProbeWindow = Message<"vantaloom.plugins.loomnet_p2p.v1.P2pProbeWindow"> & {
+  /**
+   * @generated from field: uint32 socket_packets = 1;
+   */
+  socketPackets: number;
+
+  /**
+   * @generated from field: uint32 stun_packets = 2;
+   */
+  stunPackets: number;
+
+  /**
+   * @generated from field: uint32 punch_packets = 3;
+   */
+  punchPackets: number;
+
+  /**
+   * @generated from field: uint32 unmatched_packets = 4;
+   */
+  unmatchedPackets: number;
+
+  /**
+   * @generated from field: uint32 malformed_packets = 5;
+   */
+  malformedPackets: number;
+
+  /**
+   * @generated from field: uint32 mapped_sent = 6;
+   */
+  mappedSent: number;
+
+  /**
+   * @generated from field: uint32 mapped_send_errors = 7;
+   */
+  mappedSendErrors: number;
+
+  /**
+   * @generated from field: uint32 predicted_sent = 8;
+   */
+  predictedSent: number;
+
+  /**
+   * @generated from field: uint32 predicted_send_errors = 9;
+   */
+  predictedSendErrors: number;
+
+  /**
+   * @generated from field: uint32 mapping_age_ms = 10;
+   */
+  mappingAgeMs: number;
+
+  /**
+   * @generated from field: uint32 reachable_witnesses = 11;
+   */
+  reachableWitnesses: number;
+
+  /**
+   * @generated from field: bool mapping_changed = 12;
+   */
+  mappingChanged: boolean;
+
+  /**
+   * @generated from field: string route_comparison = 13;
+   */
+  routeComparison: string;
+
+  /**
+   * @generated from field: bool mapped_dial = 14;
+   */
+  mappedDial: boolean;
+
+  /**
+   * @generated from field: string mapped_dial_error = 15;
+   */
+  mappedDialError: string;
+
+  /**
+   * @generated from field: bool has_mapping = 16;
+   */
+  hasMapping: boolean;
+
+  /**
+   * Same-socket STUN control during the probe window: stable, changed,
+   * no-reply, or empty when no control was completed.
+   *
+   * @generated from field: string mapping_check = 17;
+   */
+  mappingCheck: string;
+};
+
+/**
+ * Describes the message vantaloom.plugins.loomnet_p2p.v1.P2pProbeWindow.
+ * Use `create(P2pProbeWindowSchema)` to create a new message.
+ */
+export declare const P2pProbeWindowSchema: GenMessage<P2pProbeWindow>;
 
 /**
  * @generated from message vantaloom.plugins.loomnet_p2p.v1.P2pProbeStats

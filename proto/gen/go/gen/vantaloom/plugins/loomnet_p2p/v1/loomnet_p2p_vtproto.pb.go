@@ -289,6 +289,7 @@ func (m *P2PAttempt) CloneVT() *P2PAttempt {
 	r.DialError = m.DialError
 	r.Manual = m.Manual
 	r.SendError = m.SendError
+	r.ProbeWindow = m.ProbeWindow.CloneVT()
 	if rhs := m.Paths; rhs != nil {
 		tmpContainer := make([]*P2PProbeStats, len(rhs))
 		for k, v := range rhs {
@@ -311,6 +312,39 @@ func (m *P2PAttempt) CloneVT() *P2PAttempt {
 }
 
 func (m *P2PAttempt) CloneMessageVT() proto.Message {
+	return m.CloneVT()
+}
+
+func (m *P2PProbeWindow) CloneVT() *P2PProbeWindow {
+	if m == nil {
+		return (*P2PProbeWindow)(nil)
+	}
+	r := new(P2PProbeWindow)
+	r.SocketPackets = m.SocketPackets
+	r.StunPackets = m.StunPackets
+	r.PunchPackets = m.PunchPackets
+	r.UnmatchedPackets = m.UnmatchedPackets
+	r.MalformedPackets = m.MalformedPackets
+	r.MappedSent = m.MappedSent
+	r.MappedSendErrors = m.MappedSendErrors
+	r.PredictedSent = m.PredictedSent
+	r.PredictedSendErrors = m.PredictedSendErrors
+	r.MappingAgeMs = m.MappingAgeMs
+	r.ReachableWitnesses = m.ReachableWitnesses
+	r.MappingChanged = m.MappingChanged
+	r.RouteComparison = m.RouteComparison
+	r.MappedDial = m.MappedDial
+	r.MappedDialError = m.MappedDialError
+	r.HasMapping = m.HasMapping
+	r.MappingCheck = m.MappingCheck
+	if len(m.unknownFields) > 0 {
+		r.unknownFields = make([]byte, len(m.unknownFields))
+		copy(r.unknownFields, m.unknownFields)
+	}
+	return r
+}
+
+func (m *P2PProbeWindow) CloneMessageVT() proto.Message {
 	return m.CloneVT()
 }
 
@@ -1081,11 +1115,81 @@ func (this *P2PAttempt) EqualVT(that *P2PAttempt) bool {
 	if this.SendError != that.SendError {
 		return false
 	}
+	if !this.ProbeWindow.EqualVT(that.ProbeWindow) {
+		return false
+	}
 	return string(this.unknownFields) == string(that.unknownFields)
 }
 
 func (this *P2PAttempt) EqualMessageVT(thatMsg proto.Message) bool {
 	that, ok := thatMsg.(*P2PAttempt)
+	if !ok {
+		return false
+	}
+	return this.EqualVT(that)
+}
+func (this *P2PProbeWindow) EqualVT(that *P2PProbeWindow) bool {
+	if this == that {
+		return true
+	} else if this == nil || that == nil {
+		return false
+	}
+	if this.SocketPackets != that.SocketPackets {
+		return false
+	}
+	if this.StunPackets != that.StunPackets {
+		return false
+	}
+	if this.PunchPackets != that.PunchPackets {
+		return false
+	}
+	if this.UnmatchedPackets != that.UnmatchedPackets {
+		return false
+	}
+	if this.MalformedPackets != that.MalformedPackets {
+		return false
+	}
+	if this.MappedSent != that.MappedSent {
+		return false
+	}
+	if this.MappedSendErrors != that.MappedSendErrors {
+		return false
+	}
+	if this.PredictedSent != that.PredictedSent {
+		return false
+	}
+	if this.PredictedSendErrors != that.PredictedSendErrors {
+		return false
+	}
+	if this.MappingAgeMs != that.MappingAgeMs {
+		return false
+	}
+	if this.ReachableWitnesses != that.ReachableWitnesses {
+		return false
+	}
+	if this.MappingChanged != that.MappingChanged {
+		return false
+	}
+	if this.RouteComparison != that.RouteComparison {
+		return false
+	}
+	if this.MappedDial != that.MappedDial {
+		return false
+	}
+	if this.MappedDialError != that.MappedDialError {
+		return false
+	}
+	if this.HasMapping != that.HasMapping {
+		return false
+	}
+	if this.MappingCheck != that.MappingCheck {
+		return false
+	}
+	return string(this.unknownFields) == string(that.unknownFields)
+}
+
+func (this *P2PProbeWindow) EqualMessageVT(thatMsg proto.Message) bool {
+	that, ok := thatMsg.(*P2PProbeWindow)
 	if !ok {
 		return false
 	}
@@ -2256,6 +2360,18 @@ func (m *P2PAttempt) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 		i -= len(m.unknownFields)
 		copy(dAtA[i:], m.unknownFields)
 	}
+	if m.ProbeWindow != nil {
+		size, err := m.ProbeWindow.MarshalToSizedBufferVT(dAtA[:i])
+		if err != nil {
+			return 0, err
+		}
+		i -= size
+		i = protohelpers.EncodeVarint(dAtA, i, uint64(size))
+		i--
+		dAtA[i] = 0x1
+		i--
+		dAtA[i] = 0x92
+	}
 	if len(m.SendError) > 0 {
 		i -= len(m.SendError)
 		copy(dAtA[i:], m.SendError)
@@ -2381,6 +2497,149 @@ func (m *P2PAttempt) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 	}
 	if m.StartedUnixMs != 0 {
 		i = protohelpers.EncodeVarint(dAtA, i, uint64(m.StartedUnixMs))
+		i--
+		dAtA[i] = 0x8
+	}
+	return len(dAtA) - i, nil
+}
+
+func (m *P2PProbeWindow) MarshalVT() (dAtA []byte, err error) {
+	if m == nil {
+		return nil, nil
+	}
+	size := m.SizeVT()
+	dAtA = make([]byte, size)
+	n, err := m.MarshalToSizedBufferVT(dAtA[:size])
+	if err != nil {
+		return nil, err
+	}
+	return dAtA[:n], nil
+}
+
+func (m *P2PProbeWindow) MarshalToVT(dAtA []byte) (int, error) {
+	size := m.SizeVT()
+	return m.MarshalToSizedBufferVT(dAtA[:size])
+}
+
+func (m *P2PProbeWindow) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
+	if m == nil {
+		return 0, nil
+	}
+	i := len(dAtA)
+	_ = i
+	var l int
+	_ = l
+	if m.unknownFields != nil {
+		i -= len(m.unknownFields)
+		copy(dAtA[i:], m.unknownFields)
+	}
+	if len(m.MappingCheck) > 0 {
+		i -= len(m.MappingCheck)
+		copy(dAtA[i:], m.MappingCheck)
+		i = protohelpers.EncodeVarint(dAtA, i, uint64(len(m.MappingCheck)))
+		i--
+		dAtA[i] = 0x1
+		i--
+		dAtA[i] = 0x8a
+	}
+	if m.HasMapping {
+		i--
+		if m.HasMapping {
+			dAtA[i] = 1
+		} else {
+			dAtA[i] = 0
+		}
+		i--
+		dAtA[i] = 0x1
+		i--
+		dAtA[i] = 0x80
+	}
+	if len(m.MappedDialError) > 0 {
+		i -= len(m.MappedDialError)
+		copy(dAtA[i:], m.MappedDialError)
+		i = protohelpers.EncodeVarint(dAtA, i, uint64(len(m.MappedDialError)))
+		i--
+		dAtA[i] = 0x7a
+	}
+	if m.MappedDial {
+		i--
+		if m.MappedDial {
+			dAtA[i] = 1
+		} else {
+			dAtA[i] = 0
+		}
+		i--
+		dAtA[i] = 0x70
+	}
+	if len(m.RouteComparison) > 0 {
+		i -= len(m.RouteComparison)
+		copy(dAtA[i:], m.RouteComparison)
+		i = protohelpers.EncodeVarint(dAtA, i, uint64(len(m.RouteComparison)))
+		i--
+		dAtA[i] = 0x6a
+	}
+	if m.MappingChanged {
+		i--
+		if m.MappingChanged {
+			dAtA[i] = 1
+		} else {
+			dAtA[i] = 0
+		}
+		i--
+		dAtA[i] = 0x60
+	}
+	if m.ReachableWitnesses != 0 {
+		i = protohelpers.EncodeVarint(dAtA, i, uint64(m.ReachableWitnesses))
+		i--
+		dAtA[i] = 0x58
+	}
+	if m.MappingAgeMs != 0 {
+		i = protohelpers.EncodeVarint(dAtA, i, uint64(m.MappingAgeMs))
+		i--
+		dAtA[i] = 0x50
+	}
+	if m.PredictedSendErrors != 0 {
+		i = protohelpers.EncodeVarint(dAtA, i, uint64(m.PredictedSendErrors))
+		i--
+		dAtA[i] = 0x48
+	}
+	if m.PredictedSent != 0 {
+		i = protohelpers.EncodeVarint(dAtA, i, uint64(m.PredictedSent))
+		i--
+		dAtA[i] = 0x40
+	}
+	if m.MappedSendErrors != 0 {
+		i = protohelpers.EncodeVarint(dAtA, i, uint64(m.MappedSendErrors))
+		i--
+		dAtA[i] = 0x38
+	}
+	if m.MappedSent != 0 {
+		i = protohelpers.EncodeVarint(dAtA, i, uint64(m.MappedSent))
+		i--
+		dAtA[i] = 0x30
+	}
+	if m.MalformedPackets != 0 {
+		i = protohelpers.EncodeVarint(dAtA, i, uint64(m.MalformedPackets))
+		i--
+		dAtA[i] = 0x28
+	}
+	if m.UnmatchedPackets != 0 {
+		i = protohelpers.EncodeVarint(dAtA, i, uint64(m.UnmatchedPackets))
+		i--
+		dAtA[i] = 0x20
+	}
+	if m.PunchPackets != 0 {
+		i = protohelpers.EncodeVarint(dAtA, i, uint64(m.PunchPackets))
+		i--
+		dAtA[i] = 0x18
+	}
+	if m.StunPackets != 0 {
+		i = protohelpers.EncodeVarint(dAtA, i, uint64(m.StunPackets))
+		i--
+		dAtA[i] = 0x10
+	}
+	if m.SocketPackets != 0 {
+		i = protohelpers.EncodeVarint(dAtA, i, uint64(m.SocketPackets))
 		i--
 		dAtA[i] = 0x8
 	}
@@ -3622,6 +3881,74 @@ func (m *P2PAttempt) SizeVT() (n int) {
 		n += 3
 	}
 	l = len(m.SendError)
+	if l > 0 {
+		n += 2 + l + protohelpers.SizeOfVarint(uint64(l))
+	}
+	if m.ProbeWindow != nil {
+		l = m.ProbeWindow.SizeVT()
+		n += 2 + l + protohelpers.SizeOfVarint(uint64(l))
+	}
+	n += len(m.unknownFields)
+	return n
+}
+
+func (m *P2PProbeWindow) SizeVT() (n int) {
+	if m == nil {
+		return 0
+	}
+	var l int
+	_ = l
+	if m.SocketPackets != 0 {
+		n += 1 + protohelpers.SizeOfVarint(uint64(m.SocketPackets))
+	}
+	if m.StunPackets != 0 {
+		n += 1 + protohelpers.SizeOfVarint(uint64(m.StunPackets))
+	}
+	if m.PunchPackets != 0 {
+		n += 1 + protohelpers.SizeOfVarint(uint64(m.PunchPackets))
+	}
+	if m.UnmatchedPackets != 0 {
+		n += 1 + protohelpers.SizeOfVarint(uint64(m.UnmatchedPackets))
+	}
+	if m.MalformedPackets != 0 {
+		n += 1 + protohelpers.SizeOfVarint(uint64(m.MalformedPackets))
+	}
+	if m.MappedSent != 0 {
+		n += 1 + protohelpers.SizeOfVarint(uint64(m.MappedSent))
+	}
+	if m.MappedSendErrors != 0 {
+		n += 1 + protohelpers.SizeOfVarint(uint64(m.MappedSendErrors))
+	}
+	if m.PredictedSent != 0 {
+		n += 1 + protohelpers.SizeOfVarint(uint64(m.PredictedSent))
+	}
+	if m.PredictedSendErrors != 0 {
+		n += 1 + protohelpers.SizeOfVarint(uint64(m.PredictedSendErrors))
+	}
+	if m.MappingAgeMs != 0 {
+		n += 1 + protohelpers.SizeOfVarint(uint64(m.MappingAgeMs))
+	}
+	if m.ReachableWitnesses != 0 {
+		n += 1 + protohelpers.SizeOfVarint(uint64(m.ReachableWitnesses))
+	}
+	if m.MappingChanged {
+		n += 2
+	}
+	l = len(m.RouteComparison)
+	if l > 0 {
+		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
+	}
+	if m.MappedDial {
+		n += 2
+	}
+	l = len(m.MappedDialError)
+	if l > 0 {
+		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
+	}
+	if m.HasMapping {
+		n += 3
+	}
+	l = len(m.MappingCheck)
 	if l > 0 {
 		n += 2 + l + protohelpers.SizeOfVarint(uint64(l))
 	}
@@ -6485,6 +6812,458 @@ func (m *P2PAttempt) UnmarshalVT(dAtA []byte) error {
 				return io.ErrUnexpectedEOF
 			}
 			m.SendError = string(dAtA[iNdEx:postIndex])
+			iNdEx = postIndex
+		case 18:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field ProbeWindow", wireType)
+			}
+			var msglen int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				msglen |= int(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			if msglen < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			postIndex := iNdEx + msglen
+			if postIndex < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			if m.ProbeWindow == nil {
+				m.ProbeWindow = &P2PProbeWindow{}
+			}
+			if err := m.ProbeWindow.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
+				return err
+			}
+			iNdEx = postIndex
+		default:
+			iNdEx = preIndex
+			skippy, err := protohelpers.Skip(dAtA[iNdEx:])
+			if err != nil {
+				return err
+			}
+			if (skippy < 0) || (iNdEx+skippy) < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			if (iNdEx + skippy) > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.unknownFields = append(m.unknownFields, dAtA[iNdEx:iNdEx+skippy]...)
+			iNdEx += skippy
+		}
+	}
+
+	if iNdEx > l {
+		return io.ErrUnexpectedEOF
+	}
+	return nil
+}
+func (m *P2PProbeWindow) UnmarshalVT(dAtA []byte) error {
+	l := len(dAtA)
+	iNdEx := 0
+	for iNdEx < l {
+		preIndex := iNdEx
+		var wire uint64
+		for shift := uint(0); ; shift += 7 {
+			if shift >= 64 {
+				return protohelpers.ErrIntOverflow
+			}
+			if iNdEx >= l {
+				return io.ErrUnexpectedEOF
+			}
+			b := dAtA[iNdEx]
+			iNdEx++
+			wire |= uint64(b&0x7F) << shift
+			if b < 0x80 {
+				break
+			}
+		}
+		fieldNum := int32(wire >> 3)
+		wireType := int(wire & 0x7)
+		if wireType == 4 {
+			return fmt.Errorf("proto: P2PProbeWindow: wiretype end group for non-group")
+		}
+		if fieldNum <= 0 {
+			return fmt.Errorf("proto: P2PProbeWindow: illegal tag %d (wire type %d)", fieldNum, wire)
+		}
+		switch fieldNum {
+		case 1:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field SocketPackets", wireType)
+			}
+			m.SocketPackets = 0
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				m.SocketPackets |= uint32(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+		case 2:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field StunPackets", wireType)
+			}
+			m.StunPackets = 0
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				m.StunPackets |= uint32(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+		case 3:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field PunchPackets", wireType)
+			}
+			m.PunchPackets = 0
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				m.PunchPackets |= uint32(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+		case 4:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field UnmatchedPackets", wireType)
+			}
+			m.UnmatchedPackets = 0
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				m.UnmatchedPackets |= uint32(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+		case 5:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field MalformedPackets", wireType)
+			}
+			m.MalformedPackets = 0
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				m.MalformedPackets |= uint32(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+		case 6:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field MappedSent", wireType)
+			}
+			m.MappedSent = 0
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				m.MappedSent |= uint32(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+		case 7:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field MappedSendErrors", wireType)
+			}
+			m.MappedSendErrors = 0
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				m.MappedSendErrors |= uint32(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+		case 8:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field PredictedSent", wireType)
+			}
+			m.PredictedSent = 0
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				m.PredictedSent |= uint32(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+		case 9:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field PredictedSendErrors", wireType)
+			}
+			m.PredictedSendErrors = 0
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				m.PredictedSendErrors |= uint32(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+		case 10:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field MappingAgeMs", wireType)
+			}
+			m.MappingAgeMs = 0
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				m.MappingAgeMs |= uint32(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+		case 11:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field ReachableWitnesses", wireType)
+			}
+			m.ReachableWitnesses = 0
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				m.ReachableWitnesses |= uint32(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+		case 12:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field MappingChanged", wireType)
+			}
+			var v int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				v |= int(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			m.MappingChanged = bool(v != 0)
+		case 13:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field RouteComparison", wireType)
+			}
+			var stringLen uint64
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				stringLen |= uint64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			intStringLen := int(stringLen)
+			if intStringLen < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.RouteComparison = string(dAtA[iNdEx:postIndex])
+			iNdEx = postIndex
+		case 14:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field MappedDial", wireType)
+			}
+			var v int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				v |= int(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			m.MappedDial = bool(v != 0)
+		case 15:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field MappedDialError", wireType)
+			}
+			var stringLen uint64
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				stringLen |= uint64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			intStringLen := int(stringLen)
+			if intStringLen < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.MappedDialError = string(dAtA[iNdEx:postIndex])
+			iNdEx = postIndex
+		case 16:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field HasMapping", wireType)
+			}
+			var v int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				v |= int(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			m.HasMapping = bool(v != 0)
+		case 17:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field MappingCheck", wireType)
+			}
+			var stringLen uint64
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				stringLen |= uint64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			intStringLen := int(stringLen)
+			if intStringLen < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.MappingCheck = string(dAtA[iNdEx:postIndex])
 			iNdEx = postIndex
 		default:
 			iNdEx = preIndex
