@@ -594,10 +594,12 @@ func (x *P2PSnapshot) GetDefaultStunServers() []string {
 }
 
 type GetP2PSnapshotRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Target        *v1.NodeTarget         `protobuf:"bytes,1,opt,name=target,proto3" json:"target,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	Target *v1.NodeTarget         `protobuf:"bytes,1,opt,name=target,proto3" json:"target,omitempty"`
+	// Only include diagnostics on demand for one trusted peer.
+	DiagnosticsPeerId string `protobuf:"bytes,2,opt,name=diagnostics_peer_id,json=diagnosticsPeerId,proto3" json:"diagnostics_peer_id,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *GetP2PSnapshotRequest) Reset() {
@@ -637,9 +639,18 @@ func (x *GetP2PSnapshotRequest) GetTarget() *v1.NodeTarget {
 	return nil
 }
 
+func (x *GetP2PSnapshotRequest) GetDiagnosticsPeerId() string {
+	if x != nil {
+		return x.DiagnosticsPeerId
+	}
+	return ""
+}
+
 type GetP2PSnapshotResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Snapshot      *P2PSnapshot           `protobuf:"bytes,1,opt,name=snapshot,proto3" json:"snapshot,omitempty"`
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	Snapshot *P2PSnapshot           `protobuf:"bytes,1,opt,name=snapshot,proto3" json:"snapshot,omitempty"`
+	// Absent on older plugins. A present, empty record means no recent attempts.
+	Diagnostics   *P2PDiagnostics `protobuf:"bytes,2,opt,name=diagnostics,proto3" json:"diagnostics,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -681,6 +692,449 @@ func (x *GetP2PSnapshotResponse) GetSnapshot() *P2PSnapshot {
 	return nil
 }
 
+func (x *GetP2PSnapshotResponse) GetDiagnostics() *P2PDiagnostics {
+	if x != nil {
+		return x.Diagnostics
+	}
+	return nil
+}
+
+type P2PDiagnostics struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Attempts            []*P2PAttempt          `protobuf:"bytes,1,rep,name=attempts,proto3" json:"attempts,omitempty"`
+	RetryAtUnixMs       int64                  `protobuf:"varint,2,opt,name=retry_at_unix_ms,json=retryAtUnixMs,proto3" json:"retry_at_unix_ms,omitempty"`
+	ConsecutiveFailures uint32                 `protobuf:"varint,3,opt,name=consecutive_failures,json=consecutiveFailures,proto3" json:"consecutive_failures,omitempty"`
+	Connecting          bool                   `protobuf:"varint,4,opt,name=connecting,proto3" json:"connecting,omitempty"`
+	Sessions            []*P2PSessionEvidence  `protobuf:"bytes,5,rep,name=sessions,proto3" json:"sessions,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *P2PDiagnostics) Reset() {
+	*x = P2PDiagnostics{}
+	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *P2PDiagnostics) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*P2PDiagnostics) ProtoMessage() {}
+
+func (x *P2PDiagnostics) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use P2PDiagnostics.ProtoReflect.Descriptor instead.
+func (*P2PDiagnostics) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *P2PDiagnostics) GetAttempts() []*P2PAttempt {
+	if x != nil {
+		return x.Attempts
+	}
+	return nil
+}
+
+func (x *P2PDiagnostics) GetRetryAtUnixMs() int64 {
+	if x != nil {
+		return x.RetryAtUnixMs
+	}
+	return 0
+}
+
+func (x *P2PDiagnostics) GetConsecutiveFailures() uint32 {
+	if x != nil {
+		return x.ConsecutiveFailures
+	}
+	return 0
+}
+
+func (x *P2PDiagnostics) GetConnecting() bool {
+	if x != nil {
+		return x.Connecting
+	}
+	return false
+}
+
+func (x *P2PDiagnostics) GetSessions() []*P2PSessionEvidence {
+	if x != nil {
+		return x.Sessions
+	}
+	return nil
+}
+
+type P2PSessionEvidence struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	EstablishedMs      int64                  `protobuf:"varint,1,opt,name=established_ms,json=establishedMs,proto3" json:"established_ms,omitempty"`
+	Path               string                 `protobuf:"bytes,2,opt,name=path,proto3" json:"path,omitempty"`
+	OutboundDial       bool                   `protobuf:"varint,3,opt,name=outbound_dial,json=outboundDial,proto3" json:"outbound_dial,omitempty"`
+	FirstRequestMs     int64                  `protobuf:"varint,4,opt,name=first_request_ms,json=firstRequestMs,proto3" json:"first_request_ms,omitempty"`
+	FirstRequestResult string                 `protobuf:"bytes,5,opt,name=first_request_result,json=firstRequestResult,proto3" json:"first_request_result,omitempty"`
+	ClosedMs           int64                  `protobuf:"varint,6,opt,name=closed_ms,json=closedMs,proto3" json:"closed_ms,omitempty"`
+	CloseReason        string                 `protobuf:"bytes,7,opt,name=close_reason,json=closeReason,proto3" json:"close_reason,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *P2PSessionEvidence) Reset() {
+	*x = P2PSessionEvidence{}
+	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *P2PSessionEvidence) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*P2PSessionEvidence) ProtoMessage() {}
+
+func (x *P2PSessionEvidence) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use P2PSessionEvidence.ProtoReflect.Descriptor instead.
+func (*P2PSessionEvidence) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *P2PSessionEvidence) GetEstablishedMs() int64 {
+	if x != nil {
+		return x.EstablishedMs
+	}
+	return 0
+}
+
+func (x *P2PSessionEvidence) GetPath() string {
+	if x != nil {
+		return x.Path
+	}
+	return ""
+}
+
+func (x *P2PSessionEvidence) GetOutboundDial() bool {
+	if x != nil {
+		return x.OutboundDial
+	}
+	return false
+}
+
+func (x *P2PSessionEvidence) GetFirstRequestMs() int64 {
+	if x != nil {
+		return x.FirstRequestMs
+	}
+	return 0
+}
+
+func (x *P2PSessionEvidence) GetFirstRequestResult() string {
+	if x != nil {
+		return x.FirstRequestResult
+	}
+	return ""
+}
+
+func (x *P2PSessionEvidence) GetClosedMs() int64 {
+	if x != nil {
+		return x.ClosedMs
+	}
+	return 0
+}
+
+func (x *P2PSessionEvidence) GetCloseReason() string {
+	if x != nil {
+		return x.CloseReason
+	}
+	return ""
+}
+
+// No endpoints, identity material, session IDs, capsules or free-form errors.
+type P2PAttempt struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	StartedUnixMs int64                  `protobuf:"varint,1,opt,name=started_unix_ms,json=startedUnixMs,proto3" json:"started_unix_ms,omitempty"`
+	// Timestamp carried by the offer, common to the two sides of one exchange.
+	OfferUnixMs     int64            `protobuf:"varint,2,opt,name=offer_unix_ms,json=offerUnixMs,proto3" json:"offer_unix_ms,omitempty"`
+	Inbound         bool             `protobuf:"varint,3,opt,name=inbound,proto3" json:"inbound,omitempty"`
+	ElapsedMs       uint32           `protobuf:"varint,4,opt,name=elapsed_ms,json=elapsedMs,proto3" json:"elapsed_ms,omitempty"`
+	Stage           string           `protobuf:"bytes,5,opt,name=stage,proto3" json:"stage,omitempty"`
+	Outcome         string           `protobuf:"bytes,6,opt,name=outcome,proto3" json:"outcome,omitempty"`
+	LocalNat        NatBehaviorClass `protobuf:"varint,7,opt,name=local_nat,json=localNat,proto3,enum=vantaloom.plugins.loomnet_p2p.v1.NatBehaviorClass" json:"local_nat,omitempty"`
+	RemoteNat       NatBehaviorClass `protobuf:"varint,8,opt,name=remote_nat,json=remoteNat,proto3,enum=vantaloom.plugins.loomnet_p2p.v1.NatBehaviorClass" json:"remote_nat,omitempty"`
+	Paths           []*P2PProbeStats `protobuf:"bytes,9,rep,name=paths,proto3" json:"paths,omitempty"`
+	RejectedPackets uint32           `protobuf:"varint,10,opt,name=rejected_packets,json=rejectedPackets,proto3" json:"rejected_packets,omitempty"`
+	DialAttempts    uint32           `protobuf:"varint,11,opt,name=dial_attempts,json=dialAttempts,proto3" json:"dial_attempts,omitempty"`
+	DialFailures    uint32           `protobuf:"varint,12,opt,name=dial_failures,json=dialFailures,proto3" json:"dial_failures,omitempty"`
+	ConnectedPath   string           `protobuf:"bytes,13,opt,name=connected_path,json=connectedPath,proto3" json:"connected_path,omitempty"`
+	DialError       string           `protobuf:"bytes,14,opt,name=dial_error,json=dialError,proto3" json:"dial_error,omitempty"`
+	// Elapsed time at entry to each stage, relative to this side's clock.
+	StageMs       map[string]uint32 `protobuf:"bytes,15,rep,name=stage_ms,json=stageMs,proto3" json:"stage_ms,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
+	Manual        bool              `protobuf:"varint,16,opt,name=manual,proto3" json:"manual,omitempty"`
+	SendError     string            `protobuf:"bytes,17,opt,name=send_error,json=sendError,proto3" json:"send_error,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *P2PAttempt) Reset() {
+	*x = P2PAttempt{}
+	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *P2PAttempt) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*P2PAttempt) ProtoMessage() {}
+
+func (x *P2PAttempt) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use P2PAttempt.ProtoReflect.Descriptor instead.
+func (*P2PAttempt) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *P2PAttempt) GetStartedUnixMs() int64 {
+	if x != nil {
+		return x.StartedUnixMs
+	}
+	return 0
+}
+
+func (x *P2PAttempt) GetOfferUnixMs() int64 {
+	if x != nil {
+		return x.OfferUnixMs
+	}
+	return 0
+}
+
+func (x *P2PAttempt) GetInbound() bool {
+	if x != nil {
+		return x.Inbound
+	}
+	return false
+}
+
+func (x *P2PAttempt) GetElapsedMs() uint32 {
+	if x != nil {
+		return x.ElapsedMs
+	}
+	return 0
+}
+
+func (x *P2PAttempt) GetStage() string {
+	if x != nil {
+		return x.Stage
+	}
+	return ""
+}
+
+func (x *P2PAttempt) GetOutcome() string {
+	if x != nil {
+		return x.Outcome
+	}
+	return ""
+}
+
+func (x *P2PAttempt) GetLocalNat() NatBehaviorClass {
+	if x != nil {
+		return x.LocalNat
+	}
+	return NatBehaviorClass_NAT_BEHAVIOR_CLASS_UNSPECIFIED
+}
+
+func (x *P2PAttempt) GetRemoteNat() NatBehaviorClass {
+	if x != nil {
+		return x.RemoteNat
+	}
+	return NatBehaviorClass_NAT_BEHAVIOR_CLASS_UNSPECIFIED
+}
+
+func (x *P2PAttempt) GetPaths() []*P2PProbeStats {
+	if x != nil {
+		return x.Paths
+	}
+	return nil
+}
+
+func (x *P2PAttempt) GetRejectedPackets() uint32 {
+	if x != nil {
+		return x.RejectedPackets
+	}
+	return 0
+}
+
+func (x *P2PAttempt) GetDialAttempts() uint32 {
+	if x != nil {
+		return x.DialAttempts
+	}
+	return 0
+}
+
+func (x *P2PAttempt) GetDialFailures() uint32 {
+	if x != nil {
+		return x.DialFailures
+	}
+	return 0
+}
+
+func (x *P2PAttempt) GetConnectedPath() string {
+	if x != nil {
+		return x.ConnectedPath
+	}
+	return ""
+}
+
+func (x *P2PAttempt) GetDialError() string {
+	if x != nil {
+		return x.DialError
+	}
+	return ""
+}
+
+func (x *P2PAttempt) GetStageMs() map[string]uint32 {
+	if x != nil {
+		return x.StageMs
+	}
+	return nil
+}
+
+func (x *P2PAttempt) GetManual() bool {
+	if x != nil {
+		return x.Manual
+	}
+	return false
+}
+
+func (x *P2PAttempt) GetSendError() string {
+	if x != nil {
+		return x.SendError
+	}
+	return ""
+}
+
+type P2PProbeStats struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// public-v4, public-v6, private, shared or loopback.
+	Path             string `protobuf:"bytes,1,opt,name=path,proto3" json:"path,omitempty"`
+	Candidates       uint32 `protobuf:"varint,2,opt,name=candidates,proto3" json:"candidates,omitempty"`
+	Sent             uint32 `protobuf:"varint,3,opt,name=sent,proto3" json:"sent,omitempty"`
+	SendErrors       uint32 `protobuf:"varint,4,opt,name=send_errors,json=sendErrors,proto3" json:"send_errors,omitempty"`
+	Received         uint32 `protobuf:"varint,5,opt,name=received,proto3" json:"received,omitempty"`
+	Acknowledgements uint32 `protobuf:"varint,6,opt,name=acknowledgements,proto3" json:"acknowledgements,omitempty"`
+	AckErrors        uint32 `protobuf:"varint,7,opt,name=ack_errors,json=ackErrors,proto3" json:"ack_errors,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *P2PProbeStats) Reset() {
+	*x = P2PProbeStats{}
+	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *P2PProbeStats) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*P2PProbeStats) ProtoMessage() {}
+
+func (x *P2PProbeStats) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use P2PProbeStats.ProtoReflect.Descriptor instead.
+func (*P2PProbeStats) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *P2PProbeStats) GetPath() string {
+	if x != nil {
+		return x.Path
+	}
+	return ""
+}
+
+func (x *P2PProbeStats) GetCandidates() uint32 {
+	if x != nil {
+		return x.Candidates
+	}
+	return 0
+}
+
+func (x *P2PProbeStats) GetSent() uint32 {
+	if x != nil {
+		return x.Sent
+	}
+	return 0
+}
+
+func (x *P2PProbeStats) GetSendErrors() uint32 {
+	if x != nil {
+		return x.SendErrors
+	}
+	return 0
+}
+
+func (x *P2PProbeStats) GetReceived() uint32 {
+	if x != nil {
+		return x.Received
+	}
+	return 0
+}
+
+func (x *P2PProbeStats) GetAcknowledgements() uint32 {
+	if x != nil {
+		return x.Acknowledgements
+	}
+	return 0
+}
+
+func (x *P2PProbeStats) GetAckErrors() uint32 {
+	if x != nil {
+		return x.AckErrors
+	}
+	return 0
+}
+
 type UpdateP2PConfigRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Meta          *v1.CommandMeta        `protobuf:"bytes,1,opt,name=meta,proto3" json:"meta,omitempty"`
@@ -691,7 +1145,7 @@ type UpdateP2PConfigRequest struct {
 
 func (x *UpdateP2PConfigRequest) Reset() {
 	*x = UpdateP2PConfigRequest{}
-	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[7]
+	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -703,7 +1157,7 @@ func (x *UpdateP2PConfigRequest) String() string {
 func (*UpdateP2PConfigRequest) ProtoMessage() {}
 
 func (x *UpdateP2PConfigRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[7]
+	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -716,7 +1170,7 @@ func (x *UpdateP2PConfigRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateP2PConfigRequest.ProtoReflect.Descriptor instead.
 func (*UpdateP2PConfigRequest) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_rawDescGZIP(), []int{7}
+	return file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *UpdateP2PConfigRequest) GetMeta() *v1.CommandMeta {
@@ -742,7 +1196,7 @@ type UpdateP2PConfigResponse struct {
 
 func (x *UpdateP2PConfigResponse) Reset() {
 	*x = UpdateP2PConfigResponse{}
-	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[8]
+	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -754,7 +1208,7 @@ func (x *UpdateP2PConfigResponse) String() string {
 func (*UpdateP2PConfigResponse) ProtoMessage() {}
 
 func (x *UpdateP2PConfigResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[8]
+	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -767,7 +1221,7 @@ func (x *UpdateP2PConfigResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateP2PConfigResponse.ProtoReflect.Descriptor instead.
 func (*UpdateP2PConfigResponse) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_rawDescGZIP(), []int{8}
+	return file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *UpdateP2PConfigResponse) GetSnapshot() *P2PSnapshot {
@@ -786,7 +1240,7 @@ type ProbeNatProfileRequest struct {
 
 func (x *ProbeNatProfileRequest) Reset() {
 	*x = ProbeNatProfileRequest{}
-	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[9]
+	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -798,7 +1252,7 @@ func (x *ProbeNatProfileRequest) String() string {
 func (*ProbeNatProfileRequest) ProtoMessage() {}
 
 func (x *ProbeNatProfileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[9]
+	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -811,7 +1265,7 @@ func (x *ProbeNatProfileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProbeNatProfileRequest.ProtoReflect.Descriptor instead.
 func (*ProbeNatProfileRequest) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_rawDescGZIP(), []int{9}
+	return file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *ProbeNatProfileRequest) GetMeta() *v1.CommandMeta {
@@ -831,7 +1285,7 @@ type ProbeNatProfileResponse struct {
 
 func (x *ProbeNatProfileResponse) Reset() {
 	*x = ProbeNatProfileResponse{}
-	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[10]
+	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -843,7 +1297,7 @@ func (x *ProbeNatProfileResponse) String() string {
 func (*ProbeNatProfileResponse) ProtoMessage() {}
 
 func (x *ProbeNatProfileResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[10]
+	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -856,7 +1310,7 @@ func (x *ProbeNatProfileResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProbeNatProfileResponse.ProtoReflect.Descriptor instead.
 func (*ProbeNatProfileResponse) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_rawDescGZIP(), []int{10}
+	return file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *ProbeNatProfileResponse) GetNatProfile() *NatProfile {
@@ -882,7 +1336,7 @@ type CreateP2POfferCapsuleRequest struct {
 
 func (x *CreateP2POfferCapsuleRequest) Reset() {
 	*x = CreateP2POfferCapsuleRequest{}
-	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[11]
+	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -894,7 +1348,7 @@ func (x *CreateP2POfferCapsuleRequest) String() string {
 func (*CreateP2POfferCapsuleRequest) ProtoMessage() {}
 
 func (x *CreateP2POfferCapsuleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[11]
+	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -907,7 +1361,7 @@ func (x *CreateP2POfferCapsuleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateP2POfferCapsuleRequest.ProtoReflect.Descriptor instead.
 func (*CreateP2POfferCapsuleRequest) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_rawDescGZIP(), []int{11}
+	return file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *CreateP2POfferCapsuleRequest) GetMeta() *v1.CommandMeta {
@@ -929,7 +1383,7 @@ type CreateP2POfferCapsuleResponse struct {
 
 func (x *CreateP2POfferCapsuleResponse) Reset() {
 	*x = CreateP2POfferCapsuleResponse{}
-	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[12]
+	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -941,7 +1395,7 @@ func (x *CreateP2POfferCapsuleResponse) String() string {
 func (*CreateP2POfferCapsuleResponse) ProtoMessage() {}
 
 func (x *CreateP2POfferCapsuleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[12]
+	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -954,7 +1408,7 @@ func (x *CreateP2POfferCapsuleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateP2POfferCapsuleResponse.ProtoReflect.Descriptor instead.
 func (*CreateP2POfferCapsuleResponse) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_rawDescGZIP(), []int{12}
+	return file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *CreateP2POfferCapsuleResponse) GetSessionId() string {
@@ -996,7 +1450,7 @@ type AcceptP2POfferCapsuleRequest struct {
 
 func (x *AcceptP2POfferCapsuleRequest) Reset() {
 	*x = AcceptP2POfferCapsuleRequest{}
-	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[13]
+	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1008,7 +1462,7 @@ func (x *AcceptP2POfferCapsuleRequest) String() string {
 func (*AcceptP2POfferCapsuleRequest) ProtoMessage() {}
 
 func (x *AcceptP2POfferCapsuleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[13]
+	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1021,7 +1475,7 @@ func (x *AcceptP2POfferCapsuleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AcceptP2POfferCapsuleRequest.ProtoReflect.Descriptor instead.
 func (*AcceptP2POfferCapsuleRequest) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_rawDescGZIP(), []int{13}
+	return file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *AcceptP2POfferCapsuleRequest) GetMeta() *v1.CommandMeta {
@@ -1059,7 +1513,7 @@ type AcceptP2POfferCapsuleResponse struct {
 
 func (x *AcceptP2POfferCapsuleResponse) Reset() {
 	*x = AcceptP2POfferCapsuleResponse{}
-	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[14]
+	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1071,7 +1525,7 @@ func (x *AcceptP2POfferCapsuleResponse) String() string {
 func (*AcceptP2POfferCapsuleResponse) ProtoMessage() {}
 
 func (x *AcceptP2POfferCapsuleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[14]
+	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1084,7 +1538,7 @@ func (x *AcceptP2POfferCapsuleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AcceptP2POfferCapsuleResponse.ProtoReflect.Descriptor instead.
 func (*AcceptP2POfferCapsuleResponse) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_rawDescGZIP(), []int{14}
+	return file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *AcceptP2POfferCapsuleResponse) GetSessionId() string {
@@ -1141,7 +1595,7 @@ type CompleteP2PHandshakeRequest struct {
 
 func (x *CompleteP2PHandshakeRequest) Reset() {
 	*x = CompleteP2PHandshakeRequest{}
-	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[15]
+	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1153,7 +1607,7 @@ func (x *CompleteP2PHandshakeRequest) String() string {
 func (*CompleteP2PHandshakeRequest) ProtoMessage() {}
 
 func (x *CompleteP2PHandshakeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[15]
+	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1166,7 +1620,7 @@ func (x *CompleteP2PHandshakeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CompleteP2PHandshakeRequest.ProtoReflect.Descriptor instead.
 func (*CompleteP2PHandshakeRequest) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_rawDescGZIP(), []int{15}
+	return file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *CompleteP2PHandshakeRequest) GetMeta() *v1.CommandMeta {
@@ -1212,7 +1666,7 @@ type CompleteP2PHandshakeResponse struct {
 
 func (x *CompleteP2PHandshakeResponse) Reset() {
 	*x = CompleteP2PHandshakeResponse{}
-	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[16]
+	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1224,7 +1678,7 @@ func (x *CompleteP2PHandshakeResponse) String() string {
 func (*CompleteP2PHandshakeResponse) ProtoMessage() {}
 
 func (x *CompleteP2PHandshakeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[16]
+	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1237,7 +1691,7 @@ func (x *CompleteP2PHandshakeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CompleteP2PHandshakeResponse.ProtoReflect.Descriptor instead.
 func (*CompleteP2PHandshakeResponse) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_rawDescGZIP(), []int{16}
+	return file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *CompleteP2PHandshakeResponse) GetConnected() bool {
@@ -1299,7 +1753,7 @@ type PunchTrustedPeerRequest struct {
 
 func (x *PunchTrustedPeerRequest) Reset() {
 	*x = PunchTrustedPeerRequest{}
-	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[17]
+	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1311,7 +1765,7 @@ func (x *PunchTrustedPeerRequest) String() string {
 func (*PunchTrustedPeerRequest) ProtoMessage() {}
 
 func (x *PunchTrustedPeerRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[17]
+	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1324,7 +1778,7 @@ func (x *PunchTrustedPeerRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PunchTrustedPeerRequest.ProtoReflect.Descriptor instead.
 func (*PunchTrustedPeerRequest) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_rawDescGZIP(), []int{17}
+	return file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *PunchTrustedPeerRequest) GetMeta() *v1.CommandMeta {
@@ -1355,7 +1809,7 @@ type PunchTrustedPeerResponse struct {
 
 func (x *PunchTrustedPeerResponse) Reset() {
 	*x = PunchTrustedPeerResponse{}
-	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[18]
+	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1367,7 +1821,7 @@ func (x *PunchTrustedPeerResponse) String() string {
 func (*PunchTrustedPeerResponse) ProtoMessage() {}
 
 func (x *PunchTrustedPeerResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[18]
+	mi := &file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1380,7 +1834,7 @@ func (x *PunchTrustedPeerResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PunchTrustedPeerResponse.ProtoReflect.Descriptor instead.
 func (*PunchTrustedPeerResponse) Descriptor() ([]byte, []int) {
-	return file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_rawDescGZIP(), []int{18}
+	return file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *PunchTrustedPeerResponse) GetConnected() bool {
@@ -1489,11 +1943,68 @@ const file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_rawDesc = "" +
 	"listenAddr\x12L\n" +
 	"\bsessions\x18\x05 \x03(\v20.vantaloom.plugins.loomnet_p2p.v1.P2pPeerSessionR\bsessions\x124\n" +
 	"\x16hub_signaling_reserved\x18\x06 \x01(\bR\x14hubSignalingReserved\x120\n" +
-	"\x14default_stun_servers\x18\a \x03(\tR\x12defaultStunServers\"P\n" +
+	"\x14default_stun_servers\x18\a \x03(\tR\x12defaultStunServers\"\x80\x01\n" +
 	"\x15GetP2pSnapshotRequest\x127\n" +
-	"\x06target\x18\x01 \x01(\v2\x1f.vantaloom.common.v1.NodeTargetR\x06target\"c\n" +
+	"\x06target\x18\x01 \x01(\v2\x1f.vantaloom.common.v1.NodeTargetR\x06target\x12.\n" +
+	"\x13diagnostics_peer_id\x18\x02 \x01(\tR\x11diagnosticsPeerId\"\xb7\x01\n" +
 	"\x16GetP2pSnapshotResponse\x12I\n" +
-	"\bsnapshot\x18\x01 \x01(\v2-.vantaloom.plugins.loomnet_p2p.v1.P2pSnapshotR\bsnapshot\"\x9c\x01\n" +
+	"\bsnapshot\x18\x01 \x01(\v2-.vantaloom.plugins.loomnet_p2p.v1.P2pSnapshotR\bsnapshot\x12R\n" +
+	"\vdiagnostics\x18\x02 \x01(\v20.vantaloom.plugins.loomnet_p2p.v1.P2pDiagnosticsR\vdiagnostics\"\xa8\x02\n" +
+	"\x0eP2pDiagnostics\x12H\n" +
+	"\battempts\x18\x01 \x03(\v2,.vantaloom.plugins.loomnet_p2p.v1.P2pAttemptR\battempts\x12'\n" +
+	"\x10retry_at_unix_ms\x18\x02 \x01(\x03R\rretryAtUnixMs\x121\n" +
+	"\x14consecutive_failures\x18\x03 \x01(\rR\x13consecutiveFailures\x12\x1e\n" +
+	"\n" +
+	"connecting\x18\x04 \x01(\bR\n" +
+	"connecting\x12P\n" +
+	"\bsessions\x18\x05 \x03(\v24.vantaloom.plugins.loomnet_p2p.v1.P2pSessionEvidenceR\bsessions\"\x90\x02\n" +
+	"\x12P2pSessionEvidence\x12%\n" +
+	"\x0eestablished_ms\x18\x01 \x01(\x03R\restablishedMs\x12\x12\n" +
+	"\x04path\x18\x02 \x01(\tR\x04path\x12#\n" +
+	"\routbound_dial\x18\x03 \x01(\bR\foutboundDial\x12(\n" +
+	"\x10first_request_ms\x18\x04 \x01(\x03R\x0efirstRequestMs\x120\n" +
+	"\x14first_request_result\x18\x05 \x01(\tR\x12firstRequestResult\x12\x1b\n" +
+	"\tclosed_ms\x18\x06 \x01(\x03R\bclosedMs\x12!\n" +
+	"\fclose_reason\x18\a \x01(\tR\vcloseReason\"\xb0\x06\n" +
+	"\n" +
+	"P2pAttempt\x12&\n" +
+	"\x0fstarted_unix_ms\x18\x01 \x01(\x03R\rstartedUnixMs\x12\"\n" +
+	"\roffer_unix_ms\x18\x02 \x01(\x03R\vofferUnixMs\x12\x18\n" +
+	"\ainbound\x18\x03 \x01(\bR\ainbound\x12\x1d\n" +
+	"\n" +
+	"elapsed_ms\x18\x04 \x01(\rR\telapsedMs\x12\x14\n" +
+	"\x05stage\x18\x05 \x01(\tR\x05stage\x12\x18\n" +
+	"\aoutcome\x18\x06 \x01(\tR\aoutcome\x12O\n" +
+	"\tlocal_nat\x18\a \x01(\x0e22.vantaloom.plugins.loomnet_p2p.v1.NatBehaviorClassR\blocalNat\x12Q\n" +
+	"\n" +
+	"remote_nat\x18\b \x01(\x0e22.vantaloom.plugins.loomnet_p2p.v1.NatBehaviorClassR\tremoteNat\x12E\n" +
+	"\x05paths\x18\t \x03(\v2/.vantaloom.plugins.loomnet_p2p.v1.P2pProbeStatsR\x05paths\x12)\n" +
+	"\x10rejected_packets\x18\n" +
+	" \x01(\rR\x0frejectedPackets\x12#\n" +
+	"\rdial_attempts\x18\v \x01(\rR\fdialAttempts\x12#\n" +
+	"\rdial_failures\x18\f \x01(\rR\fdialFailures\x12%\n" +
+	"\x0econnected_path\x18\r \x01(\tR\rconnectedPath\x12\x1d\n" +
+	"\n" +
+	"dial_error\x18\x0e \x01(\tR\tdialError\x12T\n" +
+	"\bstage_ms\x18\x0f \x03(\v29.vantaloom.plugins.loomnet_p2p.v1.P2pAttempt.StageMsEntryR\astageMs\x12\x16\n" +
+	"\x06manual\x18\x10 \x01(\bR\x06manual\x12\x1d\n" +
+	"\n" +
+	"send_error\x18\x11 \x01(\tR\tsendError\x1a:\n" +
+	"\fStageMsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\rR\x05value:\x028\x01\"\xdf\x01\n" +
+	"\rP2pProbeStats\x12\x12\n" +
+	"\x04path\x18\x01 \x01(\tR\x04path\x12\x1e\n" +
+	"\n" +
+	"candidates\x18\x02 \x01(\rR\n" +
+	"candidates\x12\x12\n" +
+	"\x04sent\x18\x03 \x01(\rR\x04sent\x12\x1f\n" +
+	"\vsend_errors\x18\x04 \x01(\rR\n" +
+	"sendErrors\x12\x1a\n" +
+	"\breceived\x18\x05 \x01(\rR\breceived\x12*\n" +
+	"\x10acknowledgements\x18\x06 \x01(\rR\x10acknowledgements\x12\x1d\n" +
+	"\n" +
+	"ack_errors\x18\a \x01(\rR\tackErrors\"\x9c\x01\n" +
 	"\x16UpdateP2pConfigRequest\x124\n" +
 	"\x04meta\x18\x01 \x01(\v2 .vantaloom.common.v1.CommandMetaR\x04meta\x12L\n" +
 	"\x06config\x18\x02 \x01(\v24.vantaloom.plugins.loomnet_p2p.v1.P2pTransportConfigR\x06config\"d\n" +
@@ -1588,7 +2099,7 @@ func file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_rawDescGZIP() []byt
 }
 
 var file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes = make([]protoimpl.MessageInfo, 19)
+var file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_msgTypes = make([]protoimpl.MessageInfo, 24)
 var file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_goTypes = []any{
 	(NatBehaviorClass)(0),                 // 0: vantaloom.plugins.loomnet_p2p.v1.NatBehaviorClass
 	(*StunWitnessSample)(nil),             // 1: vantaloom.plugins.loomnet_p2p.v1.StunWitnessSample
@@ -1598,64 +2109,76 @@ var file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_goTypes = []any{
 	(*P2PSnapshot)(nil),                   // 5: vantaloom.plugins.loomnet_p2p.v1.P2pSnapshot
 	(*GetP2PSnapshotRequest)(nil),         // 6: vantaloom.plugins.loomnet_p2p.v1.GetP2pSnapshotRequest
 	(*GetP2PSnapshotResponse)(nil),        // 7: vantaloom.plugins.loomnet_p2p.v1.GetP2pSnapshotResponse
-	(*UpdateP2PConfigRequest)(nil),        // 8: vantaloom.plugins.loomnet_p2p.v1.UpdateP2pConfigRequest
-	(*UpdateP2PConfigResponse)(nil),       // 9: vantaloom.plugins.loomnet_p2p.v1.UpdateP2pConfigResponse
-	(*ProbeNatProfileRequest)(nil),        // 10: vantaloom.plugins.loomnet_p2p.v1.ProbeNatProfileRequest
-	(*ProbeNatProfileResponse)(nil),       // 11: vantaloom.plugins.loomnet_p2p.v1.ProbeNatProfileResponse
-	(*CreateP2POfferCapsuleRequest)(nil),  // 12: vantaloom.plugins.loomnet_p2p.v1.CreateP2pOfferCapsuleRequest
-	(*CreateP2POfferCapsuleResponse)(nil), // 13: vantaloom.plugins.loomnet_p2p.v1.CreateP2pOfferCapsuleResponse
-	(*AcceptP2POfferCapsuleRequest)(nil),  // 14: vantaloom.plugins.loomnet_p2p.v1.AcceptP2pOfferCapsuleRequest
-	(*AcceptP2POfferCapsuleResponse)(nil), // 15: vantaloom.plugins.loomnet_p2p.v1.AcceptP2pOfferCapsuleResponse
-	(*CompleteP2PHandshakeRequest)(nil),   // 16: vantaloom.plugins.loomnet_p2p.v1.CompleteP2pHandshakeRequest
-	(*CompleteP2PHandshakeResponse)(nil),  // 17: vantaloom.plugins.loomnet_p2p.v1.CompleteP2pHandshakeResponse
-	(*PunchTrustedPeerRequest)(nil),       // 18: vantaloom.plugins.loomnet_p2p.v1.PunchTrustedPeerRequest
-	(*PunchTrustedPeerResponse)(nil),      // 19: vantaloom.plugins.loomnet_p2p.v1.PunchTrustedPeerResponse
-	(*v1.ResourceMeta)(nil),               // 20: vantaloom.common.v1.ResourceMeta
-	(*v1.NodeTarget)(nil),                 // 21: vantaloom.common.v1.NodeTarget
-	(*v1.CommandMeta)(nil),                // 22: vantaloom.common.v1.CommandMeta
+	(*P2PDiagnostics)(nil),                // 8: vantaloom.plugins.loomnet_p2p.v1.P2pDiagnostics
+	(*P2PSessionEvidence)(nil),            // 9: vantaloom.plugins.loomnet_p2p.v1.P2pSessionEvidence
+	(*P2PAttempt)(nil),                    // 10: vantaloom.plugins.loomnet_p2p.v1.P2pAttempt
+	(*P2PProbeStats)(nil),                 // 11: vantaloom.plugins.loomnet_p2p.v1.P2pProbeStats
+	(*UpdateP2PConfigRequest)(nil),        // 12: vantaloom.plugins.loomnet_p2p.v1.UpdateP2pConfigRequest
+	(*UpdateP2PConfigResponse)(nil),       // 13: vantaloom.plugins.loomnet_p2p.v1.UpdateP2pConfigResponse
+	(*ProbeNatProfileRequest)(nil),        // 14: vantaloom.plugins.loomnet_p2p.v1.ProbeNatProfileRequest
+	(*ProbeNatProfileResponse)(nil),       // 15: vantaloom.plugins.loomnet_p2p.v1.ProbeNatProfileResponse
+	(*CreateP2POfferCapsuleRequest)(nil),  // 16: vantaloom.plugins.loomnet_p2p.v1.CreateP2pOfferCapsuleRequest
+	(*CreateP2POfferCapsuleResponse)(nil), // 17: vantaloom.plugins.loomnet_p2p.v1.CreateP2pOfferCapsuleResponse
+	(*AcceptP2POfferCapsuleRequest)(nil),  // 18: vantaloom.plugins.loomnet_p2p.v1.AcceptP2pOfferCapsuleRequest
+	(*AcceptP2POfferCapsuleResponse)(nil), // 19: vantaloom.plugins.loomnet_p2p.v1.AcceptP2pOfferCapsuleResponse
+	(*CompleteP2PHandshakeRequest)(nil),   // 20: vantaloom.plugins.loomnet_p2p.v1.CompleteP2pHandshakeRequest
+	(*CompleteP2PHandshakeResponse)(nil),  // 21: vantaloom.plugins.loomnet_p2p.v1.CompleteP2pHandshakeResponse
+	(*PunchTrustedPeerRequest)(nil),       // 22: vantaloom.plugins.loomnet_p2p.v1.PunchTrustedPeerRequest
+	(*PunchTrustedPeerResponse)(nil),      // 23: vantaloom.plugins.loomnet_p2p.v1.PunchTrustedPeerResponse
+	nil,                                   // 24: vantaloom.plugins.loomnet_p2p.v1.P2pAttempt.StageMsEntry
+	(*v1.ResourceMeta)(nil),               // 25: vantaloom.common.v1.ResourceMeta
+	(*v1.NodeTarget)(nil),                 // 26: vantaloom.common.v1.NodeTarget
+	(*v1.CommandMeta)(nil),                // 27: vantaloom.common.v1.CommandMeta
 }
 var file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_depIdxs = []int32{
 	0,  // 0: vantaloom.plugins.loomnet_p2p.v1.NatProfile.behavior:type_name -> vantaloom.plugins.loomnet_p2p.v1.NatBehaviorClass
 	1,  // 1: vantaloom.plugins.loomnet_p2p.v1.NatProfile.witnesses:type_name -> vantaloom.plugins.loomnet_p2p.v1.StunWitnessSample
-	20, // 2: vantaloom.plugins.loomnet_p2p.v1.P2pSnapshot.resource:type_name -> vantaloom.common.v1.ResourceMeta
+	25, // 2: vantaloom.plugins.loomnet_p2p.v1.P2pSnapshot.resource:type_name -> vantaloom.common.v1.ResourceMeta
 	3,  // 3: vantaloom.plugins.loomnet_p2p.v1.P2pSnapshot.config:type_name -> vantaloom.plugins.loomnet_p2p.v1.P2pTransportConfig
 	2,  // 4: vantaloom.plugins.loomnet_p2p.v1.P2pSnapshot.nat_profile:type_name -> vantaloom.plugins.loomnet_p2p.v1.NatProfile
 	4,  // 5: vantaloom.plugins.loomnet_p2p.v1.P2pSnapshot.sessions:type_name -> vantaloom.plugins.loomnet_p2p.v1.P2pPeerSession
-	21, // 6: vantaloom.plugins.loomnet_p2p.v1.GetP2pSnapshotRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	26, // 6: vantaloom.plugins.loomnet_p2p.v1.GetP2pSnapshotRequest.target:type_name -> vantaloom.common.v1.NodeTarget
 	5,  // 7: vantaloom.plugins.loomnet_p2p.v1.GetP2pSnapshotResponse.snapshot:type_name -> vantaloom.plugins.loomnet_p2p.v1.P2pSnapshot
-	22, // 8: vantaloom.plugins.loomnet_p2p.v1.UpdateP2pConfigRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	3,  // 9: vantaloom.plugins.loomnet_p2p.v1.UpdateP2pConfigRequest.config:type_name -> vantaloom.plugins.loomnet_p2p.v1.P2pTransportConfig
-	5,  // 10: vantaloom.plugins.loomnet_p2p.v1.UpdateP2pConfigResponse.snapshot:type_name -> vantaloom.plugins.loomnet_p2p.v1.P2pSnapshot
-	22, // 11: vantaloom.plugins.loomnet_p2p.v1.ProbeNatProfileRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	2,  // 12: vantaloom.plugins.loomnet_p2p.v1.ProbeNatProfileResponse.nat_profile:type_name -> vantaloom.plugins.loomnet_p2p.v1.NatProfile
-	5,  // 13: vantaloom.plugins.loomnet_p2p.v1.ProbeNatProfileResponse.snapshot:type_name -> vantaloom.plugins.loomnet_p2p.v1.P2pSnapshot
-	22, // 14: vantaloom.plugins.loomnet_p2p.v1.CreateP2pOfferCapsuleRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	2,  // 15: vantaloom.plugins.loomnet_p2p.v1.CreateP2pOfferCapsuleResponse.nat_profile:type_name -> vantaloom.plugins.loomnet_p2p.v1.NatProfile
-	22, // 16: vantaloom.plugins.loomnet_p2p.v1.AcceptP2pOfferCapsuleRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	5,  // 17: vantaloom.plugins.loomnet_p2p.v1.AcceptP2pOfferCapsuleResponse.snapshot:type_name -> vantaloom.plugins.loomnet_p2p.v1.P2pSnapshot
-	22, // 18: vantaloom.plugins.loomnet_p2p.v1.CompleteP2pHandshakeRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	5,  // 19: vantaloom.plugins.loomnet_p2p.v1.CompleteP2pHandshakeResponse.snapshot:type_name -> vantaloom.plugins.loomnet_p2p.v1.P2pSnapshot
-	22, // 20: vantaloom.plugins.loomnet_p2p.v1.PunchTrustedPeerRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	5,  // 21: vantaloom.plugins.loomnet_p2p.v1.PunchTrustedPeerResponse.snapshot:type_name -> vantaloom.plugins.loomnet_p2p.v1.P2pSnapshot
-	6,  // 22: vantaloom.plugins.loomnet_p2p.v1.LoomNetP2pService.GetP2pSnapshot:input_type -> vantaloom.plugins.loomnet_p2p.v1.GetP2pSnapshotRequest
-	8,  // 23: vantaloom.plugins.loomnet_p2p.v1.LoomNetP2pService.UpdateP2pConfig:input_type -> vantaloom.plugins.loomnet_p2p.v1.UpdateP2pConfigRequest
-	10, // 24: vantaloom.plugins.loomnet_p2p.v1.LoomNetP2pService.ProbeNatProfile:input_type -> vantaloom.plugins.loomnet_p2p.v1.ProbeNatProfileRequest
-	12, // 25: vantaloom.plugins.loomnet_p2p.v1.LoomNetP2pService.CreateP2pOfferCapsule:input_type -> vantaloom.plugins.loomnet_p2p.v1.CreateP2pOfferCapsuleRequest
-	14, // 26: vantaloom.plugins.loomnet_p2p.v1.LoomNetP2pService.AcceptP2pOfferCapsule:input_type -> vantaloom.plugins.loomnet_p2p.v1.AcceptP2pOfferCapsuleRequest
-	16, // 27: vantaloom.plugins.loomnet_p2p.v1.LoomNetP2pService.CompleteP2pHandshake:input_type -> vantaloom.plugins.loomnet_p2p.v1.CompleteP2pHandshakeRequest
-	18, // 28: vantaloom.plugins.loomnet_p2p.v1.LoomNetP2pService.PunchTrustedPeer:input_type -> vantaloom.plugins.loomnet_p2p.v1.PunchTrustedPeerRequest
-	7,  // 29: vantaloom.plugins.loomnet_p2p.v1.LoomNetP2pService.GetP2pSnapshot:output_type -> vantaloom.plugins.loomnet_p2p.v1.GetP2pSnapshotResponse
-	9,  // 30: vantaloom.plugins.loomnet_p2p.v1.LoomNetP2pService.UpdateP2pConfig:output_type -> vantaloom.plugins.loomnet_p2p.v1.UpdateP2pConfigResponse
-	11, // 31: vantaloom.plugins.loomnet_p2p.v1.LoomNetP2pService.ProbeNatProfile:output_type -> vantaloom.plugins.loomnet_p2p.v1.ProbeNatProfileResponse
-	13, // 32: vantaloom.plugins.loomnet_p2p.v1.LoomNetP2pService.CreateP2pOfferCapsule:output_type -> vantaloom.plugins.loomnet_p2p.v1.CreateP2pOfferCapsuleResponse
-	15, // 33: vantaloom.plugins.loomnet_p2p.v1.LoomNetP2pService.AcceptP2pOfferCapsule:output_type -> vantaloom.plugins.loomnet_p2p.v1.AcceptP2pOfferCapsuleResponse
-	17, // 34: vantaloom.plugins.loomnet_p2p.v1.LoomNetP2pService.CompleteP2pHandshake:output_type -> vantaloom.plugins.loomnet_p2p.v1.CompleteP2pHandshakeResponse
-	19, // 35: vantaloom.plugins.loomnet_p2p.v1.LoomNetP2pService.PunchTrustedPeer:output_type -> vantaloom.plugins.loomnet_p2p.v1.PunchTrustedPeerResponse
-	29, // [29:36] is the sub-list for method output_type
-	22, // [22:29] is the sub-list for method input_type
-	22, // [22:22] is the sub-list for extension type_name
-	22, // [22:22] is the sub-list for extension extendee
-	0,  // [0:22] is the sub-list for field type_name
+	8,  // 8: vantaloom.plugins.loomnet_p2p.v1.GetP2pSnapshotResponse.diagnostics:type_name -> vantaloom.plugins.loomnet_p2p.v1.P2pDiagnostics
+	10, // 9: vantaloom.plugins.loomnet_p2p.v1.P2pDiagnostics.attempts:type_name -> vantaloom.plugins.loomnet_p2p.v1.P2pAttempt
+	9,  // 10: vantaloom.plugins.loomnet_p2p.v1.P2pDiagnostics.sessions:type_name -> vantaloom.plugins.loomnet_p2p.v1.P2pSessionEvidence
+	0,  // 11: vantaloom.plugins.loomnet_p2p.v1.P2pAttempt.local_nat:type_name -> vantaloom.plugins.loomnet_p2p.v1.NatBehaviorClass
+	0,  // 12: vantaloom.plugins.loomnet_p2p.v1.P2pAttempt.remote_nat:type_name -> vantaloom.plugins.loomnet_p2p.v1.NatBehaviorClass
+	11, // 13: vantaloom.plugins.loomnet_p2p.v1.P2pAttempt.paths:type_name -> vantaloom.plugins.loomnet_p2p.v1.P2pProbeStats
+	24, // 14: vantaloom.plugins.loomnet_p2p.v1.P2pAttempt.stage_ms:type_name -> vantaloom.plugins.loomnet_p2p.v1.P2pAttempt.StageMsEntry
+	27, // 15: vantaloom.plugins.loomnet_p2p.v1.UpdateP2pConfigRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	3,  // 16: vantaloom.plugins.loomnet_p2p.v1.UpdateP2pConfigRequest.config:type_name -> vantaloom.plugins.loomnet_p2p.v1.P2pTransportConfig
+	5,  // 17: vantaloom.plugins.loomnet_p2p.v1.UpdateP2pConfigResponse.snapshot:type_name -> vantaloom.plugins.loomnet_p2p.v1.P2pSnapshot
+	27, // 18: vantaloom.plugins.loomnet_p2p.v1.ProbeNatProfileRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	2,  // 19: vantaloom.plugins.loomnet_p2p.v1.ProbeNatProfileResponse.nat_profile:type_name -> vantaloom.plugins.loomnet_p2p.v1.NatProfile
+	5,  // 20: vantaloom.plugins.loomnet_p2p.v1.ProbeNatProfileResponse.snapshot:type_name -> vantaloom.plugins.loomnet_p2p.v1.P2pSnapshot
+	27, // 21: vantaloom.plugins.loomnet_p2p.v1.CreateP2pOfferCapsuleRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	2,  // 22: vantaloom.plugins.loomnet_p2p.v1.CreateP2pOfferCapsuleResponse.nat_profile:type_name -> vantaloom.plugins.loomnet_p2p.v1.NatProfile
+	27, // 23: vantaloom.plugins.loomnet_p2p.v1.AcceptP2pOfferCapsuleRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	5,  // 24: vantaloom.plugins.loomnet_p2p.v1.AcceptP2pOfferCapsuleResponse.snapshot:type_name -> vantaloom.plugins.loomnet_p2p.v1.P2pSnapshot
+	27, // 25: vantaloom.plugins.loomnet_p2p.v1.CompleteP2pHandshakeRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	5,  // 26: vantaloom.plugins.loomnet_p2p.v1.CompleteP2pHandshakeResponse.snapshot:type_name -> vantaloom.plugins.loomnet_p2p.v1.P2pSnapshot
+	27, // 27: vantaloom.plugins.loomnet_p2p.v1.PunchTrustedPeerRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	5,  // 28: vantaloom.plugins.loomnet_p2p.v1.PunchTrustedPeerResponse.snapshot:type_name -> vantaloom.plugins.loomnet_p2p.v1.P2pSnapshot
+	6,  // 29: vantaloom.plugins.loomnet_p2p.v1.LoomNetP2pService.GetP2pSnapshot:input_type -> vantaloom.plugins.loomnet_p2p.v1.GetP2pSnapshotRequest
+	12, // 30: vantaloom.plugins.loomnet_p2p.v1.LoomNetP2pService.UpdateP2pConfig:input_type -> vantaloom.plugins.loomnet_p2p.v1.UpdateP2pConfigRequest
+	14, // 31: vantaloom.plugins.loomnet_p2p.v1.LoomNetP2pService.ProbeNatProfile:input_type -> vantaloom.plugins.loomnet_p2p.v1.ProbeNatProfileRequest
+	16, // 32: vantaloom.plugins.loomnet_p2p.v1.LoomNetP2pService.CreateP2pOfferCapsule:input_type -> vantaloom.plugins.loomnet_p2p.v1.CreateP2pOfferCapsuleRequest
+	18, // 33: vantaloom.plugins.loomnet_p2p.v1.LoomNetP2pService.AcceptP2pOfferCapsule:input_type -> vantaloom.plugins.loomnet_p2p.v1.AcceptP2pOfferCapsuleRequest
+	20, // 34: vantaloom.plugins.loomnet_p2p.v1.LoomNetP2pService.CompleteP2pHandshake:input_type -> vantaloom.plugins.loomnet_p2p.v1.CompleteP2pHandshakeRequest
+	22, // 35: vantaloom.plugins.loomnet_p2p.v1.LoomNetP2pService.PunchTrustedPeer:input_type -> vantaloom.plugins.loomnet_p2p.v1.PunchTrustedPeerRequest
+	7,  // 36: vantaloom.plugins.loomnet_p2p.v1.LoomNetP2pService.GetP2pSnapshot:output_type -> vantaloom.plugins.loomnet_p2p.v1.GetP2pSnapshotResponse
+	13, // 37: vantaloom.plugins.loomnet_p2p.v1.LoomNetP2pService.UpdateP2pConfig:output_type -> vantaloom.plugins.loomnet_p2p.v1.UpdateP2pConfigResponse
+	15, // 38: vantaloom.plugins.loomnet_p2p.v1.LoomNetP2pService.ProbeNatProfile:output_type -> vantaloom.plugins.loomnet_p2p.v1.ProbeNatProfileResponse
+	17, // 39: vantaloom.plugins.loomnet_p2p.v1.LoomNetP2pService.CreateP2pOfferCapsule:output_type -> vantaloom.plugins.loomnet_p2p.v1.CreateP2pOfferCapsuleResponse
+	19, // 40: vantaloom.plugins.loomnet_p2p.v1.LoomNetP2pService.AcceptP2pOfferCapsule:output_type -> vantaloom.plugins.loomnet_p2p.v1.AcceptP2pOfferCapsuleResponse
+	21, // 41: vantaloom.plugins.loomnet_p2p.v1.LoomNetP2pService.CompleteP2pHandshake:output_type -> vantaloom.plugins.loomnet_p2p.v1.CompleteP2pHandshakeResponse
+	23, // 42: vantaloom.plugins.loomnet_p2p.v1.LoomNetP2pService.PunchTrustedPeer:output_type -> vantaloom.plugins.loomnet_p2p.v1.PunchTrustedPeerResponse
+	36, // [36:43] is the sub-list for method output_type
+	29, // [29:36] is the sub-list for method input_type
+	29, // [29:29] is the sub-list for extension type_name
+	29, // [29:29] is the sub-list for extension extendee
+	0,  // [0:29] is the sub-list for field type_name
 }
 
 func init() { file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_init() }
@@ -1669,7 +2192,7 @@ func file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_rawDesc), len(file_vantaloom_plugins_loomnet_p2p_v1_loomnet_p2p_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   19,
+			NumMessages:   24,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

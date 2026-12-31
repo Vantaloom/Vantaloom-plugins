@@ -283,6 +283,13 @@ export declare type GetP2pSnapshotRequest = Message<"vantaloom.plugins.loomnet_p
    * @generated from field: vantaloom.common.v1.NodeTarget target = 1;
    */
   target?: NodeTarget | undefined;
+
+  /**
+   * Only include diagnostics on demand for one trusted peer.
+   *
+   * @generated from field: string diagnostics_peer_id = 2;
+   */
+  diagnosticsPeerId: string;
 };
 
 /**
@@ -299,6 +306,13 @@ export declare type GetP2pSnapshotResponse = Message<"vantaloom.plugins.loomnet_
    * @generated from field: vantaloom.plugins.loomnet_p2p.v1.P2pSnapshot snapshot = 1;
    */
   snapshot?: P2pSnapshot | undefined;
+
+  /**
+   * Absent on older plugins. A present, empty record means no recent attempts.
+   *
+   * @generated from field: vantaloom.plugins.loomnet_p2p.v1.P2pDiagnostics diagnostics = 2;
+   */
+  diagnostics?: P2pDiagnostics | undefined;
 };
 
 /**
@@ -306,6 +320,238 @@ export declare type GetP2pSnapshotResponse = Message<"vantaloom.plugins.loomnet_
  * Use `create(GetP2pSnapshotResponseSchema)` to create a new message.
  */
 export declare const GetP2pSnapshotResponseSchema: GenMessage<GetP2pSnapshotResponse>;
+
+/**
+ * @generated from message vantaloom.plugins.loomnet_p2p.v1.P2pDiagnostics
+ */
+export declare type P2pDiagnostics = Message<"vantaloom.plugins.loomnet_p2p.v1.P2pDiagnostics"> & {
+  /**
+   * @generated from field: repeated vantaloom.plugins.loomnet_p2p.v1.P2pAttempt attempts = 1;
+   */
+  attempts: P2pAttempt[];
+
+  /**
+   * @generated from field: int64 retry_at_unix_ms = 2;
+   */
+  retryAtUnixMs: bigint;
+
+  /**
+   * @generated from field: uint32 consecutive_failures = 3;
+   */
+  consecutiveFailures: number;
+
+  /**
+   * @generated from field: bool connecting = 4;
+   */
+  connecting: boolean;
+
+  /**
+   * @generated from field: repeated vantaloom.plugins.loomnet_p2p.v1.P2pSessionEvidence sessions = 5;
+   */
+  sessions: P2pSessionEvidence[];
+};
+
+/**
+ * Describes the message vantaloom.plugins.loomnet_p2p.v1.P2pDiagnostics.
+ * Use `create(P2pDiagnosticsSchema)` to create a new message.
+ */
+export declare const P2pDiagnosticsSchema: GenMessage<P2pDiagnostics>;
+
+/**
+ * @generated from message vantaloom.plugins.loomnet_p2p.v1.P2pSessionEvidence
+ */
+export declare type P2pSessionEvidence = Message<"vantaloom.plugins.loomnet_p2p.v1.P2pSessionEvidence"> & {
+  /**
+   * @generated from field: int64 established_ms = 1;
+   */
+  establishedMs: bigint;
+
+  /**
+   * @generated from field: string path = 2;
+   */
+  path: string;
+
+  /**
+   * @generated from field: bool outbound_dial = 3;
+   */
+  outboundDial: boolean;
+
+  /**
+   * @generated from field: int64 first_request_ms = 4;
+   */
+  firstRequestMs: bigint;
+
+  /**
+   * @generated from field: string first_request_result = 5;
+   */
+  firstRequestResult: string;
+
+  /**
+   * @generated from field: int64 closed_ms = 6;
+   */
+  closedMs: bigint;
+
+  /**
+   * @generated from field: string close_reason = 7;
+   */
+  closeReason: string;
+};
+
+/**
+ * Describes the message vantaloom.plugins.loomnet_p2p.v1.P2pSessionEvidence.
+ * Use `create(P2pSessionEvidenceSchema)` to create a new message.
+ */
+export declare const P2pSessionEvidenceSchema: GenMessage<P2pSessionEvidence>;
+
+/**
+ * No endpoints, identity material, session IDs, capsules or free-form errors.
+ *
+ * @generated from message vantaloom.plugins.loomnet_p2p.v1.P2pAttempt
+ */
+export declare type P2pAttempt = Message<"vantaloom.plugins.loomnet_p2p.v1.P2pAttempt"> & {
+  /**
+   * @generated from field: int64 started_unix_ms = 1;
+   */
+  startedUnixMs: bigint;
+
+  /**
+   * Timestamp carried by the offer, common to the two sides of one exchange.
+   *
+   * @generated from field: int64 offer_unix_ms = 2;
+   */
+  offerUnixMs: bigint;
+
+  /**
+   * @generated from field: bool inbound = 3;
+   */
+  inbound: boolean;
+
+  /**
+   * @generated from field: uint32 elapsed_ms = 4;
+   */
+  elapsedMs: number;
+
+  /**
+   * @generated from field: string stage = 5;
+   */
+  stage: string;
+
+  /**
+   * @generated from field: string outcome = 6;
+   */
+  outcome: string;
+
+  /**
+   * @generated from field: vantaloom.plugins.loomnet_p2p.v1.NatBehaviorClass local_nat = 7;
+   */
+  localNat: NatBehaviorClass;
+
+  /**
+   * @generated from field: vantaloom.plugins.loomnet_p2p.v1.NatBehaviorClass remote_nat = 8;
+   */
+  remoteNat: NatBehaviorClass;
+
+  /**
+   * @generated from field: repeated vantaloom.plugins.loomnet_p2p.v1.P2pProbeStats paths = 9;
+   */
+  paths: P2pProbeStats[];
+
+  /**
+   * @generated from field: uint32 rejected_packets = 10;
+   */
+  rejectedPackets: number;
+
+  /**
+   * @generated from field: uint32 dial_attempts = 11;
+   */
+  dialAttempts: number;
+
+  /**
+   * @generated from field: uint32 dial_failures = 12;
+   */
+  dialFailures: number;
+
+  /**
+   * @generated from field: string connected_path = 13;
+   */
+  connectedPath: string;
+
+  /**
+   * @generated from field: string dial_error = 14;
+   */
+  dialError: string;
+
+  /**
+   * Elapsed time at entry to each stage, relative to this side's clock.
+   *
+   * @generated from field: map<string, uint32> stage_ms = 15;
+   */
+  stageMs: { [key: string]: number };
+
+  /**
+   * @generated from field: bool manual = 16;
+   */
+  manual: boolean;
+
+  /**
+   * @generated from field: string send_error = 17;
+   */
+  sendError: string;
+};
+
+/**
+ * Describes the message vantaloom.plugins.loomnet_p2p.v1.P2pAttempt.
+ * Use `create(P2pAttemptSchema)` to create a new message.
+ */
+export declare const P2pAttemptSchema: GenMessage<P2pAttempt>;
+
+/**
+ * @generated from message vantaloom.plugins.loomnet_p2p.v1.P2pProbeStats
+ */
+export declare type P2pProbeStats = Message<"vantaloom.plugins.loomnet_p2p.v1.P2pProbeStats"> & {
+  /**
+   * public-v4, public-v6, private, shared or loopback.
+   *
+   * @generated from field: string path = 1;
+   */
+  path: string;
+
+  /**
+   * @generated from field: uint32 candidates = 2;
+   */
+  candidates: number;
+
+  /**
+   * @generated from field: uint32 sent = 3;
+   */
+  sent: number;
+
+  /**
+   * @generated from field: uint32 send_errors = 4;
+   */
+  sendErrors: number;
+
+  /**
+   * @generated from field: uint32 received = 5;
+   */
+  received: number;
+
+  /**
+   * @generated from field: uint32 acknowledgements = 6;
+   */
+  acknowledgements: number;
+
+  /**
+   * @generated from field: uint32 ack_errors = 7;
+   */
+  ackErrors: number;
+};
+
+/**
+ * Describes the message vantaloom.plugins.loomnet_p2p.v1.P2pProbeStats.
+ * Use `create(P2pProbeStatsSchema)` to create a new message.
+ */
+export declare const P2pProbeStatsSchema: GenMessage<P2pProbeStats>;
 
 /**
  * @generated from message vantaloom.plugins.loomnet_p2p.v1.UpdateP2pConfigRequest
