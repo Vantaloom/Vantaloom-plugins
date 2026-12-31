@@ -1065,6 +1065,13 @@ export declare type CheckMarketUpdatesRequest = Message<"vantaloom.plugins.plugi
    * @generated from field: string plugin_id = 2;
    */
   pluginId: string;
+
+  /**
+   * Also check the official repositories for these packages when the catalog lags.
+   *
+   * @generated from field: repeated string release_plugin_ids = 3;
+   */
+  releasePluginIds: string[];
 };
 
 /**

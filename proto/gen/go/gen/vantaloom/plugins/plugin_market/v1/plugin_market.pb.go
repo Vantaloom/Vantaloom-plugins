@@ -1951,11 +1951,13 @@ func (x *UpdateMarketPluginResponse) GetAlso() []*PlannedChange {
 }
 
 type CheckMarketUpdatesRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Target        *v1.NodeTarget         `protobuf:"bytes,1,opt,name=target,proto3" json:"target,omitempty"`
-	PluginId      string                 `protobuf:"bytes,2,opt,name=plugin_id,json=pluginId,proto3" json:"plugin_id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	Target   *v1.NodeTarget         `protobuf:"bytes,1,opt,name=target,proto3" json:"target,omitempty"`
+	PluginId string                 `protobuf:"bytes,2,opt,name=plugin_id,json=pluginId,proto3" json:"plugin_id,omitempty"`
+	// Also check the official repositories for these packages when the catalog lags.
+	ReleasePluginIds []string `protobuf:"bytes,3,rep,name=release_plugin_ids,json=releasePluginIds,proto3" json:"release_plugin_ids,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *CheckMarketUpdatesRequest) Reset() {
@@ -2000,6 +2002,13 @@ func (x *CheckMarketUpdatesRequest) GetPluginId() string {
 		return x.PluginId
 	}
 	return ""
+}
+
+func (x *CheckMarketUpdatesRequest) GetReleasePluginIds() []string {
+	if x != nil {
+		return x.ReleasePluginIds
+	}
+	return nil
 }
 
 type CheckMarketUpdatesResponse struct {
@@ -3268,10 +3277,11 @@ const file_vantaloom_plugins_plugin_market_v1_plugin_market_proto_rawDesc = "" +
 	"\rerror_message\x18\x02 \x01(\tR\ferrorMessage\x12W\n" +
 	"\aupdated\x18\x03 \x01(\v2=.vantaloom.plugins.plugin_market.v1.InstalledMarketPluginItemR\aupdated\x12N\n" +
 	"\bsnapshot\x18\x04 \x01(\v22.vantaloom.plugins.plugin_market.v1.MarketSnapshotR\bsnapshot\x12E\n" +
-	"\x04also\x18\x05 \x03(\v21.vantaloom.plugins.plugin_market.v1.PlannedChangeR\x04also\"q\n" +
+	"\x04also\x18\x05 \x03(\v21.vantaloom.plugins.plugin_market.v1.PlannedChangeR\x04also\"\x9f\x01\n" +
 	"\x19CheckMarketUpdatesRequest\x127\n" +
 	"\x06target\x18\x01 \x01(\v2\x1f.vantaloom.common.v1.NodeTargetR\x06target\x12\x1b\n" +
-	"\tplugin_id\x18\x02 \x01(\tR\bpluginId\"\x99\x01\n" +
+	"\tplugin_id\x18\x02 \x01(\tR\bpluginId\x12,\n" +
+	"\x12release_plugin_ids\x18\x03 \x03(\tR\x10releasePluginIds\"\x99\x01\n" +
 	"\x1aCheckMarketUpdatesResponse\x12+\n" +
 	"\x11updates_available\x18\x01 \x01(\rR\x10updatesAvailable\x12N\n" +
 	"\bsnapshot\x18\x02 \x01(\v22.vantaloom.plugins.plugin_market.v1.MarketSnapshotR\bsnapshot\"\x8c\x01\n" +

@@ -186,7 +186,7 @@ export interface PluginMarketService {
         freedBytes: number;
     }>;
     /** 检查更新：给 id 只查这一个，不给查全部；结果是有更新的个数。 */
-    checkUpdates(id?: string): Promise<number>;
+    checkUpdates(id?: string, releasePluginIds?: readonly string[]): Promise<number>;
     /** 正在检查（id = 这一个；"all" = 全部）。 */
     isChecking(id: string | "all"): boolean;
     sources(): readonly MarketSource[];
