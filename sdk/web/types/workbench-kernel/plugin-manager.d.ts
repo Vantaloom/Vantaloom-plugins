@@ -26,11 +26,15 @@ export declare class PluginManagerService extends Service {
     private kernelStates;
     /** 这次连接（bootId:连上的时刻）；没连着是 null。 */
     private connectionKey;
+    private availability;
+    private stateGeneration;
     constructor(ctx: Context);
     /** 把登记着的插件报给内核（连着的时候）；同一拍里多次登记只报一次。 */
     private declareScheduled;
     private declareToKernel;
     /** 内核里的全部插件（前端、后端、市场），跟着内核的 kernel.plugins 变；同一份数据给同一个数组。 */
+    kernelAvailability: () => "offline" | "loading" | "denied" | "ready";
+    private setAvailability;
     kernelPlugins: () => readonly KernelPluginState[];
     private applyKernelStates;
     private reportError;

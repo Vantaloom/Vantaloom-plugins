@@ -33,6 +33,8 @@ const (
 // reflection-formatted method names, remove the leading slash and convert the remaining slash to a
 // period.
 const (
+	// JevServiceScoreContentProcedure is the fully-qualified name of the JevService's ScoreContent RPC.
+	JevServiceScoreContentProcedure = "/vantaloom.plugins.jev.v1.JevService/ScoreContent"
 	// JevServiceScoreRollbackCandidatesProcedure is the fully-qualified name of the JevService's
 	// ScoreRollbackCandidates RPC.
 	JevServiceScoreRollbackCandidatesProcedure = "/vantaloom.plugins.jev.v1.JevService/ScoreRollbackCandidates"
@@ -58,6 +60,7 @@ const (
 
 // JevServiceClient is a client for the vantaloom.plugins.jev.v1.JevService service.
 type JevServiceClient interface {
+	ScoreContent(context.Context, *connect.Request[v1.ScoreContentRequest]) (*connect.Response[v1.ScoreContentResponse], error)
 	ScoreRollbackCandidates(context.Context, *connect.Request[v1.ScoreRollbackCandidatesRequest]) (*connect.Response[v1.ScoreRollbackCandidatesResponse], error)
 	GetJevSettings(context.Context, *connect.Request[v1.GetJevSettingsRequest]) (*connect.Response[v1.GetJevSettingsResponse], error)
 	UpdateJevSettings(context.Context, *connect.Request[v1.UpdateJevSettingsRequest]) (*connect.Response[v1.UpdateJevSettingsResponse], error)
@@ -79,6 +82,12 @@ func NewJevServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...
 	baseURL = strings.TrimRight(baseURL, "/")
 	jevServiceMethods := v1.File_vantaloom_plugins_jev_v1_jev_proto.Services().ByName("JevService").Methods()
 	return &jevServiceClient{
+		scoreContent: connect.NewClient[v1.ScoreContentRequest, v1.ScoreContentResponse](
+			httpClient,
+			baseURL+JevServiceScoreContentProcedure,
+			connect.WithSchema(jevServiceMethods.ByName("ScoreContent")),
+			connect.WithClientOptions(opts...),
+		),
 		scoreRollbackCandidates: connect.NewClient[v1.ScoreRollbackCandidatesRequest, v1.ScoreRollbackCandidatesResponse](
 			httpClient,
 			baseURL+JevServiceScoreRollbackCandidatesProcedure,
@@ -132,6 +141,7 @@ func NewJevServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...
 
 // jevServiceClient implements JevServiceClient.
 type jevServiceClient struct {
+	scoreContent            *connect.Client[v1.ScoreContentRequest, v1.ScoreContentResponse]
 	scoreRollbackCandidates *connect.Client[v1.ScoreRollbackCandidatesRequest, v1.ScoreRollbackCandidatesResponse]
 	getJevSettings          *connect.Client[v1.GetJevSettingsRequest, v1.GetJevSettingsResponse]
 	updateJevSettings       *connect.Client[v1.UpdateJevSettingsRequest, v1.UpdateJevSettingsResponse]
@@ -140,6 +150,11 @@ type jevServiceClient struct {
 	testJevCommand          *connect.Client[v1.TestJevCommandRequest, v1.TestJevCommandResponse]
 	scoreCommand            *connect.Client[v1.ScoreCommandRequest, v1.ScoreCommandResponse]
 	warmJev                 *connect.Client[v1.WarmJevRequest, v1.WarmJevResponse]
+}
+
+// ScoreContent calls vantaloom.plugins.jev.v1.JevService.ScoreContent.
+func (c *jevServiceClient) ScoreContent(ctx context.Context, req *connect.Request[v1.ScoreContentRequest]) (*connect.Response[v1.ScoreContentResponse], error) {
+	return c.scoreContent.CallUnary(ctx, req)
 }
 
 // ScoreRollbackCandidates calls vantaloom.plugins.jev.v1.JevService.ScoreRollbackCandidates.
@@ -184,6 +199,7 @@ func (c *jevServiceClient) WarmJev(ctx context.Context, req *connect.Request[v1.
 
 // JevServiceHandler is an implementation of the vantaloom.plugins.jev.v1.JevService service.
 type JevServiceHandler interface {
+	ScoreContent(context.Context, *connect.Request[v1.ScoreContentRequest]) (*connect.Response[v1.ScoreContentResponse], error)
 	ScoreRollbackCandidates(context.Context, *connect.Request[v1.ScoreRollbackCandidatesRequest]) (*connect.Response[v1.ScoreRollbackCandidatesResponse], error)
 	GetJevSettings(context.Context, *connect.Request[v1.GetJevSettingsRequest]) (*connect.Response[v1.GetJevSettingsResponse], error)
 	UpdateJevSettings(context.Context, *connect.Request[v1.UpdateJevSettingsRequest]) (*connect.Response[v1.UpdateJevSettingsResponse], error)
@@ -201,6 +217,12 @@ type JevServiceHandler interface {
 // and JSON codecs. They also support gzip compression.
 func NewJevServiceHandler(svc JevServiceHandler, opts ...connect.HandlerOption) (string, http.Handler) {
 	jevServiceMethods := v1.File_vantaloom_plugins_jev_v1_jev_proto.Services().ByName("JevService").Methods()
+	jevServiceScoreContentHandler := connect.NewUnaryHandler(
+		JevServiceScoreContentProcedure,
+		svc.ScoreContent,
+		connect.WithSchema(jevServiceMethods.ByName("ScoreContent")),
+		connect.WithHandlerOptions(opts...),
+	)
 	jevServiceScoreRollbackCandidatesHandler := connect.NewUnaryHandler(
 		JevServiceScoreRollbackCandidatesProcedure,
 		svc.ScoreRollbackCandidates,
@@ -251,6 +273,8 @@ func NewJevServiceHandler(svc JevServiceHandler, opts ...connect.HandlerOption) 
 	)
 	return "/vantaloom.plugins.jev.v1.JevService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
+		case JevServiceScoreContentProcedure:
+			jevServiceScoreContentHandler.ServeHTTP(w, r)
 		case JevServiceScoreRollbackCandidatesProcedure:
 			jevServiceScoreRollbackCandidatesHandler.ServeHTTP(w, r)
 		case JevServiceGetJevSettingsProcedure:
@@ -275,6 +299,10 @@ func NewJevServiceHandler(svc JevServiceHandler, opts ...connect.HandlerOption) 
 
 // UnimplementedJevServiceHandler returns CodeUnimplemented from all methods.
 type UnimplementedJevServiceHandler struct{}
+
+func (UnimplementedJevServiceHandler) ScoreContent(context.Context, *connect.Request[v1.ScoreContentRequest]) (*connect.Response[v1.ScoreContentResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("vantaloom.plugins.jev.v1.JevService.ScoreContent is not implemented"))
+}
 
 func (UnimplementedJevServiceHandler) ScoreRollbackCandidates(context.Context, *connect.Request[v1.ScoreRollbackCandidatesRequest]) (*connect.Response[v1.ScoreRollbackCandidatesResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("vantaloom.plugins.jev.v1.JevService.ScoreRollbackCandidates is not implemented"))

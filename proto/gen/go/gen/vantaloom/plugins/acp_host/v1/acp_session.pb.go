@@ -1343,9 +1343,12 @@ type WakeConversationRequest struct {
 	SourceLabel string `protobuf:"bytes,4,opt,name=source_label,json=sourceLabel,proto3" json:"source_label,omitempty"`
 	Text        string `protobuf:"bytes,5,opt,name=text,proto3" json:"text,omitempty"`
 	// 只放进收件箱、不叫醒：随智能体的下一轮（通常是用户的下一条消息）一起交给它。重启后的通知用它——重启后不自动开跑任何东西。
-	Hold          bool `protobuf:"varint,6,opt,name=hold,proto3" json:"hold,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Hold                 bool   `protobuf:"varint,6,opt,name=hold,proto3" json:"hold,omitempty"`
+	MessageId            string `protobuf:"bytes,7,opt,name=message_id,json=messageId,proto3" json:"message_id,omitempty"`
+	SenderConversationId string `protobuf:"bytes,8,opt,name=sender_conversation_id,json=senderConversationId,proto3" json:"sender_conversation_id,omitempty"`
+	SenderSequence       uint64 `protobuf:"varint,9,opt,name=sender_sequence,json=senderSequence,proto3" json:"sender_sequence,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
 }
 
 func (x *WakeConversationRequest) Reset() {
@@ -1418,6 +1421,27 @@ func (x *WakeConversationRequest) GetHold() bool {
 		return x.Hold
 	}
 	return false
+}
+
+func (x *WakeConversationRequest) GetMessageId() string {
+	if x != nil {
+		return x.MessageId
+	}
+	return ""
+}
+
+func (x *WakeConversationRequest) GetSenderConversationId() string {
+	if x != nil {
+		return x.SenderConversationId
+	}
+	return ""
+}
+
+func (x *WakeConversationRequest) GetSenderSequence() uint64 {
+	if x != nil {
+		return x.SenderSequence
+	}
+	return 0
 }
 
 // 回退上下文：把会话截到某一轮（inclusive = 连这一轮一起删），并结束这个会话正在用的智能体进程；下一轮重新拉起，
@@ -2985,6 +3009,7 @@ type WakeConversationResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// "next_step"（智能体在干活，等它来读）| "woke"（开了新一轮）| "held"（等用户下一条消息）
 	Delivery      string `protobuf:"bytes,1,opt,name=delivery,proto3" json:"delivery,omitempty"`
+	MessageId     string `protobuf:"bytes,2,opt,name=message_id,json=messageId,proto3" json:"message_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -3022,6 +3047,13 @@ func (*WakeConversationResponse) Descriptor() ([]byte, []int) {
 func (x *WakeConversationResponse) GetDelivery() string {
 	if x != nil {
 		return x.Delivery
+	}
+	return ""
+}
+
+func (x *WakeConversationResponse) GetMessageId() string {
+	if x != nil {
+		return x.MessageId
 	}
 	return ""
 }
@@ -3581,6 +3613,387 @@ func (x *DecideAcpApprovalResponse) GetNoteDelivered() bool {
 	return false
 }
 
+type ManageSessionRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Meta           *v1.CommandMeta        `protobuf:"bytes,1,opt,name=meta,proto3" json:"meta,omitempty"`
+	ConversationId string                 `protobuf:"bytes,2,opt,name=conversation_id,json=conversationId,proto3" json:"conversation_id,omitempty"`
+	Operation      string                 `protobuf:"bytes,3,opt,name=operation,proto3" json:"operation,omitempty"`
+	Children       []string               `protobuf:"bytes,4,rep,name=children,proto3" json:"children,omitempty"`
+	Provider       string                 `protobuf:"bytes,5,opt,name=provider,proto3" json:"provider,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ManageSessionRequest) Reset() {
+	*x = ManageSessionRequest{}
+	mi := &file_vantaloom_plugins_acp_host_v1_acp_session_proto_msgTypes[55]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ManageSessionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ManageSessionRequest) ProtoMessage() {}
+
+func (x *ManageSessionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_acp_host_v1_acp_session_proto_msgTypes[55]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ManageSessionRequest.ProtoReflect.Descriptor instead.
+func (*ManageSessionRequest) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_acp_host_v1_acp_session_proto_rawDescGZIP(), []int{55}
+}
+
+func (x *ManageSessionRequest) GetMeta() *v1.CommandMeta {
+	if x != nil {
+		return x.Meta
+	}
+	return nil
+}
+
+func (x *ManageSessionRequest) GetConversationId() string {
+	if x != nil {
+		return x.ConversationId
+	}
+	return ""
+}
+
+func (x *ManageSessionRequest) GetOperation() string {
+	if x != nil {
+		return x.Operation
+	}
+	return ""
+}
+
+func (x *ManageSessionRequest) GetChildren() []string {
+	if x != nil {
+		return x.Children
+	}
+	return nil
+}
+
+func (x *ManageSessionRequest) GetProvider() string {
+	if x != nil {
+		return x.Provider
+	}
+	return ""
+}
+
+type ManagedChild struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	ConversationId string                 `protobuf:"bytes,1,opt,name=conversation_id,json=conversationId,proto3" json:"conversation_id,omitempty"`
+	Title          string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
+	Status         string                 `protobuf:"bytes,3,opt,name=status,proto3" json:"status,omitempty"`
+	Batch          string                 `protobuf:"bytes,4,opt,name=batch,proto3" json:"batch,omitempty"`
+	NodeId         string                 `protobuf:"bytes,5,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ManagedChild) Reset() {
+	*x = ManagedChild{}
+	mi := &file_vantaloom_plugins_acp_host_v1_acp_session_proto_msgTypes[56]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ManagedChild) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ManagedChild) ProtoMessage() {}
+
+func (x *ManagedChild) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_acp_host_v1_acp_session_proto_msgTypes[56]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ManagedChild.ProtoReflect.Descriptor instead.
+func (*ManagedChild) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_acp_host_v1_acp_session_proto_rawDescGZIP(), []int{56}
+}
+
+func (x *ManagedChild) GetConversationId() string {
+	if x != nil {
+		return x.ConversationId
+	}
+	return ""
+}
+
+func (x *ManagedChild) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *ManagedChild) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *ManagedChild) GetBatch() string {
+	if x != nil {
+		return x.Batch
+	}
+	return ""
+}
+
+func (x *ManagedChild) GetNodeId() string {
+	if x != nil {
+		return x.NodeId
+	}
+	return ""
+}
+
+type ManagedDelivery struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	MessageId     string                 `protobuf:"bytes,1,opt,name=message_id,json=messageId,proto3" json:"message_id,omitempty"`
+	TargetId      string                 `protobuf:"bytes,2,opt,name=target_id,json=targetId,proto3" json:"target_id,omitempty"`
+	State         string                 `protobuf:"bytes,3,opt,name=state,proto3" json:"state,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ManagedDelivery) Reset() {
+	*x = ManagedDelivery{}
+	mi := &file_vantaloom_plugins_acp_host_v1_acp_session_proto_msgTypes[57]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ManagedDelivery) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ManagedDelivery) ProtoMessage() {}
+
+func (x *ManagedDelivery) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_acp_host_v1_acp_session_proto_msgTypes[57]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ManagedDelivery.ProtoReflect.Descriptor instead.
+func (*ManagedDelivery) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_acp_host_v1_acp_session_proto_rawDescGZIP(), []int{57}
+}
+
+func (x *ManagedDelivery) GetMessageId() string {
+	if x != nil {
+		return x.MessageId
+	}
+	return ""
+}
+
+func (x *ManagedDelivery) GetTargetId() string {
+	if x != nil {
+		return x.TargetId
+	}
+	return ""
+}
+
+func (x *ManagedDelivery) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+type ManageSessionResponse struct {
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	Children     []*ManagedChild        `protobuf:"bytes,1,rep,name=children,proto3" json:"children,omitempty"`
+	Paused       bool                   `protobuf:"varint,2,opt,name=paused,proto3" json:"paused,omitempty"`
+	Stage        string                 `protobuf:"bytes,3,opt,name=stage,proto3" json:"stage,omitempty"`
+	InputTokens  uint64                 `protobuf:"varint,4,opt,name=input_tokens,json=inputTokens,proto3" json:"input_tokens,omitempty"`
+	OutputTokens uint64                 `protobuf:"varint,5,opt,name=output_tokens,json=outputTokens,proto3" json:"output_tokens,omitempty"`
+	Requests     uint64                 `protobuf:"varint,6,opt,name=requests,proto3" json:"requests,omitempty"`
+	Queued       uint32                 `protobuf:"varint,7,opt,name=queued,proto3" json:"queued,omitempty"`
+	Deliveries   []*ManagedDelivery     `protobuf:"bytes,8,rep,name=deliveries,proto3" json:"deliveries,omitempty"`
+	// Recent control receipts for reconnect reconciliation by CommandMeta.command_id.
+	Commands      []*ManagedCommand `protobuf:"bytes,9,rep,name=commands,proto3" json:"commands,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ManageSessionResponse) Reset() {
+	*x = ManageSessionResponse{}
+	mi := &file_vantaloom_plugins_acp_host_v1_acp_session_proto_msgTypes[58]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ManageSessionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ManageSessionResponse) ProtoMessage() {}
+
+func (x *ManageSessionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_acp_host_v1_acp_session_proto_msgTypes[58]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ManageSessionResponse.ProtoReflect.Descriptor instead.
+func (*ManageSessionResponse) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_acp_host_v1_acp_session_proto_rawDescGZIP(), []int{58}
+}
+
+func (x *ManageSessionResponse) GetChildren() []*ManagedChild {
+	if x != nil {
+		return x.Children
+	}
+	return nil
+}
+
+func (x *ManageSessionResponse) GetPaused() bool {
+	if x != nil {
+		return x.Paused
+	}
+	return false
+}
+
+func (x *ManageSessionResponse) GetStage() string {
+	if x != nil {
+		return x.Stage
+	}
+	return ""
+}
+
+func (x *ManageSessionResponse) GetInputTokens() uint64 {
+	if x != nil {
+		return x.InputTokens
+	}
+	return 0
+}
+
+func (x *ManageSessionResponse) GetOutputTokens() uint64 {
+	if x != nil {
+		return x.OutputTokens
+	}
+	return 0
+}
+
+func (x *ManageSessionResponse) GetRequests() uint64 {
+	if x != nil {
+		return x.Requests
+	}
+	return 0
+}
+
+func (x *ManageSessionResponse) GetQueued() uint32 {
+	if x != nil {
+		return x.Queued
+	}
+	return 0
+}
+
+func (x *ManageSessionResponse) GetDeliveries() []*ManagedDelivery {
+	if x != nil {
+		return x.Deliveries
+	}
+	return nil
+}
+
+func (x *ManageSessionResponse) GetCommands() []*ManagedCommand {
+	if x != nil {
+		return x.Commands
+	}
+	return nil
+}
+
+type ManagedCommand struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CommandId     string                 `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
+	Operation     string                 `protobuf:"bytes,2,opt,name=operation,proto3" json:"operation,omitempty"`
+	State         string                 `protobuf:"bytes,3,opt,name=state,proto3" json:"state,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ManagedCommand) Reset() {
+	*x = ManagedCommand{}
+	mi := &file_vantaloom_plugins_acp_host_v1_acp_session_proto_msgTypes[59]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ManagedCommand) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ManagedCommand) ProtoMessage() {}
+
+func (x *ManagedCommand) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_acp_host_v1_acp_session_proto_msgTypes[59]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ManagedCommand.ProtoReflect.Descriptor instead.
+func (*ManagedCommand) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_acp_host_v1_acp_session_proto_rawDescGZIP(), []int{59}
+}
+
+func (x *ManagedCommand) GetCommandId() string {
+	if x != nil {
+		return x.CommandId
+	}
+	return ""
+}
+
+func (x *ManagedCommand) GetOperation() string {
+	if x != nil {
+		return x.Operation
+	}
+	return ""
+}
+
+func (x *ManagedCommand) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
 var File_vantaloom_plugins_acp_host_v1_acp_session_proto protoreflect.FileDescriptor
 
 const file_vantaloom_plugins_acp_host_v1_acp_session_proto_rawDesc = "" +
@@ -3695,14 +4108,18 @@ const file_vantaloom_plugins_acp_host_v1_acp_session_proto_rawDesc = "" +
 	"\vapproval_id\x18\x03 \x01(\tR\n" +
 	"approvalId\x12F\n" +
 	"\bdecision\x18\x04 \x01(\x0e2*.vantaloom.harness.v1.ApprovalDecisionKindR\bdecision\x12\x12\n" +
-	"\x04note\x18\x05 \x01(\tR\x04note\"\xdb\x01\n" +
+	"\x04note\x18\x05 \x01(\tR\x04note\"\xd9\x02\n" +
 	"\x17WakeConversationRequest\x124\n" +
 	"\x04meta\x18\x01 \x01(\v2 .vantaloom.common.v1.CommandMetaR\x04meta\x12'\n" +
 	"\x0fconversation_id\x18\x02 \x01(\tR\x0econversationId\x12\x16\n" +
 	"\x06source\x18\x03 \x01(\tR\x06source\x12!\n" +
 	"\fsource_label\x18\x04 \x01(\tR\vsourceLabel\x12\x12\n" +
 	"\x04text\x18\x05 \x01(\tR\x04text\x12\x12\n" +
-	"\x04hold\x18\x06 \x01(\bR\x04hold\"\x9f\x03\n" +
+	"\x04hold\x18\x06 \x01(\bR\x04hold\x12\x1d\n" +
+	"\n" +
+	"message_id\x18\a \x01(\tR\tmessageId\x124\n" +
+	"\x16sender_conversation_id\x18\b \x01(\tR\x14senderConversationId\x12'\n" +
+	"\x0fsender_sequence\x18\t \x01(\x04R\x0esenderSequence\"\x9f\x03\n" +
 	"\x16RollbackContextRequest\x124\n" +
 	"\x04meta\x18\x01 \x01(\v2 .vantaloom.common.v1.CommandMetaR\x04meta\x12'\n" +
 	"\x0fconversation_id\x18\x02 \x01(\tR\x0econversationId\x12\x19\n" +
@@ -3821,9 +4238,11 @@ const file_vantaloom_plugins_acp_host_v1_acp_session_proto_rawDesc = "" +
 	"\ttool_name\x18\x03 \x01(\tR\btoolName\x12\x18\n" +
 	"\aenabled\x18\x04 \x01(\bR\aenabled\"F\n" +
 	"\x1dSetSessionToolEnabledResponse\x12%\n" +
-	"\x0esession_closed\x18\x01 \x01(\bR\rsessionClosed\"6\n" +
+	"\x0esession_closed\x18\x01 \x01(\bR\rsessionClosed\"U\n" +
 	"\x18WakeConversationResponse\x12\x1a\n" +
-	"\bdelivery\x18\x01 \x01(\tR\bdelivery\"t\n" +
+	"\bdelivery\x18\x01 \x01(\tR\bdelivery\x12\x1d\n" +
+	"\n" +
+	"message_id\x18\x02 \x01(\tR\tmessageId\"t\n" +
 	"\x13RefreshInboxRequest\x124\n" +
 	"\x04meta\x18\x01 \x01(\v2 .vantaloom.common.v1.CommandMetaR\x04meta\x12'\n" +
 	"\x0fconversation_id\x18\x02 \x01(\tR\x0econversationId\"\x16\n" +
@@ -3853,7 +4272,41 @@ const file_vantaloom_plugins_acp_host_v1_acp_session_proto_rawDesc = "" +
 	"\x1bSetNextTurnSettingsResponse\"^\n" +
 	"\x19DecideAcpApprovalResponse\x12\x1a\n" +
 	"\bresolved\x18\x01 \x01(\bR\bresolved\x12%\n" +
-	"\x0enote_delivered\x18\x02 \x01(\bR\rnoteDeliveredB\x89\x02\n" +
+	"\x0enote_delivered\x18\x02 \x01(\bR\rnoteDelivered\"\xcb\x01\n" +
+	"\x14ManageSessionRequest\x124\n" +
+	"\x04meta\x18\x01 \x01(\v2 .vantaloom.common.v1.CommandMetaR\x04meta\x12'\n" +
+	"\x0fconversation_id\x18\x02 \x01(\tR\x0econversationId\x12\x1c\n" +
+	"\toperation\x18\x03 \x01(\tR\toperation\x12\x1a\n" +
+	"\bchildren\x18\x04 \x03(\tR\bchildren\x12\x1a\n" +
+	"\bprovider\x18\x05 \x01(\tR\bprovider\"\x94\x01\n" +
+	"\fManagedChild\x12'\n" +
+	"\x0fconversation_id\x18\x01 \x01(\tR\x0econversationId\x12\x14\n" +
+	"\x05title\x18\x02 \x01(\tR\x05title\x12\x16\n" +
+	"\x06status\x18\x03 \x01(\tR\x06status\x12\x14\n" +
+	"\x05batch\x18\x04 \x01(\tR\x05batch\x12\x17\n" +
+	"\anode_id\x18\x05 \x01(\tR\x06nodeId\"c\n" +
+	"\x0fManagedDelivery\x12\x1d\n" +
+	"\n" +
+	"message_id\x18\x01 \x01(\tR\tmessageId\x12\x1b\n" +
+	"\ttarget_id\x18\x02 \x01(\tR\btargetId\x12\x14\n" +
+	"\x05state\x18\x03 \x01(\tR\x05state\"\xa5\x03\n" +
+	"\x15ManageSessionResponse\x12G\n" +
+	"\bchildren\x18\x01 \x03(\v2+.vantaloom.plugins.acp_host.v1.ManagedChildR\bchildren\x12\x16\n" +
+	"\x06paused\x18\x02 \x01(\bR\x06paused\x12\x14\n" +
+	"\x05stage\x18\x03 \x01(\tR\x05stage\x12!\n" +
+	"\finput_tokens\x18\x04 \x01(\x04R\vinputTokens\x12#\n" +
+	"\routput_tokens\x18\x05 \x01(\x04R\foutputTokens\x12\x1a\n" +
+	"\brequests\x18\x06 \x01(\x04R\brequests\x12\x16\n" +
+	"\x06queued\x18\a \x01(\rR\x06queued\x12N\n" +
+	"\n" +
+	"deliveries\x18\b \x03(\v2..vantaloom.plugins.acp_host.v1.ManagedDeliveryR\n" +
+	"deliveries\x12I\n" +
+	"\bcommands\x18\t \x03(\v2-.vantaloom.plugins.acp_host.v1.ManagedCommandR\bcommands\"c\n" +
+	"\x0eManagedCommand\x12\x1d\n" +
+	"\n" +
+	"command_id\x18\x01 \x01(\tR\tcommandId\x12\x1c\n" +
+	"\toperation\x18\x02 \x01(\tR\toperation\x12\x14\n" +
+	"\x05state\x18\x03 \x01(\tR\x05stateB\x89\x02\n" +
 	"!com.vantaloom.plugins.acp_host.v1B\x0fAcpSessionProtoP\x01Z@vantaloom.dev/proto/gen/vantaloom/plugins/acp_host/v1;acp_hostv1\xa2\x02\x03VPA\xaa\x02\x1cVantaloom.Plugins.AcpHost.V1\xca\x02\x1cVantaloom\\Plugins\\AcpHost\\V1\xe2\x02(Vantaloom\\Plugins\\AcpHost\\V1\\GPBMetadata\xea\x02\x1fVantaloom::Plugins::AcpHost::V1b\x06proto3"
 
 var (
@@ -3868,7 +4321,7 @@ func file_vantaloom_plugins_acp_host_v1_acp_session_proto_rawDescGZIP() []byte {
 	return file_vantaloom_plugins_acp_host_v1_acp_session_proto_rawDescData
 }
 
-var file_vantaloom_plugins_acp_host_v1_acp_session_proto_msgTypes = make([]protoimpl.MessageInfo, 56)
+var file_vantaloom_plugins_acp_host_v1_acp_session_proto_msgTypes = make([]protoimpl.MessageInfo, 61)
 var file_vantaloom_plugins_acp_host_v1_acp_session_proto_goTypes = []any{
 	(*ListAgentRuntimesRequest)(nil),        // 0: vantaloom.plugins.acp_host.v1.ListAgentRuntimesRequest
 	(*ListAgentRuntimesResponse)(nil),       // 1: vantaloom.plugins.acp_host.v1.ListAgentRuntimesResponse
@@ -3925,78 +4378,87 @@ var file_vantaloom_plugins_acp_host_v1_acp_session_proto_goTypes = []any{
 	(*SetNextTurnSettingsRequest)(nil),      // 52: vantaloom.plugins.acp_host.v1.SetNextTurnSettingsRequest
 	(*SetNextTurnSettingsResponse)(nil),     // 53: vantaloom.plugins.acp_host.v1.SetNextTurnSettingsResponse
 	(*DecideAcpApprovalResponse)(nil),       // 54: vantaloom.plugins.acp_host.v1.DecideAcpApprovalResponse
-	nil,                                     // 55: vantaloom.plugins.acp_host.v1.CustomRuntimeCommand.EnvEntry
-	(*v1.NodeTarget)(nil),                   // 56: vantaloom.common.v1.NodeTarget
-	(*v1.AsyncEnvelope)(nil),                // 57: vantaloom.common.v1.AsyncEnvelope
-	(*AgentRuntimeDescriptor)(nil),          // 58: vantaloom.plugins.acp_host.v1.AgentRuntimeDescriptor
-	(*v1.CommandMeta)(nil),                  // 59: vantaloom.common.v1.CommandMeta
-	(AgentTrackMode)(0),                     // 60: vantaloom.plugins.acp_host.v1.AgentTrackMode
-	(*v1.MachinePath)(nil),                  // 61: vantaloom.common.v1.MachinePath
-	(*v1.ResourceMeta)(nil),                 // 62: vantaloom.common.v1.ResourceMeta
-	(*RuntimeOverrideConfig)(nil),           // 63: vantaloom.plugins.acp_host.v1.RuntimeOverrideConfig
-	(v11.ApprovalDecisionKind)(0),           // 64: vantaloom.harness.v1.ApprovalDecisionKind
-	(*v12.RollbackSelection)(nil),           // 65: vantaloom.plugins.session_files.v1.RollbackSelection
-	(*v12.FileRollbackReport)(nil),          // 66: vantaloom.plugins.session_files.v1.FileRollbackReport
-	(*AgentContextSource)(nil),              // 67: vantaloom.plugins.acp_host.v1.AgentContextSource
-	(*v11.PendingUserInput)(nil),            // 68: vantaloom.harness.v1.PendingUserInput
+	(*ManageSessionRequest)(nil),            // 55: vantaloom.plugins.acp_host.v1.ManageSessionRequest
+	(*ManagedChild)(nil),                    // 56: vantaloom.plugins.acp_host.v1.ManagedChild
+	(*ManagedDelivery)(nil),                 // 57: vantaloom.plugins.acp_host.v1.ManagedDelivery
+	(*ManageSessionResponse)(nil),           // 58: vantaloom.plugins.acp_host.v1.ManageSessionResponse
+	(*ManagedCommand)(nil),                  // 59: vantaloom.plugins.acp_host.v1.ManagedCommand
+	nil,                                     // 60: vantaloom.plugins.acp_host.v1.CustomRuntimeCommand.EnvEntry
+	(*v1.NodeTarget)(nil),                   // 61: vantaloom.common.v1.NodeTarget
+	(*v1.AsyncEnvelope)(nil),                // 62: vantaloom.common.v1.AsyncEnvelope
+	(*AgentRuntimeDescriptor)(nil),          // 63: vantaloom.plugins.acp_host.v1.AgentRuntimeDescriptor
+	(*v1.CommandMeta)(nil),                  // 64: vantaloom.common.v1.CommandMeta
+	(AgentTrackMode)(0),                     // 65: vantaloom.plugins.acp_host.v1.AgentTrackMode
+	(*v1.MachinePath)(nil),                  // 66: vantaloom.common.v1.MachinePath
+	(*v1.ResourceMeta)(nil),                 // 67: vantaloom.common.v1.ResourceMeta
+	(*RuntimeOverrideConfig)(nil),           // 68: vantaloom.plugins.acp_host.v1.RuntimeOverrideConfig
+	(v11.ApprovalDecisionKind)(0),           // 69: vantaloom.harness.v1.ApprovalDecisionKind
+	(*v12.RollbackSelection)(nil),           // 70: vantaloom.plugins.session_files.v1.RollbackSelection
+	(*v12.FileRollbackReport)(nil),          // 71: vantaloom.plugins.session_files.v1.FileRollbackReport
+	(*AgentContextSource)(nil),              // 72: vantaloom.plugins.acp_host.v1.AgentContextSource
+	(*v11.PendingUserInput)(nil),            // 73: vantaloom.harness.v1.PendingUserInput
 }
 var file_vantaloom_plugins_acp_host_v1_acp_session_proto_depIdxs = []int32{
-	56, // 0: vantaloom.plugins.acp_host.v1.ListAgentRuntimesRequest.target:type_name -> vantaloom.common.v1.NodeTarget
-	57, // 1: vantaloom.plugins.acp_host.v1.ListAgentRuntimesResponse.envelope:type_name -> vantaloom.common.v1.AsyncEnvelope
-	58, // 2: vantaloom.plugins.acp_host.v1.ListAgentRuntimesResponse.runtimes:type_name -> vantaloom.plugins.acp_host.v1.AgentRuntimeDescriptor
-	55, // 3: vantaloom.plugins.acp_host.v1.CustomRuntimeCommand.env:type_name -> vantaloom.plugins.acp_host.v1.CustomRuntimeCommand.EnvEntry
-	59, // 4: vantaloom.plugins.acp_host.v1.StartTurnRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	61, // 0: vantaloom.plugins.acp_host.v1.ListAgentRuntimesRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	62, // 1: vantaloom.plugins.acp_host.v1.ListAgentRuntimesResponse.envelope:type_name -> vantaloom.common.v1.AsyncEnvelope
+	63, // 2: vantaloom.plugins.acp_host.v1.ListAgentRuntimesResponse.runtimes:type_name -> vantaloom.plugins.acp_host.v1.AgentRuntimeDescriptor
+	60, // 3: vantaloom.plugins.acp_host.v1.CustomRuntimeCommand.env:type_name -> vantaloom.plugins.acp_host.v1.CustomRuntimeCommand.EnvEntry
+	64, // 4: vantaloom.plugins.acp_host.v1.StartTurnRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	2,  // 5: vantaloom.plugins.acp_host.v1.StartTurnRequest.custom_command:type_name -> vantaloom.plugins.acp_host.v1.CustomRuntimeCommand
-	60, // 6: vantaloom.plugins.acp_host.v1.StartTurnRequest.track_mode:type_name -> vantaloom.plugins.acp_host.v1.AgentTrackMode
+	65, // 6: vantaloom.plugins.acp_host.v1.StartTurnRequest.track_mode:type_name -> vantaloom.plugins.acp_host.v1.AgentTrackMode
 	4,  // 7: vantaloom.plugins.acp_host.v1.StartTurnRequest.attachments:type_name -> vantaloom.plugins.acp_host.v1.PromptAttachment
-	61, // 8: vantaloom.plugins.acp_host.v1.StartTurnRequest.remote_workspaces:type_name -> vantaloom.common.v1.MachinePath
-	59, // 9: vantaloom.plugins.acp_host.v1.CancelTurnRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	59, // 10: vantaloom.plugins.acp_host.v1.SteerTurnRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	60, // 11: vantaloom.plugins.acp_host.v1.SteerTurnRequest.track_mode:type_name -> vantaloom.plugins.acp_host.v1.AgentTrackMode
-	59, // 12: vantaloom.plugins.acp_host.v1.CloseSessionRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	56, // 13: vantaloom.plugins.acp_host.v1.ListRuntimeOverridesRequest.target:type_name -> vantaloom.common.v1.NodeTarget
-	62, // 14: vantaloom.plugins.acp_host.v1.ListRuntimeOverridesResponse.resource:type_name -> vantaloom.common.v1.ResourceMeta
-	63, // 15: vantaloom.plugins.acp_host.v1.ListRuntimeOverridesResponse.overrides:type_name -> vantaloom.plugins.acp_host.v1.RuntimeOverrideConfig
-	59, // 16: vantaloom.plugins.acp_host.v1.UpsertRuntimeOverrideRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	63, // 17: vantaloom.plugins.acp_host.v1.UpsertRuntimeOverrideRequest.override_config:type_name -> vantaloom.plugins.acp_host.v1.RuntimeOverrideConfig
-	62, // 18: vantaloom.plugins.acp_host.v1.UpsertRuntimeOverrideResponse.resource:type_name -> vantaloom.common.v1.ResourceMeta
-	63, // 19: vantaloom.plugins.acp_host.v1.UpsertRuntimeOverrideResponse.override_config:type_name -> vantaloom.plugins.acp_host.v1.RuntimeOverrideConfig
-	59, // 20: vantaloom.plugins.acp_host.v1.DeleteRuntimeOverrideRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	62, // 21: vantaloom.plugins.acp_host.v1.DeleteRuntimeOverrideResponse.resource:type_name -> vantaloom.common.v1.ResourceMeta
-	59, // 22: vantaloom.plugins.acp_host.v1.DecideAcpApprovalRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	64, // 23: vantaloom.plugins.acp_host.v1.DecideAcpApprovalRequest.decision:type_name -> vantaloom.harness.v1.ApprovalDecisionKind
-	59, // 24: vantaloom.plugins.acp_host.v1.WakeConversationRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	59, // 25: vantaloom.plugins.acp_host.v1.RollbackContextRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	65, // 26: vantaloom.plugins.acp_host.v1.RollbackContextRequest.choices:type_name -> vantaloom.plugins.session_files.v1.RollbackSelection
-	66, // 27: vantaloom.plugins.acp_host.v1.RollbackContextResponse.report:type_name -> vantaloom.plugins.session_files.v1.FileRollbackReport
-	59, // 28: vantaloom.plugins.acp_host.v1.ReadAgentTaskOutputRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	59, // 29: vantaloom.plugins.acp_host.v1.ListAgentTasksRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	66, // 8: vantaloom.plugins.acp_host.v1.StartTurnRequest.remote_workspaces:type_name -> vantaloom.common.v1.MachinePath
+	64, // 9: vantaloom.plugins.acp_host.v1.CancelTurnRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	64, // 10: vantaloom.plugins.acp_host.v1.SteerTurnRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	65, // 11: vantaloom.plugins.acp_host.v1.SteerTurnRequest.track_mode:type_name -> vantaloom.plugins.acp_host.v1.AgentTrackMode
+	64, // 12: vantaloom.plugins.acp_host.v1.CloseSessionRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	61, // 13: vantaloom.plugins.acp_host.v1.ListRuntimeOverridesRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	67, // 14: vantaloom.plugins.acp_host.v1.ListRuntimeOverridesResponse.resource:type_name -> vantaloom.common.v1.ResourceMeta
+	68, // 15: vantaloom.plugins.acp_host.v1.ListRuntimeOverridesResponse.overrides:type_name -> vantaloom.plugins.acp_host.v1.RuntimeOverrideConfig
+	64, // 16: vantaloom.plugins.acp_host.v1.UpsertRuntimeOverrideRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	68, // 17: vantaloom.plugins.acp_host.v1.UpsertRuntimeOverrideRequest.override_config:type_name -> vantaloom.plugins.acp_host.v1.RuntimeOverrideConfig
+	67, // 18: vantaloom.plugins.acp_host.v1.UpsertRuntimeOverrideResponse.resource:type_name -> vantaloom.common.v1.ResourceMeta
+	68, // 19: vantaloom.plugins.acp_host.v1.UpsertRuntimeOverrideResponse.override_config:type_name -> vantaloom.plugins.acp_host.v1.RuntimeOverrideConfig
+	64, // 20: vantaloom.plugins.acp_host.v1.DeleteRuntimeOverrideRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	67, // 21: vantaloom.plugins.acp_host.v1.DeleteRuntimeOverrideResponse.resource:type_name -> vantaloom.common.v1.ResourceMeta
+	64, // 22: vantaloom.plugins.acp_host.v1.DecideAcpApprovalRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	69, // 23: vantaloom.plugins.acp_host.v1.DecideAcpApprovalRequest.decision:type_name -> vantaloom.harness.v1.ApprovalDecisionKind
+	64, // 24: vantaloom.plugins.acp_host.v1.WakeConversationRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	64, // 25: vantaloom.plugins.acp_host.v1.RollbackContextRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	70, // 26: vantaloom.plugins.acp_host.v1.RollbackContextRequest.choices:type_name -> vantaloom.plugins.session_files.v1.RollbackSelection
+	71, // 27: vantaloom.plugins.acp_host.v1.RollbackContextResponse.report:type_name -> vantaloom.plugins.session_files.v1.FileRollbackReport
+	64, // 28: vantaloom.plugins.acp_host.v1.ReadAgentTaskOutputRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	64, // 29: vantaloom.plugins.acp_host.v1.ListAgentTasksRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	23, // 30: vantaloom.plugins.acp_host.v1.ListAgentTasksResponse.tasks:type_name -> vantaloom.plugins.acp_host.v1.AgentTask
-	59, // 31: vantaloom.plugins.acp_host.v1.StopAgentTaskRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	59, // 32: vantaloom.plugins.acp_host.v1.ListAgentCommandsRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	64, // 31: vantaloom.plugins.acp_host.v1.StopAgentTaskRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	64, // 32: vantaloom.plugins.acp_host.v1.ListAgentCommandsRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	22, // 33: vantaloom.plugins.acp_host.v1.ListAgentCommandsResponse.commands:type_name -> vantaloom.plugins.acp_host.v1.AgentCommand
-	59, // 34: vantaloom.plugins.acp_host.v1.InspectSessionRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	64, // 34: vantaloom.plugins.acp_host.v1.InspectSessionRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	32, // 35: vantaloom.plugins.acp_host.v1.InspectSessionResponse.prompt:type_name -> vantaloom.plugins.acp_host.v1.SessionPromptPart
 	33, // 36: vantaloom.plugins.acp_host.v1.InspectSessionResponse.tools:type_name -> vantaloom.plugins.acp_host.v1.SessionTool
 	37, // 37: vantaloom.plugins.acp_host.v1.InspectSessionResponse.skills:type_name -> vantaloom.plugins.acp_host.v1.SessionContextList
 	37, // 38: vantaloom.plugins.acp_host.v1.InspectSessionResponse.memory:type_name -> vantaloom.plugins.acp_host.v1.SessionContextList
 	35, // 39: vantaloom.plugins.acp_host.v1.InspectSessionResponse.mcp_servers:type_name -> vantaloom.plugins.acp_host.v1.SessionMcpServerStatus
-	67, // 40: vantaloom.plugins.acp_host.v1.SessionContextList.items:type_name -> vantaloom.plugins.acp_host.v1.AgentContextSource
-	59, // 41: vantaloom.plugins.acp_host.v1.ListAgentContextSourcesRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	67, // 42: vantaloom.plugins.acp_host.v1.AgentContextSources.sources:type_name -> vantaloom.plugins.acp_host.v1.AgentContextSource
+	72, // 40: vantaloom.plugins.acp_host.v1.SessionContextList.items:type_name -> vantaloom.plugins.acp_host.v1.AgentContextSource
+	64, // 41: vantaloom.plugins.acp_host.v1.ListAgentContextSourcesRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	72, // 42: vantaloom.plugins.acp_host.v1.AgentContextSources.sources:type_name -> vantaloom.plugins.acp_host.v1.AgentContextSource
 	39, // 43: vantaloom.plugins.acp_host.v1.ListAgentContextSourcesResponse.agents:type_name -> vantaloom.plugins.acp_host.v1.AgentContextSources
-	59, // 44: vantaloom.plugins.acp_host.v1.SetSessionToolEnabledRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	59, // 45: vantaloom.plugins.acp_host.v1.RefreshInboxRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	59, // 46: vantaloom.plugins.acp_host.v1.AnswerElicitationRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	59, // 47: vantaloom.plugins.acp_host.v1.TouchElicitationRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	56, // 48: vantaloom.plugins.acp_host.v1.ListPendingInputsRequest.target:type_name -> vantaloom.common.v1.NodeTarget
-	68, // 49: vantaloom.plugins.acp_host.v1.ListPendingInputsResponse.inputs:type_name -> vantaloom.harness.v1.PendingUserInput
-	59, // 50: vantaloom.plugins.acp_host.v1.SetNextTurnSettingsRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	51, // [51:51] is the sub-list for method output_type
-	51, // [51:51] is the sub-list for method input_type
-	51, // [51:51] is the sub-list for extension type_name
-	51, // [51:51] is the sub-list for extension extendee
-	0,  // [0:51] is the sub-list for field type_name
+	64, // 44: vantaloom.plugins.acp_host.v1.SetSessionToolEnabledRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	64, // 45: vantaloom.plugins.acp_host.v1.RefreshInboxRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	64, // 46: vantaloom.plugins.acp_host.v1.AnswerElicitationRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	64, // 47: vantaloom.plugins.acp_host.v1.TouchElicitationRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	61, // 48: vantaloom.plugins.acp_host.v1.ListPendingInputsRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	73, // 49: vantaloom.plugins.acp_host.v1.ListPendingInputsResponse.inputs:type_name -> vantaloom.harness.v1.PendingUserInput
+	64, // 50: vantaloom.plugins.acp_host.v1.SetNextTurnSettingsRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	64, // 51: vantaloom.plugins.acp_host.v1.ManageSessionRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	56, // 52: vantaloom.plugins.acp_host.v1.ManageSessionResponse.children:type_name -> vantaloom.plugins.acp_host.v1.ManagedChild
+	57, // 53: vantaloom.plugins.acp_host.v1.ManageSessionResponse.deliveries:type_name -> vantaloom.plugins.acp_host.v1.ManagedDelivery
+	59, // 54: vantaloom.plugins.acp_host.v1.ManageSessionResponse.commands:type_name -> vantaloom.plugins.acp_host.v1.ManagedCommand
+	55, // [55:55] is the sub-list for method output_type
+	55, // [55:55] is the sub-list for method input_type
+	55, // [55:55] is the sub-list for extension type_name
+	55, // [55:55] is the sub-list for extension extendee
+	0,  // [0:55] is the sub-list for field type_name
 }
 
 func init() { file_vantaloom_plugins_acp_host_v1_acp_session_proto_init() }
@@ -4011,7 +4473,7 @@ func file_vantaloom_plugins_acp_host_v1_acp_session_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_vantaloom_plugins_acp_host_v1_acp_session_proto_rawDesc), len(file_vantaloom_plugins_acp_host_v1_acp_session_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   56,
+			NumMessages:   61,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

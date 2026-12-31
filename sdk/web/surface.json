@@ -1,5 +1,5 @@
 {
- "api": "1.3",
+ "api": "1.4",
  "modules": {
   "react": {
    "values": [
@@ -1534,6 +1534,7 @@
     "LabelText",
     "ManagedPluginSnapshot",
     "OpenTabOptions",
+    "PluginContribution",
     "PluginDescriptor",
     "PluginManagerService",
     "PluginViewErrorBoundaryProps",

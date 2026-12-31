@@ -6,7 +6,7 @@ import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegen
 import type { Message } from "@bufbuild/protobuf";
 import type { AsyncEnvelope, CommandMeta, NodeTarget } from "../../../common/v1/common_pb.js";
 import type { AgentRuntimeDescriptor, AgentTrackMode, ExternalSessionSummary, LegacyProjectSummary, OfficialModelOption, RuntimeQuotaWindow } from "./acp_types_pb.js";
-import type { AnswerElicitationRequestSchema, AnswerElicitationResponseSchema, CancelTurnRequestSchema, CancelTurnResponseSchema, CloseSessionRequestSchema, CloseSessionResponseSchema, DecideAcpApprovalRequestSchema, DecideAcpApprovalResponseSchema, DeleteRuntimeOverrideRequestSchema, DeleteRuntimeOverrideResponseSchema, InspectSessionRequestSchema, InspectSessionResponseSchema, ListAgentCommandsRequestSchema, ListAgentCommandsResponseSchema, ListAgentContextSourcesRequestSchema, ListAgentContextSourcesResponseSchema, ListAgentRuntimesRequestSchema, ListAgentRuntimesResponseSchema, ListAgentTasksRequestSchema, ListAgentTasksResponseSchema, ListPendingInputsRequestSchema, ListPendingInputsResponseSchema, ListRuntimeOverridesRequestSchema, ListRuntimeOverridesResponseSchema, ReadAgentTaskOutputRequestSchema, ReadAgentTaskOutputResponseSchema, RefreshInboxRequestSchema, RefreshInboxResponseSchema, RollbackContextRequest, RollbackContextRequestSchema, RollbackContextResponse, RollbackContextResponseSchema, SetNextTurnSettingsRequestSchema, SetNextTurnSettingsResponseSchema, SetSessionToolEnabledRequestSchema, SetSessionToolEnabledResponseSchema, StartTurnRequestSchema, StartTurnResponseSchema, SteerTurnRequestSchema, SteerTurnResponseSchema, StopAgentTaskRequestSchema, StopAgentTaskResponseSchema, TouchElicitationRequestSchema, TouchElicitationResponseSchema, UpsertRuntimeOverrideRequestSchema, UpsertRuntimeOverrideResponseSchema, WakeConversationRequestSchema, WakeConversationResponseSchema } from "./acp_session_pb.js";
+import type { AnswerElicitationRequestSchema, AnswerElicitationResponseSchema, CancelTurnRequestSchema, CancelTurnResponseSchema, CloseSessionRequestSchema, CloseSessionResponseSchema, DecideAcpApprovalRequestSchema, DecideAcpApprovalResponseSchema, DeleteRuntimeOverrideRequestSchema, DeleteRuntimeOverrideResponseSchema, InspectSessionRequestSchema, InspectSessionResponseSchema, ListAgentCommandsRequestSchema, ListAgentCommandsResponseSchema, ListAgentContextSourcesRequestSchema, ListAgentContextSourcesResponseSchema, ListAgentRuntimesRequestSchema, ListAgentRuntimesResponseSchema, ListAgentTasksRequestSchema, ListAgentTasksResponseSchema, ListPendingInputsRequestSchema, ListPendingInputsResponseSchema, ListRuntimeOverridesRequestSchema, ListRuntimeOverridesResponseSchema, ManageSessionRequestSchema, ManageSessionResponseSchema, ReadAgentTaskOutputRequestSchema, ReadAgentTaskOutputResponseSchema, RefreshInboxRequestSchema, RefreshInboxResponseSchema, RollbackContextRequest, RollbackContextRequestSchema, RollbackContextResponse, RollbackContextResponseSchema, SetNextTurnSettingsRequestSchema, SetNextTurnSettingsResponseSchema, SetSessionToolEnabledRequestSchema, SetSessionToolEnabledResponseSchema, StartTurnRequestSchema, StartTurnResponseSchema, SteerTurnRequestSchema, SteerTurnResponseSchema, StopAgentTaskRequestSchema, StopAgentTaskResponseSchema, TouchElicitationRequestSchema, TouchElicitationResponseSchema, UpsertRuntimeOverrideRequestSchema, UpsertRuntimeOverrideResponseSchema, WakeConversationRequestSchema, WakeConversationResponseSchema } from "./acp_session_pb.js";
 
 /**
  * Describes the file vantaloom/plugins/acp_host/v1/acp_host.proto.
@@ -1626,6 +1626,14 @@ export declare const AcpHostService: GenService<{
   /**
    * 会话收件箱 / 唤醒 / 提问（inbox.go、wake.go、elicitation.go）
    *
+   * @generated from rpc vantaloom.plugins.acp_host.v1.AcpHostService.ManageSession
+   */
+  manageSession: {
+    methodKind: "unary";
+    input: typeof ManageSessionRequestSchema;
+    output: typeof ManageSessionResponseSchema;
+  },
+  /**
    * @generated from rpc vantaloom.plugins.acp_host.v1.AcpHostService.WakeConversation
    */
   wakeConversation: {

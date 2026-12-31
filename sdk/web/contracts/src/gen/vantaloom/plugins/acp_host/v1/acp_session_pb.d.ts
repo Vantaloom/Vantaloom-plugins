@@ -663,6 +663,21 @@ export declare type WakeConversationRequest = Message<"vantaloom.plugins.acp_hos
    * @generated from field: bool hold = 6;
    */
   hold: boolean;
+
+  /**
+   * @generated from field: string message_id = 7;
+   */
+  messageId: string;
+
+  /**
+   * @generated from field: string sender_conversation_id = 8;
+   */
+  senderConversationId: string;
+
+  /**
+   * @generated from field: uint64 sender_sequence = 9;
+   */
+  senderSequence: bigint;
 };
 
 /**
@@ -1438,6 +1453,11 @@ export declare type WakeConversationResponse = Message<"vantaloom.plugins.acp_ho
    * @generated from field: string delivery = 1;
    */
   delivery: string;
+
+  /**
+   * @generated from field: string message_id = 2;
+   */
+  messageId: string;
 };
 
 /**
@@ -1678,4 +1698,186 @@ export declare type DecideAcpApprovalResponse = Message<"vantaloom.plugins.acp_h
  * Use `create(DecideAcpApprovalResponseSchema)` to create a new message.
  */
 export declare const DecideAcpApprovalResponseSchema: GenMessage<DecideAcpApprovalResponse>;
+
+/**
+ * @generated from message vantaloom.plugins.acp_host.v1.ManageSessionRequest
+ */
+export declare type ManageSessionRequest = Message<"vantaloom.plugins.acp_host.v1.ManageSessionRequest"> & {
+  /**
+   * @generated from field: vantaloom.common.v1.CommandMeta meta = 1;
+   */
+  meta?: CommandMeta | undefined;
+
+  /**
+   * @generated from field: string conversation_id = 2;
+   */
+  conversationId: string;
+
+  /**
+   * @generated from field: string operation = 3;
+   */
+  operation: string;
+
+  /**
+   * @generated from field: repeated string children = 4;
+   */
+  children: string[];
+
+  /**
+   * @generated from field: string provider = 5;
+   */
+  provider: string;
+};
+
+/**
+ * Describes the message vantaloom.plugins.acp_host.v1.ManageSessionRequest.
+ * Use `create(ManageSessionRequestSchema)` to create a new message.
+ */
+export declare const ManageSessionRequestSchema: GenMessage<ManageSessionRequest>;
+
+/**
+ * @generated from message vantaloom.plugins.acp_host.v1.ManagedChild
+ */
+export declare type ManagedChild = Message<"vantaloom.plugins.acp_host.v1.ManagedChild"> & {
+  /**
+   * @generated from field: string conversation_id = 1;
+   */
+  conversationId: string;
+
+  /**
+   * @generated from field: string title = 2;
+   */
+  title: string;
+
+  /**
+   * @generated from field: string status = 3;
+   */
+  status: string;
+
+  /**
+   * @generated from field: string batch = 4;
+   */
+  batch: string;
+
+  /**
+   * @generated from field: string node_id = 5;
+   */
+  nodeId: string;
+};
+
+/**
+ * Describes the message vantaloom.plugins.acp_host.v1.ManagedChild.
+ * Use `create(ManagedChildSchema)` to create a new message.
+ */
+export declare const ManagedChildSchema: GenMessage<ManagedChild>;
+
+/**
+ * @generated from message vantaloom.plugins.acp_host.v1.ManagedDelivery
+ */
+export declare type ManagedDelivery = Message<"vantaloom.plugins.acp_host.v1.ManagedDelivery"> & {
+  /**
+   * @generated from field: string message_id = 1;
+   */
+  messageId: string;
+
+  /**
+   * @generated from field: string target_id = 2;
+   */
+  targetId: string;
+
+  /**
+   * @generated from field: string state = 3;
+   */
+  state: string;
+};
+
+/**
+ * Describes the message vantaloom.plugins.acp_host.v1.ManagedDelivery.
+ * Use `create(ManagedDeliverySchema)` to create a new message.
+ */
+export declare const ManagedDeliverySchema: GenMessage<ManagedDelivery>;
+
+/**
+ * @generated from message vantaloom.plugins.acp_host.v1.ManageSessionResponse
+ */
+export declare type ManageSessionResponse = Message<"vantaloom.plugins.acp_host.v1.ManageSessionResponse"> & {
+  /**
+   * @generated from field: repeated vantaloom.plugins.acp_host.v1.ManagedChild children = 1;
+   */
+  children: ManagedChild[];
+
+  /**
+   * @generated from field: bool paused = 2;
+   */
+  paused: boolean;
+
+  /**
+   * @generated from field: string stage = 3;
+   */
+  stage: string;
+
+  /**
+   * @generated from field: uint64 input_tokens = 4;
+   */
+  inputTokens: bigint;
+
+  /**
+   * @generated from field: uint64 output_tokens = 5;
+   */
+  outputTokens: bigint;
+
+  /**
+   * @generated from field: uint64 requests = 6;
+   */
+  requests: bigint;
+
+  /**
+   * @generated from field: uint32 queued = 7;
+   */
+  queued: number;
+
+  /**
+   * @generated from field: repeated vantaloom.plugins.acp_host.v1.ManagedDelivery deliveries = 8;
+   */
+  deliveries: ManagedDelivery[];
+
+  /**
+   * Recent control receipts for reconnect reconciliation by CommandMeta.command_id.
+   *
+   * @generated from field: repeated vantaloom.plugins.acp_host.v1.ManagedCommand commands = 9;
+   */
+  commands: ManagedCommand[];
+};
+
+/**
+ * Describes the message vantaloom.plugins.acp_host.v1.ManageSessionResponse.
+ * Use `create(ManageSessionResponseSchema)` to create a new message.
+ */
+export declare const ManageSessionResponseSchema: GenMessage<ManageSessionResponse>;
+
+/**
+ * @generated from message vantaloom.plugins.acp_host.v1.ManagedCommand
+ */
+export declare type ManagedCommand = Message<"vantaloom.plugins.acp_host.v1.ManagedCommand"> & {
+  /**
+   * @generated from field: string command_id = 1;
+   */
+  commandId: string;
+
+  /**
+   * @generated from field: string operation = 2;
+   */
+  operation: string;
+
+  /**
+   * @generated from field: string state = 3;
+   */
+  state: string;
+};
+
+/**
+ * Describes the message vantaloom.plugins.acp_host.v1.ManagedCommand.
+ * Use `create(ManagedCommandSchema)` to create a new message.
+ */
+export declare const ManagedCommandSchema: GenMessage<ManagedCommand>;
 

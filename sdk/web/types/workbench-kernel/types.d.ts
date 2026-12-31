@@ -64,7 +64,23 @@ export type ExternalPluginDescriptor = Pick<PluginDescriptor, "id" | "name" | "i
 /**
  * 内核记着的一个插件（L71）：前端插件、后端插件、市场插件都在。工作台没有描述符的后端插件只在这里出现。
  */
+export interface PluginContribution {
+    point: string;
+    id: string;
+    protocol: number;
+    operations: readonly string[];
+    label: string;
+}
 export interface KernelPluginState {
+    displayName?: string;
+    nodeId?: string;
+    revision?: string;
+    runtimeState?: number;
+    enabled?: boolean;
+    problem?: string;
+    supersededBy?: string;
+    offNeeds?: readonly string[];
+    contributions?: readonly PluginContribution[];
     id: string;
     version?: string;
     category: "core" | "builtin" | "market";
@@ -77,6 +93,7 @@ export interface KernelPluginState {
     provides: readonly string[];
 }
 export interface ManagedPluginSnapshot {
+    kernelState?: KernelPluginState;
     id: string;
     name: LabelText;
     summary?: LabelText;

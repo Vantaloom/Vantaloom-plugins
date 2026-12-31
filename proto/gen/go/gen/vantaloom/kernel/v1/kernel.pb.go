@@ -272,7 +272,10 @@ type PluginStateSummary struct {
 	// 停用它时跟着停下的、正在用的插件：它们离不开它，连带的也在内。
 	Dependents []string `protobuf:"bytes,16,rep,name=dependents,proto3" json:"dependents,omitempty"`
 	// 它要能运行，还得打开的插件；启用它时一起打开。
-	OffNeeds      []string `protobuf:"bytes,17,rep,name=off_needs,json=offNeeds,proto3" json:"off_needs,omitempty"`
+	OffNeeds []string `protobuf:"bytes,17,rep,name=off_needs,json=offNeeds,proto3" json:"off_needs,omitempty"`
+	// 当前节点上此插件声明的数据入口，协议由扩展点拥有者定义。
+	Contributions []*PluginContribution `protobuf:"bytes,18,rep,name=contributions,proto3" json:"contributions,omitempty"`
+	DisplayName   string                `protobuf:"bytes,19,opt,name=display_name,json=displayName,proto3" json:"display_name,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -426,6 +429,96 @@ func (x *PluginStateSummary) GetOffNeeds() []string {
 	return nil
 }
 
+func (x *PluginStateSummary) GetContributions() []*PluginContribution {
+	if x != nil {
+		return x.Contributions
+	}
+	return nil
+}
+
+func (x *PluginStateSummary) GetDisplayName() string {
+	if x != nil {
+		return x.DisplayName
+	}
+	return ""
+}
+
+type PluginContribution struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Point         string                 `protobuf:"bytes,1,opt,name=point,proto3" json:"point,omitempty"`
+	Id            string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	Protocol      uint32                 `protobuf:"varint,3,opt,name=protocol,proto3" json:"protocol,omitempty"`
+	Operations    []string               `protobuf:"bytes,4,rep,name=operations,proto3" json:"operations,omitempty"`
+	Label         string                 `protobuf:"bytes,5,opt,name=label,proto3" json:"label,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PluginContribution) Reset() {
+	*x = PluginContribution{}
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PluginContribution) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PluginContribution) ProtoMessage() {}
+
+func (x *PluginContribution) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PluginContribution.ProtoReflect.Descriptor instead.
+func (*PluginContribution) Descriptor() ([]byte, []int) {
+	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *PluginContribution) GetPoint() string {
+	if x != nil {
+		return x.Point
+	}
+	return ""
+}
+
+func (x *PluginContribution) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *PluginContribution) GetProtocol() uint32 {
+	if x != nil {
+		return x.Protocol
+	}
+	return 0
+}
+
+func (x *PluginContribution) GetOperations() []string {
+	if x != nil {
+		return x.Operations
+	}
+	return nil
+}
+
+func (x *PluginContribution) GetLabel() string {
+	if x != nil {
+		return x.Label
+	}
+	return ""
+}
+
 // 握手协商请求。
 type HandshakeRequest struct {
 	state               protoimpl.MessageState `protogen:"open.v1"`
@@ -441,7 +534,7 @@ type HandshakeRequest struct {
 
 func (x *HandshakeRequest) Reset() {
 	*x = HandshakeRequest{}
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[1]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -453,7 +546,7 @@ func (x *HandshakeRequest) String() string {
 func (*HandshakeRequest) ProtoMessage() {}
 
 func (x *HandshakeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[1]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -466,7 +559,7 @@ func (x *HandshakeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HandshakeRequest.ProtoReflect.Descriptor instead.
 func (*HandshakeRequest) Descriptor() ([]byte, []int) {
-	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{1}
+	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *HandshakeRequest) GetClientName() string {
@@ -530,7 +623,7 @@ type HandshakeResponse struct {
 
 func (x *HandshakeResponse) Reset() {
 	*x = HandshakeResponse{}
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[2]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -542,7 +635,7 @@ func (x *HandshakeResponse) String() string {
 func (*HandshakeResponse) ProtoMessage() {}
 
 func (x *HandshakeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[2]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -555,7 +648,7 @@ func (x *HandshakeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HandshakeResponse.ProtoReflect.Descriptor instead.
 func (*HandshakeResponse) Descriptor() ([]byte, []int) {
-	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{2}
+	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *HandshakeResponse) GetProtocolVersion() uint32 {
@@ -640,7 +733,7 @@ type PingRequest struct {
 
 func (x *PingRequest) Reset() {
 	*x = PingRequest{}
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[3]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -652,7 +745,7 @@ func (x *PingRequest) String() string {
 func (*PingRequest) ProtoMessage() {}
 
 func (x *PingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[3]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -665,7 +758,7 @@ func (x *PingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PingRequest.ProtoReflect.Descriptor instead.
 func (*PingRequest) Descriptor() ([]byte, []int) {
-	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{3}
+	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *PingRequest) GetClientMonotonicMs() uint64 {
@@ -703,7 +796,7 @@ type PingResponse struct {
 
 func (x *PingResponse) Reset() {
 	*x = PingResponse{}
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[4]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -715,7 +808,7 @@ func (x *PingResponse) String() string {
 func (*PingResponse) ProtoMessage() {}
 
 func (x *PingResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[4]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -728,7 +821,7 @@ func (x *PingResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PingResponse.ProtoReflect.Descriptor instead.
 func (*PingResponse) Descriptor() ([]byte, []int) {
-	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{4}
+	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *PingResponse) GetEchoClientMonotonicMs() uint64 {
@@ -777,7 +870,7 @@ type TopicSubscription struct {
 
 func (x *TopicSubscription) Reset() {
 	*x = TopicSubscription{}
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[5]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -789,7 +882,7 @@ func (x *TopicSubscription) String() string {
 func (*TopicSubscription) ProtoMessage() {}
 
 func (x *TopicSubscription) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[5]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -802,7 +895,7 @@ func (x *TopicSubscription) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TopicSubscription.ProtoReflect.Descriptor instead.
 func (*TopicSubscription) Descriptor() ([]byte, []int) {
-	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{5}
+	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *TopicSubscription) GetTopic() string {
@@ -832,7 +925,7 @@ type SubscribeTopicsRequest struct {
 
 func (x *SubscribeTopicsRequest) Reset() {
 	*x = SubscribeTopicsRequest{}
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[6]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -844,7 +937,7 @@ func (x *SubscribeTopicsRequest) String() string {
 func (*SubscribeTopicsRequest) ProtoMessage() {}
 
 func (x *SubscribeTopicsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[6]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -857,7 +950,7 @@ func (x *SubscribeTopicsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubscribeTopicsRequest.ProtoReflect.Descriptor instead.
 func (*SubscribeTopicsRequest) Descriptor() ([]byte, []int) {
-	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{6}
+	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *SubscribeTopicsRequest) GetBootId() string {
@@ -906,7 +999,7 @@ type SubscribeTopicsResponse struct {
 
 func (x *SubscribeTopicsResponse) Reset() {
 	*x = SubscribeTopicsResponse{}
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[7]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -918,7 +1011,7 @@ func (x *SubscribeTopicsResponse) String() string {
 func (*SubscribeTopicsResponse) ProtoMessage() {}
 
 func (x *SubscribeTopicsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[7]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -931,7 +1024,7 @@ func (x *SubscribeTopicsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubscribeTopicsResponse.ProtoReflect.Descriptor instead.
 func (*SubscribeTopicsResponse) Descriptor() ([]byte, []int) {
-	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{7}
+	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *SubscribeTopicsResponse) GetKind() TopicDeliveryKind {
@@ -1011,7 +1104,7 @@ type PublishCommandRequest struct {
 
 func (x *PublishCommandRequest) Reset() {
 	*x = PublishCommandRequest{}
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[8]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1023,7 +1116,7 @@ func (x *PublishCommandRequest) String() string {
 func (*PublishCommandRequest) ProtoMessage() {}
 
 func (x *PublishCommandRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[8]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1036,7 +1129,7 @@ func (x *PublishCommandRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublishCommandRequest.ProtoReflect.Descriptor instead.
 func (*PublishCommandRequest) Descriptor() ([]byte, []int) {
-	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{8}
+	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *PublishCommandRequest) GetMeta() *v1.CommandMeta {
@@ -1087,7 +1180,7 @@ type PublishCommandResponse struct {
 
 func (x *PublishCommandResponse) Reset() {
 	*x = PublishCommandResponse{}
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[9]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1099,7 +1192,7 @@ func (x *PublishCommandResponse) String() string {
 func (*PublishCommandResponse) ProtoMessage() {}
 
 func (x *PublishCommandResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[9]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1112,7 +1205,7 @@ func (x *PublishCommandResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublishCommandResponse.ProtoReflect.Descriptor instead.
 func (*PublishCommandResponse) Descriptor() ([]byte, []int) {
-	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{9}
+	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *PublishCommandResponse) GetResource() *v1.ResourceMeta {
@@ -1153,7 +1246,7 @@ type ListPluginsRequest struct {
 
 func (x *ListPluginsRequest) Reset() {
 	*x = ListPluginsRequest{}
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[10]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1165,7 +1258,7 @@ func (x *ListPluginsRequest) String() string {
 func (*ListPluginsRequest) ProtoMessage() {}
 
 func (x *ListPluginsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[10]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1178,7 +1271,7 @@ func (x *ListPluginsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPluginsRequest.ProtoReflect.Descriptor instead.
 func (*ListPluginsRequest) Descriptor() ([]byte, []int) {
-	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{10}
+	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ListPluginsRequest) GetTarget() *v1.NodeTarget {
@@ -1199,7 +1292,7 @@ type ListPluginsResponse struct {
 
 func (x *ListPluginsResponse) Reset() {
 	*x = ListPluginsResponse{}
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[11]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1211,7 +1304,7 @@ func (x *ListPluginsResponse) String() string {
 func (*ListPluginsResponse) ProtoMessage() {}
 
 func (x *ListPluginsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[11]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1224,7 +1317,7 @@ func (x *ListPluginsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPluginsResponse.ProtoReflect.Descriptor instead.
 func (*ListPluginsResponse) Descriptor() ([]byte, []int) {
-	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{11}
+	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ListPluginsResponse) GetResource() *v1.ResourceMeta {
@@ -1253,7 +1346,7 @@ type SetPluginEnabledRequest struct {
 
 func (x *SetPluginEnabledRequest) Reset() {
 	*x = SetPluginEnabledRequest{}
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[12]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1265,7 +1358,7 @@ func (x *SetPluginEnabledRequest) String() string {
 func (*SetPluginEnabledRequest) ProtoMessage() {}
 
 func (x *SetPluginEnabledRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[12]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1278,7 +1371,7 @@ func (x *SetPluginEnabledRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetPluginEnabledRequest.ProtoReflect.Descriptor instead.
 func (*SetPluginEnabledRequest) Descriptor() ([]byte, []int) {
-	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{12}
+	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *SetPluginEnabledRequest) GetMeta() *v1.CommandMeta {
@@ -1314,7 +1407,7 @@ type SetPluginEnabledResponse struct {
 
 func (x *SetPluginEnabledResponse) Reset() {
 	*x = SetPluginEnabledResponse{}
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[13]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1326,7 +1419,7 @@ func (x *SetPluginEnabledResponse) String() string {
 func (*SetPluginEnabledResponse) ProtoMessage() {}
 
 func (x *SetPluginEnabledResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[13]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1339,7 +1432,7 @@ func (x *SetPluginEnabledResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetPluginEnabledResponse.ProtoReflect.Descriptor instead.
 func (*SetPluginEnabledResponse) Descriptor() ([]byte, []int) {
-	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{13}
+	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *SetPluginEnabledResponse) GetResource() *v1.ResourceMeta {
@@ -1374,7 +1467,7 @@ type DeclareWorkbenchPluginsRequest struct {
 
 func (x *DeclareWorkbenchPluginsRequest) Reset() {
 	*x = DeclareWorkbenchPluginsRequest{}
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[14]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1386,7 +1479,7 @@ func (x *DeclareWorkbenchPluginsRequest) String() string {
 func (*DeclareWorkbenchPluginsRequest) ProtoMessage() {}
 
 func (x *DeclareWorkbenchPluginsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[14]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1399,7 +1492,7 @@ func (x *DeclareWorkbenchPluginsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeclareWorkbenchPluginsRequest.ProtoReflect.Descriptor instead.
 func (*DeclareWorkbenchPluginsRequest) Descriptor() ([]byte, []int) {
-	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{14}
+	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *DeclareWorkbenchPluginsRequest) GetPlugins() []*WorkbenchPluginDecl {
@@ -1422,7 +1515,7 @@ type WorkbenchPluginDecl struct {
 
 func (x *WorkbenchPluginDecl) Reset() {
 	*x = WorkbenchPluginDecl{}
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[15]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1434,7 +1527,7 @@ func (x *WorkbenchPluginDecl) String() string {
 func (*WorkbenchPluginDecl) ProtoMessage() {}
 
 func (x *WorkbenchPluginDecl) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[15]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1447,7 +1540,7 @@ func (x *WorkbenchPluginDecl) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkbenchPluginDecl.ProtoReflect.Descriptor instead.
 func (*WorkbenchPluginDecl) Descriptor() ([]byte, []int) {
-	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{15}
+	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *WorkbenchPluginDecl) GetPluginId() string {
@@ -1488,7 +1581,7 @@ type DeclareWorkbenchPluginsResponse struct {
 
 func (x *DeclareWorkbenchPluginsResponse) Reset() {
 	*x = DeclareWorkbenchPluginsResponse{}
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[16]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1500,7 +1593,7 @@ func (x *DeclareWorkbenchPluginsResponse) String() string {
 func (*DeclareWorkbenchPluginsResponse) ProtoMessage() {}
 
 func (x *DeclareWorkbenchPluginsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[16]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1513,7 +1606,7 @@ func (x *DeclareWorkbenchPluginsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeclareWorkbenchPluginsResponse.ProtoReflect.Descriptor instead.
 func (*DeclareWorkbenchPluginsResponse) Descriptor() ([]byte, []int) {
-	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{16}
+	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *DeclareWorkbenchPluginsResponse) GetPlugins() []*PluginStateSummary {
@@ -1536,7 +1629,7 @@ type ReadBlobRequest struct {
 
 func (x *ReadBlobRequest) Reset() {
 	*x = ReadBlobRequest{}
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[17]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1548,7 +1641,7 @@ func (x *ReadBlobRequest) String() string {
 func (*ReadBlobRequest) ProtoMessage() {}
 
 func (x *ReadBlobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[17]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1561,7 +1654,7 @@ func (x *ReadBlobRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadBlobRequest.ProtoReflect.Descriptor instead.
 func (*ReadBlobRequest) Descriptor() ([]byte, []int) {
-	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{17}
+	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *ReadBlobRequest) GetTarget() *v1.NodeTarget {
@@ -1607,7 +1700,7 @@ type ReadBlobResponse struct {
 
 func (x *ReadBlobResponse) Reset() {
 	*x = ReadBlobResponse{}
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[18]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1619,7 +1712,7 @@ func (x *ReadBlobResponse) String() string {
 func (*ReadBlobResponse) ProtoMessage() {}
 
 func (x *ReadBlobResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[18]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1632,7 +1725,7 @@ func (x *ReadBlobResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadBlobResponse.ProtoReflect.Descriptor instead.
 func (*ReadBlobResponse) Descriptor() ([]byte, []int) {
-	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{18}
+	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *ReadBlobResponse) GetBlobId() string {
@@ -1688,7 +1781,7 @@ type ReportPluginPageErrorRequest struct {
 
 func (x *ReportPluginPageErrorRequest) Reset() {
 	*x = ReportPluginPageErrorRequest{}
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[19]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1700,7 +1793,7 @@ func (x *ReportPluginPageErrorRequest) String() string {
 func (*ReportPluginPageErrorRequest) ProtoMessage() {}
 
 func (x *ReportPluginPageErrorRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[19]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1713,7 +1806,7 @@ func (x *ReportPluginPageErrorRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportPluginPageErrorRequest.ProtoReflect.Descriptor instead.
 func (*ReportPluginPageErrorRequest) Descriptor() ([]byte, []int) {
-	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{19}
+	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *ReportPluginPageErrorRequest) GetPluginId() string {
@@ -1739,7 +1832,7 @@ type ReportPluginPageErrorResponse struct {
 
 func (x *ReportPluginPageErrorResponse) Reset() {
 	*x = ReportPluginPageErrorResponse{}
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[20]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1751,7 +1844,7 @@ func (x *ReportPluginPageErrorResponse) String() string {
 func (*ReportPluginPageErrorResponse) ProtoMessage() {}
 
 func (x *ReportPluginPageErrorResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[20]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1764,7 +1857,7 @@ func (x *ReportPluginPageErrorResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportPluginPageErrorResponse.ProtoReflect.Descriptor instead.
 func (*ReportPluginPageErrorResponse) Descriptor() ([]byte, []int) {
-	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{20}
+	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *ReportPluginPageErrorResponse) GetKept() bool {
@@ -1786,7 +1879,7 @@ type PutVaultSecretRequest struct {
 
 func (x *PutVaultSecretRequest) Reset() {
 	*x = PutVaultSecretRequest{}
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[21]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1798,7 +1891,7 @@ func (x *PutVaultSecretRequest) String() string {
 func (*PutVaultSecretRequest) ProtoMessage() {}
 
 func (x *PutVaultSecretRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[21]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1811,7 +1904,7 @@ func (x *PutVaultSecretRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PutVaultSecretRequest.ProtoReflect.Descriptor instead.
 func (*PutVaultSecretRequest) Descriptor() ([]byte, []int) {
-	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{21}
+	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *PutVaultSecretRequest) GetNamespace() string {
@@ -1844,7 +1937,7 @@ type PutVaultSecretResponse struct {
 
 func (x *PutVaultSecretResponse) Reset() {
 	*x = PutVaultSecretResponse{}
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[22]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1856,7 +1949,7 @@ func (x *PutVaultSecretResponse) String() string {
 func (*PutVaultSecretResponse) ProtoMessage() {}
 
 func (x *PutVaultSecretResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[22]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1869,7 +1962,7 @@ func (x *PutVaultSecretResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PutVaultSecretResponse.ProtoReflect.Descriptor instead.
 func (*PutVaultSecretResponse) Descriptor() ([]byte, []int) {
-	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{22}
+	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *PutVaultSecretResponse) GetStored() bool {
@@ -1889,7 +1982,7 @@ type GetVaultSecretRequest struct {
 
 func (x *GetVaultSecretRequest) Reset() {
 	*x = GetVaultSecretRequest{}
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[23]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1901,7 +1994,7 @@ func (x *GetVaultSecretRequest) String() string {
 func (*GetVaultSecretRequest) ProtoMessage() {}
 
 func (x *GetVaultSecretRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[23]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1914,7 +2007,7 @@ func (x *GetVaultSecretRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetVaultSecretRequest.ProtoReflect.Descriptor instead.
 func (*GetVaultSecretRequest) Descriptor() ([]byte, []int) {
-	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{23}
+	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *GetVaultSecretRequest) GetNamespace() string {
@@ -1941,7 +2034,7 @@ type GetVaultSecretResponse struct {
 
 func (x *GetVaultSecretResponse) Reset() {
 	*x = GetVaultSecretResponse{}
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[24]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1953,7 +2046,7 @@ func (x *GetVaultSecretResponse) String() string {
 func (*GetVaultSecretResponse) ProtoMessage() {}
 
 func (x *GetVaultSecretResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[24]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1966,7 +2059,7 @@ func (x *GetVaultSecretResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetVaultSecretResponse.ProtoReflect.Descriptor instead.
 func (*GetVaultSecretResponse) Descriptor() ([]byte, []int) {
-	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{24}
+	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *GetVaultSecretResponse) GetExists() bool {
@@ -1993,7 +2086,7 @@ type DeleteVaultSecretRequest struct {
 
 func (x *DeleteVaultSecretRequest) Reset() {
 	*x = DeleteVaultSecretRequest{}
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[25]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2005,7 +2098,7 @@ func (x *DeleteVaultSecretRequest) String() string {
 func (*DeleteVaultSecretRequest) ProtoMessage() {}
 
 func (x *DeleteVaultSecretRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[25]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2018,7 +2111,7 @@ func (x *DeleteVaultSecretRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteVaultSecretRequest.ProtoReflect.Descriptor instead.
 func (*DeleteVaultSecretRequest) Descriptor() ([]byte, []int) {
-	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{25}
+	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *DeleteVaultSecretRequest) GetNamespace() string {
@@ -2044,7 +2137,7 @@ type DeleteVaultSecretResponse struct {
 
 func (x *DeleteVaultSecretResponse) Reset() {
 	*x = DeleteVaultSecretResponse{}
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[26]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2056,7 +2149,7 @@ func (x *DeleteVaultSecretResponse) String() string {
 func (*DeleteVaultSecretResponse) ProtoMessage() {}
 
 func (x *DeleteVaultSecretResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[26]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2069,7 +2162,7 @@ func (x *DeleteVaultSecretResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteVaultSecretResponse.ProtoReflect.Descriptor instead.
 func (*DeleteVaultSecretResponse) Descriptor() ([]byte, []int) {
-	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{26}
+	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *DeleteVaultSecretResponse) GetDeleted() bool {
@@ -2088,7 +2181,7 @@ type ListVaultSecretKeysRequest struct {
 
 func (x *ListVaultSecretKeysRequest) Reset() {
 	*x = ListVaultSecretKeysRequest{}
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[27]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2100,7 +2193,7 @@ func (x *ListVaultSecretKeysRequest) String() string {
 func (*ListVaultSecretKeysRequest) ProtoMessage() {}
 
 func (x *ListVaultSecretKeysRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[27]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2113,7 +2206,7 @@ func (x *ListVaultSecretKeysRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListVaultSecretKeysRequest.ProtoReflect.Descriptor instead.
 func (*ListVaultSecretKeysRequest) Descriptor() ([]byte, []int) {
-	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{27}
+	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *ListVaultSecretKeysRequest) GetNamespace() string {
@@ -2132,7 +2225,7 @@ type ListVaultSecretKeysResponse struct {
 
 func (x *ListVaultSecretKeysResponse) Reset() {
 	*x = ListVaultSecretKeysResponse{}
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[28]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2144,7 +2237,7 @@ func (x *ListVaultSecretKeysResponse) String() string {
 func (*ListVaultSecretKeysResponse) ProtoMessage() {}
 
 func (x *ListVaultSecretKeysResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[28]
+	mi := &file_vantaloom_kernel_v1_kernel_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2157,7 +2250,7 @@ func (x *ListVaultSecretKeysResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListVaultSecretKeysResponse.ProtoReflect.Descriptor instead.
 func (*ListVaultSecretKeysResponse) Descriptor() ([]byte, []int) {
-	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{28}
+	return file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *ListVaultSecretKeysResponse) GetKeys() []string {
@@ -2171,7 +2264,7 @@ var File_vantaloom_kernel_v1_kernel_proto protoreflect.FileDescriptor
 
 const file_vantaloom_kernel_v1_kernel_proto_rawDesc = "" +
 	"\n" +
-	" vantaloom/kernel/v1/kernel.proto\x12\x13vantaloom.kernel.v1\x1a vantaloom/common/v1/common.proto\"\xd7\x04\n" +
+	" vantaloom/kernel/v1/kernel.proto\x12\x13vantaloom.kernel.v1\x1a vantaloom/common/v1/common.proto\"\xc9\x05\n" +
 	"\x12PluginStateSummary\x12\x1b\n" +
 	"\tplugin_id\x18\x01 \x01(\tR\bpluginId\x12\x18\n" +
 	"\aversion\x18\x02 \x01(\tR\aversion\x12?\n" +
@@ -2192,7 +2285,17 @@ const file_vantaloom_kernel_v1_kernel_proto_rawDesc = "" +
 	"\n" +
 	"dependents\x18\x10 \x03(\tR\n" +
 	"dependents\x12\x1b\n" +
-	"\toff_needs\x18\x11 \x03(\tR\boffNeeds\"\x9d\x02\n" +
+	"\toff_needs\x18\x11 \x03(\tR\boffNeeds\x12M\n" +
+	"\rcontributions\x18\x12 \x03(\v2'.vantaloom.kernel.v1.PluginContributionR\rcontributions\x12!\n" +
+	"\fdisplay_name\x18\x13 \x01(\tR\vdisplayName\"\x8c\x01\n" +
+	"\x12PluginContribution\x12\x14\n" +
+	"\x05point\x18\x01 \x01(\tR\x05point\x12\x0e\n" +
+	"\x02id\x18\x02 \x01(\tR\x02id\x12\x1a\n" +
+	"\bprotocol\x18\x03 \x01(\rR\bprotocol\x12\x1e\n" +
+	"\n" +
+	"operations\x18\x04 \x03(\tR\n" +
+	"operations\x12\x14\n" +
+	"\x05label\x18\x05 \x01(\tR\x05label\"\x9d\x02\n" +
 	"\x10HandshakeRequest\x12\x1f\n" +
 	"\vclient_name\x18\x01 \x01(\tR\n" +
 	"clientName\x12%\n" +
@@ -2368,100 +2471,102 @@ func file_vantaloom_kernel_v1_kernel_proto_rawDescGZIP() []byte {
 }
 
 var file_vantaloom_kernel_v1_kernel_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
-var file_vantaloom_kernel_v1_kernel_proto_msgTypes = make([]protoimpl.MessageInfo, 29)
+var file_vantaloom_kernel_v1_kernel_proto_msgTypes = make([]protoimpl.MessageInfo, 30)
 var file_vantaloom_kernel_v1_kernel_proto_goTypes = []any{
 	(ConnectionPhase)(0),                    // 0: vantaloom.kernel.v1.ConnectionPhase
 	(TopicDeliveryKind)(0),                  // 1: vantaloom.kernel.v1.TopicDeliveryKind
 	(PluginCategory)(0),                     // 2: vantaloom.kernel.v1.PluginCategory
 	(PluginRuntimeState)(0),                 // 3: vantaloom.kernel.v1.PluginRuntimeState
 	(*PluginStateSummary)(nil),              // 4: vantaloom.kernel.v1.PluginStateSummary
-	(*HandshakeRequest)(nil),                // 5: vantaloom.kernel.v1.HandshakeRequest
-	(*HandshakeResponse)(nil),               // 6: vantaloom.kernel.v1.HandshakeResponse
-	(*PingRequest)(nil),                     // 7: vantaloom.kernel.v1.PingRequest
-	(*PingResponse)(nil),                    // 8: vantaloom.kernel.v1.PingResponse
-	(*TopicSubscription)(nil),               // 9: vantaloom.kernel.v1.TopicSubscription
-	(*SubscribeTopicsRequest)(nil),          // 10: vantaloom.kernel.v1.SubscribeTopicsRequest
-	(*SubscribeTopicsResponse)(nil),         // 11: vantaloom.kernel.v1.SubscribeTopicsResponse
-	(*PublishCommandRequest)(nil),           // 12: vantaloom.kernel.v1.PublishCommandRequest
-	(*PublishCommandResponse)(nil),          // 13: vantaloom.kernel.v1.PublishCommandResponse
-	(*ListPluginsRequest)(nil),              // 14: vantaloom.kernel.v1.ListPluginsRequest
-	(*ListPluginsResponse)(nil),             // 15: vantaloom.kernel.v1.ListPluginsResponse
-	(*SetPluginEnabledRequest)(nil),         // 16: vantaloom.kernel.v1.SetPluginEnabledRequest
-	(*SetPluginEnabledResponse)(nil),        // 17: vantaloom.kernel.v1.SetPluginEnabledResponse
-	(*DeclareWorkbenchPluginsRequest)(nil),  // 18: vantaloom.kernel.v1.DeclareWorkbenchPluginsRequest
-	(*WorkbenchPluginDecl)(nil),             // 19: vantaloom.kernel.v1.WorkbenchPluginDecl
-	(*DeclareWorkbenchPluginsResponse)(nil), // 20: vantaloom.kernel.v1.DeclareWorkbenchPluginsResponse
-	(*ReadBlobRequest)(nil),                 // 21: vantaloom.kernel.v1.ReadBlobRequest
-	(*ReadBlobResponse)(nil),                // 22: vantaloom.kernel.v1.ReadBlobResponse
-	(*ReportPluginPageErrorRequest)(nil),    // 23: vantaloom.kernel.v1.ReportPluginPageErrorRequest
-	(*ReportPluginPageErrorResponse)(nil),   // 24: vantaloom.kernel.v1.ReportPluginPageErrorResponse
-	(*PutVaultSecretRequest)(nil),           // 25: vantaloom.kernel.v1.PutVaultSecretRequest
-	(*PutVaultSecretResponse)(nil),          // 26: vantaloom.kernel.v1.PutVaultSecretResponse
-	(*GetVaultSecretRequest)(nil),           // 27: vantaloom.kernel.v1.GetVaultSecretRequest
-	(*GetVaultSecretResponse)(nil),          // 28: vantaloom.kernel.v1.GetVaultSecretResponse
-	(*DeleteVaultSecretRequest)(nil),        // 29: vantaloom.kernel.v1.DeleteVaultSecretRequest
-	(*DeleteVaultSecretResponse)(nil),       // 30: vantaloom.kernel.v1.DeleteVaultSecretResponse
-	(*ListVaultSecretKeysRequest)(nil),      // 31: vantaloom.kernel.v1.ListVaultSecretKeysRequest
-	(*ListVaultSecretKeysResponse)(nil),     // 32: vantaloom.kernel.v1.ListVaultSecretKeysResponse
-	(*v1.NodeTarget)(nil),                   // 33: vantaloom.common.v1.NodeTarget
-	(*v1.EntityDeltaHeader)(nil),            // 34: vantaloom.common.v1.EntityDeltaHeader
-	(*v1.CommandMeta)(nil),                  // 35: vantaloom.common.v1.CommandMeta
-	(*v1.ResourceMeta)(nil),                 // 36: vantaloom.common.v1.ResourceMeta
+	(*PluginContribution)(nil),              // 5: vantaloom.kernel.v1.PluginContribution
+	(*HandshakeRequest)(nil),                // 6: vantaloom.kernel.v1.HandshakeRequest
+	(*HandshakeResponse)(nil),               // 7: vantaloom.kernel.v1.HandshakeResponse
+	(*PingRequest)(nil),                     // 8: vantaloom.kernel.v1.PingRequest
+	(*PingResponse)(nil),                    // 9: vantaloom.kernel.v1.PingResponse
+	(*TopicSubscription)(nil),               // 10: vantaloom.kernel.v1.TopicSubscription
+	(*SubscribeTopicsRequest)(nil),          // 11: vantaloom.kernel.v1.SubscribeTopicsRequest
+	(*SubscribeTopicsResponse)(nil),         // 12: vantaloom.kernel.v1.SubscribeTopicsResponse
+	(*PublishCommandRequest)(nil),           // 13: vantaloom.kernel.v1.PublishCommandRequest
+	(*PublishCommandResponse)(nil),          // 14: vantaloom.kernel.v1.PublishCommandResponse
+	(*ListPluginsRequest)(nil),              // 15: vantaloom.kernel.v1.ListPluginsRequest
+	(*ListPluginsResponse)(nil),             // 16: vantaloom.kernel.v1.ListPluginsResponse
+	(*SetPluginEnabledRequest)(nil),         // 17: vantaloom.kernel.v1.SetPluginEnabledRequest
+	(*SetPluginEnabledResponse)(nil),        // 18: vantaloom.kernel.v1.SetPluginEnabledResponse
+	(*DeclareWorkbenchPluginsRequest)(nil),  // 19: vantaloom.kernel.v1.DeclareWorkbenchPluginsRequest
+	(*WorkbenchPluginDecl)(nil),             // 20: vantaloom.kernel.v1.WorkbenchPluginDecl
+	(*DeclareWorkbenchPluginsResponse)(nil), // 21: vantaloom.kernel.v1.DeclareWorkbenchPluginsResponse
+	(*ReadBlobRequest)(nil),                 // 22: vantaloom.kernel.v1.ReadBlobRequest
+	(*ReadBlobResponse)(nil),                // 23: vantaloom.kernel.v1.ReadBlobResponse
+	(*ReportPluginPageErrorRequest)(nil),    // 24: vantaloom.kernel.v1.ReportPluginPageErrorRequest
+	(*ReportPluginPageErrorResponse)(nil),   // 25: vantaloom.kernel.v1.ReportPluginPageErrorResponse
+	(*PutVaultSecretRequest)(nil),           // 26: vantaloom.kernel.v1.PutVaultSecretRequest
+	(*PutVaultSecretResponse)(nil),          // 27: vantaloom.kernel.v1.PutVaultSecretResponse
+	(*GetVaultSecretRequest)(nil),           // 28: vantaloom.kernel.v1.GetVaultSecretRequest
+	(*GetVaultSecretResponse)(nil),          // 29: vantaloom.kernel.v1.GetVaultSecretResponse
+	(*DeleteVaultSecretRequest)(nil),        // 30: vantaloom.kernel.v1.DeleteVaultSecretRequest
+	(*DeleteVaultSecretResponse)(nil),       // 31: vantaloom.kernel.v1.DeleteVaultSecretResponse
+	(*ListVaultSecretKeysRequest)(nil),      // 32: vantaloom.kernel.v1.ListVaultSecretKeysRequest
+	(*ListVaultSecretKeysResponse)(nil),     // 33: vantaloom.kernel.v1.ListVaultSecretKeysResponse
+	(*v1.NodeTarget)(nil),                   // 34: vantaloom.common.v1.NodeTarget
+	(*v1.EntityDeltaHeader)(nil),            // 35: vantaloom.common.v1.EntityDeltaHeader
+	(*v1.CommandMeta)(nil),                  // 36: vantaloom.common.v1.CommandMeta
+	(*v1.ResourceMeta)(nil),                 // 37: vantaloom.common.v1.ResourceMeta
 }
 var file_vantaloom_kernel_v1_kernel_proto_depIdxs = []int32{
 	2,  // 0: vantaloom.kernel.v1.PluginStateSummary.category:type_name -> vantaloom.kernel.v1.PluginCategory
 	3,  // 1: vantaloom.kernel.v1.PluginStateSummary.runtime_state:type_name -> vantaloom.kernel.v1.PluginRuntimeState
-	33, // 2: vantaloom.kernel.v1.HandshakeRequest.target:type_name -> vantaloom.common.v1.NodeTarget
-	4,  // 3: vantaloom.kernel.v1.HandshakeResponse.plugins:type_name -> vantaloom.kernel.v1.PluginStateSummary
-	33, // 4: vantaloom.kernel.v1.PingRequest.target:type_name -> vantaloom.common.v1.NodeTarget
-	9,  // 5: vantaloom.kernel.v1.SubscribeTopicsRequest.subscriptions:type_name -> vantaloom.kernel.v1.TopicSubscription
-	33, // 6: vantaloom.kernel.v1.SubscribeTopicsRequest.target:type_name -> vantaloom.common.v1.NodeTarget
-	1,  // 7: vantaloom.kernel.v1.SubscribeTopicsResponse.kind:type_name -> vantaloom.kernel.v1.TopicDeliveryKind
-	34, // 8: vantaloom.kernel.v1.SubscribeTopicsResponse.delta:type_name -> vantaloom.common.v1.EntityDeltaHeader
-	35, // 9: vantaloom.kernel.v1.PublishCommandRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	36, // 10: vantaloom.kernel.v1.PublishCommandResponse.resource:type_name -> vantaloom.common.v1.ResourceMeta
-	33, // 11: vantaloom.kernel.v1.ListPluginsRequest.target:type_name -> vantaloom.common.v1.NodeTarget
-	36, // 12: vantaloom.kernel.v1.ListPluginsResponse.resource:type_name -> vantaloom.common.v1.ResourceMeta
-	4,  // 13: vantaloom.kernel.v1.ListPluginsResponse.plugins:type_name -> vantaloom.kernel.v1.PluginStateSummary
-	35, // 14: vantaloom.kernel.v1.SetPluginEnabledRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
-	36, // 15: vantaloom.kernel.v1.SetPluginEnabledResponse.resource:type_name -> vantaloom.common.v1.ResourceMeta
-	4,  // 16: vantaloom.kernel.v1.SetPluginEnabledResponse.plugin:type_name -> vantaloom.kernel.v1.PluginStateSummary
-	4,  // 17: vantaloom.kernel.v1.SetPluginEnabledResponse.affected_plugins:type_name -> vantaloom.kernel.v1.PluginStateSummary
-	19, // 18: vantaloom.kernel.v1.DeclareWorkbenchPluginsRequest.plugins:type_name -> vantaloom.kernel.v1.WorkbenchPluginDecl
-	2,  // 19: vantaloom.kernel.v1.WorkbenchPluginDecl.category:type_name -> vantaloom.kernel.v1.PluginCategory
-	4,  // 20: vantaloom.kernel.v1.DeclareWorkbenchPluginsResponse.plugins:type_name -> vantaloom.kernel.v1.PluginStateSummary
-	33, // 21: vantaloom.kernel.v1.ReadBlobRequest.target:type_name -> vantaloom.common.v1.NodeTarget
-	5,  // 22: vantaloom.kernel.v1.KernelTransportService.Handshake:input_type -> vantaloom.kernel.v1.HandshakeRequest
-	7,  // 23: vantaloom.kernel.v1.KernelTransportService.Ping:input_type -> vantaloom.kernel.v1.PingRequest
-	10, // 24: vantaloom.kernel.v1.KernelTransportService.SubscribeTopics:input_type -> vantaloom.kernel.v1.SubscribeTopicsRequest
-	12, // 25: vantaloom.kernel.v1.KernelTransportService.PublishCommand:input_type -> vantaloom.kernel.v1.PublishCommandRequest
-	14, // 26: vantaloom.kernel.v1.KernelTransportService.ListPlugins:input_type -> vantaloom.kernel.v1.ListPluginsRequest
-	16, // 27: vantaloom.kernel.v1.KernelTransportService.SetPluginEnabled:input_type -> vantaloom.kernel.v1.SetPluginEnabledRequest
-	18, // 28: vantaloom.kernel.v1.KernelTransportService.DeclareWorkbenchPlugins:input_type -> vantaloom.kernel.v1.DeclareWorkbenchPluginsRequest
-	21, // 29: vantaloom.kernel.v1.KernelTransportService.ReadBlob:input_type -> vantaloom.kernel.v1.ReadBlobRequest
-	23, // 30: vantaloom.kernel.v1.KernelTransportService.ReportPluginPageError:input_type -> vantaloom.kernel.v1.ReportPluginPageErrorRequest
-	25, // 31: vantaloom.kernel.v1.KernelVaultService.PutVaultSecret:input_type -> vantaloom.kernel.v1.PutVaultSecretRequest
-	27, // 32: vantaloom.kernel.v1.KernelVaultService.GetVaultSecret:input_type -> vantaloom.kernel.v1.GetVaultSecretRequest
-	29, // 33: vantaloom.kernel.v1.KernelVaultService.DeleteVaultSecret:input_type -> vantaloom.kernel.v1.DeleteVaultSecretRequest
-	31, // 34: vantaloom.kernel.v1.KernelVaultService.ListVaultSecretKeys:input_type -> vantaloom.kernel.v1.ListVaultSecretKeysRequest
-	6,  // 35: vantaloom.kernel.v1.KernelTransportService.Handshake:output_type -> vantaloom.kernel.v1.HandshakeResponse
-	8,  // 36: vantaloom.kernel.v1.KernelTransportService.Ping:output_type -> vantaloom.kernel.v1.PingResponse
-	11, // 37: vantaloom.kernel.v1.KernelTransportService.SubscribeTopics:output_type -> vantaloom.kernel.v1.SubscribeTopicsResponse
-	13, // 38: vantaloom.kernel.v1.KernelTransportService.PublishCommand:output_type -> vantaloom.kernel.v1.PublishCommandResponse
-	15, // 39: vantaloom.kernel.v1.KernelTransportService.ListPlugins:output_type -> vantaloom.kernel.v1.ListPluginsResponse
-	17, // 40: vantaloom.kernel.v1.KernelTransportService.SetPluginEnabled:output_type -> vantaloom.kernel.v1.SetPluginEnabledResponse
-	20, // 41: vantaloom.kernel.v1.KernelTransportService.DeclareWorkbenchPlugins:output_type -> vantaloom.kernel.v1.DeclareWorkbenchPluginsResponse
-	22, // 42: vantaloom.kernel.v1.KernelTransportService.ReadBlob:output_type -> vantaloom.kernel.v1.ReadBlobResponse
-	24, // 43: vantaloom.kernel.v1.KernelTransportService.ReportPluginPageError:output_type -> vantaloom.kernel.v1.ReportPluginPageErrorResponse
-	26, // 44: vantaloom.kernel.v1.KernelVaultService.PutVaultSecret:output_type -> vantaloom.kernel.v1.PutVaultSecretResponse
-	28, // 45: vantaloom.kernel.v1.KernelVaultService.GetVaultSecret:output_type -> vantaloom.kernel.v1.GetVaultSecretResponse
-	30, // 46: vantaloom.kernel.v1.KernelVaultService.DeleteVaultSecret:output_type -> vantaloom.kernel.v1.DeleteVaultSecretResponse
-	32, // 47: vantaloom.kernel.v1.KernelVaultService.ListVaultSecretKeys:output_type -> vantaloom.kernel.v1.ListVaultSecretKeysResponse
-	35, // [35:48] is the sub-list for method output_type
-	22, // [22:35] is the sub-list for method input_type
-	22, // [22:22] is the sub-list for extension type_name
-	22, // [22:22] is the sub-list for extension extendee
-	0,  // [0:22] is the sub-list for field type_name
+	5,  // 2: vantaloom.kernel.v1.PluginStateSummary.contributions:type_name -> vantaloom.kernel.v1.PluginContribution
+	34, // 3: vantaloom.kernel.v1.HandshakeRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	4,  // 4: vantaloom.kernel.v1.HandshakeResponse.plugins:type_name -> vantaloom.kernel.v1.PluginStateSummary
+	34, // 5: vantaloom.kernel.v1.PingRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	10, // 6: vantaloom.kernel.v1.SubscribeTopicsRequest.subscriptions:type_name -> vantaloom.kernel.v1.TopicSubscription
+	34, // 7: vantaloom.kernel.v1.SubscribeTopicsRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	1,  // 8: vantaloom.kernel.v1.SubscribeTopicsResponse.kind:type_name -> vantaloom.kernel.v1.TopicDeliveryKind
+	35, // 9: vantaloom.kernel.v1.SubscribeTopicsResponse.delta:type_name -> vantaloom.common.v1.EntityDeltaHeader
+	36, // 10: vantaloom.kernel.v1.PublishCommandRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	37, // 11: vantaloom.kernel.v1.PublishCommandResponse.resource:type_name -> vantaloom.common.v1.ResourceMeta
+	34, // 12: vantaloom.kernel.v1.ListPluginsRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	37, // 13: vantaloom.kernel.v1.ListPluginsResponse.resource:type_name -> vantaloom.common.v1.ResourceMeta
+	4,  // 14: vantaloom.kernel.v1.ListPluginsResponse.plugins:type_name -> vantaloom.kernel.v1.PluginStateSummary
+	36, // 15: vantaloom.kernel.v1.SetPluginEnabledRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	37, // 16: vantaloom.kernel.v1.SetPluginEnabledResponse.resource:type_name -> vantaloom.common.v1.ResourceMeta
+	4,  // 17: vantaloom.kernel.v1.SetPluginEnabledResponse.plugin:type_name -> vantaloom.kernel.v1.PluginStateSummary
+	4,  // 18: vantaloom.kernel.v1.SetPluginEnabledResponse.affected_plugins:type_name -> vantaloom.kernel.v1.PluginStateSummary
+	20, // 19: vantaloom.kernel.v1.DeclareWorkbenchPluginsRequest.plugins:type_name -> vantaloom.kernel.v1.WorkbenchPluginDecl
+	2,  // 20: vantaloom.kernel.v1.WorkbenchPluginDecl.category:type_name -> vantaloom.kernel.v1.PluginCategory
+	4,  // 21: vantaloom.kernel.v1.DeclareWorkbenchPluginsResponse.plugins:type_name -> vantaloom.kernel.v1.PluginStateSummary
+	34, // 22: vantaloom.kernel.v1.ReadBlobRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	6,  // 23: vantaloom.kernel.v1.KernelTransportService.Handshake:input_type -> vantaloom.kernel.v1.HandshakeRequest
+	8,  // 24: vantaloom.kernel.v1.KernelTransportService.Ping:input_type -> vantaloom.kernel.v1.PingRequest
+	11, // 25: vantaloom.kernel.v1.KernelTransportService.SubscribeTopics:input_type -> vantaloom.kernel.v1.SubscribeTopicsRequest
+	13, // 26: vantaloom.kernel.v1.KernelTransportService.PublishCommand:input_type -> vantaloom.kernel.v1.PublishCommandRequest
+	15, // 27: vantaloom.kernel.v1.KernelTransportService.ListPlugins:input_type -> vantaloom.kernel.v1.ListPluginsRequest
+	17, // 28: vantaloom.kernel.v1.KernelTransportService.SetPluginEnabled:input_type -> vantaloom.kernel.v1.SetPluginEnabledRequest
+	19, // 29: vantaloom.kernel.v1.KernelTransportService.DeclareWorkbenchPlugins:input_type -> vantaloom.kernel.v1.DeclareWorkbenchPluginsRequest
+	22, // 30: vantaloom.kernel.v1.KernelTransportService.ReadBlob:input_type -> vantaloom.kernel.v1.ReadBlobRequest
+	24, // 31: vantaloom.kernel.v1.KernelTransportService.ReportPluginPageError:input_type -> vantaloom.kernel.v1.ReportPluginPageErrorRequest
+	26, // 32: vantaloom.kernel.v1.KernelVaultService.PutVaultSecret:input_type -> vantaloom.kernel.v1.PutVaultSecretRequest
+	28, // 33: vantaloom.kernel.v1.KernelVaultService.GetVaultSecret:input_type -> vantaloom.kernel.v1.GetVaultSecretRequest
+	30, // 34: vantaloom.kernel.v1.KernelVaultService.DeleteVaultSecret:input_type -> vantaloom.kernel.v1.DeleteVaultSecretRequest
+	32, // 35: vantaloom.kernel.v1.KernelVaultService.ListVaultSecretKeys:input_type -> vantaloom.kernel.v1.ListVaultSecretKeysRequest
+	7,  // 36: vantaloom.kernel.v1.KernelTransportService.Handshake:output_type -> vantaloom.kernel.v1.HandshakeResponse
+	9,  // 37: vantaloom.kernel.v1.KernelTransportService.Ping:output_type -> vantaloom.kernel.v1.PingResponse
+	12, // 38: vantaloom.kernel.v1.KernelTransportService.SubscribeTopics:output_type -> vantaloom.kernel.v1.SubscribeTopicsResponse
+	14, // 39: vantaloom.kernel.v1.KernelTransportService.PublishCommand:output_type -> vantaloom.kernel.v1.PublishCommandResponse
+	16, // 40: vantaloom.kernel.v1.KernelTransportService.ListPlugins:output_type -> vantaloom.kernel.v1.ListPluginsResponse
+	18, // 41: vantaloom.kernel.v1.KernelTransportService.SetPluginEnabled:output_type -> vantaloom.kernel.v1.SetPluginEnabledResponse
+	21, // 42: vantaloom.kernel.v1.KernelTransportService.DeclareWorkbenchPlugins:output_type -> vantaloom.kernel.v1.DeclareWorkbenchPluginsResponse
+	23, // 43: vantaloom.kernel.v1.KernelTransportService.ReadBlob:output_type -> vantaloom.kernel.v1.ReadBlobResponse
+	25, // 44: vantaloom.kernel.v1.KernelTransportService.ReportPluginPageError:output_type -> vantaloom.kernel.v1.ReportPluginPageErrorResponse
+	27, // 45: vantaloom.kernel.v1.KernelVaultService.PutVaultSecret:output_type -> vantaloom.kernel.v1.PutVaultSecretResponse
+	29, // 46: vantaloom.kernel.v1.KernelVaultService.GetVaultSecret:output_type -> vantaloom.kernel.v1.GetVaultSecretResponse
+	31, // 47: vantaloom.kernel.v1.KernelVaultService.DeleteVaultSecret:output_type -> vantaloom.kernel.v1.DeleteVaultSecretResponse
+	33, // 48: vantaloom.kernel.v1.KernelVaultService.ListVaultSecretKeys:output_type -> vantaloom.kernel.v1.ListVaultSecretKeysResponse
+	36, // [36:49] is the sub-list for method output_type
+	23, // [23:36] is the sub-list for method input_type
+	23, // [23:23] is the sub-list for extension type_name
+	23, // [23:23] is the sub-list for extension extendee
+	0,  // [0:23] is the sub-list for field type_name
 }
 
 func init() { file_vantaloom_kernel_v1_kernel_proto_init() }
@@ -2475,7 +2580,7 @@ func file_vantaloom_kernel_v1_kernel_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_vantaloom_kernel_v1_kernel_proto_rawDesc), len(file_vantaloom_kernel_v1_kernel_proto_rawDesc)),
 			NumEnums:      4,
-			NumMessages:   29,
+			NumMessages:   30,
 			NumExtensions: 0,
 			NumServices:   2,
 		},

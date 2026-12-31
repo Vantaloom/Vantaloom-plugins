@@ -1774,6 +1774,231 @@ func (x *ScoreRollbackCandidatesResponse) GetBatchLimit() uint32 {
 	return 0
 }
 
+// No caller-controlled text crosses this boundary.
+type ContentFeatures struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	SizeBucket     uint32                 `protobuf:"varint,1,opt,name=size_bucket,json=sizeBucket,proto3" json:"size_bucket,omitempty"`
+	RemovedLines   uint32                 `protobuf:"varint,2,opt,name=removed_lines,json=removedLines,proto3" json:"removed_lines,omitempty"`
+	Structured     bool                   `protobuf:"varint,3,opt,name=structured,proto3" json:"structured,omitempty"`
+	HasAuthFields  bool                   `protobuf:"varint,4,opt,name=has_auth_fields,json=hasAuthFields,proto3" json:"has_auth_fields,omitempty"`
+	HasLegalNotice bool                   `protobuf:"varint,5,opt,name=has_legal_notice,json=hasLegalNotice,proto3" json:"has_legal_notice,omitempty"`
+	ToolInput      bool                   `protobuf:"varint,6,opt,name=tool_input,json=toolInput,proto3" json:"tool_input,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ContentFeatures) Reset() {
+	*x = ContentFeatures{}
+	mi := &file_vantaloom_plugins_jev_v1_jev_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ContentFeatures) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ContentFeatures) ProtoMessage() {}
+
+func (x *ContentFeatures) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_jev_v1_jev_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ContentFeatures.ProtoReflect.Descriptor instead.
+func (*ContentFeatures) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_jev_v1_jev_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *ContentFeatures) GetSizeBucket() uint32 {
+	if x != nil {
+		return x.SizeBucket
+	}
+	return 0
+}
+
+func (x *ContentFeatures) GetRemovedLines() uint32 {
+	if x != nil {
+		return x.RemovedLines
+	}
+	return 0
+}
+
+func (x *ContentFeatures) GetStructured() bool {
+	if x != nil {
+		return x.Structured
+	}
+	return false
+}
+
+func (x *ContentFeatures) GetHasAuthFields() bool {
+	if x != nil {
+		return x.HasAuthFields
+	}
+	return false
+}
+
+func (x *ContentFeatures) GetHasLegalNotice() bool {
+	if x != nil {
+		return x.HasLegalNotice
+	}
+	return false
+}
+
+func (x *ContentFeatures) GetToolInput() bool {
+	if x != nil {
+		return x.ToolInput
+	}
+	return false
+}
+
+type ScoreContentRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*ContentFeatures     `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ScoreContentRequest) Reset() {
+	*x = ScoreContentRequest{}
+	mi := &file_vantaloom_plugins_jev_v1_jev_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ScoreContentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ScoreContentRequest) ProtoMessage() {}
+
+func (x *ScoreContentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_jev_v1_jev_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ScoreContentRequest.ProtoReflect.Descriptor instead.
+func (*ScoreContentRequest) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_jev_v1_jev_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *ScoreContentRequest) GetItems() []*ContentFeatures {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+type ContentRisk struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Index         uint32                 `protobuf:"varint,1,opt,name=index,proto3" json:"index,omitempty"`
+	Score         float64                `protobuf:"fixed64,2,opt,name=score,proto3" json:"score,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ContentRisk) Reset() {
+	*x = ContentRisk{}
+	mi := &file_vantaloom_plugins_jev_v1_jev_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ContentRisk) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ContentRisk) ProtoMessage() {}
+
+func (x *ContentRisk) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_jev_v1_jev_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ContentRisk.ProtoReflect.Descriptor instead.
+func (*ContentRisk) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_jev_v1_jev_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *ContentRisk) GetIndex() uint32 {
+	if x != nil {
+		return x.Index
+	}
+	return 0
+}
+
+func (x *ContentRisk) GetScore() float64 {
+	if x != nil {
+		return x.Score
+	}
+	return 0
+}
+
+type ScoreContentResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Scores        []*ContentRisk         `protobuf:"bytes,1,rep,name=scores,proto3" json:"scores,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ScoreContentResponse) Reset() {
+	*x = ScoreContentResponse{}
+	mi := &file_vantaloom_plugins_jev_v1_jev_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ScoreContentResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ScoreContentResponse) ProtoMessage() {}
+
+func (x *ScoreContentResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_jev_v1_jev_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ScoreContentResponse.ProtoReflect.Descriptor instead.
+func (*ScoreContentResponse) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_jev_v1_jev_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *ScoreContentResponse) GetScores() []*ContentRisk {
+	if x != nil {
+		return x.Scores
+	}
+	return nil
+}
+
 var File_vantaloom_plugins_jev_v1_jev_proto protoreflect.FileDescriptor
 
 const file_vantaloom_plugins_jev_v1_jev_proto_rawDesc = "" +
@@ -1922,15 +2147,34 @@ const file_vantaloom_plugins_jev_v1_jev_proto_rawDesc = "" +
 	"\x06scores\x18\x01 \x03(\v2'.vantaloom.plugins.jev.v1.RollbackScoreR\x06scores\x12-\n" +
 	"\x12unavailable_reason\x18\x02 \x01(\tR\x11unavailableReason\x12\x1f\n" +
 	"\vbatch_limit\x18\x03 \x01(\rR\n" +
-	"batchLimit*\x85\x01\n" +
+	"batchLimit\"\xe8\x01\n" +
+	"\x0fContentFeatures\x12\x1f\n" +
+	"\vsize_bucket\x18\x01 \x01(\rR\n" +
+	"sizeBucket\x12#\n" +
+	"\rremoved_lines\x18\x02 \x01(\rR\fremovedLines\x12\x1e\n" +
+	"\n" +
+	"structured\x18\x03 \x01(\bR\n" +
+	"structured\x12&\n" +
+	"\x0fhas_auth_fields\x18\x04 \x01(\bR\rhasAuthFields\x12(\n" +
+	"\x10has_legal_notice\x18\x05 \x01(\bR\x0ehasLegalNotice\x12\x1d\n" +
+	"\n" +
+	"tool_input\x18\x06 \x01(\bR\ttoolInput\"V\n" +
+	"\x13ScoreContentRequest\x12?\n" +
+	"\x05items\x18\x01 \x03(\v2).vantaloom.plugins.jev.v1.ContentFeaturesR\x05items\"9\n" +
+	"\vContentRisk\x12\x14\n" +
+	"\x05index\x18\x01 \x01(\rR\x05index\x12\x14\n" +
+	"\x05score\x18\x02 \x01(\x01R\x05score\"U\n" +
+	"\x14ScoreContentResponse\x12=\n" +
+	"\x06scores\x18\x01 \x03(\v2%.vantaloom.plugins.jev.v1.ContentRiskR\x06scores*\x85\x01\n" +
 	"\bJevPhase\x12\x19\n" +
 	"\x15JEV_PHASE_UNSPECIFIED\x10\x00\x12\x1a\n" +
 	"\x16JEV_PHASE_UNCONFIGURED\x10\x01\x12\x16\n" +
 	"\x12JEV_PHASE_DISABLED\x10\x02\x12\x14\n" +
 	"\x10JEV_PHASE_PAUSED\x10\x03\x12\x14\n" +
-	"\x10JEV_PHASE_ACTIVE\x10\x042\xbb\a\n" +
+	"\x10JEV_PHASE_ACTIVE\x10\x042\xaa\b\n" +
 	"\n" +
-	"JevService\x12\x8e\x01\n" +
+	"JevService\x12m\n" +
+	"\fScoreContent\x12-.vantaloom.plugins.jev.v1.ScoreContentRequest\x1a..vantaloom.plugins.jev.v1.ScoreContentResponse\x12\x8e\x01\n" +
 	"\x17ScoreRollbackCandidates\x128.vantaloom.plugins.jev.v1.ScoreRollbackCandidatesRequest\x1a9.vantaloom.plugins.jev.v1.ScoreRollbackCandidatesResponse\x12s\n" +
 	"\x0eGetJevSettings\x12/.vantaloom.plugins.jev.v1.GetJevSettingsRequest\x1a0.vantaloom.plugins.jev.v1.GetJevSettingsResponse\x12|\n" +
 	"\x11UpdateJevSettings\x122.vantaloom.plugins.jev.v1.UpdateJevSettingsRequest\x1a3.vantaloom.plugins.jev.v1.UpdateJevSettingsResponse\x12m\n" +
@@ -1954,7 +2198,7 @@ func file_vantaloom_plugins_jev_v1_jev_proto_rawDescGZIP() []byte {
 }
 
 var file_vantaloom_plugins_jev_v1_jev_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_vantaloom_plugins_jev_v1_jev_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
+var file_vantaloom_plugins_jev_v1_jev_proto_msgTypes = make([]protoimpl.MessageInfo, 27)
 var file_vantaloom_plugins_jev_v1_jev_proto_goTypes = []any{
 	(JevPhase)(0),                           // 0: vantaloom.plugins.jev.v1.JevPhase
 	(*JevSettings)(nil),                     // 1: vantaloom.plugins.jev.v1.JevSettings
@@ -1980,50 +2224,58 @@ var file_vantaloom_plugins_jev_v1_jev_proto_goTypes = []any{
 	(*RollbackScore)(nil),                   // 21: vantaloom.plugins.jev.v1.RollbackScore
 	(*ScoreRollbackCandidatesRequest)(nil),  // 22: vantaloom.plugins.jev.v1.ScoreRollbackCandidatesRequest
 	(*ScoreRollbackCandidatesResponse)(nil), // 23: vantaloom.plugins.jev.v1.ScoreRollbackCandidatesResponse
-	(*v1.NodeTarget)(nil),                   // 24: vantaloom.common.v1.NodeTarget
-	(*v1.CommandMeta)(nil),                  // 25: vantaloom.common.v1.CommandMeta
+	(*ContentFeatures)(nil),                 // 24: vantaloom.plugins.jev.v1.ContentFeatures
+	(*ScoreContentRequest)(nil),             // 25: vantaloom.plugins.jev.v1.ScoreContentRequest
+	(*ContentRisk)(nil),                     // 26: vantaloom.plugins.jev.v1.ContentRisk
+	(*ScoreContentResponse)(nil),            // 27: vantaloom.plugins.jev.v1.ScoreContentResponse
+	(*v1.NodeTarget)(nil),                   // 28: vantaloom.common.v1.NodeTarget
+	(*v1.CommandMeta)(nil),                  // 29: vantaloom.common.v1.CommandMeta
 }
 var file_vantaloom_plugins_jev_v1_jev_proto_depIdxs = []int32{
-	24, // 0: vantaloom.plugins.jev.v1.GetJevSettingsRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	28, // 0: vantaloom.plugins.jev.v1.GetJevSettingsRequest.target:type_name -> vantaloom.common.v1.NodeTarget
 	1,  // 1: vantaloom.plugins.jev.v1.GetJevSettingsResponse.settings:type_name -> vantaloom.plugins.jev.v1.JevSettings
 	1,  // 2: vantaloom.plugins.jev.v1.GetJevSettingsResponse.defaults:type_name -> vantaloom.plugins.jev.v1.JevSettings
-	25, // 3: vantaloom.plugins.jev.v1.UpdateJevSettingsRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	29, // 3: vantaloom.plugins.jev.v1.UpdateJevSettingsRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	1,  // 4: vantaloom.plugins.jev.v1.UpdateJevSettingsRequest.settings:type_name -> vantaloom.plugins.jev.v1.JevSettings
 	1,  // 5: vantaloom.plugins.jev.v1.UpdateJevSettingsResponse.settings:type_name -> vantaloom.plugins.jev.v1.JevSettings
-	24, // 6: vantaloom.plugins.jev.v1.GetJevStatusRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	28, // 6: vantaloom.plugins.jev.v1.GetJevStatusRequest.target:type_name -> vantaloom.common.v1.NodeTarget
 	0,  // 7: vantaloom.plugins.jev.v1.GetJevStatusResponse.phase:type_name -> vantaloom.plugins.jev.v1.JevPhase
 	4,  // 8: vantaloom.plugins.jev.v1.GetJevStatusResponse.stats:type_name -> vantaloom.plugins.jev.v1.JevStats
 	2,  // 9: vantaloom.plugins.jev.v1.GetJevStatusResponse.domains:type_name -> vantaloom.plugins.jev.v1.JevDomain
-	24, // 10: vantaloom.plugins.jev.v1.ListJevChannelsRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	28, // 10: vantaloom.plugins.jev.v1.ListJevChannelsRequest.target:type_name -> vantaloom.common.v1.NodeTarget
 	12, // 11: vantaloom.plugins.jev.v1.ListJevChannelsResponse.channels:type_name -> vantaloom.plugins.jev.v1.JevChannelOption
-	24, // 12: vantaloom.plugins.jev.v1.TestJevCommandRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	28, // 12: vantaloom.plugins.jev.v1.TestJevCommandRequest.target:type_name -> vantaloom.common.v1.NodeTarget
 	3,  // 13: vantaloom.plugins.jev.v1.TestJevCommandResponse.scores:type_name -> vantaloom.plugins.jev.v1.JevDomainScore
-	24, // 14: vantaloom.plugins.jev.v1.ScoreCommandRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	28, // 14: vantaloom.plugins.jev.v1.ScoreCommandRequest.target:type_name -> vantaloom.common.v1.NodeTarget
 	3,  // 15: vantaloom.plugins.jev.v1.ScoreCommandResponse.scores:type_name -> vantaloom.plugins.jev.v1.JevDomainScore
-	24, // 16: vantaloom.plugins.jev.v1.WarmJevRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	28, // 16: vantaloom.plugins.jev.v1.WarmJevRequest.target:type_name -> vantaloom.common.v1.NodeTarget
 	20, // 17: vantaloom.plugins.jev.v1.ScoreRollbackCandidatesRequest.candidates:type_name -> vantaloom.plugins.jev.v1.RollbackCandidate
 	21, // 18: vantaloom.plugins.jev.v1.ScoreRollbackCandidatesResponse.scores:type_name -> vantaloom.plugins.jev.v1.RollbackScore
-	22, // 19: vantaloom.plugins.jev.v1.JevService.ScoreRollbackCandidates:input_type -> vantaloom.plugins.jev.v1.ScoreRollbackCandidatesRequest
-	5,  // 20: vantaloom.plugins.jev.v1.JevService.GetJevSettings:input_type -> vantaloom.plugins.jev.v1.GetJevSettingsRequest
-	7,  // 21: vantaloom.plugins.jev.v1.JevService.UpdateJevSettings:input_type -> vantaloom.plugins.jev.v1.UpdateJevSettingsRequest
-	9,  // 22: vantaloom.plugins.jev.v1.JevService.GetJevStatus:input_type -> vantaloom.plugins.jev.v1.GetJevStatusRequest
-	11, // 23: vantaloom.plugins.jev.v1.JevService.ListJevChannels:input_type -> vantaloom.plugins.jev.v1.ListJevChannelsRequest
-	14, // 24: vantaloom.plugins.jev.v1.JevService.TestJevCommand:input_type -> vantaloom.plugins.jev.v1.TestJevCommandRequest
-	16, // 25: vantaloom.plugins.jev.v1.JevService.ScoreCommand:input_type -> vantaloom.plugins.jev.v1.ScoreCommandRequest
-	18, // 26: vantaloom.plugins.jev.v1.JevService.WarmJev:input_type -> vantaloom.plugins.jev.v1.WarmJevRequest
-	23, // 27: vantaloom.plugins.jev.v1.JevService.ScoreRollbackCandidates:output_type -> vantaloom.plugins.jev.v1.ScoreRollbackCandidatesResponse
-	6,  // 28: vantaloom.plugins.jev.v1.JevService.GetJevSettings:output_type -> vantaloom.plugins.jev.v1.GetJevSettingsResponse
-	8,  // 29: vantaloom.plugins.jev.v1.JevService.UpdateJevSettings:output_type -> vantaloom.plugins.jev.v1.UpdateJevSettingsResponse
-	10, // 30: vantaloom.plugins.jev.v1.JevService.GetJevStatus:output_type -> vantaloom.plugins.jev.v1.GetJevStatusResponse
-	13, // 31: vantaloom.plugins.jev.v1.JevService.ListJevChannels:output_type -> vantaloom.plugins.jev.v1.ListJevChannelsResponse
-	15, // 32: vantaloom.plugins.jev.v1.JevService.TestJevCommand:output_type -> vantaloom.plugins.jev.v1.TestJevCommandResponse
-	17, // 33: vantaloom.plugins.jev.v1.JevService.ScoreCommand:output_type -> vantaloom.plugins.jev.v1.ScoreCommandResponse
-	19, // 34: vantaloom.plugins.jev.v1.JevService.WarmJev:output_type -> vantaloom.plugins.jev.v1.WarmJevResponse
-	27, // [27:35] is the sub-list for method output_type
-	19, // [19:27] is the sub-list for method input_type
-	19, // [19:19] is the sub-list for extension type_name
-	19, // [19:19] is the sub-list for extension extendee
-	0,  // [0:19] is the sub-list for field type_name
+	24, // 19: vantaloom.plugins.jev.v1.ScoreContentRequest.items:type_name -> vantaloom.plugins.jev.v1.ContentFeatures
+	26, // 20: vantaloom.plugins.jev.v1.ScoreContentResponse.scores:type_name -> vantaloom.plugins.jev.v1.ContentRisk
+	25, // 21: vantaloom.plugins.jev.v1.JevService.ScoreContent:input_type -> vantaloom.plugins.jev.v1.ScoreContentRequest
+	22, // 22: vantaloom.plugins.jev.v1.JevService.ScoreRollbackCandidates:input_type -> vantaloom.plugins.jev.v1.ScoreRollbackCandidatesRequest
+	5,  // 23: vantaloom.plugins.jev.v1.JevService.GetJevSettings:input_type -> vantaloom.plugins.jev.v1.GetJevSettingsRequest
+	7,  // 24: vantaloom.plugins.jev.v1.JevService.UpdateJevSettings:input_type -> vantaloom.plugins.jev.v1.UpdateJevSettingsRequest
+	9,  // 25: vantaloom.plugins.jev.v1.JevService.GetJevStatus:input_type -> vantaloom.plugins.jev.v1.GetJevStatusRequest
+	11, // 26: vantaloom.plugins.jev.v1.JevService.ListJevChannels:input_type -> vantaloom.plugins.jev.v1.ListJevChannelsRequest
+	14, // 27: vantaloom.plugins.jev.v1.JevService.TestJevCommand:input_type -> vantaloom.plugins.jev.v1.TestJevCommandRequest
+	16, // 28: vantaloom.plugins.jev.v1.JevService.ScoreCommand:input_type -> vantaloom.plugins.jev.v1.ScoreCommandRequest
+	18, // 29: vantaloom.plugins.jev.v1.JevService.WarmJev:input_type -> vantaloom.plugins.jev.v1.WarmJevRequest
+	27, // 30: vantaloom.plugins.jev.v1.JevService.ScoreContent:output_type -> vantaloom.plugins.jev.v1.ScoreContentResponse
+	23, // 31: vantaloom.plugins.jev.v1.JevService.ScoreRollbackCandidates:output_type -> vantaloom.plugins.jev.v1.ScoreRollbackCandidatesResponse
+	6,  // 32: vantaloom.plugins.jev.v1.JevService.GetJevSettings:output_type -> vantaloom.plugins.jev.v1.GetJevSettingsResponse
+	8,  // 33: vantaloom.plugins.jev.v1.JevService.UpdateJevSettings:output_type -> vantaloom.plugins.jev.v1.UpdateJevSettingsResponse
+	10, // 34: vantaloom.plugins.jev.v1.JevService.GetJevStatus:output_type -> vantaloom.plugins.jev.v1.GetJevStatusResponse
+	13, // 35: vantaloom.plugins.jev.v1.JevService.ListJevChannels:output_type -> vantaloom.plugins.jev.v1.ListJevChannelsResponse
+	15, // 36: vantaloom.plugins.jev.v1.JevService.TestJevCommand:output_type -> vantaloom.plugins.jev.v1.TestJevCommandResponse
+	17, // 37: vantaloom.plugins.jev.v1.JevService.ScoreCommand:output_type -> vantaloom.plugins.jev.v1.ScoreCommandResponse
+	19, // 38: vantaloom.plugins.jev.v1.JevService.WarmJev:output_type -> vantaloom.plugins.jev.v1.WarmJevResponse
+	30, // [30:39] is the sub-list for method output_type
+	21, // [21:30] is the sub-list for method input_type
+	21, // [21:21] is the sub-list for extension type_name
+	21, // [21:21] is the sub-list for extension extendee
+	0,  // [0:21] is the sub-list for field type_name
 }
 
 func init() { file_vantaloom_plugins_jev_v1_jev_proto_init() }
@@ -2038,7 +2290,7 @@ func file_vantaloom_plugins_jev_v1_jev_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_vantaloom_plugins_jev_v1_jev_proto_rawDesc), len(file_vantaloom_plugins_jev_v1_jev_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   23,
+			NumMessages:   27,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

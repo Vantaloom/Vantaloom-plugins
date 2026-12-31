@@ -83,6 +83,9 @@ const (
 	// AcpHostServiceDecideAcpApprovalProcedure is the fully-qualified name of the AcpHostService's
 	// DecideAcpApproval RPC.
 	AcpHostServiceDecideAcpApprovalProcedure = "/vantaloom.plugins.acp_host.v1.AcpHostService/DecideAcpApproval"
+	// AcpHostServiceManageSessionProcedure is the fully-qualified name of the AcpHostService's
+	// ManageSession RPC.
+	AcpHostServiceManageSessionProcedure = "/vantaloom.plugins.acp_host.v1.AcpHostService/ManageSession"
 	// AcpHostServiceWakeConversationProcedure is the fully-qualified name of the AcpHostService's
 	// WakeConversation RPC.
 	AcpHostServiceWakeConversationProcedure = "/vantaloom.plugins.acp_host.v1.AcpHostService/WakeConversation"
@@ -250,6 +253,7 @@ type AcpHostServiceClient interface {
 	QueryRuntimeQuota(context.Context, *connect.Request[v1.QueryRuntimeQuotaRequest]) (*connect.Response[v1.QueryRuntimeQuotaResponse], error)
 	DecideAcpApproval(context.Context, *connect.Request[v1.DecideAcpApprovalRequest]) (*connect.Response[v1.DecideAcpApprovalResponse], error)
 	// 会话收件箱 / 唤醒 / 提问（inbox.go、wake.go、elicitation.go）
+	ManageSession(context.Context, *connect.Request[v1.ManageSessionRequest]) (*connect.Response[v1.ManageSessionResponse], error)
 	WakeConversation(context.Context, *connect.Request[v1.WakeConversationRequest]) (*connect.Response[v1.WakeConversationResponse], error)
 	RollbackContext(context.Context, *connect.Request[v1.RollbackContextRequest]) (*connect.Response[v1.RollbackContextResponse], error)
 	ListAgentCommands(context.Context, *connect.Request[v1.ListAgentCommandsRequest]) (*connect.Response[v1.ListAgentCommandsResponse], error)
@@ -382,6 +386,12 @@ func NewAcpHostServiceClient(httpClient connect.HTTPClient, baseURL string, opts
 			httpClient,
 			baseURL+AcpHostServiceDecideAcpApprovalProcedure,
 			connect.WithSchema(acpHostServiceMethods.ByName("DecideAcpApproval")),
+			connect.WithClientOptions(opts...),
+		),
+		manageSession: connect.NewClient[v1.ManageSessionRequest, v1.ManageSessionResponse](
+			httpClient,
+			baseURL+AcpHostServiceManageSessionProcedure,
+			connect.WithSchema(acpHostServiceMethods.ByName("ManageSession")),
 			connect.WithClientOptions(opts...),
 		),
 		wakeConversation: connect.NewClient[v1.WakeConversationRequest, v1.WakeConversationResponse](
@@ -548,6 +558,7 @@ type acpHostServiceClient struct {
 	compactSession           *connect.Client[v1.CompactSessionRequest, v1.CompactSessionResponse]
 	queryRuntimeQuota        *connect.Client[v1.QueryRuntimeQuotaRequest, v1.QueryRuntimeQuotaResponse]
 	decideAcpApproval        *connect.Client[v1.DecideAcpApprovalRequest, v1.DecideAcpApprovalResponse]
+	manageSession            *connect.Client[v1.ManageSessionRequest, v1.ManageSessionResponse]
 	wakeConversation         *connect.Client[v1.WakeConversationRequest, v1.WakeConversationResponse]
 	rollbackContext          *connect.Client[v1.RollbackContextRequest, v1.RollbackContextResponse]
 	listAgentCommands        *connect.Client[v1.ListAgentCommandsRequest, v1.ListAgentCommandsResponse]
@@ -648,6 +659,11 @@ func (c *acpHostServiceClient) QueryRuntimeQuota(ctx context.Context, req *conne
 // DecideAcpApproval calls vantaloom.plugins.acp_host.v1.AcpHostService.DecideAcpApproval.
 func (c *acpHostServiceClient) DecideAcpApproval(ctx context.Context, req *connect.Request[v1.DecideAcpApprovalRequest]) (*connect.Response[v1.DecideAcpApprovalResponse], error) {
 	return c.decideAcpApproval.CallUnary(ctx, req)
+}
+
+// ManageSession calls vantaloom.plugins.acp_host.v1.AcpHostService.ManageSession.
+func (c *acpHostServiceClient) ManageSession(ctx context.Context, req *connect.Request[v1.ManageSessionRequest]) (*connect.Response[v1.ManageSessionResponse], error) {
+	return c.manageSession.CallUnary(ctx, req)
 }
 
 // WakeConversation calls vantaloom.plugins.acp_host.v1.AcpHostService.WakeConversation.
@@ -792,6 +808,7 @@ type AcpHostServiceHandler interface {
 	QueryRuntimeQuota(context.Context, *connect.Request[v1.QueryRuntimeQuotaRequest]) (*connect.Response[v1.QueryRuntimeQuotaResponse], error)
 	DecideAcpApproval(context.Context, *connect.Request[v1.DecideAcpApprovalRequest]) (*connect.Response[v1.DecideAcpApprovalResponse], error)
 	// 会话收件箱 / 唤醒 / 提问（inbox.go、wake.go、elicitation.go）
+	ManageSession(context.Context, *connect.Request[v1.ManageSessionRequest]) (*connect.Response[v1.ManageSessionResponse], error)
 	WakeConversation(context.Context, *connect.Request[v1.WakeConversationRequest]) (*connect.Response[v1.WakeConversationResponse], error)
 	RollbackContext(context.Context, *connect.Request[v1.RollbackContextRequest]) (*connect.Response[v1.RollbackContextResponse], error)
 	ListAgentCommands(context.Context, *connect.Request[v1.ListAgentCommandsRequest]) (*connect.Response[v1.ListAgentCommandsResponse], error)
@@ -920,6 +937,12 @@ func NewAcpHostServiceHandler(svc AcpHostServiceHandler, opts ...connect.Handler
 		AcpHostServiceDecideAcpApprovalProcedure,
 		svc.DecideAcpApproval,
 		connect.WithSchema(acpHostServiceMethods.ByName("DecideAcpApproval")),
+		connect.WithHandlerOptions(opts...),
+	)
+	acpHostServiceManageSessionHandler := connect.NewUnaryHandler(
+		AcpHostServiceManageSessionProcedure,
+		svc.ManageSession,
+		connect.WithSchema(acpHostServiceMethods.ByName("ManageSession")),
 		connect.WithHandlerOptions(opts...),
 	)
 	acpHostServiceWakeConversationHandler := connect.NewUnaryHandler(
@@ -1098,6 +1121,8 @@ func NewAcpHostServiceHandler(svc AcpHostServiceHandler, opts ...connect.Handler
 			acpHostServiceQueryRuntimeQuotaHandler.ServeHTTP(w, r)
 		case AcpHostServiceDecideAcpApprovalProcedure:
 			acpHostServiceDecideAcpApprovalHandler.ServeHTTP(w, r)
+		case AcpHostServiceManageSessionProcedure:
+			acpHostServiceManageSessionHandler.ServeHTTP(w, r)
 		case AcpHostServiceWakeConversationProcedure:
 			acpHostServiceWakeConversationHandler.ServeHTTP(w, r)
 		case AcpHostServiceRollbackContextProcedure:
@@ -1213,6 +1238,10 @@ func (UnimplementedAcpHostServiceHandler) QueryRuntimeQuota(context.Context, *co
 
 func (UnimplementedAcpHostServiceHandler) DecideAcpApproval(context.Context, *connect.Request[v1.DecideAcpApprovalRequest]) (*connect.Response[v1.DecideAcpApprovalResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("vantaloom.plugins.acp_host.v1.AcpHostService.DecideAcpApproval is not implemented"))
+}
+
+func (UnimplementedAcpHostServiceHandler) ManageSession(context.Context, *connect.Request[v1.ManageSessionRequest]) (*connect.Response[v1.ManageSessionResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("vantaloom.plugins.acp_host.v1.AcpHostService.ManageSession is not implemented"))
 }
 
 func (UnimplementedAcpHostServiceHandler) WakeConversation(context.Context, *connect.Request[v1.WakeConversationRequest]) (*connect.Response[v1.WakeConversationResponse], error) {

@@ -1,6 +1,6 @@
 # 插件公开面
 
-接口版本 1.3。本文件由 `node apps/workbench/scripts/plugin-surface.mjs gen` 生成，别手改。
+接口版本 1.4。本文件由 `node apps/workbench/scripts/plugin-surface.mjs gen` 生成，别手改。
 
 外部插件和内置插件用的是同一批模块、同一个实例。「扩展点」一节列出所有能登记、能包、能换的位置：
 `ctx.ui.contribute(列表, 条目)` 往列表里加一条，`ctx.ui.contributeSlot(插槽, …)` 往插槽里放界面，
@@ -577,4 +577,4 @@
 
 `COMPANION_DEFAULT_WIDTH` `COMPANION_MIN_WIDTH` `Context` `KERNEL_TOPICS` `PluginViewErrorBoundary` `Seam` `Service` `Slot` `SlotItemErrorBoundary` `TABS_DEFAULT_RATIO` `WorkbenchProvider` `ask` `useBackendTopic` `useConnectionState` `useContributionOwners` `useContributions` `useKernelPlugins` `useManagedPlugins` `useOptionalWorkbench` `useShellState` `useSlotCount` `useTabGroup` `useTabKinds` `useTabsLayout` `useWorkbench`
 
-类型：`BackendService` `CompanionItemOption` `ContributionEntry` `ExternalPluginDescriptor` `KernelPluginState` `LabelText` `ManagedPluginSnapshot` `OpenTabOptions` `PluginDescriptor` `PluginManagerService` `PluginViewErrorBoundaryProps` `PluginViewFallbackProps` `RailIconSource` `RailItemOption` `RailSection` `SeamWrapper` `ShellActivityEntry` `ShellService` `ShellSnapshot` `SlotItem` `TabCloseBlock` `TabGroupSnapshot` `TabInstance` `TabKindOption` `TabRenderProps` `TabsLayoutSnapshot` `TabsService` `TopicDeliveryEvent` `UIService` `WorkbenchConnectionPhase` `WorkbenchConnectionSnapshot` `WorkbenchTransport`
+类型：`BackendService` `CompanionItemOption` `ContributionEntry` `ExternalPluginDescriptor` `KernelPluginState` `LabelText` `ManagedPluginSnapshot` `OpenTabOptions` `PluginContribution` `PluginDescriptor` `PluginManagerService` `PluginViewErrorBoundaryProps` `PluginViewFallbackProps` `RailIconSource` `RailItemOption` `RailSection` `SeamWrapper` `ShellActivityEntry` `ShellService` `ShellSnapshot` `SlotItem` `TabCloseBlock` `TabGroupSnapshot` `TabInstance` `TabKindOption` `TabRenderProps` `TabsLayoutSnapshot` `TabsService` `TopicDeliveryEvent` `UIService` `WorkbenchConnectionPhase` `WorkbenchConnectionSnapshot` `WorkbenchTransport`

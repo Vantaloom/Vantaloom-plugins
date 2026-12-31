@@ -109,6 +109,18 @@ export declare type PluginStateSummary = Message<"vantaloom.kernel.v1.PluginStat
    * @generated from field: repeated string off_needs = 17;
    */
   offNeeds: string[];
+
+  /**
+   * 当前节点上此插件声明的数据入口，协议由扩展点拥有者定义。
+   *
+   * @generated from field: repeated vantaloom.kernel.v1.PluginContribution contributions = 18;
+   */
+  contributions: PluginContribution[];
+
+  /**
+   * @generated from field: string display_name = 19;
+   */
+  displayName: string;
 };
 
 /**
@@ -116,6 +128,42 @@ export declare type PluginStateSummary = Message<"vantaloom.kernel.v1.PluginStat
  * Use `create(PluginStateSummarySchema)` to create a new message.
  */
 export declare const PluginStateSummarySchema: GenMessage<PluginStateSummary>;
+
+/**
+ * @generated from message vantaloom.kernel.v1.PluginContribution
+ */
+export declare type PluginContribution = Message<"vantaloom.kernel.v1.PluginContribution"> & {
+  /**
+   * @generated from field: string point = 1;
+   */
+  point: string;
+
+  /**
+   * @generated from field: string id = 2;
+   */
+  id: string;
+
+  /**
+   * @generated from field: uint32 protocol = 3;
+   */
+  protocol: number;
+
+  /**
+   * @generated from field: repeated string operations = 4;
+   */
+  operations: string[];
+
+  /**
+   * @generated from field: string label = 5;
+   */
+  label: string;
+};
+
+/**
+ * Describes the message vantaloom.kernel.v1.PluginContribution.
+ * Use `create(PluginContributionSchema)` to create a new message.
+ */
+export declare const PluginContributionSchema: GenMessage<PluginContribution>;
 
 /**
  * 握手协商请求。

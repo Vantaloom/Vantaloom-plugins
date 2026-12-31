@@ -3224,7 +3224,7 @@ const file_vantaloom_plugins_acp_host_v1_acp_host_proto_rawDesc = "" +
 	"\x16ManageRollbackResponse\x12N\n" +
 	"\x06result\x18\x01 \x01(\v26.vantaloom.plugins.acp_host.v1.RollbackContextResponseR\x06result2\xa5\x01\n" +
 	"\x17AgentTurnContextService\x12\x89\x01\n" +
-	"\x12ProvideTurnContext\x128.vantaloom.plugins.acp_host.v1.ProvideTurnContextRequest\x1a9.vantaloom.plugins.acp_host.v1.ProvideTurnContextResponse2\x9d*\n" +
+	"\x12ProvideTurnContext\x128.vantaloom.plugins.acp_host.v1.ProvideTurnContextRequest\x1a9.vantaloom.plugins.acp_host.v1.ProvideTurnContextResponse2\x99+\n" +
 	"\x0eAcpHostService\x12}\n" +
 	"\x0eManageRollback\x124.vantaloom.plugins.acp_host.v1.ManageRollbackRequest\x1a5.vantaloom.plugins.acp_host.v1.ManageRollbackResponse\x12\x86\x01\n" +
 	"\x11ListAgentRuntimes\x127.vantaloom.plugins.acp_host.v1.ListAgentRuntimesRequest\x1a8.vantaloom.plugins.acp_host.v1.ListAgentRuntimesResponse\x12\x89\x01\n" +
@@ -3241,7 +3241,8 @@ const file_vantaloom_plugins_acp_host_v1_acp_host_proto_rawDesc = "" +
 	"\fCloseSession\x122.vantaloom.plugins.acp_host.v1.CloseSessionRequest\x1a3.vantaloom.plugins.acp_host.v1.CloseSessionResponse\x12}\n" +
 	"\x0eCompactSession\x124.vantaloom.plugins.acp_host.v1.CompactSessionRequest\x1a5.vantaloom.plugins.acp_host.v1.CompactSessionResponse\x12\x86\x01\n" +
 	"\x11QueryRuntimeQuota\x127.vantaloom.plugins.acp_host.v1.QueryRuntimeQuotaRequest\x1a8.vantaloom.plugins.acp_host.v1.QueryRuntimeQuotaResponse\x12\x86\x01\n" +
-	"\x11DecideAcpApproval\x127.vantaloom.plugins.acp_host.v1.DecideAcpApprovalRequest\x1a8.vantaloom.plugins.acp_host.v1.DecideAcpApprovalResponse\x12\x83\x01\n" +
+	"\x11DecideAcpApproval\x127.vantaloom.plugins.acp_host.v1.DecideAcpApprovalRequest\x1a8.vantaloom.plugins.acp_host.v1.DecideAcpApprovalResponse\x12z\n" +
+	"\rManageSession\x123.vantaloom.plugins.acp_host.v1.ManageSessionRequest\x1a4.vantaloom.plugins.acp_host.v1.ManageSessionResponse\x12\x83\x01\n" +
 	"\x10WakeConversation\x126.vantaloom.plugins.acp_host.v1.WakeConversationRequest\x1a7.vantaloom.plugins.acp_host.v1.WakeConversationResponse\x12\x80\x01\n" +
 	"\x0fRollbackContext\x125.vantaloom.plugins.acp_host.v1.RollbackContextRequest\x1a6.vantaloom.plugins.acp_host.v1.RollbackContextResponse\x12\x86\x01\n" +
 	"\x11ListAgentCommands\x127.vantaloom.plugins.acp_host.v1.ListAgentCommandsRequest\x1a8.vantaloom.plugins.acp_host.v1.ListAgentCommandsResponse\x12}\n" +
@@ -3335,44 +3336,46 @@ var file_vantaloom_plugins_acp_host_v1_acp_host_proto_goTypes = []any{
 	(*CancelTurnRequest)(nil),                // 50: vantaloom.plugins.acp_host.v1.CancelTurnRequest
 	(*CloseSessionRequest)(nil),              // 51: vantaloom.plugins.acp_host.v1.CloseSessionRequest
 	(*DecideAcpApprovalRequest)(nil),         // 52: vantaloom.plugins.acp_host.v1.DecideAcpApprovalRequest
-	(*WakeConversationRequest)(nil),          // 53: vantaloom.plugins.acp_host.v1.WakeConversationRequest
-	(*ListAgentCommandsRequest)(nil),         // 54: vantaloom.plugins.acp_host.v1.ListAgentCommandsRequest
-	(*ListAgentTasksRequest)(nil),            // 55: vantaloom.plugins.acp_host.v1.ListAgentTasksRequest
-	(*StopAgentTaskRequest)(nil),             // 56: vantaloom.plugins.acp_host.v1.StopAgentTaskRequest
-	(*ReadAgentTaskOutputRequest)(nil),       // 57: vantaloom.plugins.acp_host.v1.ReadAgentTaskOutputRequest
-	(*InspectSessionRequest)(nil),            // 58: vantaloom.plugins.acp_host.v1.InspectSessionRequest
-	(*ListAgentContextSourcesRequest)(nil),   // 59: vantaloom.plugins.acp_host.v1.ListAgentContextSourcesRequest
-	(*SetSessionToolEnabledRequest)(nil),     // 60: vantaloom.plugins.acp_host.v1.SetSessionToolEnabledRequest
-	(*RefreshInboxRequest)(nil),              // 61: vantaloom.plugins.acp_host.v1.RefreshInboxRequest
-	(*AnswerElicitationRequest)(nil),         // 62: vantaloom.plugins.acp_host.v1.AnswerElicitationRequest
-	(*TouchElicitationRequest)(nil),          // 63: vantaloom.plugins.acp_host.v1.TouchElicitationRequest
-	(*ListPendingInputsRequest)(nil),         // 64: vantaloom.plugins.acp_host.v1.ListPendingInputsRequest
-	(*SetNextTurnSettingsRequest)(nil),       // 65: vantaloom.plugins.acp_host.v1.SetNextTurnSettingsRequest
-	(*ListRuntimeOverridesRequest)(nil),      // 66: vantaloom.plugins.acp_host.v1.ListRuntimeOverridesRequest
-	(*UpsertRuntimeOverrideRequest)(nil),     // 67: vantaloom.plugins.acp_host.v1.UpsertRuntimeOverrideRequest
-	(*DeleteRuntimeOverrideRequest)(nil),     // 68: vantaloom.plugins.acp_host.v1.DeleteRuntimeOverrideRequest
-	(*ListAgentRuntimesResponse)(nil),        // 69: vantaloom.plugins.acp_host.v1.ListAgentRuntimesResponse
-	(*StartTurnResponse)(nil),                // 70: vantaloom.plugins.acp_host.v1.StartTurnResponse
-	(*SteerTurnResponse)(nil),                // 71: vantaloom.plugins.acp_host.v1.SteerTurnResponse
-	(*CancelTurnResponse)(nil),               // 72: vantaloom.plugins.acp_host.v1.CancelTurnResponse
-	(*CloseSessionResponse)(nil),             // 73: vantaloom.plugins.acp_host.v1.CloseSessionResponse
-	(*DecideAcpApprovalResponse)(nil),        // 74: vantaloom.plugins.acp_host.v1.DecideAcpApprovalResponse
-	(*WakeConversationResponse)(nil),         // 75: vantaloom.plugins.acp_host.v1.WakeConversationResponse
-	(*ListAgentCommandsResponse)(nil),        // 76: vantaloom.plugins.acp_host.v1.ListAgentCommandsResponse
-	(*ListAgentTasksResponse)(nil),           // 77: vantaloom.plugins.acp_host.v1.ListAgentTasksResponse
-	(*StopAgentTaskResponse)(nil),            // 78: vantaloom.plugins.acp_host.v1.StopAgentTaskResponse
-	(*ReadAgentTaskOutputResponse)(nil),      // 79: vantaloom.plugins.acp_host.v1.ReadAgentTaskOutputResponse
-	(*InspectSessionResponse)(nil),           // 80: vantaloom.plugins.acp_host.v1.InspectSessionResponse
-	(*ListAgentContextSourcesResponse)(nil),  // 81: vantaloom.plugins.acp_host.v1.ListAgentContextSourcesResponse
-	(*SetSessionToolEnabledResponse)(nil),    // 82: vantaloom.plugins.acp_host.v1.SetSessionToolEnabledResponse
-	(*RefreshInboxResponse)(nil),             // 83: vantaloom.plugins.acp_host.v1.RefreshInboxResponse
-	(*AnswerElicitationResponse)(nil),        // 84: vantaloom.plugins.acp_host.v1.AnswerElicitationResponse
-	(*TouchElicitationResponse)(nil),         // 85: vantaloom.plugins.acp_host.v1.TouchElicitationResponse
-	(*ListPendingInputsResponse)(nil),        // 86: vantaloom.plugins.acp_host.v1.ListPendingInputsResponse
-	(*SetNextTurnSettingsResponse)(nil),      // 87: vantaloom.plugins.acp_host.v1.SetNextTurnSettingsResponse
-	(*ListRuntimeOverridesResponse)(nil),     // 88: vantaloom.plugins.acp_host.v1.ListRuntimeOverridesResponse
-	(*UpsertRuntimeOverrideResponse)(nil),    // 89: vantaloom.plugins.acp_host.v1.UpsertRuntimeOverrideResponse
-	(*DeleteRuntimeOverrideResponse)(nil),    // 90: vantaloom.plugins.acp_host.v1.DeleteRuntimeOverrideResponse
+	(*ManageSessionRequest)(nil),             // 53: vantaloom.plugins.acp_host.v1.ManageSessionRequest
+	(*WakeConversationRequest)(nil),          // 54: vantaloom.plugins.acp_host.v1.WakeConversationRequest
+	(*ListAgentCommandsRequest)(nil),         // 55: vantaloom.plugins.acp_host.v1.ListAgentCommandsRequest
+	(*ListAgentTasksRequest)(nil),            // 56: vantaloom.plugins.acp_host.v1.ListAgentTasksRequest
+	(*StopAgentTaskRequest)(nil),             // 57: vantaloom.plugins.acp_host.v1.StopAgentTaskRequest
+	(*ReadAgentTaskOutputRequest)(nil),       // 58: vantaloom.plugins.acp_host.v1.ReadAgentTaskOutputRequest
+	(*InspectSessionRequest)(nil),            // 59: vantaloom.plugins.acp_host.v1.InspectSessionRequest
+	(*ListAgentContextSourcesRequest)(nil),   // 60: vantaloom.plugins.acp_host.v1.ListAgentContextSourcesRequest
+	(*SetSessionToolEnabledRequest)(nil),     // 61: vantaloom.plugins.acp_host.v1.SetSessionToolEnabledRequest
+	(*RefreshInboxRequest)(nil),              // 62: vantaloom.plugins.acp_host.v1.RefreshInboxRequest
+	(*AnswerElicitationRequest)(nil),         // 63: vantaloom.plugins.acp_host.v1.AnswerElicitationRequest
+	(*TouchElicitationRequest)(nil),          // 64: vantaloom.plugins.acp_host.v1.TouchElicitationRequest
+	(*ListPendingInputsRequest)(nil),         // 65: vantaloom.plugins.acp_host.v1.ListPendingInputsRequest
+	(*SetNextTurnSettingsRequest)(nil),       // 66: vantaloom.plugins.acp_host.v1.SetNextTurnSettingsRequest
+	(*ListRuntimeOverridesRequest)(nil),      // 67: vantaloom.plugins.acp_host.v1.ListRuntimeOverridesRequest
+	(*UpsertRuntimeOverrideRequest)(nil),     // 68: vantaloom.plugins.acp_host.v1.UpsertRuntimeOverrideRequest
+	(*DeleteRuntimeOverrideRequest)(nil),     // 69: vantaloom.plugins.acp_host.v1.DeleteRuntimeOverrideRequest
+	(*ListAgentRuntimesResponse)(nil),        // 70: vantaloom.plugins.acp_host.v1.ListAgentRuntimesResponse
+	(*StartTurnResponse)(nil),                // 71: vantaloom.plugins.acp_host.v1.StartTurnResponse
+	(*SteerTurnResponse)(nil),                // 72: vantaloom.plugins.acp_host.v1.SteerTurnResponse
+	(*CancelTurnResponse)(nil),               // 73: vantaloom.plugins.acp_host.v1.CancelTurnResponse
+	(*CloseSessionResponse)(nil),             // 74: vantaloom.plugins.acp_host.v1.CloseSessionResponse
+	(*DecideAcpApprovalResponse)(nil),        // 75: vantaloom.plugins.acp_host.v1.DecideAcpApprovalResponse
+	(*ManageSessionResponse)(nil),            // 76: vantaloom.plugins.acp_host.v1.ManageSessionResponse
+	(*WakeConversationResponse)(nil),         // 77: vantaloom.plugins.acp_host.v1.WakeConversationResponse
+	(*ListAgentCommandsResponse)(nil),        // 78: vantaloom.plugins.acp_host.v1.ListAgentCommandsResponse
+	(*ListAgentTasksResponse)(nil),           // 79: vantaloom.plugins.acp_host.v1.ListAgentTasksResponse
+	(*StopAgentTaskResponse)(nil),            // 80: vantaloom.plugins.acp_host.v1.StopAgentTaskResponse
+	(*ReadAgentTaskOutputResponse)(nil),      // 81: vantaloom.plugins.acp_host.v1.ReadAgentTaskOutputResponse
+	(*InspectSessionResponse)(nil),           // 82: vantaloom.plugins.acp_host.v1.InspectSessionResponse
+	(*ListAgentContextSourcesResponse)(nil),  // 83: vantaloom.plugins.acp_host.v1.ListAgentContextSourcesResponse
+	(*SetSessionToolEnabledResponse)(nil),    // 84: vantaloom.plugins.acp_host.v1.SetSessionToolEnabledResponse
+	(*RefreshInboxResponse)(nil),             // 85: vantaloom.plugins.acp_host.v1.RefreshInboxResponse
+	(*AnswerElicitationResponse)(nil),        // 86: vantaloom.plugins.acp_host.v1.AnswerElicitationResponse
+	(*TouchElicitationResponse)(nil),         // 87: vantaloom.plugins.acp_host.v1.TouchElicitationResponse
+	(*ListPendingInputsResponse)(nil),        // 88: vantaloom.plugins.acp_host.v1.ListPendingInputsResponse
+	(*SetNextTurnSettingsResponse)(nil),      // 89: vantaloom.plugins.acp_host.v1.SetNextTurnSettingsResponse
+	(*ListRuntimeOverridesResponse)(nil),     // 90: vantaloom.plugins.acp_host.v1.ListRuntimeOverridesResponse
+	(*UpsertRuntimeOverrideResponse)(nil),    // 91: vantaloom.plugins.acp_host.v1.UpsertRuntimeOverrideResponse
+	(*DeleteRuntimeOverrideResponse)(nil),    // 92: vantaloom.plugins.acp_host.v1.DeleteRuntimeOverrideResponse
 }
 var file_vantaloom_plugins_acp_host_v1_acp_host_proto_depIdxs = []int32{
 	36, // 0: vantaloom.plugins.acp_host.v1.ListExternalSessionsRequest.target:type_name -> vantaloom.common.v1.NodeTarget
@@ -3422,72 +3425,74 @@ var file_vantaloom_plugins_acp_host_v1_acp_host_proto_depIdxs = []int32{
 	23, // 44: vantaloom.plugins.acp_host.v1.AcpHostService.CompactSession:input_type -> vantaloom.plugins.acp_host.v1.CompactSessionRequest
 	25, // 45: vantaloom.plugins.acp_host.v1.AcpHostService.QueryRuntimeQuota:input_type -> vantaloom.plugins.acp_host.v1.QueryRuntimeQuotaRequest
 	52, // 46: vantaloom.plugins.acp_host.v1.AcpHostService.DecideAcpApproval:input_type -> vantaloom.plugins.acp_host.v1.DecideAcpApprovalRequest
-	53, // 47: vantaloom.plugins.acp_host.v1.AcpHostService.WakeConversation:input_type -> vantaloom.plugins.acp_host.v1.WakeConversationRequest
-	45, // 48: vantaloom.plugins.acp_host.v1.AcpHostService.RollbackContext:input_type -> vantaloom.plugins.acp_host.v1.RollbackContextRequest
-	54, // 49: vantaloom.plugins.acp_host.v1.AcpHostService.ListAgentCommands:input_type -> vantaloom.plugins.acp_host.v1.ListAgentCommandsRequest
-	55, // 50: vantaloom.plugins.acp_host.v1.AcpHostService.ListAgentTasks:input_type -> vantaloom.plugins.acp_host.v1.ListAgentTasksRequest
-	56, // 51: vantaloom.plugins.acp_host.v1.AcpHostService.StopAgentTask:input_type -> vantaloom.plugins.acp_host.v1.StopAgentTaskRequest
-	57, // 52: vantaloom.plugins.acp_host.v1.AcpHostService.ReadAgentTaskOutput:input_type -> vantaloom.plugins.acp_host.v1.ReadAgentTaskOutputRequest
-	58, // 53: vantaloom.plugins.acp_host.v1.AcpHostService.InspectSession:input_type -> vantaloom.plugins.acp_host.v1.InspectSessionRequest
-	59, // 54: vantaloom.plugins.acp_host.v1.AcpHostService.ListAgentContextSources:input_type -> vantaloom.plugins.acp_host.v1.ListAgentContextSourcesRequest
-	60, // 55: vantaloom.plugins.acp_host.v1.AcpHostService.SetSessionToolEnabled:input_type -> vantaloom.plugins.acp_host.v1.SetSessionToolEnabledRequest
-	61, // 56: vantaloom.plugins.acp_host.v1.AcpHostService.RefreshInbox:input_type -> vantaloom.plugins.acp_host.v1.RefreshInboxRequest
-	62, // 57: vantaloom.plugins.acp_host.v1.AcpHostService.AnswerElicitation:input_type -> vantaloom.plugins.acp_host.v1.AnswerElicitationRequest
-	63, // 58: vantaloom.plugins.acp_host.v1.AcpHostService.TouchElicitation:input_type -> vantaloom.plugins.acp_host.v1.TouchElicitationRequest
-	64, // 59: vantaloom.plugins.acp_host.v1.AcpHostService.ListPendingInputs:input_type -> vantaloom.plugins.acp_host.v1.ListPendingInputsRequest
-	65, // 60: vantaloom.plugins.acp_host.v1.AcpHostService.SetNextTurnSettings:input_type -> vantaloom.plugins.acp_host.v1.SetNextTurnSettingsRequest
-	66, // 61: vantaloom.plugins.acp_host.v1.AcpHostService.ListRuntimeOverrides:input_type -> vantaloom.plugins.acp_host.v1.ListRuntimeOverridesRequest
-	67, // 62: vantaloom.plugins.acp_host.v1.AcpHostService.UpsertRuntimeOverride:input_type -> vantaloom.plugins.acp_host.v1.UpsertRuntimeOverrideRequest
-	68, // 63: vantaloom.plugins.acp_host.v1.AcpHostService.DeleteRuntimeOverride:input_type -> vantaloom.plugins.acp_host.v1.DeleteRuntimeOverrideRequest
-	21, // 64: vantaloom.plugins.acp_host.v1.AcpHostService.GetRuntimeDirectApiKey:input_type -> vantaloom.plugins.acp_host.v1.GetRuntimeDirectApiKeyRequest
-	0,  // 65: vantaloom.plugins.acp_host.v1.AcpHostService.ListExternalSessions:input_type -> vantaloom.plugins.acp_host.v1.ListExternalSessionsRequest
-	2,  // 66: vantaloom.plugins.acp_host.v1.AcpHostService.ScanExternalSessions:input_type -> vantaloom.plugins.acp_host.v1.ScanExternalSessionsRequest
-	4,  // 67: vantaloom.plugins.acp_host.v1.AcpHostService.ImportExternalSession:input_type -> vantaloom.plugins.acp_host.v1.ImportExternalSessionRequest
-	6,  // 68: vantaloom.plugins.acp_host.v1.AcpHostService.ExportExternalSession:input_type -> vantaloom.plugins.acp_host.v1.ExportExternalSessionRequest
-	29, // 69: vantaloom.plugins.acp_host.v1.AcpHostService.AskPendingCallReflection:input_type -> vantaloom.plugins.acp_host.v1.AskPendingCallReflectionRequest
-	32, // 70: vantaloom.plugins.acp_host.v1.AcpHostService.MarkToolCallPhase:input_type -> vantaloom.plugins.acp_host.v1.MarkToolCallPhaseRequest
-	28, // 71: vantaloom.plugins.acp_host.v1.AgentTurnContextService.ProvideTurnContext:output_type -> vantaloom.plugins.acp_host.v1.ProvideTurnContextResponse
-	35, // 72: vantaloom.plugins.acp_host.v1.AcpHostService.ManageRollback:output_type -> vantaloom.plugins.acp_host.v1.ManageRollbackResponse
-	69, // 73: vantaloom.plugins.acp_host.v1.AcpHostService.ListAgentRuntimes:output_type -> vantaloom.plugins.acp_host.v1.ListAgentRuntimesResponse
-	9,  // 74: vantaloom.plugins.acp_host.v1.AcpHostService.ProbeRuntimeModels:output_type -> vantaloom.plugins.acp_host.v1.ProbeRuntimeModelsResponse
-	11, // 75: vantaloom.plugins.acp_host.v1.AcpHostService.ResolveRuntimeDownload:output_type -> vantaloom.plugins.acp_host.v1.ResolveRuntimeDownloadResponse
-	13, // 76: vantaloom.plugins.acp_host.v1.AcpHostService.InstallDownloadedRuntime:output_type -> vantaloom.plugins.acp_host.v1.InstallDownloadedRuntimeResponse
-	16, // 77: vantaloom.plugins.acp_host.v1.AcpHostService.CheckRuntimeInstall:output_type -> vantaloom.plugins.acp_host.v1.CheckRuntimeInstallResponse
-	18, // 78: vantaloom.plugins.acp_host.v1.AcpHostService.StopRuntimeSessions:output_type -> vantaloom.plugins.acp_host.v1.StopRuntimeSessionsResponse
-	20, // 79: vantaloom.plugins.acp_host.v1.AcpHostService.CancelRuntimeInstall:output_type -> vantaloom.plugins.acp_host.v1.CancelRuntimeInstallResponse
-	70, // 80: vantaloom.plugins.acp_host.v1.AcpHostService.StartTurn:output_type -> vantaloom.plugins.acp_host.v1.StartTurnResponse
-	71, // 81: vantaloom.plugins.acp_host.v1.AcpHostService.SteerTurn:output_type -> vantaloom.plugins.acp_host.v1.SteerTurnResponse
-	72, // 82: vantaloom.plugins.acp_host.v1.AcpHostService.CancelTurn:output_type -> vantaloom.plugins.acp_host.v1.CancelTurnResponse
-	73, // 83: vantaloom.plugins.acp_host.v1.AcpHostService.CloseSession:output_type -> vantaloom.plugins.acp_host.v1.CloseSessionResponse
-	24, // 84: vantaloom.plugins.acp_host.v1.AcpHostService.CompactSession:output_type -> vantaloom.plugins.acp_host.v1.CompactSessionResponse
-	26, // 85: vantaloom.plugins.acp_host.v1.AcpHostService.QueryRuntimeQuota:output_type -> vantaloom.plugins.acp_host.v1.QueryRuntimeQuotaResponse
-	74, // 86: vantaloom.plugins.acp_host.v1.AcpHostService.DecideAcpApproval:output_type -> vantaloom.plugins.acp_host.v1.DecideAcpApprovalResponse
-	75, // 87: vantaloom.plugins.acp_host.v1.AcpHostService.WakeConversation:output_type -> vantaloom.plugins.acp_host.v1.WakeConversationResponse
-	46, // 88: vantaloom.plugins.acp_host.v1.AcpHostService.RollbackContext:output_type -> vantaloom.plugins.acp_host.v1.RollbackContextResponse
-	76, // 89: vantaloom.plugins.acp_host.v1.AcpHostService.ListAgentCommands:output_type -> vantaloom.plugins.acp_host.v1.ListAgentCommandsResponse
-	77, // 90: vantaloom.plugins.acp_host.v1.AcpHostService.ListAgentTasks:output_type -> vantaloom.plugins.acp_host.v1.ListAgentTasksResponse
-	78, // 91: vantaloom.plugins.acp_host.v1.AcpHostService.StopAgentTask:output_type -> vantaloom.plugins.acp_host.v1.StopAgentTaskResponse
-	79, // 92: vantaloom.plugins.acp_host.v1.AcpHostService.ReadAgentTaskOutput:output_type -> vantaloom.plugins.acp_host.v1.ReadAgentTaskOutputResponse
-	80, // 93: vantaloom.plugins.acp_host.v1.AcpHostService.InspectSession:output_type -> vantaloom.plugins.acp_host.v1.InspectSessionResponse
-	81, // 94: vantaloom.plugins.acp_host.v1.AcpHostService.ListAgentContextSources:output_type -> vantaloom.plugins.acp_host.v1.ListAgentContextSourcesResponse
-	82, // 95: vantaloom.plugins.acp_host.v1.AcpHostService.SetSessionToolEnabled:output_type -> vantaloom.plugins.acp_host.v1.SetSessionToolEnabledResponse
-	83, // 96: vantaloom.plugins.acp_host.v1.AcpHostService.RefreshInbox:output_type -> vantaloom.plugins.acp_host.v1.RefreshInboxResponse
-	84, // 97: vantaloom.plugins.acp_host.v1.AcpHostService.AnswerElicitation:output_type -> vantaloom.plugins.acp_host.v1.AnswerElicitationResponse
-	85, // 98: vantaloom.plugins.acp_host.v1.AcpHostService.TouchElicitation:output_type -> vantaloom.plugins.acp_host.v1.TouchElicitationResponse
-	86, // 99: vantaloom.plugins.acp_host.v1.AcpHostService.ListPendingInputs:output_type -> vantaloom.plugins.acp_host.v1.ListPendingInputsResponse
-	87, // 100: vantaloom.plugins.acp_host.v1.AcpHostService.SetNextTurnSettings:output_type -> vantaloom.plugins.acp_host.v1.SetNextTurnSettingsResponse
-	88, // 101: vantaloom.plugins.acp_host.v1.AcpHostService.ListRuntimeOverrides:output_type -> vantaloom.plugins.acp_host.v1.ListRuntimeOverridesResponse
-	89, // 102: vantaloom.plugins.acp_host.v1.AcpHostService.UpsertRuntimeOverride:output_type -> vantaloom.plugins.acp_host.v1.UpsertRuntimeOverrideResponse
-	90, // 103: vantaloom.plugins.acp_host.v1.AcpHostService.DeleteRuntimeOverride:output_type -> vantaloom.plugins.acp_host.v1.DeleteRuntimeOverrideResponse
-	22, // 104: vantaloom.plugins.acp_host.v1.AcpHostService.GetRuntimeDirectApiKey:output_type -> vantaloom.plugins.acp_host.v1.GetRuntimeDirectApiKeyResponse
-	1,  // 105: vantaloom.plugins.acp_host.v1.AcpHostService.ListExternalSessions:output_type -> vantaloom.plugins.acp_host.v1.ListExternalSessionsResponse
-	3,  // 106: vantaloom.plugins.acp_host.v1.AcpHostService.ScanExternalSessions:output_type -> vantaloom.plugins.acp_host.v1.ScanExternalSessionsResponse
-	5,  // 107: vantaloom.plugins.acp_host.v1.AcpHostService.ImportExternalSession:output_type -> vantaloom.plugins.acp_host.v1.ImportExternalSessionResponse
-	7,  // 108: vantaloom.plugins.acp_host.v1.AcpHostService.ExportExternalSession:output_type -> vantaloom.plugins.acp_host.v1.ExportExternalSessionResponse
-	31, // 109: vantaloom.plugins.acp_host.v1.AcpHostService.AskPendingCallReflection:output_type -> vantaloom.plugins.acp_host.v1.AskPendingCallReflectionResponse
-	33, // 110: vantaloom.plugins.acp_host.v1.AcpHostService.MarkToolCallPhase:output_type -> vantaloom.plugins.acp_host.v1.MarkToolCallPhaseResponse
-	71, // [71:111] is the sub-list for method output_type
-	31, // [31:71] is the sub-list for method input_type
+	53, // 47: vantaloom.plugins.acp_host.v1.AcpHostService.ManageSession:input_type -> vantaloom.plugins.acp_host.v1.ManageSessionRequest
+	54, // 48: vantaloom.plugins.acp_host.v1.AcpHostService.WakeConversation:input_type -> vantaloom.plugins.acp_host.v1.WakeConversationRequest
+	45, // 49: vantaloom.plugins.acp_host.v1.AcpHostService.RollbackContext:input_type -> vantaloom.plugins.acp_host.v1.RollbackContextRequest
+	55, // 50: vantaloom.plugins.acp_host.v1.AcpHostService.ListAgentCommands:input_type -> vantaloom.plugins.acp_host.v1.ListAgentCommandsRequest
+	56, // 51: vantaloom.plugins.acp_host.v1.AcpHostService.ListAgentTasks:input_type -> vantaloom.plugins.acp_host.v1.ListAgentTasksRequest
+	57, // 52: vantaloom.plugins.acp_host.v1.AcpHostService.StopAgentTask:input_type -> vantaloom.plugins.acp_host.v1.StopAgentTaskRequest
+	58, // 53: vantaloom.plugins.acp_host.v1.AcpHostService.ReadAgentTaskOutput:input_type -> vantaloom.plugins.acp_host.v1.ReadAgentTaskOutputRequest
+	59, // 54: vantaloom.plugins.acp_host.v1.AcpHostService.InspectSession:input_type -> vantaloom.plugins.acp_host.v1.InspectSessionRequest
+	60, // 55: vantaloom.plugins.acp_host.v1.AcpHostService.ListAgentContextSources:input_type -> vantaloom.plugins.acp_host.v1.ListAgentContextSourcesRequest
+	61, // 56: vantaloom.plugins.acp_host.v1.AcpHostService.SetSessionToolEnabled:input_type -> vantaloom.plugins.acp_host.v1.SetSessionToolEnabledRequest
+	62, // 57: vantaloom.plugins.acp_host.v1.AcpHostService.RefreshInbox:input_type -> vantaloom.plugins.acp_host.v1.RefreshInboxRequest
+	63, // 58: vantaloom.plugins.acp_host.v1.AcpHostService.AnswerElicitation:input_type -> vantaloom.plugins.acp_host.v1.AnswerElicitationRequest
+	64, // 59: vantaloom.plugins.acp_host.v1.AcpHostService.TouchElicitation:input_type -> vantaloom.plugins.acp_host.v1.TouchElicitationRequest
+	65, // 60: vantaloom.plugins.acp_host.v1.AcpHostService.ListPendingInputs:input_type -> vantaloom.plugins.acp_host.v1.ListPendingInputsRequest
+	66, // 61: vantaloom.plugins.acp_host.v1.AcpHostService.SetNextTurnSettings:input_type -> vantaloom.plugins.acp_host.v1.SetNextTurnSettingsRequest
+	67, // 62: vantaloom.plugins.acp_host.v1.AcpHostService.ListRuntimeOverrides:input_type -> vantaloom.plugins.acp_host.v1.ListRuntimeOverridesRequest
+	68, // 63: vantaloom.plugins.acp_host.v1.AcpHostService.UpsertRuntimeOverride:input_type -> vantaloom.plugins.acp_host.v1.UpsertRuntimeOverrideRequest
+	69, // 64: vantaloom.plugins.acp_host.v1.AcpHostService.DeleteRuntimeOverride:input_type -> vantaloom.plugins.acp_host.v1.DeleteRuntimeOverrideRequest
+	21, // 65: vantaloom.plugins.acp_host.v1.AcpHostService.GetRuntimeDirectApiKey:input_type -> vantaloom.plugins.acp_host.v1.GetRuntimeDirectApiKeyRequest
+	0,  // 66: vantaloom.plugins.acp_host.v1.AcpHostService.ListExternalSessions:input_type -> vantaloom.plugins.acp_host.v1.ListExternalSessionsRequest
+	2,  // 67: vantaloom.plugins.acp_host.v1.AcpHostService.ScanExternalSessions:input_type -> vantaloom.plugins.acp_host.v1.ScanExternalSessionsRequest
+	4,  // 68: vantaloom.plugins.acp_host.v1.AcpHostService.ImportExternalSession:input_type -> vantaloom.plugins.acp_host.v1.ImportExternalSessionRequest
+	6,  // 69: vantaloom.plugins.acp_host.v1.AcpHostService.ExportExternalSession:input_type -> vantaloom.plugins.acp_host.v1.ExportExternalSessionRequest
+	29, // 70: vantaloom.plugins.acp_host.v1.AcpHostService.AskPendingCallReflection:input_type -> vantaloom.plugins.acp_host.v1.AskPendingCallReflectionRequest
+	32, // 71: vantaloom.plugins.acp_host.v1.AcpHostService.MarkToolCallPhase:input_type -> vantaloom.plugins.acp_host.v1.MarkToolCallPhaseRequest
+	28, // 72: vantaloom.plugins.acp_host.v1.AgentTurnContextService.ProvideTurnContext:output_type -> vantaloom.plugins.acp_host.v1.ProvideTurnContextResponse
+	35, // 73: vantaloom.plugins.acp_host.v1.AcpHostService.ManageRollback:output_type -> vantaloom.plugins.acp_host.v1.ManageRollbackResponse
+	70, // 74: vantaloom.plugins.acp_host.v1.AcpHostService.ListAgentRuntimes:output_type -> vantaloom.plugins.acp_host.v1.ListAgentRuntimesResponse
+	9,  // 75: vantaloom.plugins.acp_host.v1.AcpHostService.ProbeRuntimeModels:output_type -> vantaloom.plugins.acp_host.v1.ProbeRuntimeModelsResponse
+	11, // 76: vantaloom.plugins.acp_host.v1.AcpHostService.ResolveRuntimeDownload:output_type -> vantaloom.plugins.acp_host.v1.ResolveRuntimeDownloadResponse
+	13, // 77: vantaloom.plugins.acp_host.v1.AcpHostService.InstallDownloadedRuntime:output_type -> vantaloom.plugins.acp_host.v1.InstallDownloadedRuntimeResponse
+	16, // 78: vantaloom.plugins.acp_host.v1.AcpHostService.CheckRuntimeInstall:output_type -> vantaloom.plugins.acp_host.v1.CheckRuntimeInstallResponse
+	18, // 79: vantaloom.plugins.acp_host.v1.AcpHostService.StopRuntimeSessions:output_type -> vantaloom.plugins.acp_host.v1.StopRuntimeSessionsResponse
+	20, // 80: vantaloom.plugins.acp_host.v1.AcpHostService.CancelRuntimeInstall:output_type -> vantaloom.plugins.acp_host.v1.CancelRuntimeInstallResponse
+	71, // 81: vantaloom.plugins.acp_host.v1.AcpHostService.StartTurn:output_type -> vantaloom.plugins.acp_host.v1.StartTurnResponse
+	72, // 82: vantaloom.plugins.acp_host.v1.AcpHostService.SteerTurn:output_type -> vantaloom.plugins.acp_host.v1.SteerTurnResponse
+	73, // 83: vantaloom.plugins.acp_host.v1.AcpHostService.CancelTurn:output_type -> vantaloom.plugins.acp_host.v1.CancelTurnResponse
+	74, // 84: vantaloom.plugins.acp_host.v1.AcpHostService.CloseSession:output_type -> vantaloom.plugins.acp_host.v1.CloseSessionResponse
+	24, // 85: vantaloom.plugins.acp_host.v1.AcpHostService.CompactSession:output_type -> vantaloom.plugins.acp_host.v1.CompactSessionResponse
+	26, // 86: vantaloom.plugins.acp_host.v1.AcpHostService.QueryRuntimeQuota:output_type -> vantaloom.plugins.acp_host.v1.QueryRuntimeQuotaResponse
+	75, // 87: vantaloom.plugins.acp_host.v1.AcpHostService.DecideAcpApproval:output_type -> vantaloom.plugins.acp_host.v1.DecideAcpApprovalResponse
+	76, // 88: vantaloom.plugins.acp_host.v1.AcpHostService.ManageSession:output_type -> vantaloom.plugins.acp_host.v1.ManageSessionResponse
+	77, // 89: vantaloom.plugins.acp_host.v1.AcpHostService.WakeConversation:output_type -> vantaloom.plugins.acp_host.v1.WakeConversationResponse
+	46, // 90: vantaloom.plugins.acp_host.v1.AcpHostService.RollbackContext:output_type -> vantaloom.plugins.acp_host.v1.RollbackContextResponse
+	78, // 91: vantaloom.plugins.acp_host.v1.AcpHostService.ListAgentCommands:output_type -> vantaloom.plugins.acp_host.v1.ListAgentCommandsResponse
+	79, // 92: vantaloom.plugins.acp_host.v1.AcpHostService.ListAgentTasks:output_type -> vantaloom.plugins.acp_host.v1.ListAgentTasksResponse
+	80, // 93: vantaloom.plugins.acp_host.v1.AcpHostService.StopAgentTask:output_type -> vantaloom.plugins.acp_host.v1.StopAgentTaskResponse
+	81, // 94: vantaloom.plugins.acp_host.v1.AcpHostService.ReadAgentTaskOutput:output_type -> vantaloom.plugins.acp_host.v1.ReadAgentTaskOutputResponse
+	82, // 95: vantaloom.plugins.acp_host.v1.AcpHostService.InspectSession:output_type -> vantaloom.plugins.acp_host.v1.InspectSessionResponse
+	83, // 96: vantaloom.plugins.acp_host.v1.AcpHostService.ListAgentContextSources:output_type -> vantaloom.plugins.acp_host.v1.ListAgentContextSourcesResponse
+	84, // 97: vantaloom.plugins.acp_host.v1.AcpHostService.SetSessionToolEnabled:output_type -> vantaloom.plugins.acp_host.v1.SetSessionToolEnabledResponse
+	85, // 98: vantaloom.plugins.acp_host.v1.AcpHostService.RefreshInbox:output_type -> vantaloom.plugins.acp_host.v1.RefreshInboxResponse
+	86, // 99: vantaloom.plugins.acp_host.v1.AcpHostService.AnswerElicitation:output_type -> vantaloom.plugins.acp_host.v1.AnswerElicitationResponse
+	87, // 100: vantaloom.plugins.acp_host.v1.AcpHostService.TouchElicitation:output_type -> vantaloom.plugins.acp_host.v1.TouchElicitationResponse
+	88, // 101: vantaloom.plugins.acp_host.v1.AcpHostService.ListPendingInputs:output_type -> vantaloom.plugins.acp_host.v1.ListPendingInputsResponse
+	89, // 102: vantaloom.plugins.acp_host.v1.AcpHostService.SetNextTurnSettings:output_type -> vantaloom.plugins.acp_host.v1.SetNextTurnSettingsResponse
+	90, // 103: vantaloom.plugins.acp_host.v1.AcpHostService.ListRuntimeOverrides:output_type -> vantaloom.plugins.acp_host.v1.ListRuntimeOverridesResponse
+	91, // 104: vantaloom.plugins.acp_host.v1.AcpHostService.UpsertRuntimeOverride:output_type -> vantaloom.plugins.acp_host.v1.UpsertRuntimeOverrideResponse
+	92, // 105: vantaloom.plugins.acp_host.v1.AcpHostService.DeleteRuntimeOverride:output_type -> vantaloom.plugins.acp_host.v1.DeleteRuntimeOverrideResponse
+	22, // 106: vantaloom.plugins.acp_host.v1.AcpHostService.GetRuntimeDirectApiKey:output_type -> vantaloom.plugins.acp_host.v1.GetRuntimeDirectApiKeyResponse
+	1,  // 107: vantaloom.plugins.acp_host.v1.AcpHostService.ListExternalSessions:output_type -> vantaloom.plugins.acp_host.v1.ListExternalSessionsResponse
+	3,  // 108: vantaloom.plugins.acp_host.v1.AcpHostService.ScanExternalSessions:output_type -> vantaloom.plugins.acp_host.v1.ScanExternalSessionsResponse
+	5,  // 109: vantaloom.plugins.acp_host.v1.AcpHostService.ImportExternalSession:output_type -> vantaloom.plugins.acp_host.v1.ImportExternalSessionResponse
+	7,  // 110: vantaloom.plugins.acp_host.v1.AcpHostService.ExportExternalSession:output_type -> vantaloom.plugins.acp_host.v1.ExportExternalSessionResponse
+	31, // 111: vantaloom.plugins.acp_host.v1.AcpHostService.AskPendingCallReflection:output_type -> vantaloom.plugins.acp_host.v1.AskPendingCallReflectionResponse
+	33, // 112: vantaloom.plugins.acp_host.v1.AcpHostService.MarkToolCallPhase:output_type -> vantaloom.plugins.acp_host.v1.MarkToolCallPhaseResponse
+	72, // [72:113] is the sub-list for method output_type
+	31, // [31:72] is the sub-list for method input_type
 	31, // [31:31] is the sub-list for extension type_name
 	31, // [31:31] is the sub-list for extension extendee
 	0,  // [0:31] is the sub-list for field type_name

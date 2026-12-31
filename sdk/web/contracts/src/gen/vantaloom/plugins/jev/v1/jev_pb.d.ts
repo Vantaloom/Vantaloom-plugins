@@ -863,6 +863,102 @@ export declare type ScoreRollbackCandidatesResponse = Message<"vantaloom.plugins
 export declare const ScoreRollbackCandidatesResponseSchema: GenMessage<ScoreRollbackCandidatesResponse>;
 
 /**
+ * No caller-controlled text crosses this boundary.
+ *
+ * @generated from message vantaloom.plugins.jev.v1.ContentFeatures
+ */
+export declare type ContentFeatures = Message<"vantaloom.plugins.jev.v1.ContentFeatures"> & {
+  /**
+   * @generated from field: uint32 size_bucket = 1;
+   */
+  sizeBucket: number;
+
+  /**
+   * @generated from field: uint32 removed_lines = 2;
+   */
+  removedLines: number;
+
+  /**
+   * @generated from field: bool structured = 3;
+   */
+  structured: boolean;
+
+  /**
+   * @generated from field: bool has_auth_fields = 4;
+   */
+  hasAuthFields: boolean;
+
+  /**
+   * @generated from field: bool has_legal_notice = 5;
+   */
+  hasLegalNotice: boolean;
+
+  /**
+   * @generated from field: bool tool_input = 6;
+   */
+  toolInput: boolean;
+};
+
+/**
+ * Describes the message vantaloom.plugins.jev.v1.ContentFeatures.
+ * Use `create(ContentFeaturesSchema)` to create a new message.
+ */
+export declare const ContentFeaturesSchema: GenMessage<ContentFeatures>;
+
+/**
+ * @generated from message vantaloom.plugins.jev.v1.ScoreContentRequest
+ */
+export declare type ScoreContentRequest = Message<"vantaloom.plugins.jev.v1.ScoreContentRequest"> & {
+  /**
+   * @generated from field: repeated vantaloom.plugins.jev.v1.ContentFeatures items = 1;
+   */
+  items: ContentFeatures[];
+};
+
+/**
+ * Describes the message vantaloom.plugins.jev.v1.ScoreContentRequest.
+ * Use `create(ScoreContentRequestSchema)` to create a new message.
+ */
+export declare const ScoreContentRequestSchema: GenMessage<ScoreContentRequest>;
+
+/**
+ * @generated from message vantaloom.plugins.jev.v1.ContentRisk
+ */
+export declare type ContentRisk = Message<"vantaloom.plugins.jev.v1.ContentRisk"> & {
+  /**
+   * @generated from field: uint32 index = 1;
+   */
+  index: number;
+
+  /**
+   * @generated from field: double score = 2;
+   */
+  score: number;
+};
+
+/**
+ * Describes the message vantaloom.plugins.jev.v1.ContentRisk.
+ * Use `create(ContentRiskSchema)` to create a new message.
+ */
+export declare const ContentRiskSchema: GenMessage<ContentRisk>;
+
+/**
+ * @generated from message vantaloom.plugins.jev.v1.ScoreContentResponse
+ */
+export declare type ScoreContentResponse = Message<"vantaloom.plugins.jev.v1.ScoreContentResponse"> & {
+  /**
+   * @generated from field: repeated vantaloom.plugins.jev.v1.ContentRisk scores = 1;
+   */
+  scores: ContentRisk[];
+};
+
+/**
+ * Describes the message vantaloom.plugins.jev.v1.ScoreContentResponse.
+ * Use `create(ScoreContentResponseSchema)` to create a new message.
+ */
+export declare const ScoreContentResponseSchema: GenMessage<ScoreContentResponse>;
+
+/**
  * @generated from enum vantaloom.plugins.jev.v1.JevPhase
  */
 export enum JevPhase {
@@ -907,6 +1003,14 @@ export declare const JevPhaseSchema: GenEnum<JevPhase>;
  * @generated from service vantaloom.plugins.jev.v1.JevService
  */
 export declare const JevService: GenService<{
+  /**
+   * @generated from rpc vantaloom.plugins.jev.v1.JevService.ScoreContent
+   */
+  scoreContent: {
+    methodKind: "unary";
+    input: typeof ScoreContentRequestSchema;
+    output: typeof ScoreContentResponseSchema;
+  },
   /**
    * @generated from rpc vantaloom.plugins.jev.v1.JevService.ScoreRollbackCandidates
    */
