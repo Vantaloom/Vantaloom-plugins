@@ -28,6 +28,7 @@ function parseConversationLaunchSnapshot(raw) {
       preserveNativeToolsInGateway: typeof parsed.preserveNativeToolsInGateway === "boolean" ? parsed.preserveNativeToolsInGateway : true,
       directBaseUrl: "",
       // Ignore endpoints frozen by older versions.
+      directOptions: track === "direct" && parsed.directOptions && typeof parsed.directOptions === "object" && !Array.isArray(parsed.directOptions) ? parsed.directOptions : void 0,
       permissionModeId: typeof parsed.permissionModeId === "string" && parsed.permissionModeId.trim() ? parsed.permissionModeId.trim() : void 0
     };
   } catch {

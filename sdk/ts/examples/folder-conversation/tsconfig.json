@@ -1,0 +1,4 @@
+{
+  "extends": "../../../web/tsconfig.json",
+  "include": ["ui", "../../../web/types/ambient.d.ts"]
+}

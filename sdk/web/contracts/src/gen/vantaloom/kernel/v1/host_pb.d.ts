@@ -128,6 +128,18 @@ export declare type HostEnvironmentSnapshot = Message<"vantaloom.kernel.v1.HostE
    * @generated from field: string awaited_listen_host = 13;
    */
   awaitedListenHost: string;
+
+  /**
+   * 运行内核的系统账号，与工作台登录账号相互独立。
+   *
+   * @generated from field: string system_user = 14;
+   */
+  systemUser: string;
+
+  /**
+   * @generated from field: string home_dir = 15;
+   */
+  homeDir: string;
 };
 
 /**

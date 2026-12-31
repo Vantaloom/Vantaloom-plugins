@@ -1,4 +1,15 @@
 import type * as React from "react";
+import type { ContextMenuTarget } from "@vantaloom/ui/components/context-menu";
+export interface SidebarFolderTarget extends ContextMenuTarget {
+    kind: "sidebar.folder";
+    scope: string;
+    name: string;
+    parentFolderId?: string;
+    count: number;
+    open: boolean;
+    expand: () => void;
+}
+export declare function isSidebarFolderTarget(target: ContextMenuTarget): target is SidebarFolderTarget;
 export declare const SIDEBAR_SEAMS: {
     /** 面板顶部标题行。props: PanelHeaderProps */
     readonly panelHeader: "sidebar.panel.header";

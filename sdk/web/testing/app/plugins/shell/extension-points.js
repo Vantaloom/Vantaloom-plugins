@@ -21,6 +21,8 @@ const SHELL_SEAMS = {
   companion: "shell.companion"
 };
 const SHELL_SLOTS = {
+  /** 工作台右键菜单。context: ContextMenuExtensionProps，按 target.kind 和 scope 选择目标。 */
+  contextMenu: "workbench.context-menu",
   /** 顶栏最左（品牌图标 / 内侧栏切换）。 */
   titlebarLeftLeading: "titlebar.leftLeading",
   /** 顶栏左侧按钮组（前后页、机器状态…）。 */

@@ -1,6 +1,6 @@
 # 插件公开面
 
-接口版本 1.2。本文件由 `node apps/workbench/scripts/plugin-surface.mjs gen` 生成，别手改。
+接口版本 1.3。本文件由 `node apps/workbench/scripts/plugin-surface.mjs gen` 生成，别手改。
 
 外部插件和内置插件用的是同一批模块、同一个实例。「扩展点」一节列出所有能登记、能包、能换的位置：
 `ctx.ui.contribute(列表, 条目)` 往列表里加一条，`ctx.ui.contributeSlot(插槽, …)` 往插槽里放界面，
@@ -57,6 +57,7 @@
 - `SHELL_SEAMS.main` = `shell.main`　主画布（按路由挑视图，见 STAGE_VIEWS）。
 - `SHELL_SEAMS.rightRail` = `shell.rightRail`　右外侧边栏整条（默认由 core.companion 提供）。
 - `SHELL_SEAMS.companion` = `shell.companion`　伴随卡片的外框（默认由 core.companion 提供）。
+- `SHELL_SLOTS.contextMenu` = `workbench.context-menu`　工作台右键菜单。context: ContextMenuExtensionProps，按 target.kind 和 scope 选择目标。
 - `SHELL_SLOTS.titlebarLeftLeading` = `titlebar.leftLeading`　顶栏最左（品牌图标 / 内侧栏切换）。
 - `SHELL_SLOTS.titlebarLeftActions` = `titlebar.leftActions`　顶栏左侧按钮组（前后页、机器状态…）。
 - `SHELL_SLOTS.titlebarLeftTrailing` = `titlebar.leftTrailing`　模式切换之后。
@@ -224,9 +225,9 @@
 
 ### @vantaloom/plugin-sdk/plugins/sidebar/extension-points
 
-`SIDEBAR_SEAMS` `SIDEBAR_SLOTS`
+`SIDEBAR_SEAMS` `SIDEBAR_SLOTS` `isSidebarFolderTarget`
 
-类型：`PanelHeaderProps`
+类型：`PanelHeaderProps` `SidebarFolderTarget`
 
 ### @vantaloom/plugin-sdk/plugins/tabs/api
 
@@ -248,7 +249,7 @@
 
 ### @vantaloom/plugin-sdk/shared/context-menu-host
 
-`GlobalContextMenuHost` `SelectionContextItems` `useSelectionQuoteTarget`
+`GlobalContextMenuHost` `SelectionContextItems` `useContextDropdown` `useSelectionQuoteTarget`
 
 ### @vantaloom/plugin-sdk/shared/dock-overlay
 
@@ -416,7 +417,9 @@
 
 ### @vantaloom/ui/components/context-menu
 
-`ContextMenu` `ContextMenuContent` `ContextMenuGroup` `ContextMenuItem` `ContextMenuLabel` `ContextMenuPortal` `ContextMenuSeparator` `ContextMenuShortcut` `ContextMenuSub` `ContextMenuSubContent` `ContextMenuSubTrigger` `ContextMenuTrigger`
+`ContextMenu` `ContextMenuContent` `ContextMenuExtensionProvider` `ContextMenuExtensions` `ContextMenuGroup` `ContextMenuItem` `ContextMenuLabel` `ContextMenuPortal` `ContextMenuSeparator` `ContextMenuShortcut` `ContextMenuSub` `ContextMenuSubContent` `ContextMenuSubTrigger` `ContextMenuTrigger`
+
+类型：`ContextMenuExtensionProps` `ContextMenuTarget`
 
 ### @vantaloom/ui/components/dialog
 

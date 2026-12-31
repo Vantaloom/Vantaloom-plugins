@@ -2529,9 +2529,11 @@ func (x *SetPeerRoutePreferenceResponse) GetSnapshot() *LoomNetSnapshot {
 }
 
 type ProbePeerRoutesRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Meta          *v1.CommandMeta        `protobuf:"bytes,1,opt,name=meta,proto3" json:"meta,omitempty"`
-	MachineId     string                 `protobuf:"bytes,2,opt,name=machine_id,json=machineId,proto3" json:"machine_id,omitempty"`
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Meta      *v1.CommandMeta        `protobuf:"bytes,1,opt,name=meta,proto3" json:"meta,omitempty"`
+	MachineId string                 `protobuf:"bytes,2,opt,name=machine_id,json=machineId,proto3" json:"machine_id,omitempty"`
+	// 仅对指定且已有授权的设备请求恢复连接。普通线路探测不触发重连。
+	Reconnect     bool `protobuf:"varint,3,opt,name=reconnect,proto3" json:"reconnect,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2580,12 +2582,21 @@ func (x *ProbePeerRoutesRequest) GetMachineId() string {
 	return ""
 }
 
+func (x *ProbePeerRoutesRequest) GetReconnect() bool {
+	if x != nil {
+		return x.Reconnect
+	}
+	return false
+}
+
 type ProbePeerRoutesResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Peer          *LoomMachineNode       `protobuf:"bytes,1,opt,name=peer,proto3" json:"peer,omitempty"`
-	Snapshot      *LoomNetSnapshot       `protobuf:"bytes,2,opt,name=snapshot,proto3" json:"snapshot,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	Peer     *LoomMachineNode       `protobuf:"bytes,1,opt,name=peer,proto3" json:"peer,omitempty"`
+	Snapshot *LoomNetSnapshot       `protobuf:"bytes,2,opt,name=snapshot,proto3" json:"snapshot,omitempty"`
+	// 表示已受理，最终连接状态由快照提供。
+	ReconnectRequested bool `protobuf:"varint,3,opt,name=reconnect_requested,json=reconnectRequested,proto3" json:"reconnect_requested,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *ProbePeerRoutesResponse) Reset() {
@@ -2630,6 +2641,13 @@ func (x *ProbePeerRoutesResponse) GetSnapshot() *LoomNetSnapshot {
 		return x.Snapshot
 	}
 	return nil
+}
+
+func (x *ProbePeerRoutesResponse) GetReconnectRequested() bool {
+	if x != nil {
+		return x.ReconnectRequested
+	}
+	return false
 }
 
 type RequestDirectionalAccessRequest struct {
@@ -3262,14 +3280,16 @@ const file_vantaloom_plugins_loomnet_v1_loomnet_proto_rawDesc = "" +
 	"preference\x18\x03 \x01(\tR\n" +
 	"preference\"k\n" +
 	"\x1eSetPeerRoutePreferenceResponse\x12I\n" +
-	"\bsnapshot\x18\x01 \x01(\v2-.vantaloom.plugins.loomnet.v1.LoomNetSnapshotR\bsnapshot\"m\n" +
+	"\bsnapshot\x18\x01 \x01(\v2-.vantaloom.plugins.loomnet.v1.LoomNetSnapshotR\bsnapshot\"\x8b\x01\n" +
 	"\x16ProbePeerRoutesRequest\x124\n" +
 	"\x04meta\x18\x01 \x01(\v2 .vantaloom.common.v1.CommandMetaR\x04meta\x12\x1d\n" +
 	"\n" +
-	"machine_id\x18\x02 \x01(\tR\tmachineId\"\xa7\x01\n" +
+	"machine_id\x18\x02 \x01(\tR\tmachineId\x12\x1c\n" +
+	"\treconnect\x18\x03 \x01(\bR\treconnect\"\xd8\x01\n" +
 	"\x17ProbePeerRoutesResponse\x12A\n" +
 	"\x04peer\x18\x01 \x01(\v2-.vantaloom.plugins.loomnet.v1.LoomMachineNodeR\x04peer\x12I\n" +
-	"\bsnapshot\x18\x02 \x01(\v2-.vantaloom.plugins.loomnet.v1.LoomNetSnapshotR\bsnapshot\"\x8f\x02\n" +
+	"\bsnapshot\x18\x02 \x01(\v2-.vantaloom.plugins.loomnet.v1.LoomNetSnapshotR\bsnapshot\x12/\n" +
+	"\x13reconnect_requested\x18\x03 \x01(\bR\x12reconnectRequested\"\x8f\x02\n" +
 	"\x1fRequestDirectionalAccessRequest\x124\n" +
 	"\x04meta\x18\x01 \x01(\v2 .vantaloom.common.v1.CommandMetaR\x04meta\x12$\n" +
 	"\x0etarget_node_id\x18\x02 \x01(\tR\ftargetNodeId\x12\x1f\n" +

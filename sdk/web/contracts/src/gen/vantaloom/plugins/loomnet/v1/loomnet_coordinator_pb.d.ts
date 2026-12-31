@@ -587,6 +587,27 @@ export declare type ProbeTransportPeerRequest = Message<"vantaloom.plugins.loomn
    * @generated from field: repeated string endpoints = 3;
    */
   endpoints: string[];
+
+  /**
+   * 按已有授权唤起线路，合并正在进行的尝试。中转机只刷新已获准的线路。
+   *
+   * @generated from field: bool reconnect = 4;
+   */
+  reconnect: boolean;
+
+  /**
+   * Hub 选出的公网中转机，仅用于提前重试已有目录中的连接。
+   *
+   * @generated from field: string via_machine_id = 5;
+   */
+  viaMachineId: string;
+
+  /**
+   * 仅表示当前设备上的手动请求，Hub 通知仍遵循自动连接开关。
+   *
+   * @generated from field: bool manual = 6;
+   */
+  manual: boolean;
 };
 
 /**

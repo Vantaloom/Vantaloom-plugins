@@ -22,6 +22,8 @@ export declare const SHELL_SEAMS: {
     readonly companion: "shell.companion";
 };
 export declare const SHELL_SLOTS: {
+    /** 工作台右键菜单。context: ContextMenuExtensionProps，按 target.kind 和 scope 选择目标。 */
+    readonly contextMenu: "workbench.context-menu";
     /** 顶栏最左（品牌图标 / 内侧栏切换）。 */
     readonly titlebarLeftLeading: "titlebar.leftLeading";
     /** 顶栏左侧按钮组（前后页、机器状态…）。 */

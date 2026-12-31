@@ -177,6 +177,13 @@ export function apply(ctx: Context) {}
 
 对话里每一轮由状态、过程、回复、产物几块组成，用 `FLOW_ROUND_LAYOUTS` 重排、去掉或插入。完整例子见 [`ts/examples/status-last`](ts/examples/status-last)：十行代码把「工作中」放到最后一句话下面。
 
+**右键菜单（接口 1.3）**。在 `@vantaloom/plugin-sdk/plugins/shell/extension-points` 的 `SHELL_SLOTS.contextMenu` 登记 `ctx.ui.contributeSlot<ContextMenuExtensionProps>`。上下文类型从 `@vantaloom/ui/components/context-menu` 引入。用上下文的 `Item`（传 `onSelect`、图标和名称）和 `Separator`，不匹配时返回 `null`。按 `menuKind` 区分普通右键（`context`）、右键打开的下拉菜单（`dropdown`）和工作台兜底（`fallback`）。子菜单按前两种各自的组件渲染，兜底菜单只放普通操作。
+
+- `ContextMenuContent` 自动接入一次，子菜单不会重复追加。菜单作者用 `menuTarget={{ kind: "插件名.位置", id, scope }}` 传递业务目标。旧菜单默认 `target.kind === "local"`。只传操作所需的公开字段。
+- 侧栏文件夹用 `isSidebarFolderTarget(target)` 判断，再检查 `target.scope` 和 `target.id`。见 [在此文件夹新建会话](ts/examples/folder-conversation)。标签页为 `tabs.tab`，所属窗格为 `scope`。账号和外观分别为 `sidebar.account`、`appearance`。
+- 侧栏会话是 `sidebar.conversation`（会话 ID、列表分组类型），工程是 `sidebar.project`。终端条目是 `terminal.session`（会话 ID、文件夹 ID），终端面板内是 `terminal.pane`。文件树条目是 `files.node`（节点 ID、根 ID）。左轨按钮是 `shell.rail-item`，已安装插件是 `extensions.installed`。括号内依次为 `id` 和 `scope`，使用前检查可选字段。
+- 兜底目标为 `editable`、`selection` 或 `blank`。工作台保留输入框与选区的内容，空白处仅在有匹配操作时显示菜单。终端原生行为和直接执行动作的右键手势由原组件处理。
+
 名称和说明（`label`、`title`、`description`、`searchPlaceholder`）写成函数 `() => t(NS, "键")`，切换语言时跟着变。自己定义扩展点时，这几项的类型用 `LabelText`，显示时用 `useTranslateLabel()`。
 
 现有扩展点做不到时，向主仓提出增加扩展点。禁止查询或改写工作台的 DOM，禁止用样式覆盖别的插件。

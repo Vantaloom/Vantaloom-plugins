@@ -156,6 +156,13 @@ export declare type GetMachineMetaResponse = Message<"vantaloom.plugins.machine_
    * @generated from field: string node_id = 7;
    */
   nodeId: string;
+
+  /**
+   * 此机器的默认文件管理器，空值表示未提供定位能力。
+   *
+   * @generated from field: string file_manager = 8;
+   */
+  fileManager: string;
 };
 
 /**
@@ -499,6 +506,41 @@ export declare type OpenPathResponse = Message<"vantaloom.plugins.machine_files.
 export declare const OpenPathResponseSchema: GenMessage<OpenPathResponse>;
 
 /**
+ * 在目标机器上定位首个存在的绝对路径。独立于 OpenPath，旧服务不会误执行文件。
+ *
+ * @generated from message vantaloom.plugins.machine_files.v1.RevealPathRequest
+ */
+export declare type RevealPathRequest = Message<"vantaloom.plugins.machine_files.v1.RevealPathRequest"> & {
+  /**
+   * @generated from field: vantaloom.common.v1.NodeTarget target = 1;
+   */
+  target?: NodeTarget | undefined;
+
+  /**
+   * @generated from field: repeated string paths = 2;
+   */
+  paths: string[];
+};
+
+/**
+ * Describes the message vantaloom.plugins.machine_files.v1.RevealPathRequest.
+ * Use `create(RevealPathRequestSchema)` to create a new message.
+ */
+export declare const RevealPathRequestSchema: GenMessage<RevealPathRequest>;
+
+/**
+ * @generated from message vantaloom.plugins.machine_files.v1.RevealPathResponse
+ */
+export declare type RevealPathResponse = Message<"vantaloom.plugins.machine_files.v1.RevealPathResponse"> & {
+};
+
+/**
+ * Describes the message vantaloom.plugins.machine_files.v1.RevealPathResponse.
+ * Use `create(RevealPathResponseSchema)` to create a new message.
+ */
+export declare const RevealPathResponseSchema: GenMessage<RevealPathResponse>;
+
+/**
  * 机器文件系统条目种类。
  *
  * @generated from enum vantaloom.plugins.machine_files.v1.FsEntryKind
@@ -663,6 +705,14 @@ export declare const MachineFilesService: GenService<{
     methodKind: "unary";
     input: typeof OpenPathRequestSchema;
     output: typeof OpenPathResponseSchema;
+  },
+  /**
+   * @generated from rpc vantaloom.plugins.machine_files.v1.MachineFilesService.RevealPath
+   */
+  revealPath: {
+    methodKind: "unary";
+    input: typeof RevealPathRequestSchema;
+    output: typeof RevealPathResponseSchema;
   },
 }>;
 

@@ -1182,6 +1182,13 @@ export declare type ProbePeerRoutesRequest = Message<"vantaloom.plugins.loomnet.
    * @generated from field: string machine_id = 2;
    */
   machineId: string;
+
+  /**
+   * 仅对指定且已有授权的设备请求恢复连接。普通线路探测不触发重连。
+   *
+   * @generated from field: bool reconnect = 3;
+   */
+  reconnect: boolean;
 };
 
 /**
@@ -1203,6 +1210,13 @@ export declare type ProbePeerRoutesResponse = Message<"vantaloom.plugins.loomnet
    * @generated from field: vantaloom.plugins.loomnet.v1.LoomNetSnapshot snapshot = 2;
    */
   snapshot?: LoomNetSnapshot | undefined;
+
+  /**
+   * 表示已受理，最终连接状态由快照提供。
+   *
+   * @generated from field: bool reconnect_requested = 3;
+   */
+  reconnectRequested: boolean;
 };
 
 /**

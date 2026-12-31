@@ -57,6 +57,8 @@ func (m *HostEnvironmentSnapshot) CloneVT() *HostEnvironmentSnapshot {
 	r.CachedOldPluginVersionsBytes = m.CachedOldPluginVersionsBytes
 	r.CachedOldPluginVersionsCount = m.CachedOldPluginVersionsCount
 	r.AwaitedListenHost = m.AwaitedListenHost
+	r.SystemUser = m.SystemUser
+	r.HomeDir = m.HomeDir
 	if rhs := m.Resource; rhs != nil {
 		if vtpb, ok := interface{}(rhs).(interface{ CloneVT() *v1.ResourceMeta }); ok {
 			r.Resource = vtpb.CloneVT()
@@ -681,6 +683,12 @@ func (this *HostEnvironmentSnapshot) EqualVT(that *HostEnvironmentSnapshot) bool
 		return false
 	}
 	if this.AwaitedListenHost != that.AwaitedListenHost {
+		return false
+	}
+	if this.SystemUser != that.SystemUser {
+		return false
+	}
+	if this.HomeDir != that.HomeDir {
 		return false
 	}
 	return string(this.unknownFields) == string(that.unknownFields)
@@ -1499,6 +1507,20 @@ func (m *HostEnvironmentSnapshot) MarshalToSizedBufferVT(dAtA []byte) (int, erro
 	if m.unknownFields != nil {
 		i -= len(m.unknownFields)
 		copy(dAtA[i:], m.unknownFields)
+	}
+	if len(m.HomeDir) > 0 {
+		i -= len(m.HomeDir)
+		copy(dAtA[i:], m.HomeDir)
+		i = protohelpers.EncodeVarint(dAtA, i, uint64(len(m.HomeDir)))
+		i--
+		dAtA[i] = 0x7a
+	}
+	if len(m.SystemUser) > 0 {
+		i -= len(m.SystemUser)
+		copy(dAtA[i:], m.SystemUser)
+		i = protohelpers.EncodeVarint(dAtA, i, uint64(len(m.SystemUser)))
+		i--
+		dAtA[i] = 0x72
 	}
 	if len(m.AwaitedListenHost) > 0 {
 		i -= len(m.AwaitedListenHost)
@@ -3156,6 +3178,14 @@ func (m *HostEnvironmentSnapshot) SizeVT() (n int) {
 	if l > 0 {
 		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
 	}
+	l = len(m.SystemUser)
+	if l > 0 {
+		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
+	}
+	l = len(m.HomeDir)
+	if l > 0 {
+		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
+	}
 	n += len(m.unknownFields)
 	return n
 }
@@ -4288,6 +4318,70 @@ func (m *HostEnvironmentSnapshot) UnmarshalVT(dAtA []byte) error {
 				return io.ErrUnexpectedEOF
 			}
 			m.AwaitedListenHost = string(dAtA[iNdEx:postIndex])
+			iNdEx = postIndex
+		case 14:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field SystemUser", wireType)
+			}
+			var stringLen uint64
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				stringLen |= uint64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			intStringLen := int(stringLen)
+			if intStringLen < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.SystemUser = string(dAtA[iNdEx:postIndex])
+			iNdEx = postIndex
+		case 15:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field HomeDir", wireType)
+			}
+			var stringLen uint64
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				stringLen |= uint64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			intStringLen := int(stringLen)
+			if intStringLen < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.HomeDir = string(dAtA[iNdEx:postIndex])
 			iNdEx = postIndex
 		default:
 			iNdEx = preIndex

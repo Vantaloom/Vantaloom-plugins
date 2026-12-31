@@ -12,7 +12,7 @@ export interface NewConversationMenuPrimitives {
 export declare function useNewConversationMenuPrimitives(): NewConversationMenuPrimitives;
 /** 按选定的智能体目标创建并打开新对话（顶栏「+」与空白处右键菜单共用，杜绝无智能体裸建）。 */
 export declare function pickAndOpenNewConversation(ctx: Context, target: NewConversationTarget): void;
-/** 缝 newConversationMenu 的默认实现：能连别的机器时先选机器（离线的灰着），二级菜单是它的运行时；否则直接列本机的。 */
+/** 仅为可访问的机器挂载运行时菜单。 */
 export declare function DefaultNewConversationMenu({ pick, runtimeItemMenu }: NewConversationMenuProps): import("react/jsx-runtime").JSX.Element | import("react/jsx-runtime").JSX.Element[];
 /** 缝 agentRuntimeItems 的默认实现：默认不预设任何开箱智能体（当 builtin.acp 停用时提示先启用并自建）。 */
 export declare function DefaultAgentRuntimeItems(_props: AgentRuntimeItemsProps): import("react/jsx-runtime").JSX.Element;

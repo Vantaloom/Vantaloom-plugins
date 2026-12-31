@@ -1224,8 +1224,14 @@ type ProbeTransportPeerRequest struct {
 	PeerId          string                 `protobuf:"bytes,1,opt,name=peer_id,json=peerId,proto3" json:"peer_id,omitempty"`
 	SpkiFingerprint string                 `protobuf:"bytes,2,opt,name=spki_fingerprint,json=spkiFingerprint,proto3" json:"spki_fingerprint,omitempty"`
 	Endpoints       []string               `protobuf:"bytes,3,rep,name=endpoints,proto3" json:"endpoints,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// 按已有授权唤起线路，合并正在进行的尝试。中转机只刷新已获准的线路。
+	Reconnect bool `protobuf:"varint,4,opt,name=reconnect,proto3" json:"reconnect,omitempty"`
+	// Hub 选出的公网中转机，仅用于提前重试已有目录中的连接。
+	ViaMachineId string `protobuf:"bytes,5,opt,name=via_machine_id,json=viaMachineId,proto3" json:"via_machine_id,omitempty"`
+	// 仅表示当前设备上的手动请求，Hub 通知仍遵循自动连接开关。
+	Manual        bool `protobuf:"varint,6,opt,name=manual,proto3" json:"manual,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ProbeTransportPeerRequest) Reset() {
@@ -1277,6 +1283,27 @@ func (x *ProbeTransportPeerRequest) GetEndpoints() []string {
 		return x.Endpoints
 	}
 	return nil
+}
+
+func (x *ProbeTransportPeerRequest) GetReconnect() bool {
+	if x != nil {
+		return x.Reconnect
+	}
+	return false
+}
+
+func (x *ProbeTransportPeerRequest) GetViaMachineId() string {
+	if x != nil {
+		return x.ViaMachineId
+	}
+	return ""
+}
+
+func (x *ProbeTransportPeerRequest) GetManual() bool {
+	if x != nil {
+		return x.Manual
+	}
+	return false
 }
 
 type ProbeTransportPeerResponse struct {
@@ -1634,11 +1661,14 @@ const file_vantaloom_plugins_loomnet_v1_loomnet_coordinator_proto_rawDesc = "" +
 	"\x19DescribeTransportResponse\x12T\n" +
 	"\asummary\x18\x01 \x01(\v2:.vantaloom.plugins.loomnet.v1.LoomTransportProviderSummaryR\asummary\x12E\n" +
 	"\x05links\x18\x02 \x03(\v2/.vantaloom.plugins.loomnet.v1.TransportPeerLinkR\x05links\x12W\n" +
-	"\x0ehub_candidates\x18\x03 \x03(\v20.vantaloom.plugins.loomnet.v1.HubReportCandidateR\rhubCandidates\"}\n" +
+	"\x0ehub_candidates\x18\x03 \x03(\v20.vantaloom.plugins.loomnet.v1.HubReportCandidateR\rhubCandidates\"\xd9\x01\n" +
 	"\x19ProbeTransportPeerRequest\x12\x17\n" +
 	"\apeer_id\x18\x01 \x01(\tR\x06peerId\x12)\n" +
 	"\x10spki_fingerprint\x18\x02 \x01(\tR\x0fspkiFingerprint\x12\x1c\n" +
-	"\tendpoints\x18\x03 \x03(\tR\tendpoints\"\x9f\x01\n" +
+	"\tendpoints\x18\x03 \x03(\tR\tendpoints\x12\x1c\n" +
+	"\treconnect\x18\x04 \x01(\bR\treconnect\x12$\n" +
+	"\x0evia_machine_id\x18\x05 \x01(\tR\fviaMachineId\x12\x16\n" +
+	"\x06manual\x18\x06 \x01(\bR\x06manual\"\x9f\x01\n" +
 	"\x1aProbeTransportPeerResponse\x12\x1c\n" +
 	"\treachable\x18\x01 \x01(\bR\treachable\x12\x15\n" +
 	"\x06rtt_ms\x18\x02 \x01(\rR\x05rttMs\x12'\n" +

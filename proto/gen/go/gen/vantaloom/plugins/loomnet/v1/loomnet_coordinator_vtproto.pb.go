@@ -409,6 +409,9 @@ func (m *ProbeTransportPeerRequest) CloneVT() *ProbeTransportPeerRequest {
 	r := new(ProbeTransportPeerRequest)
 	r.PeerId = m.PeerId
 	r.SpkiFingerprint = m.SpkiFingerprint
+	r.Reconnect = m.Reconnect
+	r.ViaMachineId = m.ViaMachineId
+	r.Manual = m.Manual
 	if rhs := m.Endpoints; rhs != nil {
 		tmpContainer := make([]string, len(rhs))
 		copy(tmpContainer, rhs)
@@ -1085,6 +1088,15 @@ func (this *ProbeTransportPeerRequest) EqualVT(that *ProbeTransportPeerRequest) 
 		if vx != vy {
 			return false
 		}
+	}
+	if this.Reconnect != that.Reconnect {
+		return false
+	}
+	if this.ViaMachineId != that.ViaMachineId {
+		return false
+	}
+	if this.Manual != that.Manual {
+		return false
 	}
 	return string(this.unknownFields) == string(that.unknownFields)
 }
@@ -2354,6 +2366,33 @@ func (m *ProbeTransportPeerRequest) MarshalToSizedBufferVT(dAtA []byte) (int, er
 		i -= len(m.unknownFields)
 		copy(dAtA[i:], m.unknownFields)
 	}
+	if m.Manual {
+		i--
+		if m.Manual {
+			dAtA[i] = 1
+		} else {
+			dAtA[i] = 0
+		}
+		i--
+		dAtA[i] = 0x30
+	}
+	if len(m.ViaMachineId) > 0 {
+		i -= len(m.ViaMachineId)
+		copy(dAtA[i:], m.ViaMachineId)
+		i = protohelpers.EncodeVarint(dAtA, i, uint64(len(m.ViaMachineId)))
+		i--
+		dAtA[i] = 0x2a
+	}
+	if m.Reconnect {
+		i--
+		if m.Reconnect {
+			dAtA[i] = 1
+		} else {
+			dAtA[i] = 0
+		}
+		i--
+		dAtA[i] = 0x20
+	}
 	if len(m.Endpoints) > 0 {
 		for iNdEx := len(m.Endpoints) - 1; iNdEx >= 0; iNdEx-- {
 			i -= len(m.Endpoints[iNdEx])
@@ -3090,6 +3129,16 @@ func (m *ProbeTransportPeerRequest) SizeVT() (n int) {
 			l = len(s)
 			n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
 		}
+	}
+	if m.Reconnect {
+		n += 2
+	}
+	l = len(m.ViaMachineId)
+	if l > 0 {
+		n += 1 + l + protohelpers.SizeOfVarint(uint64(l))
+	}
+	if m.Manual {
+		n += 2
 	}
 	n += len(m.unknownFields)
 	return n
@@ -6280,6 +6329,78 @@ func (m *ProbeTransportPeerRequest) UnmarshalVT(dAtA []byte) error {
 			}
 			m.Endpoints = append(m.Endpoints, string(dAtA[iNdEx:postIndex]))
 			iNdEx = postIndex
+		case 4:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Reconnect", wireType)
+			}
+			var v int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				v |= int(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			m.Reconnect = bool(v != 0)
+		case 5:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field ViaMachineId", wireType)
+			}
+			var stringLen uint64
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				stringLen |= uint64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			intStringLen := int(stringLen)
+			if intStringLen < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.ViaMachineId = string(dAtA[iNdEx:postIndex])
+			iNdEx = postIndex
+		case 6:
+			if wireType != 0 {
+				return fmt.Errorf("proto: wrong wireType = %d for field Manual", wireType)
+			}
+			var v int
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				v |= int(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			m.Manual = bool(v != 0)
 		default:
 			iNdEx = preIndex
 			skippy, err := protohelpers.Skip(dAtA[iNdEx:])

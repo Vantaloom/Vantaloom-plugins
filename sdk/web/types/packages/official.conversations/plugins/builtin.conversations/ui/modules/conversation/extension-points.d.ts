@@ -21,7 +21,14 @@ export declare const CONVERSATION_SEAMS: {
     /** 输入框（默认 = 旧版 AgentInputComposer）。props: 它自己的 props */
     readonly composer: "conversation.composer";
 };
+export interface ConversationFileMenuContext {
+    conversationId: string;
+    path: string;
+    machineId?: string;
+}
 export declare const CONVERSATION_SLOTS: {
+    /** 文件引用、交付物和工具行的文件右键操作。context: ConversationFileMenuContext */
+    readonly fileMenu: "conversation.file.menu";
     /** 顶栏标题紧后面的小标（默认：「已完成」）。context: ConversationHeaderContext */
     readonly headerBadges: "conversation.header.badges";
     /** 顶栏标题后面的小件（关联 PR、分支…）。context: ConversationPaneProps */
@@ -278,7 +285,9 @@ export interface OpenCommandRequest {
 }
 declare module "cordis" {
     interface Events {
-        "conversation/open-file"(groupId: string, file: AgentConversationFlowFile): void;
+        "conversation/open-file"(groupId: string, file: AgentConversationFlowFile & {
+            rootId?: string;
+        }): void;
         "conversation/open-diff"(groupId: string, file: AgentConversationFlowFile): void;
         "conversation/open-command"(request: OpenCommandRequest): void;
         "conversation/open-folder"(groupId: string, path: string): void;

@@ -57,6 +57,9 @@ const (
 	// MachineFilesServiceOpenPathProcedure is the fully-qualified name of the MachineFilesService's
 	// OpenPath RPC.
 	MachineFilesServiceOpenPathProcedure = "/vantaloom.plugins.machine_files.v1.MachineFilesService/OpenPath"
+	// MachineFilesServiceRevealPathProcedure is the fully-qualified name of the MachineFilesService's
+	// RevealPath RPC.
+	MachineFilesServiceRevealPathProcedure = "/vantaloom.plugins.machine_files.v1.MachineFilesService/RevealPath"
 )
 
 // MachineFilesServiceClient is a client for the
@@ -70,6 +73,7 @@ type MachineFilesServiceClient interface {
 	DeleteFavoritePlace(context.Context, *connect.Request[v1.DeleteFavoritePlaceRequest]) (*connect.Response[v1.DeleteFavoritePlaceResponse], error)
 	ReadFile(context.Context, *connect.Request[v1.ReadFileRequest]) (*connect.Response[v1.ReadFileResponse], error)
 	OpenPath(context.Context, *connect.Request[v1.OpenPathRequest]) (*connect.Response[v1.OpenPathResponse], error)
+	RevealPath(context.Context, *connect.Request[v1.RevealPathRequest]) (*connect.Response[v1.RevealPathResponse], error)
 }
 
 // NewMachineFilesServiceClient constructs a client for the
@@ -132,6 +136,12 @@ func NewMachineFilesServiceClient(httpClient connect.HTTPClient, baseURL string,
 			connect.WithSchema(machineFilesServiceMethods.ByName("OpenPath")),
 			connect.WithClientOptions(opts...),
 		),
+		revealPath: connect.NewClient[v1.RevealPathRequest, v1.RevealPathResponse](
+			httpClient,
+			baseURL+MachineFilesServiceRevealPathProcedure,
+			connect.WithSchema(machineFilesServiceMethods.ByName("RevealPath")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -145,6 +155,7 @@ type machineFilesServiceClient struct {
 	deleteFavoritePlace *connect.Client[v1.DeleteFavoritePlaceRequest, v1.DeleteFavoritePlaceResponse]
 	readFile            *connect.Client[v1.ReadFileRequest, v1.ReadFileResponse]
 	openPath            *connect.Client[v1.OpenPathRequest, v1.OpenPathResponse]
+	revealPath          *connect.Client[v1.RevealPathRequest, v1.RevealPathResponse]
 }
 
 // GetMachineMeta calls vantaloom.plugins.machine_files.v1.MachineFilesService.GetMachineMeta.
@@ -189,6 +200,11 @@ func (c *machineFilesServiceClient) OpenPath(ctx context.Context, req *connect.R
 	return c.openPath.CallUnary(ctx, req)
 }
 
+// RevealPath calls vantaloom.plugins.machine_files.v1.MachineFilesService.RevealPath.
+func (c *machineFilesServiceClient) RevealPath(ctx context.Context, req *connect.Request[v1.RevealPathRequest]) (*connect.Response[v1.RevealPathResponse], error) {
+	return c.revealPath.CallUnary(ctx, req)
+}
+
 // MachineFilesServiceHandler is an implementation of the
 // vantaloom.plugins.machine_files.v1.MachineFilesService service.
 type MachineFilesServiceHandler interface {
@@ -200,6 +216,7 @@ type MachineFilesServiceHandler interface {
 	DeleteFavoritePlace(context.Context, *connect.Request[v1.DeleteFavoritePlaceRequest]) (*connect.Response[v1.DeleteFavoritePlaceResponse], error)
 	ReadFile(context.Context, *connect.Request[v1.ReadFileRequest]) (*connect.Response[v1.ReadFileResponse], error)
 	OpenPath(context.Context, *connect.Request[v1.OpenPathRequest]) (*connect.Response[v1.OpenPathResponse], error)
+	RevealPath(context.Context, *connect.Request[v1.RevealPathRequest]) (*connect.Response[v1.RevealPathResponse], error)
 }
 
 // NewMachineFilesServiceHandler builds an HTTP handler from the service implementation. It returns
@@ -257,6 +274,12 @@ func NewMachineFilesServiceHandler(svc MachineFilesServiceHandler, opts ...conne
 		connect.WithSchema(machineFilesServiceMethods.ByName("OpenPath")),
 		connect.WithHandlerOptions(opts...),
 	)
+	machineFilesServiceRevealPathHandler := connect.NewUnaryHandler(
+		MachineFilesServiceRevealPathProcedure,
+		svc.RevealPath,
+		connect.WithSchema(machineFilesServiceMethods.ByName("RevealPath")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/vantaloom.plugins.machine_files.v1.MachineFilesService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case MachineFilesServiceGetMachineMetaProcedure:
@@ -275,6 +298,8 @@ func NewMachineFilesServiceHandler(svc MachineFilesServiceHandler, opts ...conne
 			machineFilesServiceReadFileHandler.ServeHTTP(w, r)
 		case MachineFilesServiceOpenPathProcedure:
 			machineFilesServiceOpenPathHandler.ServeHTTP(w, r)
+		case MachineFilesServiceRevealPathProcedure:
+			machineFilesServiceRevealPathHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -314,4 +339,8 @@ func (UnimplementedMachineFilesServiceHandler) ReadFile(context.Context, *connec
 
 func (UnimplementedMachineFilesServiceHandler) OpenPath(context.Context, *connect.Request[v1.OpenPathRequest]) (*connect.Response[v1.OpenPathResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("vantaloom.plugins.machine_files.v1.MachineFilesService.OpenPath is not implemented"))
+}
+
+func (UnimplementedMachineFilesServiceHandler) RevealPath(context.Context, *connect.Request[v1.RevealPathRequest]) (*connect.Response[v1.RevealPathResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("vantaloom.plugins.machine_files.v1.MachineFilesService.RevealPath is not implemented"))
 }

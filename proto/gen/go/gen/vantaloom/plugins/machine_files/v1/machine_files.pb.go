@@ -404,14 +404,16 @@ func (x *GetMachineMetaRequest) GetTarget() *v1.NodeTarget {
 }
 
 type GetMachineMetaResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	OsArch        string                 `protobuf:"bytes,1,opt,name=os_arch,json=osArch,proto3" json:"os_arch,omitempty"`
-	Separator     string                 `protobuf:"bytes,2,opt,name=separator,proto3" json:"separator,omitempty"`
-	HomePath      string                 `protobuf:"bytes,3,opt,name=home_path,json=homePath,proto3" json:"home_path,omitempty"`
-	RootPath      string                 `protobuf:"bytes,4,opt,name=root_path,json=rootPath,proto3" json:"root_path,omitempty"`
-	RootLabel     string                 `protobuf:"bytes,5,opt,name=root_label,json=rootLabel,proto3" json:"root_label,omitempty"`
-	Places        []*FsPlace             `protobuf:"bytes,6,rep,name=places,proto3" json:"places,omitempty"`
-	NodeId        string                 `protobuf:"bytes,7,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	OsArch    string                 `protobuf:"bytes,1,opt,name=os_arch,json=osArch,proto3" json:"os_arch,omitempty"`
+	Separator string                 `protobuf:"bytes,2,opt,name=separator,proto3" json:"separator,omitempty"`
+	HomePath  string                 `protobuf:"bytes,3,opt,name=home_path,json=homePath,proto3" json:"home_path,omitempty"`
+	RootPath  string                 `protobuf:"bytes,4,opt,name=root_path,json=rootPath,proto3" json:"root_path,omitempty"`
+	RootLabel string                 `protobuf:"bytes,5,opt,name=root_label,json=rootLabel,proto3" json:"root_label,omitempty"`
+	Places    []*FsPlace             `protobuf:"bytes,6,rep,name=places,proto3" json:"places,omitempty"`
+	NodeId    string                 `protobuf:"bytes,7,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
+	// 此机器的默认文件管理器，空值表示未提供定位能力。
+	FileManager   string `protobuf:"bytes,8,opt,name=file_manager,json=fileManager,proto3" json:"file_manager,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -491,6 +493,13 @@ func (x *GetMachineMetaResponse) GetPlaces() []*FsPlace {
 func (x *GetMachineMetaResponse) GetNodeId() string {
 	if x != nil {
 		return x.NodeId
+	}
+	return ""
+}
+
+func (x *GetMachineMetaResponse) GetFileManager() string {
+	if x != nil {
+		return x.FileManager
 	}
 	return ""
 }
@@ -1270,6 +1279,95 @@ func (*OpenPathResponse) Descriptor() ([]byte, []int) {
 	return file_vantaloom_plugins_machine_files_v1_machine_files_proto_rawDescGZIP(), []int{17}
 }
 
+// 在目标机器上定位首个存在的绝对路径。独立于 OpenPath，旧服务不会误执行文件。
+type RevealPathRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Target        *v1.NodeTarget         `protobuf:"bytes,1,opt,name=target,proto3" json:"target,omitempty"`
+	Paths         []string               `protobuf:"bytes,2,rep,name=paths,proto3" json:"paths,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RevealPathRequest) Reset() {
+	*x = RevealPathRequest{}
+	mi := &file_vantaloom_plugins_machine_files_v1_machine_files_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RevealPathRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RevealPathRequest) ProtoMessage() {}
+
+func (x *RevealPathRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_machine_files_v1_machine_files_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RevealPathRequest.ProtoReflect.Descriptor instead.
+func (*RevealPathRequest) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_machine_files_v1_machine_files_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *RevealPathRequest) GetTarget() *v1.NodeTarget {
+	if x != nil {
+		return x.Target
+	}
+	return nil
+}
+
+func (x *RevealPathRequest) GetPaths() []string {
+	if x != nil {
+		return x.Paths
+	}
+	return nil
+}
+
+type RevealPathResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RevealPathResponse) Reset() {
+	*x = RevealPathResponse{}
+	mi := &file_vantaloom_plugins_machine_files_v1_machine_files_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RevealPathResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RevealPathResponse) ProtoMessage() {}
+
+func (x *RevealPathResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_vantaloom_plugins_machine_files_v1_machine_files_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RevealPathResponse.ProtoReflect.Descriptor instead.
+func (*RevealPathResponse) Descriptor() ([]byte, []int) {
+	return file_vantaloom_plugins_machine_files_v1_machine_files_proto_rawDescGZIP(), []int{19}
+}
+
 var File_vantaloom_plugins_machine_files_v1_machine_files_proto protoreflect.FileDescriptor
 
 const file_vantaloom_plugins_machine_files_v1_machine_files_proto_rawDesc = "" +
@@ -1292,7 +1390,7 @@ const file_vantaloom_plugins_machine_files_v1_machine_files_proto_rawDesc = "" +
 	"type_label\x18\x06 \x01(\tR\ttypeLabel\x12\x17\n" +
 	"\anode_id\x18\a \x01(\tR\x06nodeId\"P\n" +
 	"\x15GetMachineMetaRequest\x127\n" +
-	"\x06target\x18\x01 \x01(\v2\x1f.vantaloom.common.v1.NodeTargetR\x06target\"\x86\x02\n" +
+	"\x06target\x18\x01 \x01(\v2\x1f.vantaloom.common.v1.NodeTargetR\x06target\"\xa9\x02\n" +
 	"\x16GetMachineMetaResponse\x12\x17\n" +
 	"\aos_arch\x18\x01 \x01(\tR\x06osArch\x12\x1c\n" +
 	"\tseparator\x18\x02 \x01(\tR\tseparator\x12\x1b\n" +
@@ -1301,7 +1399,8 @@ const file_vantaloom_plugins_machine_files_v1_machine_files_proto_rawDesc = "" +
 	"\n" +
 	"root_label\x18\x05 \x01(\tR\trootLabel\x12C\n" +
 	"\x06places\x18\x06 \x03(\v2+.vantaloom.plugins.machine_files.v1.FsPlaceR\x06places\x12\x17\n" +
-	"\anode_id\x18\a \x01(\tR\x06nodeId\"\x99\x01\n" +
+	"\anode_id\x18\a \x01(\tR\x06nodeId\x12!\n" +
+	"\ffile_manager\x18\b \x01(\tR\vfileManager\"\x99\x01\n" +
 	"\x14ListDirectoryRequest\x127\n" +
 	"\x06target\x18\x01 \x01(\v2\x1f.vantaloom.common.v1.NodeTargetR\x06target\x12\x12\n" +
 	"\x04path\x18\x02 \x01(\tR\x04path\x124\n" +
@@ -1348,7 +1447,11 @@ const file_vantaloom_plugins_machine_files_v1_machine_files_proto_rawDesc = "" +
 	"\x0fOpenPathRequest\x127\n" +
 	"\x06target\x18\x01 \x01(\v2\x1f.vantaloom.common.v1.NodeTargetR\x06target\x12\x12\n" +
 	"\x04path\x18\x02 \x01(\tR\x04path\"\x12\n" +
-	"\x10OpenPathResponse*w\n" +
+	"\x10OpenPathResponse\"b\n" +
+	"\x11RevealPathRequest\x127\n" +
+	"\x06target\x18\x01 \x01(\v2\x1f.vantaloom.common.v1.NodeTargetR\x06target\x12\x14\n" +
+	"\x05paths\x18\x02 \x03(\tR\x05paths\"\x14\n" +
+	"\x12RevealPathResponse*w\n" +
 	"\vFsEntryKind\x12\x1d\n" +
 	"\x19FS_ENTRY_KIND_UNSPECIFIED\x10\x00\x12\x18\n" +
 	"\x14FS_ENTRY_KIND_FOLDER\x10\x01\x12\x16\n" +
@@ -1363,7 +1466,7 @@ const file_vantaloom_plugins_machine_files_v1_machine_files_proto_rawDesc = "" +
 	"\x1dMACHINE_FILE_KIND_UNSPECIFIED\x10\x00\x12\x1a\n" +
 	"\x16MACHINE_FILE_KIND_TEXT\x10\x01\x12\x1b\n" +
 	"\x17MACHINE_FILE_KIND_IMAGE\x10\x02\x12\x1c\n" +
-	"\x18MACHINE_FILE_KIND_BINARY\x10\x032\xd3\b\n" +
+	"\x18MACHINE_FILE_KIND_BINARY\x10\x032\xd0\t\n" +
 	"\x13MachineFilesService\x12\x87\x01\n" +
 	"\x0eGetMachineMeta\x129.vantaloom.plugins.machine_files.v1.GetMachineMetaRequest\x1a:.vantaloom.plugins.machine_files.v1.GetMachineMetaResponse\x12\x84\x01\n" +
 	"\rListDirectory\x128.vantaloom.plugins.machine_files.v1.ListDirectoryRequest\x1a9.vantaloom.plugins.machine_files.v1.ListDirectoryResponse\x12\x8a\x01\n" +
@@ -1372,7 +1475,9 @@ const file_vantaloom_plugins_machine_files_v1_machine_files_proto_rawDesc = "" +
 	"\x13UpsertFavoritePlace\x12>.vantaloom.plugins.machine_files.v1.UpsertFavoritePlaceRequest\x1a?.vantaloom.plugins.machine_files.v1.UpsertFavoritePlaceResponse\x12\x96\x01\n" +
 	"\x13DeleteFavoritePlace\x12>.vantaloom.plugins.machine_files.v1.DeleteFavoritePlaceRequest\x1a?.vantaloom.plugins.machine_files.v1.DeleteFavoritePlaceResponse\x12u\n" +
 	"\bReadFile\x123.vantaloom.plugins.machine_files.v1.ReadFileRequest\x1a4.vantaloom.plugins.machine_files.v1.ReadFileResponse\x12u\n" +
-	"\bOpenPath\x123.vantaloom.plugins.machine_files.v1.OpenPathRequest\x1a4.vantaloom.plugins.machine_files.v1.OpenPathResponseB\xae\x02\n" +
+	"\bOpenPath\x123.vantaloom.plugins.machine_files.v1.OpenPathRequest\x1a4.vantaloom.plugins.machine_files.v1.OpenPathResponse\x12{\n" +
+	"\n" +
+	"RevealPath\x125.vantaloom.plugins.machine_files.v1.RevealPathRequest\x1a6.vantaloom.plugins.machine_files.v1.RevealPathResponseB\xae\x02\n" +
 	"&com.vantaloom.plugins.machine_files.v1B\x11MachineFilesProtoP\x01ZJvantaloom.dev/proto/gen/vantaloom/plugins/machine_files/v1;machine_filesv1\xa2\x02\x03VPM\xaa\x02!Vantaloom.Plugins.MachineFiles.V1\xca\x02!Vantaloom\\Plugins\\MachineFiles\\V1\xe2\x02-Vantaloom\\Plugins\\MachineFiles\\V1\\GPBMetadata\xea\x02$Vantaloom::Plugins::MachineFiles::V1b\x06proto3"
 
 var (
@@ -1388,7 +1493,7 @@ func file_vantaloom_plugins_machine_files_v1_machine_files_proto_rawDescGZIP() [
 }
 
 var file_vantaloom_plugins_machine_files_v1_machine_files_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_vantaloom_plugins_machine_files_v1_machine_files_proto_msgTypes = make([]protoimpl.MessageInfo, 18)
+var file_vantaloom_plugins_machine_files_v1_machine_files_proto_msgTypes = make([]protoimpl.MessageInfo, 20)
 var file_vantaloom_plugins_machine_files_v1_machine_files_proto_goTypes = []any{
 	(FsEntryKind)(0),                    // 0: vantaloom.plugins.machine_files.v1.FsEntryKind
 	(PlaceSection)(0),                   // 1: vantaloom.plugins.machine_files.v1.PlaceSection
@@ -1411,55 +1516,60 @@ var file_vantaloom_plugins_machine_files_v1_machine_files_proto_goTypes = []any{
 	(*ReadFileResponse)(nil),            // 18: vantaloom.plugins.machine_files.v1.ReadFileResponse
 	(*OpenPathRequest)(nil),             // 19: vantaloom.plugins.machine_files.v1.OpenPathRequest
 	(*OpenPathResponse)(nil),            // 20: vantaloom.plugins.machine_files.v1.OpenPathResponse
-	(*v1.NodeTarget)(nil),               // 21: vantaloom.common.v1.NodeTarget
-	(*v1.PageRequest)(nil),              // 22: vantaloom.common.v1.PageRequest
-	(*v1.PageMeta)(nil),                 // 23: vantaloom.common.v1.PageMeta
-	(*v1.CommandMeta)(nil),              // 24: vantaloom.common.v1.CommandMeta
-	(*v1.ImageDimensions)(nil),          // 25: vantaloom.common.v1.ImageDimensions
+	(*RevealPathRequest)(nil),           // 21: vantaloom.plugins.machine_files.v1.RevealPathRequest
+	(*RevealPathResponse)(nil),          // 22: vantaloom.plugins.machine_files.v1.RevealPathResponse
+	(*v1.NodeTarget)(nil),               // 23: vantaloom.common.v1.NodeTarget
+	(*v1.PageRequest)(nil),              // 24: vantaloom.common.v1.PageRequest
+	(*v1.PageMeta)(nil),                 // 25: vantaloom.common.v1.PageMeta
+	(*v1.CommandMeta)(nil),              // 26: vantaloom.common.v1.CommandMeta
+	(*v1.ImageDimensions)(nil),          // 27: vantaloom.common.v1.ImageDimensions
 }
 var file_vantaloom_plugins_machine_files_v1_machine_files_proto_depIdxs = []int32{
 	1,  // 0: vantaloom.plugins.machine_files.v1.FsPlace.section:type_name -> vantaloom.plugins.machine_files.v1.PlaceSection
 	0,  // 1: vantaloom.plugins.machine_files.v1.FsEntry.kind:type_name -> vantaloom.plugins.machine_files.v1.FsEntryKind
-	21, // 2: vantaloom.plugins.machine_files.v1.GetMachineMetaRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	23, // 2: vantaloom.plugins.machine_files.v1.GetMachineMetaRequest.target:type_name -> vantaloom.common.v1.NodeTarget
 	3,  // 3: vantaloom.plugins.machine_files.v1.GetMachineMetaResponse.places:type_name -> vantaloom.plugins.machine_files.v1.FsPlace
-	21, // 4: vantaloom.plugins.machine_files.v1.ListDirectoryRequest.target:type_name -> vantaloom.common.v1.NodeTarget
-	22, // 5: vantaloom.plugins.machine_files.v1.ListDirectoryRequest.page:type_name -> vantaloom.common.v1.PageRequest
-	23, // 6: vantaloom.plugins.machine_files.v1.ListDirectoryResponse.page_meta:type_name -> vantaloom.common.v1.PageMeta
+	23, // 4: vantaloom.plugins.machine_files.v1.ListDirectoryRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	24, // 5: vantaloom.plugins.machine_files.v1.ListDirectoryRequest.page:type_name -> vantaloom.common.v1.PageRequest
+	25, // 6: vantaloom.plugins.machine_files.v1.ListDirectoryResponse.page_meta:type_name -> vantaloom.common.v1.PageMeta
 	4,  // 7: vantaloom.plugins.machine_files.v1.ListDirectoryResponse.entries:type_name -> vantaloom.plugins.machine_files.v1.FsEntry
-	24, // 8: vantaloom.plugins.machine_files.v1.CreateDirectoryRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	26, // 8: vantaloom.plugins.machine_files.v1.CreateDirectoryRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	4,  // 9: vantaloom.plugins.machine_files.v1.CreateDirectoryResponse.entry:type_name -> vantaloom.plugins.machine_files.v1.FsEntry
-	24, // 10: vantaloom.plugins.machine_files.v1.RenameEntryRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	26, // 10: vantaloom.plugins.machine_files.v1.RenameEntryRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	4,  // 11: vantaloom.plugins.machine_files.v1.RenameEntryResponse.entry:type_name -> vantaloom.plugins.machine_files.v1.FsEntry
-	24, // 12: vantaloom.plugins.machine_files.v1.UpsertFavoritePlaceRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	26, // 12: vantaloom.plugins.machine_files.v1.UpsertFavoritePlaceRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	3,  // 13: vantaloom.plugins.machine_files.v1.UpsertFavoritePlaceRequest.place:type_name -> vantaloom.plugins.machine_files.v1.FsPlace
 	3,  // 14: vantaloom.plugins.machine_files.v1.UpsertFavoritePlaceResponse.places:type_name -> vantaloom.plugins.machine_files.v1.FsPlace
-	24, // 15: vantaloom.plugins.machine_files.v1.DeleteFavoritePlaceRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
+	26, // 15: vantaloom.plugins.machine_files.v1.DeleteFavoritePlaceRequest.meta:type_name -> vantaloom.common.v1.CommandMeta
 	3,  // 16: vantaloom.plugins.machine_files.v1.DeleteFavoritePlaceResponse.places:type_name -> vantaloom.plugins.machine_files.v1.FsPlace
-	21, // 17: vantaloom.plugins.machine_files.v1.ReadFileRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	23, // 17: vantaloom.plugins.machine_files.v1.ReadFileRequest.target:type_name -> vantaloom.common.v1.NodeTarget
 	2,  // 18: vantaloom.plugins.machine_files.v1.ReadFileResponse.kind:type_name -> vantaloom.plugins.machine_files.v1.MachineFileKind
-	25, // 19: vantaloom.plugins.machine_files.v1.ReadFileResponse.image_dimensions:type_name -> vantaloom.common.v1.ImageDimensions
-	21, // 20: vantaloom.plugins.machine_files.v1.OpenPathRequest.target:type_name -> vantaloom.common.v1.NodeTarget
-	5,  // 21: vantaloom.plugins.machine_files.v1.MachineFilesService.GetMachineMeta:input_type -> vantaloom.plugins.machine_files.v1.GetMachineMetaRequest
-	7,  // 22: vantaloom.plugins.machine_files.v1.MachineFilesService.ListDirectory:input_type -> vantaloom.plugins.machine_files.v1.ListDirectoryRequest
-	9,  // 23: vantaloom.plugins.machine_files.v1.MachineFilesService.CreateDirectory:input_type -> vantaloom.plugins.machine_files.v1.CreateDirectoryRequest
-	11, // 24: vantaloom.plugins.machine_files.v1.MachineFilesService.RenameEntry:input_type -> vantaloom.plugins.machine_files.v1.RenameEntryRequest
-	13, // 25: vantaloom.plugins.machine_files.v1.MachineFilesService.UpsertFavoritePlace:input_type -> vantaloom.plugins.machine_files.v1.UpsertFavoritePlaceRequest
-	15, // 26: vantaloom.plugins.machine_files.v1.MachineFilesService.DeleteFavoritePlace:input_type -> vantaloom.plugins.machine_files.v1.DeleteFavoritePlaceRequest
-	17, // 27: vantaloom.plugins.machine_files.v1.MachineFilesService.ReadFile:input_type -> vantaloom.plugins.machine_files.v1.ReadFileRequest
-	19, // 28: vantaloom.plugins.machine_files.v1.MachineFilesService.OpenPath:input_type -> vantaloom.plugins.machine_files.v1.OpenPathRequest
-	6,  // 29: vantaloom.plugins.machine_files.v1.MachineFilesService.GetMachineMeta:output_type -> vantaloom.plugins.machine_files.v1.GetMachineMetaResponse
-	8,  // 30: vantaloom.plugins.machine_files.v1.MachineFilesService.ListDirectory:output_type -> vantaloom.plugins.machine_files.v1.ListDirectoryResponse
-	10, // 31: vantaloom.plugins.machine_files.v1.MachineFilesService.CreateDirectory:output_type -> vantaloom.plugins.machine_files.v1.CreateDirectoryResponse
-	12, // 32: vantaloom.plugins.machine_files.v1.MachineFilesService.RenameEntry:output_type -> vantaloom.plugins.machine_files.v1.RenameEntryResponse
-	14, // 33: vantaloom.plugins.machine_files.v1.MachineFilesService.UpsertFavoritePlace:output_type -> vantaloom.plugins.machine_files.v1.UpsertFavoritePlaceResponse
-	16, // 34: vantaloom.plugins.machine_files.v1.MachineFilesService.DeleteFavoritePlace:output_type -> vantaloom.plugins.machine_files.v1.DeleteFavoritePlaceResponse
-	18, // 35: vantaloom.plugins.machine_files.v1.MachineFilesService.ReadFile:output_type -> vantaloom.plugins.machine_files.v1.ReadFileResponse
-	20, // 36: vantaloom.plugins.machine_files.v1.MachineFilesService.OpenPath:output_type -> vantaloom.plugins.machine_files.v1.OpenPathResponse
-	29, // [29:37] is the sub-list for method output_type
-	21, // [21:29] is the sub-list for method input_type
-	21, // [21:21] is the sub-list for extension type_name
-	21, // [21:21] is the sub-list for extension extendee
-	0,  // [0:21] is the sub-list for field type_name
+	27, // 19: vantaloom.plugins.machine_files.v1.ReadFileResponse.image_dimensions:type_name -> vantaloom.common.v1.ImageDimensions
+	23, // 20: vantaloom.plugins.machine_files.v1.OpenPathRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	23, // 21: vantaloom.plugins.machine_files.v1.RevealPathRequest.target:type_name -> vantaloom.common.v1.NodeTarget
+	5,  // 22: vantaloom.plugins.machine_files.v1.MachineFilesService.GetMachineMeta:input_type -> vantaloom.plugins.machine_files.v1.GetMachineMetaRequest
+	7,  // 23: vantaloom.plugins.machine_files.v1.MachineFilesService.ListDirectory:input_type -> vantaloom.plugins.machine_files.v1.ListDirectoryRequest
+	9,  // 24: vantaloom.plugins.machine_files.v1.MachineFilesService.CreateDirectory:input_type -> vantaloom.plugins.machine_files.v1.CreateDirectoryRequest
+	11, // 25: vantaloom.plugins.machine_files.v1.MachineFilesService.RenameEntry:input_type -> vantaloom.plugins.machine_files.v1.RenameEntryRequest
+	13, // 26: vantaloom.plugins.machine_files.v1.MachineFilesService.UpsertFavoritePlace:input_type -> vantaloom.plugins.machine_files.v1.UpsertFavoritePlaceRequest
+	15, // 27: vantaloom.plugins.machine_files.v1.MachineFilesService.DeleteFavoritePlace:input_type -> vantaloom.plugins.machine_files.v1.DeleteFavoritePlaceRequest
+	17, // 28: vantaloom.plugins.machine_files.v1.MachineFilesService.ReadFile:input_type -> vantaloom.plugins.machine_files.v1.ReadFileRequest
+	19, // 29: vantaloom.plugins.machine_files.v1.MachineFilesService.OpenPath:input_type -> vantaloom.plugins.machine_files.v1.OpenPathRequest
+	21, // 30: vantaloom.plugins.machine_files.v1.MachineFilesService.RevealPath:input_type -> vantaloom.plugins.machine_files.v1.RevealPathRequest
+	6,  // 31: vantaloom.plugins.machine_files.v1.MachineFilesService.GetMachineMeta:output_type -> vantaloom.plugins.machine_files.v1.GetMachineMetaResponse
+	8,  // 32: vantaloom.plugins.machine_files.v1.MachineFilesService.ListDirectory:output_type -> vantaloom.plugins.machine_files.v1.ListDirectoryResponse
+	10, // 33: vantaloom.plugins.machine_files.v1.MachineFilesService.CreateDirectory:output_type -> vantaloom.plugins.machine_files.v1.CreateDirectoryResponse
+	12, // 34: vantaloom.plugins.machine_files.v1.MachineFilesService.RenameEntry:output_type -> vantaloom.plugins.machine_files.v1.RenameEntryResponse
+	14, // 35: vantaloom.plugins.machine_files.v1.MachineFilesService.UpsertFavoritePlace:output_type -> vantaloom.plugins.machine_files.v1.UpsertFavoritePlaceResponse
+	16, // 36: vantaloom.plugins.machine_files.v1.MachineFilesService.DeleteFavoritePlace:output_type -> vantaloom.plugins.machine_files.v1.DeleteFavoritePlaceResponse
+	18, // 37: vantaloom.plugins.machine_files.v1.MachineFilesService.ReadFile:output_type -> vantaloom.plugins.machine_files.v1.ReadFileResponse
+	20, // 38: vantaloom.plugins.machine_files.v1.MachineFilesService.OpenPath:output_type -> vantaloom.plugins.machine_files.v1.OpenPathResponse
+	22, // 39: vantaloom.plugins.machine_files.v1.MachineFilesService.RevealPath:output_type -> vantaloom.plugins.machine_files.v1.RevealPathResponse
+	31, // [31:40] is the sub-list for method output_type
+	22, // [22:31] is the sub-list for method input_type
+	22, // [22:22] is the sub-list for extension type_name
+	22, // [22:22] is the sub-list for extension extendee
+	0,  // [0:22] is the sub-list for field type_name
 }
 
 func init() { file_vantaloom_plugins_machine_files_v1_machine_files_proto_init() }
@@ -1473,7 +1583,7 @@ func file_vantaloom_plugins_machine_files_v1_machine_files_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_vantaloom_plugins_machine_files_v1_machine_files_proto_rawDesc), len(file_vantaloom_plugins_machine_files_v1_machine_files_proto_rawDesc)),
 			NumEnums:      3,
-			NumMessages:   18,
+			NumMessages:   20,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

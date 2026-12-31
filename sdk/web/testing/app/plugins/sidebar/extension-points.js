@@ -1,3 +1,6 @@
+function isSidebarFolderTarget(target) {
+  return target.kind === "sidebar.folder" && "expand" in target && typeof target.expand === "function";
+}
 const SIDEBAR_SEAMS = {
   /** 面板顶部标题行。props: PanelHeaderProps */
   panelHeader: "sidebar.panel.header",
@@ -10,5 +13,6 @@ const SIDEBAR_SLOTS = {
 };
 export {
   SIDEBAR_SEAMS,
-  SIDEBAR_SLOTS
+  SIDEBAR_SLOTS,
+  isSidebarFolderTarget
 };

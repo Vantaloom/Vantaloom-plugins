@@ -1,5 +1,5 @@
 {
- "api": "1.2",
+ "api": "1.3",
  "modules": {
   "react": {
    "values": [
@@ -606,6 +606,11 @@
      "doc": "伴随卡片的外框（默认由 core.companion 提供）。"
     },
     {
+     "name": "SHELL_SLOTS.contextMenu",
+     "id": "workbench.context-menu",
+     "doc": "工作台右键菜单。context: ContextMenuExtensionProps，按 target.kind 和 scope 选择目标。"
+    },
+    {
      "name": "SHELL_SLOTS.titlebarLeftLeading",
      "id": "titlebar.leftLeading",
      "doc": "顶栏最左（品牌图标 / 内侧栏切换）。"
@@ -653,17 +658,17 @@
     {
      "name": "SHELL_SLOTS.innerSidebarAside",
      "id": "innerSidebar.aside",
-     "doc": "左内侧边栏右边浮出的二级面板（收件箱）。和内侧栏在同一个定位容器里：面板 absolute 贴在\r\nleft = INNER_SIDEBAR_WIDTH（api.ts）处、与内侧栏同高；不论内侧栏固定还是悬浮，它都是浮层、不推主画布。\r\n指针在面板上时用 ctx.shell 的 enterFlyoutSurface / scheduleCloseHoverPanel / retainHoverPanel 挽留悬浮的内侧栏。"
+     "doc": "左内侧边栏右边浮出的二级面板（收件箱）。和内侧栏在同一个定位容器里：面板 absolute 贴在\nleft = INNER_SIDEBAR_WIDTH（api.ts）处、与内侧栏同高；不论内侧栏固定还是悬浮，它都是浮层、不推主画布。\n指针在面板上时用 ctx.shell 的 enterFlyoutSurface / scheduleCloseHoverPanel / retainHoverPanel 挽留悬浮的内侧栏。"
     },
     {
      "name": "SEARCH_PROVIDERS",
      "id": "shell.search-providers",
-     "doc": "顶栏搜索框（全局搜索）的结果来源：各插件按输入的字给结果，一个来源的结果归一组（组按 order 排）。\r\n内置只有侧栏登记的「会话」；设置页、命令、文件……由各自的插件登记。同 id 后登记的取代先登记的。"
+     "doc": "顶栏搜索框（全局搜索）的结果来源：各插件按输入的字给结果，一个来源的结果归一组（组按 order 排）。\n内置只有侧栏登记的「会话」；设置页、命令、文件……由各自的插件登记。同 id 后登记的取代先登记的。"
     },
     {
      "name": "KEYBINDINGS",
      "id": "shell.keybindings",
-     "doc": "全局快捷键（外框只挂一个监听）。按键写法：修饰键 Ctrl / Alt / Shift / Meta / Mod（Ctrl 或 ⌘）加一个键，用 + 连起来，\r\n键是字母、数字、\\、[、] 之类，或键位名（Space、Enter、F5、ArrowUp、Delete……），按物理键位比，和输入法、大小写无关，\r\n如 \"Mod+K\"、\"Alt+Shift+\\\"。\r\n修饰键要完全一致。同 id 后登记的取代先登记的。用户改过的键见 api.ts 的 useCustomKeys / useKeyLabel。"
+     "doc": "全局快捷键（外框只挂一个监听）。按键写法：修饰键 Ctrl / Alt / Shift / Meta / Mod（Ctrl 或 ⌘）加一个键，用 + 连起来，\n键是字母、数字、\\、[、] 之类，或键位名（Space、Enter、F5、ArrowUp、Delete……），按物理键位比，和输入法、大小写无关，\n如 \"Mod+K\"、\"Alt+Shift+\\\"。\n修饰键要完全一致。同 id 后登记的取代先登记的。用户改过的键见 api.ts 的 useCustomKeys / useKeyLabel。"
     },
     {
      "name": "STAGE_VIEWS",
@@ -707,10 +712,12 @@
   "@vantaloom/plugin-sdk/plugins/sidebar/extension-points": {
    "values": [
     "SIDEBAR_SEAMS",
-    "SIDEBAR_SLOTS"
+    "SIDEBAR_SLOTS",
+    "isSidebarFolderTarget"
    ],
    "types": [
-    "PanelHeaderProps"
+    "PanelHeaderProps",
+    "SidebarFolderTarget"
    ],
    "points": [
     {
@@ -824,6 +831,7 @@
    "values": [
     "GlobalContextMenuHost",
     "SelectionContextItems",
+    "useContextDropdown",
     "useSelectionQuoteTarget"
    ],
    "types": []
@@ -1178,6 +1186,8 @@
    "values": [
     "ContextMenu",
     "ContextMenuContent",
+    "ContextMenuExtensionProvider",
+    "ContextMenuExtensions",
     "ContextMenuGroup",
     "ContextMenuItem",
     "ContextMenuLabel",
@@ -1189,7 +1199,10 @@
     "ContextMenuSubTrigger",
     "ContextMenuTrigger"
    ],
-   "types": []
+   "types": [
+    "ContextMenuExtensionProps",
+    "ContextMenuTarget"
+   ]
   },
   "@vantaloom/ui/components/dialog": {
    "values": [

@@ -120,8 +120,11 @@ type HostEnvironmentSnapshot struct {
 	CachedOldPluginVersionsCount uint32              `protobuf:"varint,12,opt,name=cached_old_plugin_versions_count,json=cachedOldPluginVersionsCount,proto3" json:"cached_old_plugin_versions_count,omitempty"`
 	// 选定了、但现在没有网卡持有的监听地址。选的是网卡，它回来或换了地址后自动用上，在那之前只有本机能访问。
 	AwaitedListenHost string `protobuf:"bytes,13,opt,name=awaited_listen_host,json=awaitedListenHost,proto3" json:"awaited_listen_host,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	// 运行内核的系统账号，与工作台登录账号相互独立。
+	SystemUser    string `protobuf:"bytes,14,opt,name=system_user,json=systemUser,proto3" json:"system_user,omitempty"`
+	HomeDir       string `protobuf:"bytes,15,opt,name=home_dir,json=homeDir,proto3" json:"home_dir,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *HostEnvironmentSnapshot) Reset() {
@@ -241,6 +244,20 @@ func (x *HostEnvironmentSnapshot) GetCachedOldPluginVersionsCount() uint32 {
 func (x *HostEnvironmentSnapshot) GetAwaitedListenHost() string {
 	if x != nil {
 		return x.AwaitedListenHost
+	}
+	return ""
+}
+
+func (x *HostEnvironmentSnapshot) GetSystemUser() string {
+	if x != nil {
+		return x.SystemUser
+	}
+	return ""
+}
+
+func (x *HostEnvironmentSnapshot) GetHomeDir() string {
+	if x != nil {
+		return x.HomeDir
 	}
 	return ""
 }
@@ -1746,7 +1763,7 @@ const file_vantaloom_kernel_v1_host_proto_rawDesc = "" +
 	"isLoopback\x12\x18\n" +
 	"\x05label\x18\x04 \x01(\tB\x02\x18\x01R\x05label\x12\x1d\n" +
 	"\n" +
-	"is_virtual\x18\x05 \x01(\bR\tisVirtual\"\x90\x05\n" +
+	"is_virtual\x18\x05 \x01(\bR\tisVirtual\"\xcc\x05\n" +
 	"\x17HostEnvironmentSnapshot\x12=\n" +
 	"\bresource\x18\x01 \x01(\v2!.vantaloom.common.v1.ResourceMetaR\bresource\x12!\n" +
 	"\fstorage_root\x18\x02 \x01(\tR\vstorageRoot\x12'\n" +
@@ -1763,7 +1780,10 @@ const file_vantaloom_kernel_v1_host_proto_rawDesc = "" +
 	" \x01(\bR\x0fhubPrimaryBound\x12F\n" +
 	" cached_old_plugin_versions_bytes\x18\v \x01(\x04R\x1ccachedOldPluginVersionsBytes\x12F\n" +
 	" cached_old_plugin_versions_count\x18\f \x01(\rR\x1ccachedOldPluginVersionsCount\x12.\n" +
-	"\x13awaited_listen_host\x18\r \x01(\tR\x11awaitedListenHost\"T\n" +
+	"\x13awaited_listen_host\x18\r \x01(\tR\x11awaitedListenHost\x12\x1f\n" +
+	"\vsystem_user\x18\x0e \x01(\tR\n" +
+	"systemUser\x12\x19\n" +
+	"\bhome_dir\x18\x0f \x01(\tR\ahomeDir\"T\n" +
 	"\x19GetHostEnvironmentRequest\x127\n" +
 	"\x06target\x18\x01 \x01(\v2\x1f.vantaloom.common.v1.NodeTargetR\x06target\"f\n" +
 	"\x1aGetHostEnvironmentResponse\x12H\n" +
