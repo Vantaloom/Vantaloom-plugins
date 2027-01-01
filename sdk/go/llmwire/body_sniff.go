@@ -37,6 +37,11 @@ func SniffResponseBody(resp *http.Response) (*bufio.Reader, BodyFormat, string, 
 		}
 		src = bytes.NewReader(raw)
 	}
+	return SniffBody(src)
+}
+
+// SniffBody classifies a decoded body without waiting for the whole stream.
+func SniffBody(src io.Reader) (*bufio.Reader, BodyFormat, string, error) {
 	br := bufio.NewReaderSize(src, 64*1024)
 	for {
 		b, err := br.Peek(1)
