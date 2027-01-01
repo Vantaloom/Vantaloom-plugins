@@ -108,6 +108,7 @@ func (m *LoomMachineNode) CloneVT() *LoomMachineNode {
 	r.HopCount = m.HopCount
 	r.NatSummary = m.NatSummary
 	r.Traffic = m.Traffic.CloneVT()
+	r.HubMachineId = m.HubMachineId
 	if rhs := m.Endpoints; rhs != nil {
 		tmpContainer := make([]string, len(rhs))
 		copy(tmpContainer, rhs)
@@ -1200,6 +1201,9 @@ func (this *LoomMachineNode) EqualVT(that *LoomMachineNode) bool {
 		return false
 	}
 	if !this.Traffic.EqualVT(that.Traffic) {
+		return false
+	}
+	if this.HubMachineId != that.HubMachineId {
 		return false
 	}
 	return string(this.unknownFields) == string(that.unknownFields)
@@ -2603,6 +2607,15 @@ func (m *LoomMachineNode) MarshalToSizedBufferVT(dAtA []byte) (int, error) {
 	if m.unknownFields != nil {
 		i -= len(m.unknownFields)
 		copy(dAtA[i:], m.unknownFields)
+	}
+	if len(m.HubMachineId) > 0 {
+		i -= len(m.HubMachineId)
+		copy(dAtA[i:], m.HubMachineId)
+		i = protohelpers.EncodeVarint(dAtA, i, uint64(len(m.HubMachineId)))
+		i--
+		dAtA[i] = 0x1
+		i--
+		dAtA[i] = 0xca
 	}
 	if m.Traffic != nil {
 		size, err := m.Traffic.MarshalToSizedBufferVT(dAtA[:i])
@@ -5552,6 +5565,10 @@ func (m *LoomMachineNode) SizeVT() (n int) {
 		l = m.Traffic.SizeVT()
 		n += 2 + l + protohelpers.SizeOfVarint(uint64(l))
 	}
+	l = len(m.HubMachineId)
+	if l > 0 {
+		n += 2 + l + protohelpers.SizeOfVarint(uint64(l))
+	}
 	n += len(m.unknownFields)
 	return n
 }
@@ -7848,6 +7865,38 @@ func (m *LoomMachineNode) UnmarshalVT(dAtA []byte) error {
 			if err := m.Traffic.UnmarshalVT(dAtA[iNdEx:postIndex]); err != nil {
 				return err
 			}
+			iNdEx = postIndex
+		case 25:
+			if wireType != 2 {
+				return fmt.Errorf("proto: wrong wireType = %d for field HubMachineId", wireType)
+			}
+			var stringLen uint64
+			for shift := uint(0); ; shift += 7 {
+				if shift >= 64 {
+					return protohelpers.ErrIntOverflow
+				}
+				if iNdEx >= l {
+					return io.ErrUnexpectedEOF
+				}
+				b := dAtA[iNdEx]
+				iNdEx++
+				stringLen |= uint64(b&0x7F) << shift
+				if b < 0x80 {
+					break
+				}
+			}
+			intStringLen := int(stringLen)
+			if intStringLen < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			postIndex := iNdEx + intStringLen
+			if postIndex < 0 {
+				return protohelpers.ErrInvalidLength
+			}
+			if postIndex > l {
+				return io.ErrUnexpectedEOF
+			}
+			m.HubMachineId = string(dAtA[iNdEx:postIndex])
 			iNdEx = postIndex
 		default:
 			iNdEx = preIndex

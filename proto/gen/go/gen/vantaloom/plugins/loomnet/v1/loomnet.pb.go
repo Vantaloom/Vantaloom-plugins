@@ -412,8 +412,10 @@ type LoomMachineNode struct {
 	CandidateRoutes []*LoomCandidateRoute `protobuf:"bytes,22,rep,name=candidate_routes,json=candidateRoutes,proto3" json:"candidate_routes,omitempty"`
 	NatSummary      string                `protobuf:"bytes,23,opt,name=nat_summary,json=natSummary,proto3" json:"nat_summary,omitempty"`
 	Traffic         *LoomTrafficStats     `protobuf:"bytes,24,opt,name=traffic,proto3" json:"traffic,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// Hub registration alias for a known peer. Route requests using id.
+	HubMachineId  string `protobuf:"bytes,25,opt,name=hub_machine_id,json=hubMachineId,proto3" json:"hub_machine_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *LoomMachineNode) Reset() {
@@ -612,6 +614,13 @@ func (x *LoomMachineNode) GetTraffic() *LoomTrafficStats {
 		return x.Traffic
 	}
 	return nil
+}
+
+func (x *LoomMachineNode) GetHubMachineId() string {
+	if x != nil {
+		return x.HubMachineId
+	}
+	return ""
 }
 
 type LoomTransportProviderSummary struct {
@@ -3081,7 +3090,7 @@ const file_vantaloom_plugins_loomnet_v1_loomnet_proto_rawDesc = "" +
 	"\x11est_bandwidth_bps\x18\v \x01(\x04R\x0festBandwidthBps\x12'\n" +
 	"\x0feffective_score\x18\f \x01(\x01R\x0eeffectiveScore\x12/\n" +
 	"\x14last_updated_unix_ms\x18\r \x01(\x03R\x11lastUpdatedUnixMs\x12H\n" +
-	"\atraffic\x18\x0e \x01(\v2..vantaloom.plugins.loomnet.v1.LoomTrafficStatsR\atraffic\"\x9d\a\n" +
+	"\atraffic\x18\x0e \x01(\v2..vantaloom.plugins.loomnet.v1.LoomTrafficStatsR\atraffic\"\xc3\a\n" +
 	"\x0fLoomMachineNode\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x12\n" +
@@ -3110,7 +3119,8 @@ const file_vantaloom_plugins_loomnet_v1_loomnet_proto_rawDesc = "" +
 	"\x10candidate_routes\x18\x16 \x03(\v20.vantaloom.plugins.loomnet.v1.LoomCandidateRouteR\x0fcandidateRoutes\x12\x1f\n" +
 	"\vnat_summary\x18\x17 \x01(\tR\n" +
 	"natSummary\x12H\n" +
-	"\atraffic\x18\x18 \x01(\v2..vantaloom.plugins.loomnet.v1.LoomTrafficStatsR\atraffic\"\xed\x03\n" +
+	"\atraffic\x18\x18 \x01(\v2..vantaloom.plugins.loomnet.v1.LoomTrafficStatsR\atraffic\x12$\n" +
+	"\x0ehub_machine_id\x18\x19 \x01(\tR\fhubMachineId\"\xed\x03\n" +
 	"\x1cLoomTransportProviderSummary\x12\x1f\n" +
 	"\vprovider_id\x18\x01 \x01(\tR\n" +
 	"providerId\x12\x1b\n" +

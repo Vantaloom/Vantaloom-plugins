@@ -61,7 +61,44 @@ func LooksLikeMachineNodeID(s string) bool {
 	return isValidNodeID(trimmed)
 }
 
-// ResolveFleetMachine resolves `raw` (empty/"local"/selfID, canonical `node-*` ID, or unique display name) to a canonical
+// LooksLikeHubMachineID is only a lookup hint. It never establishes identity.
+func LooksLikeHubMachineID(id string) bool {
+	id = strings.TrimSpace(id)
+	return len(id) == 32 && strings.Trim(id, "0123456789abcdef") == ""
+}
+
+// FleetHubRoutes indexes registration aliases in this host's fleet. An alias
+// must never shadow an actual route or resolve to two different machines.
+func FleetHubRoutes(snapshot *loomnetv1.LoomNetSnapshot, selfID string) map[string]string {
+	if selfID == "" || selfID == LocalID || snapshot.GetResource().GetNodeId() != selfID {
+		return nil
+	}
+	routes := make(map[string]string)
+	add := func(alias, route string) {
+		if !LooksLikeHubMachineID(alias) || route == "" {
+			return
+		}
+		if prev, exists := routes[alias]; exists && prev != route {
+			routes[alias] = "" // ambiguous, even if a later entry repeats a claim
+			return
+		}
+		routes[alias] = route
+	}
+	add(snapshot.GetHub().GetMachineId(), selfID)
+	for _, m := range snapshot.GetMachines() {
+		if !m.GetIsSelf() && !IsLocal(m.GetId(), selfID) {
+			add(m.GetHubMachineId(), m.GetId())
+		}
+	}
+	delete(routes, selfID)
+	for _, m := range snapshot.GetMachines() {
+		delete(routes, m.GetId())
+		delete(routes, m.GetCanonicalId())
+	}
+	return routes
+}
+
+// ResolveFleetMachine resolves `raw` (empty/"local"/selfID, route ID, Hub registration, or unique display name) to a canonical
 // node ID (`selfNodeID` for self, or the peer's `Id`). Fails fast without silent fallback if a non-node-ID display name
 // cannot be resolved because `loomClient` failed or returned ambiguous matches.
 func ResolveFleetMachine(
@@ -78,6 +115,9 @@ func ResolveFleetMachine(
 		return LocalID, nil
 	}
 	if loomClient == nil {
+		if LooksLikeHubMachineID(trimmed) {
+			return "", fmt.Errorf("node: cannot resolve Hub machine %q without LoomNet", trimmed)
+		}
 		return NormalizeID(trimmed), nil
 	}
 	lCtx, cancel := context.WithTimeout(ctx, 2*time.Second)
@@ -103,6 +143,12 @@ func ResolveFleetMachine(
 			}
 			return m.GetId(), nil
 		}
+	}
+	if LooksLikeHubMachineID(trimmed) {
+		if route := FleetHubRoutes(snap.Msg.GetSnapshot(), selfNodeID)[trimmed]; route != "" {
+			return route, nil
+		}
+		return "", fmt.Errorf("node: no unique fleet route for Hub machine %q", trimmed)
 	}
 	var matches []*loomnetv1.LoomMachineNode
 	for _, m := range machines {

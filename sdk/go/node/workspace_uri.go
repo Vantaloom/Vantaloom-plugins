@@ -84,7 +84,7 @@ func FormatWorkspaceURI(nodeID, nativePath string) string {
 
 // PartitionWorkspaces separates workspace roots and explicit remote mounts into:
 //   - localRoots: cleaned with the current OS's filepath.Clean (safe for local cwd & --add-dir)
-//   - remoteMounts: deduplicated remote MachinePath entries (untouched by local filepath.Clean!)
+//   - remoteMounts: explicit mounts, including local read-only paths which cannot be writable roots
 //   - remoteNodeIDs: sorted/ordered unique remote node IDs referenced by any remote mount
 func PartitionWorkspaces(
 	rawRoots []string,
@@ -92,6 +92,7 @@ func PartitionWorkspaces(
 	selfNodeID string,
 ) (localRoots []string, remoteMounts []*commonv1.MachinePath, remoteNodeIDs []string) {
 	seenLocal := make(map[string]bool)
+	var localReadOnly map[string]bool
 	type remoteKey struct {
 		node string
 		path string
@@ -116,9 +117,20 @@ func PartitionWorkspaces(
 		if cleanPath == "" {
 			return
 		}
-		if IsLocal(cleanNode, selfNodeID) {
-			addLocal(cleanPath)
-			return
+		local := IsLocal(cleanNode, selfNodeID)
+		if local {
+			if !readOnly {
+				addLocal(cleanPath)
+				return
+			}
+			// Keep the restriction even when the URI and the explicit
+			// mount use different aliases for this machine.
+			cleanNode = NormalizeID(selfNodeID)
+			cleanPath = filepath.Clean(cleanPath)
+			if localReadOnly == nil {
+				localReadOnly = make(map[string]bool)
+			}
+			localReadOnly[cleanPath] = true
 		}
 		key := remoteKey{node: cleanNode, path: cleanPath}
 		if idx, exists := seenRemote[key]; exists {
@@ -137,7 +149,7 @@ func PartitionWorkspaces(
 			Label:    label,
 			ReadOnly: readOnly,
 		})
-		if !slices.Contains(remoteNodeIDs, cleanNode) {
+		if !local && !slices.Contains(remoteNodeIDs, cleanNode) {
 			remoteNodeIDs = append(remoteNodeIDs, cleanNode)
 		}
 	}
@@ -155,6 +167,9 @@ func PartitionWorkspaces(
 			continue
 		}
 		addRemote(m.GetNodeId(), m.GetPath(), m.GetLabel(), m.GetReadOnly())
+	}
+	if len(localReadOnly) > 0 {
+		localRoots = slices.DeleteFunc(localRoots, func(path string) bool { return localReadOnly[path] })
 	}
 	return localRoots, remoteMounts, remoteNodeIDs
 }

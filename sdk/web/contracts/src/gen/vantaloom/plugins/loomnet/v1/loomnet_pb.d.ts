@@ -267,6 +267,13 @@ export declare type LoomMachineNode = Message<"vantaloom.plugins.loomnet.v1.Loom
    * @generated from field: vantaloom.plugins.loomnet.v1.LoomTrafficStats traffic = 24;
    */
   traffic?: LoomTrafficStats | undefined;
+
+  /**
+   * Hub registration alias for a known peer. Route requests using id.
+   *
+   * @generated from field: string hub_machine_id = 25;
+   */
+  hubMachineId: string;
 };
 
 /**

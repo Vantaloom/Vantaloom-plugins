@@ -14,6 +14,7 @@ export { isRoundCutUserEvent };
 export declare function isRoundCutEvent(event: AgentConversationFlowEvent): boolean;
 export declare function buildRoundGroups(events: AgentConversationFlowEvent[], finalReplyIds: ReadonlySet<string>, roundTokens?: ReadonlyMap<string, number>, options?: {
     running?: boolean;
+    liveActivity?: string;
     foldOf?: FlowFoldOf;
     /** 懒加载进来的一轮子事件要过的显示管线（过滤、并审批 / 思考、计划、错误标注）——和主列表同一条。 */
     prepareLoaded?: (events: readonly AgentConversationFlowEvent[]) => AgentConversationFlowEvent[];
