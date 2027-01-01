@@ -1,6 +1,7 @@
 import * as React from "react";
 import { useManagedPlugins, useWorkbench } from "@vantaloom/workbench-kernel";
 const SESSION_FILES_SERVICE = "sessionFiles";
+import { restoredPermissionMode } from "./permission";
 function useSessionFiles() {
   const ctx = useWorkbench();
   const plugins = useManagedPlugins();
@@ -18,6 +19,7 @@ function useComposerDraft(conversationId) {
 }
 export {
   SESSION_FILES_SERVICE,
+  restoredPermissionMode,
   useComposerDraft,
   useSessionFiles
 };

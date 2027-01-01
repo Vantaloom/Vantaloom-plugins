@@ -2,10 +2,13 @@ import "../../../../../ambient"
 import "cordis"
 import type { AgentInputAttachment } from "../../../../builtin.conversations/ui/modules/composer/api";
 export declare const SESSION_FILES_SERVICE = "sessionFiles";
+export { restoredPermissionMode } from "./permission";
 /** 输入框选项（模式、模型、推理强度），随草稿落盘。 */
 export interface ComposerOptions {
     modelId?: string;
     permissionModeId?: string;
+    /** True only after the user picked a mode from the menu. Older drafts may contain an automatic default. */
+    permissionModePicked?: boolean;
     effort?: string;
 }
 /** 一个会话的输入框草稿。附件里上传中的只在内存（刷新后丢弃）；传完的带着服务端文件名落盘。 */

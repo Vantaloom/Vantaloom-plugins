@@ -188,6 +188,9 @@
       "@vantaloom/plugin-sdk/plugins/session-files/api": [
         "./types/packages/official.conversations/plugins/builtin.session-files/ui/modules/session-files/api.d.ts"
       ],
+      "@vantaloom/plugin-sdk/plugins/session-files/permission": [
+        "./types/packages/official.conversations/plugins/builtin.session-files/ui/modules/session-files/permission.d.ts"
+      ],
       "@vantaloom/plugin-sdk/plugins/sidebar-panels/extension-points": [
         "./types/packages/official.files/plugins/builtin.pull-requests/ui/modules/sidebar-panels/extension-points.d.ts"
       ],

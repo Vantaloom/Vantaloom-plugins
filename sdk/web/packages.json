@@ -159,6 +159,10 @@
     "package": "official.conversations",
     "file": "packages/official.conversations/plugins/builtin.session-files/ui/modules/session-files/api"
   },
+  "session-files/permission": {
+    "package": "official.conversations",
+    "file": "packages/official.conversations/plugins/builtin.session-files/ui/modules/session-files/permission"
+  },
   "sidebar-panels/extension-points": {
     "package": "official.files",
     "file": "packages/official.files/plugins/builtin.pull-requests/ui/modules/sidebar-panels/extension-points"
