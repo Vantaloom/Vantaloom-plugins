@@ -10,7 +10,6 @@ import (
 
 	"vantaloom.dev/proto/gen/vantaloom/plugins/acp_host/v1/acp_hostv1connect"
 	"vantaloom.dev/sdk/go/plugin"
-	"vantaloom.dev/sdk/go/transport"
 )
 
 // RunAdapterPlugin boots an `AcpAdapterService` child plugin process with 1 line in `main.go`,
@@ -24,7 +23,7 @@ func RunAdapterPlugin(spec Spec) {
 		if spec.OnStart != nil {
 			spec.OnStart(env)
 		}
-		path, handler := acp_hostv1connect.NewAcpAdapterServiceHandler(NewHandler(spec), transport.DefaultHandlerOptions()...)
+		path, handler := acp_hostv1connect.NewAcpAdapterServiceHandler(NewHandler(spec), env.HandlerOptions()...)
 		mux.Handle(path, handler)
 		return nil
 	})

@@ -62,6 +62,12 @@ const (
 	// KernelTransportServiceReportPluginPageErrorProcedure is the fully-qualified name of the
 	// KernelTransportService's ReportPluginPageError RPC.
 	KernelTransportServiceReportPluginPageErrorProcedure = "/vantaloom.kernel.v1.KernelTransportService/ReportPluginPageError"
+	// KernelTransportServiceReportPluginErrorProcedure is the fully-qualified name of the
+	// KernelTransportService's ReportPluginError RPC.
+	KernelTransportServiceReportPluginErrorProcedure = "/vantaloom.kernel.v1.KernelTransportService/ReportPluginError"
+	// KernelTransportServiceListPluginErrorsProcedure is the fully-qualified name of the
+	// KernelTransportService's ListPluginErrors RPC.
+	KernelTransportServiceListPluginErrorsProcedure = "/vantaloom.kernel.v1.KernelTransportService/ListPluginErrors"
 	// KernelVaultServicePutVaultSecretProcedure is the fully-qualified name of the KernelVaultService's
 	// PutVaultSecret RPC.
 	KernelVaultServicePutVaultSecretProcedure = "/vantaloom.kernel.v1.KernelVaultService/PutVaultSecret"
@@ -88,6 +94,8 @@ type KernelTransportServiceClient interface {
 	DeclareWorkbenchPlugins(context.Context, *connect.Request[v1.DeclareWorkbenchPluginsRequest]) (*connect.Response[v1.DeclareWorkbenchPluginsResponse], error)
 	ReadBlob(context.Context, *connect.Request[v1.ReadBlobRequest]) (*connect.Response[v1.ReadBlobResponse], error)
 	ReportPluginPageError(context.Context, *connect.Request[v1.ReportPluginPageErrorRequest]) (*connect.Response[v1.ReportPluginPageErrorResponse], error)
+	ReportPluginError(context.Context, *connect.Request[v1.ReportPluginErrorRequest]) (*connect.Response[v1.ReportPluginErrorResponse], error)
+	ListPluginErrors(context.Context, *connect.Request[v1.ListPluginErrorsRequest]) (*connect.Response[v1.ListPluginErrorsResponse], error)
 }
 
 // NewKernelTransportServiceClient constructs a client for the
@@ -155,6 +163,18 @@ func NewKernelTransportServiceClient(httpClient connect.HTTPClient, baseURL stri
 			connect.WithSchema(kernelTransportServiceMethods.ByName("ReportPluginPageError")),
 			connect.WithClientOptions(opts...),
 		),
+		reportPluginError: connect.NewClient[v1.ReportPluginErrorRequest, v1.ReportPluginErrorResponse](
+			httpClient,
+			baseURL+KernelTransportServiceReportPluginErrorProcedure,
+			connect.WithSchema(kernelTransportServiceMethods.ByName("ReportPluginError")),
+			connect.WithClientOptions(opts...),
+		),
+		listPluginErrors: connect.NewClient[v1.ListPluginErrorsRequest, v1.ListPluginErrorsResponse](
+			httpClient,
+			baseURL+KernelTransportServiceListPluginErrorsProcedure,
+			connect.WithSchema(kernelTransportServiceMethods.ByName("ListPluginErrors")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -169,6 +189,8 @@ type kernelTransportServiceClient struct {
 	declareWorkbenchPlugins *connect.Client[v1.DeclareWorkbenchPluginsRequest, v1.DeclareWorkbenchPluginsResponse]
 	readBlob                *connect.Client[v1.ReadBlobRequest, v1.ReadBlobResponse]
 	reportPluginPageError   *connect.Client[v1.ReportPluginPageErrorRequest, v1.ReportPluginPageErrorResponse]
+	reportPluginError       *connect.Client[v1.ReportPluginErrorRequest, v1.ReportPluginErrorResponse]
+	listPluginErrors        *connect.Client[v1.ListPluginErrorsRequest, v1.ListPluginErrorsResponse]
 }
 
 // Handshake calls vantaloom.kernel.v1.KernelTransportService.Handshake.
@@ -216,6 +238,16 @@ func (c *kernelTransportServiceClient) ReportPluginPageError(ctx context.Context
 	return c.reportPluginPageError.CallUnary(ctx, req)
 }
 
+// ReportPluginError calls vantaloom.kernel.v1.KernelTransportService.ReportPluginError.
+func (c *kernelTransportServiceClient) ReportPluginError(ctx context.Context, req *connect.Request[v1.ReportPluginErrorRequest]) (*connect.Response[v1.ReportPluginErrorResponse], error) {
+	return c.reportPluginError.CallUnary(ctx, req)
+}
+
+// ListPluginErrors calls vantaloom.kernel.v1.KernelTransportService.ListPluginErrors.
+func (c *kernelTransportServiceClient) ListPluginErrors(ctx context.Context, req *connect.Request[v1.ListPluginErrorsRequest]) (*connect.Response[v1.ListPluginErrorsResponse], error) {
+	return c.listPluginErrors.CallUnary(ctx, req)
+}
+
 // KernelTransportServiceHandler is an implementation of the
 // vantaloom.kernel.v1.KernelTransportService service.
 type KernelTransportServiceHandler interface {
@@ -228,6 +260,8 @@ type KernelTransportServiceHandler interface {
 	DeclareWorkbenchPlugins(context.Context, *connect.Request[v1.DeclareWorkbenchPluginsRequest]) (*connect.Response[v1.DeclareWorkbenchPluginsResponse], error)
 	ReadBlob(context.Context, *connect.Request[v1.ReadBlobRequest]) (*connect.Response[v1.ReadBlobResponse], error)
 	ReportPluginPageError(context.Context, *connect.Request[v1.ReportPluginPageErrorRequest]) (*connect.Response[v1.ReportPluginPageErrorResponse], error)
+	ReportPluginError(context.Context, *connect.Request[v1.ReportPluginErrorRequest]) (*connect.Response[v1.ReportPluginErrorResponse], error)
+	ListPluginErrors(context.Context, *connect.Request[v1.ListPluginErrorsRequest]) (*connect.Response[v1.ListPluginErrorsResponse], error)
 }
 
 // NewKernelTransportServiceHandler builds an HTTP handler from the service implementation. It
@@ -291,6 +325,18 @@ func NewKernelTransportServiceHandler(svc KernelTransportServiceHandler, opts ..
 		connect.WithSchema(kernelTransportServiceMethods.ByName("ReportPluginPageError")),
 		connect.WithHandlerOptions(opts...),
 	)
+	kernelTransportServiceReportPluginErrorHandler := connect.NewUnaryHandler(
+		KernelTransportServiceReportPluginErrorProcedure,
+		svc.ReportPluginError,
+		connect.WithSchema(kernelTransportServiceMethods.ByName("ReportPluginError")),
+		connect.WithHandlerOptions(opts...),
+	)
+	kernelTransportServiceListPluginErrorsHandler := connect.NewUnaryHandler(
+		KernelTransportServiceListPluginErrorsProcedure,
+		svc.ListPluginErrors,
+		connect.WithSchema(kernelTransportServiceMethods.ByName("ListPluginErrors")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/vantaloom.kernel.v1.KernelTransportService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case KernelTransportServiceHandshakeProcedure:
@@ -311,6 +357,10 @@ func NewKernelTransportServiceHandler(svc KernelTransportServiceHandler, opts ..
 			kernelTransportServiceReadBlobHandler.ServeHTTP(w, r)
 		case KernelTransportServiceReportPluginPageErrorProcedure:
 			kernelTransportServiceReportPluginPageErrorHandler.ServeHTTP(w, r)
+		case KernelTransportServiceReportPluginErrorProcedure:
+			kernelTransportServiceReportPluginErrorHandler.ServeHTTP(w, r)
+		case KernelTransportServiceListPluginErrorsProcedure:
+			kernelTransportServiceListPluginErrorsHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -354,6 +404,14 @@ func (UnimplementedKernelTransportServiceHandler) ReadBlob(context.Context, *con
 
 func (UnimplementedKernelTransportServiceHandler) ReportPluginPageError(context.Context, *connect.Request[v1.ReportPluginPageErrorRequest]) (*connect.Response[v1.ReportPluginPageErrorResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("vantaloom.kernel.v1.KernelTransportService.ReportPluginPageError is not implemented"))
+}
+
+func (UnimplementedKernelTransportServiceHandler) ReportPluginError(context.Context, *connect.Request[v1.ReportPluginErrorRequest]) (*connect.Response[v1.ReportPluginErrorResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("vantaloom.kernel.v1.KernelTransportService.ReportPluginError is not implemented"))
+}
+
+func (UnimplementedKernelTransportServiceHandler) ListPluginErrors(context.Context, *connect.Request[v1.ListPluginErrorsRequest]) (*connect.Response[v1.ListPluginErrorsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("vantaloom.kernel.v1.KernelTransportService.ListPluginErrors is not implemented"))
 }
 
 // KernelVaultServiceClient is a client for the vantaloom.kernel.v1.KernelVaultService service.

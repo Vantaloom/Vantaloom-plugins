@@ -45,6 +45,7 @@ type RuntimeEnv struct {
 	KernelURL     string
 	InternalToken string
 	BaseClient    *http.Client
+	errors        *errorReporter
 }
 
 // EffectiveNodeID returns this machine's canonical NodeID if configured, falling back to "local".
@@ -210,7 +211,8 @@ func (e RuntimeEnv) holdLease(parentCtx context.Context, reason string, resident
 
 	sendOp := func(op string) {
 		if err := e.postLease(context.Background(), leaseID, op, reason, resident); err != nil {
-			fmt.Fprintf(os.Stderr, "[%s] kernel lease %s failed: %v\n", e.PluginID, op, err)
+			e.ReportError("lease."+op, err)
+			fmt.Fprintf(os.Stderr, "[%s] kernel lease %s failed\n", e.PluginID, op)
 		}
 	}
 
@@ -308,6 +310,7 @@ func RunWithRawStream(pluginID string, rawHandler transport.RawChannelHandler, m
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
+	env.startErrorReporter(ctx)
 
 	mux := http.NewServeMux()
 	// Every Go plugin answers the kernel's runtime control (GC statistics and settings, release memory; L72). Its path is

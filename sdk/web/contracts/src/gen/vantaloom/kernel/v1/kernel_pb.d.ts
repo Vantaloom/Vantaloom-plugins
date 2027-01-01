@@ -766,7 +766,7 @@ export declare type ReadBlobResponse = Message<"vantaloom.kernel.v1.ReadBlobResp
 export declare const ReadBlobResponseSchema: GenMessage<ReadBlobResponse>;
 
 /**
- * 工作台页面里某个插件报的错。调试中的插件记进它的日志（KernelProcessService.GetPluginLog），其他插件不留。
+ * 开发插件另有开发日志，正式日志只保留归类后的错误。
  *
  * @generated from message vantaloom.kernel.v1.ReportPluginPageErrorRequest
  */
@@ -780,6 +780,11 @@ export declare type ReportPluginPageErrorRequest = Message<"vantaloom.kernel.v1.
    * @generated from field: string text = 2;
    */
   text: string;
+
+  /**
+   * @generated from field: uint64 dropped = 3;
+   */
+  dropped: bigint;
 };
 
 /**
@@ -803,6 +808,220 @@ export declare type ReportPluginPageErrorResponse = Message<"vantaloom.kernel.v1
  * Use `create(ReportPluginPageErrorResponseSchema)` to create a new message.
  */
 export declare const ReportPluginPageErrorResponseSchema: GenMessage<ReportPluginPageErrorResponse>;
+
+/**
+ * The kernel supplies the time, account, version and authenticated backend identity.
+ *
+ * @generated from message vantaloom.kernel.v1.ReportPluginErrorRequest
+ */
+export declare type ReportPluginErrorRequest = Message<"vantaloom.kernel.v1.ReportPluginErrorRequest"> & {
+  /**
+   * @generated from field: string plugin_id = 1;
+   */
+  pluginId: string;
+
+  /**
+   * @generated from field: string operation = 2;
+   */
+  operation: string;
+
+  /**
+   * @generated from field: string code = 3;
+   */
+  code: string;
+
+  /**
+   * Fixed reason identifier, never an error body.
+   *
+   * @generated from field: string reason = 4;
+   */
+  reason: string;
+
+  /**
+   * @generated from field: uint32 duration_ms = 5;
+   */
+  durationMs: number;
+
+  /**
+   * @generated from field: uint64 dropped = 6;
+   */
+  dropped: bigint;
+
+  /**
+   * @generated from field: bool stream = 7;
+   */
+  stream: boolean;
+};
+
+/**
+ * Describes the message vantaloom.kernel.v1.ReportPluginErrorRequest.
+ * Use `create(ReportPluginErrorRequestSchema)` to create a new message.
+ */
+export declare const ReportPluginErrorRequestSchema: GenMessage<ReportPluginErrorRequest>;
+
+/**
+ * @generated from message vantaloom.kernel.v1.ReportPluginErrorResponse
+ */
+export declare type ReportPluginErrorResponse = Message<"vantaloom.kernel.v1.ReportPluginErrorResponse"> & {
+  /**
+   * @generated from field: bool kept = 1;
+   */
+  kept: boolean;
+};
+
+/**
+ * Describes the message vantaloom.kernel.v1.ReportPluginErrorResponse.
+ * Use `create(ReportPluginErrorResponseSchema)` to create a new message.
+ */
+export declare const ReportPluginErrorResponseSchema: GenMessage<ReportPluginErrorResponse>;
+
+/**
+ * @generated from message vantaloom.kernel.v1.PluginErrorRecord
+ */
+export declare type PluginErrorRecord = Message<"vantaloom.kernel.v1.PluginErrorRecord"> & {
+  /**
+   * @generated from field: int64 first_at_unix_ms = 1;
+   */
+  firstAtUnixMs: bigint;
+
+  /**
+   * @generated from field: int64 last_at_unix_ms = 2;
+   */
+  lastAtUnixMs: bigint;
+
+  /**
+   * @generated from field: string plugin_id = 3;
+   */
+  pluginId: string;
+
+  /**
+   * @generated from field: string version = 4;
+   */
+  version: string;
+
+  /**
+   * @generated from field: string source = 5;
+   */
+  source: string;
+
+  /**
+   * @generated from field: string operation = 6;
+   */
+  operation: string;
+
+  /**
+   * @generated from field: string code = 7;
+   */
+  code: string;
+
+  /**
+   * @generated from field: string reason = 8;
+   */
+  reason: string;
+
+  /**
+   * @generated from field: uint32 count = 9;
+   */
+  count: number;
+
+  /**
+   * @generated from field: uint32 duration_ms = 10;
+   */
+  durationMs: number;
+
+  /**
+   * @generated from field: uint64 sequence = 11;
+   */
+  sequence: bigint;
+};
+
+/**
+ * Describes the message vantaloom.kernel.v1.PluginErrorRecord.
+ * Use `create(PluginErrorRecordSchema)` to create a new message.
+ */
+export declare const PluginErrorRecordSchema: GenMessage<PluginErrorRecord>;
+
+/**
+ * @generated from message vantaloom.kernel.v1.ListPluginErrorsRequest
+ */
+export declare type ListPluginErrorsRequest = Message<"vantaloom.kernel.v1.ListPluginErrorsRequest"> & {
+  /**
+   * @generated from field: vantaloom.common.v1.NodeTarget target = 1;
+   */
+  target?: NodeTarget | undefined;
+
+  /**
+   * @generated from field: string plugin_id = 2;
+   */
+  pluginId: string;
+
+  /**
+   * @generated from field: string source = 3;
+   */
+  source: string;
+
+  /**
+   * @generated from field: string query = 4;
+   */
+  query: string;
+
+  /**
+   * @generated from field: int64 since_unix_ms = 5;
+   */
+  sinceUnixMs: bigint;
+
+  /**
+   * @generated from field: uint64 before_sequence = 6;
+   */
+  beforeSequence: bigint;
+
+  /**
+   * @generated from field: uint32 limit = 7;
+   */
+  limit: number;
+};
+
+/**
+ * Describes the message vantaloom.kernel.v1.ListPluginErrorsRequest.
+ * Use `create(ListPluginErrorsRequestSchema)` to create a new message.
+ */
+export declare const ListPluginErrorsRequestSchema: GenMessage<ListPluginErrorsRequest>;
+
+/**
+ * @generated from message vantaloom.kernel.v1.ListPluginErrorsResponse
+ */
+export declare type ListPluginErrorsResponse = Message<"vantaloom.kernel.v1.ListPluginErrorsResponse"> & {
+  /**
+   * @generated from field: repeated vantaloom.kernel.v1.PluginErrorRecord records = 1;
+   */
+  records: PluginErrorRecord[];
+
+  /**
+   * @generated from field: bool persistence_failed = 2;
+   */
+  persistenceFailed: boolean;
+
+  /**
+   * @generated from field: uint64 dropped = 3;
+   */
+  dropped: bigint;
+
+  /**
+   * @generated from field: string node_id = 4;
+   */
+  nodeId: string;
+
+  /**
+   * @generated from field: uint64 next_before_sequence = 5;
+   */
+  nextBeforeSequence: bigint;
+};
+
+/**
+ * Describes the message vantaloom.kernel.v1.ListPluginErrorsResponse.
+ * Use `create(ListPluginErrorsResponseSchema)` to create a new message.
+ */
+export declare const ListPluginErrorsResponseSchema: GenMessage<ListPluginErrorsResponse>;
 
 /**
  * 微内核单一受控加密凭据保险库（按插件命名空间物理隔离，消灭多把孤立 vault.key）。
@@ -1189,6 +1408,22 @@ export declare const KernelTransportService: GenService<{
     methodKind: "unary";
     input: typeof ReportPluginPageErrorRequestSchema;
     output: typeof ReportPluginPageErrorResponseSchema;
+  },
+  /**
+   * @generated from rpc vantaloom.kernel.v1.KernelTransportService.ReportPluginError
+   */
+  reportPluginError: {
+    methodKind: "unary";
+    input: typeof ReportPluginErrorRequestSchema;
+    output: typeof ReportPluginErrorResponseSchema;
+  },
+  /**
+   * @generated from rpc vantaloom.kernel.v1.KernelTransportService.ListPluginErrors
+   */
+  listPluginErrors: {
+    methodKind: "unary";
+    input: typeof ListPluginErrorsRequestSchema;
+    output: typeof ListPluginErrorsResponseSchema;
   },
 }>;
 

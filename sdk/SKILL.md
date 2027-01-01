@@ -224,6 +224,16 @@ web/modules/、web/modules.json      构建产物，随包发布
 
 从开发目录装的插件有日志：进程打印的内容、启动和结束（连同没启动起来的原因）、页面里的报错，留最近 500 行。官方插件用 `KernelProcessService.GetPluginLog` 读取。装不上被退回的那次也留着，直到 Vantaloom 重启。
 
+### 正式版错误日志（接口 1.5）
+
+设置里的「错误日志」按目标机器与该机器的活动账号查阅。内核统一记录插件的 HTTP/RPC 失败、启动失败、异常退出，以及工作台归属到插件的界面异常。Go 插件注册 Connect 服务时使用 `env.HandlerOptions()`，由 SDK 补报 HTTP 200 流中的 RPC 终止错误。后台任务、子进程或返回正常响应后才出现的业务失败，在确认失败的分支调用 `env.ReportError("domain.operation", err)`。操作名用代码常量，取消不作为故障上报。
+
+Rust、Python、TypeScript 的后端通过相同的内核代理自动采集普通 HTTP/RPC 失败。需要补报独立后台失败时调用本机 `KernelTransportService/ReportPluginError` 的 Connect JSON 接口，使用运行时的 `X-Vantaloom-Caller-Plugin` 和 `X-Vantaloom-Internal-Token` 标识调用者，传固定 `operation`、Connect `code` 和可选 `reason`。队列必须有界，发送有超时，记录因满载或发送失败丢弃的数量，在下一条成功上报时带上 `dropped`。Go SDK 提供自动流式上报与后台帮助方法，当前其他语言通过以上协议接入，任务管理器提供 Rust 接入示例。使用工作台的 `toast.error` 会自动纳入日志，前端其他明确捕获的错误可以通过 `ctx.emit("plugins/error", pluginId, error)` 上报。
+
+使用 ureq 2 和 serde_json 的单进程 Rust 插件可以直接引入快照里的 `sdk/rust/diagnostics.rs`。启动时调用 `diagnostics::start(&env.kernel_url, &env.plugin_id, &env.internal_token)`，业务失败时调用 `diagnostics::report("domain.operation", "unavailable", "unknown")`。三项参数只传固定标识。该模块使用 32 条队列和 2 秒发送超时。官方插件目录结构可参照联网搜索。
+
+错误日志只保存来源、版本、方法、时间、状态码、耗时、次数及固定原因。提交的备注不可包含正文、凭据、请求头、路径、会话标识或工具输出，内核不会把任意错误文本写入正式日志。每条最多 896 字节，每个插件最多 128 条，每账号最多 1024 条且单文件不超过 1 MiB。每台机器总计最多 8 MiB，新激活账号首次写入前预留 1 MiB，超限先淘汰最久未写的非活动账号错误日志。原子替换时另有至多 1 MiB 的临时副本。连续一分钟内的同类失败合并计数。开发日志仍供开发目录插件调试使用。
+
 ---
 
 ## 4. 必须复用的内核/系统能力（严禁重复造轮子）
