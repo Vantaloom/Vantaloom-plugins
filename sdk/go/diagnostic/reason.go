@@ -9,6 +9,7 @@ var causes = []struct {
 	matches []string
 }{
 	{"git_not_repository", []string{"not a git repository", "不是 git 仓库"}},
+	{"git_not_registered", []string{"git-repos: repository not registered"}},
 	{"git_ownership", []string{"dubious ownership", "safe.directory"}},
 	{"git_conflict", []string{"would be overwritten", "merge conflict", "non-fast-forward"}},
 	{"git_locked", []string{"index.lock", "cannot lock ref"}},
