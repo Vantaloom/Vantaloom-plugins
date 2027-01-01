@@ -1,0 +1,1706 @@
+{
+  "count": 22,
+  "plugins": [
+    {
+      "id": "builtin.acp-vantaloom",
+      "name": "Vantaloom Agent",
+      "version": "3.3.3",
+      "author": "Vantaloom",
+      "official": true,
+      "category": "expert",
+      "summary": "Vantaloom 自己的智能体",
+      "description": "Vantaloom 自己的智能体，不需要另外安装程序。模型用模型网关里配置的，也可以直连。工具、规则、记忆和技能都由 Vantaloom 提供。",
+      "permissions": [
+        "network",
+        "filesystem"
+      ],
+      "contributes": [
+        "acp.adapter.vantaloom"
+      ],
+      "api": "1.5",
+      "requires": {
+        "official.conversations": "3.2.0"
+      },
+      "translations": {
+        "en": {
+          "name": "Vantaloom Agent",
+          "summary": "Vantaloom's own agent",
+          "description": "Vantaloom's own agent, with nothing else to install. It uses the models of the model gateway or a direct endpoint. Tools, rules, memory and skills come from Vantaloom."
+        }
+      },
+      "frontendEntry": "web/index.mjs",
+      "repositoryUrl": "https://github.com/Vantaloom/plugin-acp-vantaloom",
+      "releaseTag": "v3.3.3",
+      "updatedAt": "2027-01-01T09:55:46Z",
+      "bytes": 6440273,
+      "platformAssets": {
+        "windows-amd64": "https://github.com/Vantaloom/plugin-acp-vantaloom/releases/download/v3.3.3/plugin-acp-vantaloom-v3.3.3-windows-amd64.vtlx",
+        "windows-arm64": "https://github.com/Vantaloom/plugin-acp-vantaloom/releases/download/v3.3.3/plugin-acp-vantaloom-v3.3.3-windows-arm64.vtlx",
+        "linux-amd64": "https://github.com/Vantaloom/plugin-acp-vantaloom/releases/download/v3.3.3/plugin-acp-vantaloom-v3.3.3-linux-amd64.vtlx",
+        "linux-arm64": "https://github.com/Vantaloom/plugin-acp-vantaloom/releases/download/v3.3.3/plugin-acp-vantaloom-v3.3.3-linux-arm64.vtlx",
+        "darwin-amd64": "https://github.com/Vantaloom/plugin-acp-vantaloom/releases/download/v3.3.3/plugin-acp-vantaloom-v3.3.3-darwin-amd64.vtlx",
+        "darwin-arm64": "https://github.com/Vantaloom/plugin-acp-vantaloom/releases/download/v3.3.3/plugin-acp-vantaloom-v3.3.3-darwin-arm64.vtlx"
+      },
+      "platformSha256": {
+        "windows-amd64": "1c26f2e2ae67aaadce81065fb693f1143f90e4d3975e62a6ac434057d07b6abd",
+        "windows-arm64": "94fef4422d4bbe3aded1aa94d3fc822122b3ebd883f3fc527530d68b393561fa",
+        "linux-amd64": "1497c645586a8a5f18837d470eb9932e586734d18315405e1ec874719da7de0b",
+        "linux-arm64": "5804a04ebf44c26a7d0629a6f732fc9edd39117ee31f731edc7a6448c6a6462c",
+        "darwin-amd64": "bf8de0f2c17311f3730a4b77016772f198c24c4c35aa0ad569982ed838bb3a4f",
+        "darwin-arm64": "a628dd345f6910141346aca664adf01682477da501f2682c178e21edaf194c38"
+      },
+      "platformBytes": {
+        "windows-amd64": 6440273,
+        "windows-arm64": 5635613,
+        "linux-amd64": 6250660,
+        "linux-arm64": 5540002,
+        "darwin-amd64": 6354549,
+        "darwin-arm64": 5780474
+      }
+    },
+    {
+      "id": "builtin.browser-sessions",
+      "name": "浏览器",
+      "version": "3.2.4",
+      "author": "Vantaloom",
+      "official": true,
+      "category": "workspace",
+      "summary": "在标签页里开网页，智能体也能操作",
+      "description": "在右侧标签页里打开网页，用的是真实的 Chromium 内核。智能体能看网页、点击和填写，你可以随时收回控制。登录状态默认按会话隔离，也可以选择共享。",
+      "permissions": [
+        "network",
+        "filesystem",
+        "process"
+      ],
+      "contributes": [
+        "browserSessions",
+        "harness.capability.browser",
+        "agent.turn-context.browser",
+        "storage.usage.browser",
+        "resources.processes.browser"
+      ],
+      "api": "1.5",
+      "requires": {
+        "official.conversations": "3.2.0"
+      },
+      "translations": {
+        "en": {
+          "name": "Browser",
+          "summary": "Web pages in tabs, which agents can use too",
+          "description": "Opens web pages in tabs on the right with a real Chromium. Agents can read pages, click and fill in forms, and you can take back control at any time. Sign-ins are kept apart per conversation by default and can be shared."
+        }
+      },
+      "frontendEntry": "web/index.mjs",
+      "repositoryUrl": "https://github.com/Vantaloom/plugin-browser",
+      "releaseTag": "v3.2.4",
+      "updatedAt": "2027-01-01T09:59:15Z",
+      "bytes": 7363691,
+      "platformAssets": {
+        "windows-amd64": "https://github.com/Vantaloom/plugin-browser/releases/download/v3.2.4/plugin-browser-v3.2.4-windows-amd64.vtlx",
+        "windows-arm64": "https://github.com/Vantaloom/plugin-browser/releases/download/v3.2.4/plugin-browser-v3.2.4-windows-arm64.vtlx",
+        "linux-amd64": "https://github.com/Vantaloom/plugin-browser/releases/download/v3.2.4/plugin-browser-v3.2.4-linux-amd64.vtlx",
+        "linux-arm64": "https://github.com/Vantaloom/plugin-browser/releases/download/v3.2.4/plugin-browser-v3.2.4-linux-arm64.vtlx",
+        "darwin-amd64": "https://github.com/Vantaloom/plugin-browser/releases/download/v3.2.4/plugin-browser-v3.2.4-darwin-amd64.vtlx",
+        "darwin-arm64": "https://github.com/Vantaloom/plugin-browser/releases/download/v3.2.4/plugin-browser-v3.2.4-darwin-arm64.vtlx"
+      },
+      "platformSha256": {
+        "windows-amd64": "9e4381ba39b440562a4669d0bdc22db16cd38a9e7539c4568ecfe9208ae5ebfe",
+        "windows-arm64": "fac808997102d01e7b60abf0f00a4195181ef311e2ccc99ceb6fdf1472d25929",
+        "linux-amd64": "2061c39e9514d09ac9def5fe604b5df43ca2cf3cab12bb05dec112bab7390695",
+        "linux-arm64": "9bc9016c1644fbae2bf552f26a6784eae7dbc3a0caa80f06bc6be200c3062b7d",
+        "darwin-amd64": "c306bec82f99fd9d94af2b5191c5995edc02c371a1466cc03988019c3af7d0b5",
+        "darwin-arm64": "cdd055a3595efda56821d740f9dd674bf3112681c90362c93d888dc1aae5abf5"
+      },
+      "platformBytes": {
+        "windows-amd64": 7363691,
+        "windows-arm64": 6439579,
+        "linux-amd64": 7147528,
+        "linux-arm64": 6338811,
+        "darwin-amd64": 7287773,
+        "darwin-arm64": 6640916
+      }
+    },
+    {
+      "id": "builtin.danger-reflection",
+      "name": "危险反思",
+      "version": "3.0.5",
+      "author": "Vantaloom",
+      "official": true,
+      "category": "tool",
+      "summary": "自动模式拦下的命令，让智能体自己再想一遍",
+      "description": "自动模式判断为危险的命令不直接执行，先让智能体根据自己的上下文再考虑一次，确认必要才继续。",
+      "permissions": [
+        "model"
+      ],
+      "contributes": [
+        "danger-reflection"
+      ],
+      "api": "1.5",
+      "translations": {
+        "en": {
+          "name": "Danger reflection",
+          "summary": "Lets the agent think again about a command auto mode stopped",
+          "description": "A command auto mode judges dangerous does not run right away. The agent first reconsiders it with its own context, and goes on only if it is really needed."
+        }
+      },
+      "repositoryUrl": "https://github.com/Vantaloom/plugin-danger-reflection",
+      "releaseTag": "v3.0.5",
+      "updatedAt": "2027-01-01T09:56:15Z",
+      "bytes": 397893,
+      "platformAssets": {
+        "windows-amd64": "https://github.com/Vantaloom/plugin-danger-reflection/releases/download/v3.0.5/plugin-danger-reflection-v3.0.5-windows-amd64.vtlx",
+        "windows-arm64": "https://github.com/Vantaloom/plugin-danger-reflection/releases/download/v3.0.5/plugin-danger-reflection-v3.0.5-windows-arm64.vtlx",
+        "linux-amd64": "https://github.com/Vantaloom/plugin-danger-reflection/releases/download/v3.0.5/plugin-danger-reflection-v3.0.5-linux-amd64.vtlx",
+        "linux-arm64": "https://github.com/Vantaloom/plugin-danger-reflection/releases/download/v3.0.5/plugin-danger-reflection-v3.0.5-linux-arm64.vtlx",
+        "darwin-amd64": "https://github.com/Vantaloom/plugin-danger-reflection/releases/download/v3.0.5/plugin-danger-reflection-v3.0.5-darwin-amd64.vtlx",
+        "darwin-arm64": "https://github.com/Vantaloom/plugin-danger-reflection/releases/download/v3.0.5/plugin-danger-reflection-v3.0.5-darwin-arm64.vtlx"
+      },
+      "platformSha256": {
+        "windows-amd64": "43afe07648b2563061e88e91944dd16c35270d3d2dde8726663e33d64344d54d",
+        "windows-arm64": "44e7fcf28e6c9c671a306d73f3b1e23911373dc2356783eda679c890576c2faa",
+        "linux-amd64": "5c9c831c660df19b581a0af74ef6e4391025130e0f2a7b244f09ea1224aa1a2e",
+        "linux-arm64": "ab4e1e8c258e296cb2dabbf6dc099f31d8bbc04405b639e4053ba0050d392ab2",
+        "darwin-amd64": "de8fa29a7a7aad33e3cc9a08aac475a1b29e723b75b915cc7d89368370d6cdd4",
+        "darwin-arm64": "10a877265babb651d20b0aa60e92e5dd8636dc9cd750a74d66174759a4f0c78c"
+      },
+      "platformBytes": {
+        "windows-amd64": 309426,
+        "windows-arm64": 300126,
+        "linux-amd64": 397893,
+        "linux-arm64": 394573,
+        "darwin-amd64": 367345,
+        "darwin-arm64": 359013
+      }
+    },
+    {
+      "id": "builtin.llm-systemone",
+      "name": "TypeSafe SystemOne 协议",
+      "version": "3.1.2",
+      "author": "Vantaloom",
+      "official": true,
+      "category": "channel",
+      "summary": "模型网关可以接入 TypeSafe SystemOne 渠道",
+      "description": "给模型网关加上 TypeSafe SystemOne 概率决策接口的支持，供语义护栏等功能使用。",
+      "permissions": [
+        "network"
+      ],
+      "contributes": [
+        "llm.dialect.typesafe-systemone"
+      ],
+      "api": "1.5",
+      "translations": {
+        "en": {
+          "name": "TypeSafe SystemOne protocol",
+          "summary": "TypeSafe SystemOne channels for the model gateway",
+          "description": "Adds the TypeSafe SystemOne decision API to the model gateway, for the semantic guardrail and others."
+        }
+      },
+      "repositoryUrl": "https://github.com/Vantaloom/plugin-llm-systemone",
+      "releaseTag": "v3.1.2",
+      "updatedAt": "2027-01-01T09:59:02Z",
+      "bytes": 1230722,
+      "platformAssets": {
+        "windows-amd64": "https://github.com/Vantaloom/plugin-llm-systemone/releases/download/v3.1.2/plugin-llm-systemone-v3.1.2-windows-amd64.vtlx",
+        "windows-arm64": "https://github.com/Vantaloom/plugin-llm-systemone/releases/download/v3.1.2/plugin-llm-systemone-v3.1.2-windows-arm64.vtlx",
+        "linux-amd64": "https://github.com/Vantaloom/plugin-llm-systemone/releases/download/v3.1.2/plugin-llm-systemone-v3.1.2-linux-amd64.vtlx",
+        "linux-arm64": "https://github.com/Vantaloom/plugin-llm-systemone/releases/download/v3.1.2/plugin-llm-systemone-v3.1.2-linux-arm64.vtlx",
+        "darwin-amd64": "https://github.com/Vantaloom/plugin-llm-systemone/releases/download/v3.1.2/plugin-llm-systemone-v3.1.2-darwin-amd64.vtlx",
+        "darwin-arm64": "https://github.com/Vantaloom/plugin-llm-systemone/releases/download/v3.1.2/plugin-llm-systemone-v3.1.2-darwin-arm64.vtlx"
+      },
+      "platformSha256": {
+        "windows-amd64": "1b743f18a2275d3a61cda6dd18bf679d4be9b01e5b10eb41c91e10248e2ca9fb",
+        "windows-arm64": "65118e75f14a8099eee83e2edab5c2a262baa8f63605c877302599603f1de72e",
+        "linux-amd64": "5bf861e1fcd567c8a1a8b23d79a030f4526f911ff63ab2856f4b4ccedaeb3ead",
+        "linux-arm64": "c0198be37dfee96b4f823b7502c31fab0fa7aa113e235b90055a572f3b9c59db",
+        "darwin-amd64": "15ccc88894c1a4b651186e76601f1371741532027a5a2a3b9290671a6042c229",
+        "darwin-arm64": "8136507a29bda13289c8d652c40a49e88b236528deb4664d71bd00b253e750db"
+      },
+      "platformBytes": {
+        "windows-amd64": 1117858,
+        "windows-arm64": 1052296,
+        "linux-amd64": 1230722,
+        "linux-arm64": 1207895,
+        "darwin-amd64": 1165660,
+        "darwin-arm64": 1115579
+      }
+    },
+    {
+      "id": "builtin.task-manager",
+      "name": "任务管理器",
+      "version": "3.2.5",
+      "author": "Vantaloom",
+      "official": true,
+      "category": "panel",
+      "summary": "看每个会话、命令和插件占用多少资源",
+      "description": "列出 Vantaloom 运行的全部进程和整机性能，能结束任务、释放内存、让插件休眠。某个会话占用持续很高时，在会话名后面提醒。",
+      "permissions": [
+        "process"
+      ],
+      "contributes": [
+        "task-manager"
+      ],
+      "api": "1.5",
+      "requires": {
+        "official.conversations": "3.2.0"
+      },
+      "translations": {
+        "en": {
+          "name": "Task manager",
+          "summary": "What every conversation, command and plugin uses",
+          "description": "Lists every process Vantaloom runs and the performance of the machine. End tasks, free memory or put plugins to sleep. A conversation that keeps using a lot is marked after its name."
+        }
+      },
+      "frontendEntry": "web/index.mjs",
+      "repositoryUrl": "https://github.com/Vantaloom/plugin-task-manager",
+      "releaseTag": "v3.2.5",
+      "updatedAt": "2027-01-01T09:58:36Z",
+      "bytes": 671128,
+      "platformAssets": {
+        "windows-amd64": "https://github.com/Vantaloom/plugin-task-manager/releases/download/v3.2.5/plugin-task-manager-v3.2.5-windows-amd64.vtlx",
+        "windows-arm64": "https://github.com/Vantaloom/plugin-task-manager/releases/download/v3.2.5/plugin-task-manager-v3.2.5-windows-arm64.vtlx",
+        "linux-amd64": "https://github.com/Vantaloom/plugin-task-manager/releases/download/v3.2.5/plugin-task-manager-v3.2.5-linux-amd64.vtlx",
+        "linux-arm64": "https://github.com/Vantaloom/plugin-task-manager/releases/download/v3.2.5/plugin-task-manager-v3.2.5-linux-arm64.vtlx",
+        "darwin-amd64": "https://github.com/Vantaloom/plugin-task-manager/releases/download/v3.2.5/plugin-task-manager-v3.2.5-darwin-amd64.vtlx",
+        "darwin-arm64": "https://github.com/Vantaloom/plugin-task-manager/releases/download/v3.2.5/plugin-task-manager-v3.2.5-darwin-arm64.vtlx"
+      },
+      "platformSha256": {
+        "windows-amd64": "5831b289cce37242dc8dd4aa83f1be63ce8390176cfac49866ce7dae6209bb1b",
+        "windows-arm64": "a6a10747b6bb82505e53469a7ae20aeb6da89097dd13daf2e436f639a357509c",
+        "linux-amd64": "3461a4fab2a1e0a322f6437cbece9e39023e806835f214a3b8ea2e9bde3e39c1",
+        "linux-arm64": "02c0b08ba6944057b323972dff941112a063f6ca151e0435d72998237311cc92",
+        "darwin-amd64": "3e797e3845d2d23218ea14806eb87391a746af0285e47f67ae7e8e43649dc7b6",
+        "darwin-arm64": "998563f187ef4ba6911327de6a9eee9b804a3b1028de87979e841fdfce4a66be"
+      },
+      "platformBytes": {
+        "windows-amd64": 532657,
+        "windows-arm64": 516895,
+        "linux-amd64": 671128,
+        "linux-arm64": 670156,
+        "darwin-amd64": 584481,
+        "darwin-arm64": 573524
+      }
+    },
+    {
+      "id": "builtin.terminal-sessions",
+      "name": "终端",
+      "version": "3.2.4",
+      "author": "Vantaloom",
+      "official": true,
+      "category": "workspace",
+      "summary": "在左栏和右侧标签页里开终端",
+      "description": "在左栏和右侧标签页里开终端，可以分屏。关掉窗口或更新时终端继续运行。智能体在这里运行命令，也能操作分给它的终端。",
+      "permissions": [
+        "filesystem",
+        "network",
+        "process"
+      ],
+      "contributes": [
+        "terminalSessions",
+        "harness.capability.terminal",
+        "resources.processes.terminal"
+      ],
+      "api": "1.5",
+      "requires": {
+        "official.conversations": "3.2.0",
+        "official.files": "3.3.0"
+      },
+      "translations": {
+        "en": {
+          "name": "Terminals",
+          "summary": "Open terminals in the left rail and in tabs on the right",
+          "description": "Opens terminals in the left rail and in tabs on the right, with split panes. They keep running when you close the window or update. Agents run commands here and can use the terminals given to them."
+        }
+      },
+      "frontendEntry": "web/index.mjs",
+      "repositoryUrl": "https://github.com/Vantaloom/plugin-terminal",
+      "releaseTag": "v3.2.4",
+      "updatedAt": "2027-01-01T09:59:26Z",
+      "bytes": 6951978,
+      "platformAssets": {
+        "windows-amd64": "https://github.com/Vantaloom/plugin-terminal/releases/download/v3.2.4/plugin-terminal-v3.2.4-windows-amd64.vtlx",
+        "windows-arm64": "https://github.com/Vantaloom/plugin-terminal/releases/download/v3.2.4/plugin-terminal-v3.2.4-windows-arm64.vtlx",
+        "linux-amd64": "https://github.com/Vantaloom/plugin-terminal/releases/download/v3.2.4/plugin-terminal-v3.2.4-linux-amd64.vtlx",
+        "linux-arm64": "https://github.com/Vantaloom/plugin-terminal/releases/download/v3.2.4/plugin-terminal-v3.2.4-linux-arm64.vtlx",
+        "darwin-amd64": "https://github.com/Vantaloom/plugin-terminal/releases/download/v3.2.4/plugin-terminal-v3.2.4-darwin-amd64.vtlx",
+        "darwin-arm64": "https://github.com/Vantaloom/plugin-terminal/releases/download/v3.2.4/plugin-terminal-v3.2.4-darwin-arm64.vtlx"
+      },
+      "platformSha256": {
+        "windows-amd64": "065048c9ffe2950a62c7b4ee15faa057532f37337c5b8ede19a97bcb4d4ee784",
+        "windows-arm64": "024bfba224cd0bd10662ca0e4a0507aad7b1b364283fdb7897beb09ac87154f7",
+        "linux-amd64": "987fa22bfdc25b443007476ae09be90de3940924133464395f3b84e1df2f1db2",
+        "linux-arm64": "e732ac3add68f30812009f99172307cec0c22c3eb4bb678e1514743466895905",
+        "darwin-amd64": "e7a94cb6ad802cd85d5c25df0abd9c160edbddc805b3d9cf6f697c3e5e163755",
+        "darwin-arm64": "2b98772c31e40fc0d83a2b156c653bd5c181dd99d1933c246820dd1394d5147c"
+      },
+      "platformBytes": {
+        "windows-amd64": 6951978,
+        "windows-arm64": 6124865,
+        "linux-amd64": 6729486,
+        "linux-arm64": 6013137,
+        "darwin-amd64": 6856066,
+        "darwin-arm64": 6289924
+      }
+    },
+    {
+      "id": "builtin.web-search",
+      "name": "联网搜索",
+      "version": "3.1.2",
+      "author": "Vantaloom",
+      "official": true,
+      "category": "tool",
+      "summary": "智能体的联网搜索与读网页",
+      "description": "给智能体联网搜索和读网页的工具。在设置里选一个搜索渠道：Tavily 标准形式、博查、Brave、Serper，或必应、DuckDuckGo 搜索引擎。渠道失败会直接报错，不会换渠道。GitHub、Gitee、维基百科等可信来源直接查询，网页正文在本机提取。",
+      "permissions": [
+        "network"
+      ],
+      "contributes": [
+        "web.search",
+        "harness.capability.web-search"
+      ],
+      "api": "1.5",
+      "translations": {
+        "en": {
+          "name": "Web search",
+          "summary": "Web search and page reading for agents",
+          "description": "Gives agents the tools to search the web and read pages. Choose a search channel in settings: the standard Tavily form, Bocha, Brave, Serper, or the Bing and DuckDuckGo engines. A failed channel is reported; it never switches to another. Trusted sources such as GitHub, Gitee and Wikipedia are asked directly, and pages are read on this machine."
+        }
+      },
+      "frontendEntry": "web/index.mjs",
+      "repositoryUrl": "https://github.com/Vantaloom/plugin-web-search",
+      "releaseTag": "v3.1.2",
+      "updatedAt": "2027-01-01T09:59:34Z",
+      "bytes": 1274716,
+      "platformAssets": {
+        "windows-amd64": "https://github.com/Vantaloom/plugin-web-search/releases/download/v3.1.2/plugin-web-search-v3.1.2-windows-amd64.vtlx",
+        "windows-arm64": "https://github.com/Vantaloom/plugin-web-search/releases/download/v3.1.2/plugin-web-search-v3.1.2-windows-arm64.vtlx",
+        "linux-amd64": "https://github.com/Vantaloom/plugin-web-search/releases/download/v3.1.2/plugin-web-search-v3.1.2-linux-amd64.vtlx",
+        "linux-arm64": "https://github.com/Vantaloom/plugin-web-search/releases/download/v3.1.2/plugin-web-search-v3.1.2-linux-arm64.vtlx",
+        "darwin-amd64": "https://github.com/Vantaloom/plugin-web-search/releases/download/v3.1.2/plugin-web-search-v3.1.2-darwin-amd64.vtlx",
+        "darwin-arm64": "https://github.com/Vantaloom/plugin-web-search/releases/download/v3.1.2/plugin-web-search-v3.1.2-darwin-arm64.vtlx"
+      },
+      "platformSha256": {
+        "windows-amd64": "2b8cfc4f92d3a4b0b116ecbad0984dc9e4e88ef37f2cb53ba87d85e51e81daf9",
+        "windows-arm64": "206c0350be64196d53d7cdc5a43c6af3a6db03fe19f40e069365ea3d51a56c2b",
+        "linux-amd64": "96fffe78dc4fd2ff02246d86e33d0e56e04fe612f4189d86cd624815d4324c34",
+        "linux-arm64": "d6ad713b39d378eb8c7594a41cf0e3aece27e20f1ce99aa776b4be8211ecd05c",
+        "darwin-amd64": "f16bd86fe101be3935cb1a58e29fb0346316fdbd50aa98d53434607371681533",
+        "darwin-arm64": "c9964ccbc972b801f49207932c9f917a15694373a5f173b162eb03667afdc05f"
+      },
+      "platformBytes": {
+        "windows-amd64": 1121272,
+        "windows-arm64": 1076752,
+        "linux-amd64": 1274716,
+        "linux-arm64": 1274182,
+        "darwin-amd64": 1164332,
+        "darwin-arm64": 1137090
+      }
+    },
+    {
+      "id": "official.acp-antigravity",
+      "name": "Google Antigravity",
+      "version": "1.0.5",
+      "author": "Vantaloom",
+      "official": true,
+      "category": "expert",
+      "summary": "在工作台里使用 Google Antigravity",
+      "description": "把本机的 Antigravity 接进工作台。子代理分三档，可以分别选模型。已有的 Antigravity 会话可以导入后接着聊。",
+      "permissions": [
+        "process",
+        "filesystem",
+        "network"
+      ],
+      "contributes": [
+        "acp.adapter.antigravity"
+      ],
+      "api": "1.5",
+      "requires": {
+        "official.conversations": "3.2.0"
+      },
+      "translations": {
+        "en": {
+          "name": "Google Antigravity",
+          "summary": "Use Google Antigravity in the workbench",
+          "description": "Connects the Antigravity on this computer to the workbench. Subagents come in three tiers, each with its own model. Existing Antigravity conversations can be imported and continued."
+        }
+      },
+      "frontendEntry": "web/index.mjs",
+      "repositoryUrl": "https://github.com/Vantaloom/plugin-acp-antigravity",
+      "releaseTag": "v1.0.5",
+      "updatedAt": "2027-01-01T09:58:30Z",
+      "bytes": 6502522,
+      "platformAssets": {
+        "windows-amd64": "https://github.com/Vantaloom/plugin-acp-antigravity/releases/download/v1.0.5/plugin-acp-antigravity-v1.0.5-windows-amd64.vtlx",
+        "windows-arm64": "https://github.com/Vantaloom/plugin-acp-antigravity/releases/download/v1.0.5/plugin-acp-antigravity-v1.0.5-windows-arm64.vtlx",
+        "linux-amd64": "https://github.com/Vantaloom/plugin-acp-antigravity/releases/download/v1.0.5/plugin-acp-antigravity-v1.0.5-linux-amd64.vtlx",
+        "linux-arm64": "https://github.com/Vantaloom/plugin-acp-antigravity/releases/download/v1.0.5/plugin-acp-antigravity-v1.0.5-linux-arm64.vtlx",
+        "darwin-amd64": "https://github.com/Vantaloom/plugin-acp-antigravity/releases/download/v1.0.5/plugin-acp-antigravity-v1.0.5-darwin-amd64.vtlx",
+        "darwin-arm64": "https://github.com/Vantaloom/plugin-acp-antigravity/releases/download/v1.0.5/plugin-acp-antigravity-v1.0.5-darwin-arm64.vtlx"
+      },
+      "platformSha256": {
+        "windows-amd64": "8b3660f727f63583ccc7244ac86f5df8fb856815735f2aeb5c81affa9d73ad75",
+        "windows-arm64": "7915f3cbb87d828aee7db82de17f7471d81d6cedb4318eb81e846bd2bbdf264b",
+        "linux-amd64": "bc2aecd0a0066c0b2c4bf971c645cfd4012222fd173a243fcb519c364910cbea",
+        "linux-arm64": "bde63645c925b32a3c52631067676726811350cc7b037c1cb51ed7c18ac4eda7",
+        "darwin-amd64": "22e5339c777177fbea2a3d90809b87cc4c0134a79ff420b4b7fb369e0fa854a9",
+        "darwin-arm64": "748d136f5322666cf8bf4e2a8b4b637061c247f76c38a0c5a6164923bf44311e"
+      },
+      "platformBytes": {
+        "windows-amd64": 6502522,
+        "windows-arm64": 5690690,
+        "linux-amd64": 6301133,
+        "linux-arm64": 5586386,
+        "darwin-amd64": 6400161,
+        "darwin-arm64": 5819150
+      }
+    },
+    {
+      "id": "official.acp-claude-code",
+      "name": "Claude Code",
+      "version": "1.0.10",
+      "author": "Vantaloom",
+      "official": true,
+      "category": "expert",
+      "summary": "在工作台里使用 Claude Code",
+      "description": "把本机的 Claude Code 接进工作台。可以用官方订阅，也可以走模型网关，两种方式的配置互不影响。已有的 Claude Code 会话可以导入后接着聊。",
+      "permissions": [
+        "process",
+        "filesystem",
+        "network"
+      ],
+      "contributes": [
+        "acp.adapter.claude-code"
+      ],
+      "api": "1.5",
+      "requires": {
+        "official.conversations": "3.2.0"
+      },
+      "translations": {
+        "en": {
+          "name": "Claude Code",
+          "summary": "Use Claude Code in the workbench",
+          "description": "Connects the Claude Code on this computer to the workbench. Use your official subscription or the model gateway; their settings do not affect each other. Existing Claude Code conversations can be imported and continued."
+        }
+      },
+      "frontendEntry": "web/index.mjs",
+      "repositoryUrl": "https://github.com/Vantaloom/plugin-acp-claude-code",
+      "releaseTag": "v1.0.10",
+      "updatedAt": "2027-01-01T09:57:24Z",
+      "bytes": 6569714,
+      "platformAssets": {
+        "windows-amd64": "https://github.com/Vantaloom/plugin-acp-claude-code/releases/download/v1.0.10/plugin-acp-claude-code-v1.0.10-windows-amd64.vtlx",
+        "windows-arm64": "https://github.com/Vantaloom/plugin-acp-claude-code/releases/download/v1.0.10/plugin-acp-claude-code-v1.0.10-windows-arm64.vtlx",
+        "linux-amd64": "https://github.com/Vantaloom/plugin-acp-claude-code/releases/download/v1.0.10/plugin-acp-claude-code-v1.0.10-linux-amd64.vtlx",
+        "linux-arm64": "https://github.com/Vantaloom/plugin-acp-claude-code/releases/download/v1.0.10/plugin-acp-claude-code-v1.0.10-linux-arm64.vtlx",
+        "darwin-amd64": "https://github.com/Vantaloom/plugin-acp-claude-code/releases/download/v1.0.10/plugin-acp-claude-code-v1.0.10-darwin-amd64.vtlx",
+        "darwin-arm64": "https://github.com/Vantaloom/plugin-acp-claude-code/releases/download/v1.0.10/plugin-acp-claude-code-v1.0.10-darwin-arm64.vtlx"
+      },
+      "platformSha256": {
+        "windows-amd64": "49eb6ee70c0a6c6e21e9e9af16e99974a0fe7538e880962710dc0d115ad01108",
+        "windows-arm64": "69c68365ce25984890c1e526810f97c15b3893403f0784210c2dd4577f1eb0cc",
+        "linux-amd64": "f6d098f698b657d479e3e5c40f81de28a6d89db35f682887413f5f7311ca4cd6",
+        "linux-arm64": "b84abea81952e4a6767a3b7288348f3532a25c460cfe2fe77f41cfe34dde11b8",
+        "darwin-amd64": "92cc1d3d46d13f5f07ce99a43994dfdbb3fdb29a2cc5c91842d063cd97b004bc",
+        "darwin-arm64": "002a4bf2ccdb4cbbd91592b0ff601b4e3373c51aca3c57407d5b990115877591"
+      },
+      "platformBytes": {
+        "windows-amd64": 6569714,
+        "windows-arm64": 5754353,
+        "linux-amd64": 6368570,
+        "linux-arm64": 5649619,
+        "darwin-amd64": 6470783,
+        "darwin-arm64": 5883854
+      }
+    },
+    {
+      "id": "official.acp-codex",
+      "name": "OpenAI Codex",
+      "version": "1.2.2",
+      "author": "Vantaloom",
+      "official": true,
+      "category": "expert",
+      "summary": "在工作台里使用 OpenAI Codex",
+      "description": "通过原版 Codex 使用官方订阅、专属直连或模型网关。直连支持手动配置 Responses WebSocket、模型目录、上下文窗口和重试。",
+      "permissions": [
+        "process",
+        "filesystem",
+        "network"
+      ],
+      "contributes": [
+        "acp.adapter.codex"
+      ],
+      "api": "1.5",
+      "requires": {
+        "official.conversations": "3.4.0"
+      },
+      "translations": {
+        "en": {
+          "name": "OpenAI Codex",
+          "summary": "Use OpenAI Codex in the workbench",
+          "description": "Use the Codex CLI with a subscription, a direct endpoint or the gateway. Configure Responses WebSockets, model discovery, context limits and retries per agent."
+        }
+      },
+      "frontendEntry": "web/index.mjs",
+      "repositoryUrl": "https://github.com/Vantaloom/plugin-acp-codex",
+      "releaseTag": "v1.2.2",
+      "updatedAt": "2027-01-01T09:58:27Z",
+      "bytes": 6764200,
+      "platformAssets": {
+        "windows-amd64": "https://github.com/Vantaloom/plugin-acp-codex/releases/download/v1.2.2/plugin-acp-codex-v1.2.2-windows-amd64.vtlx",
+        "windows-arm64": "https://github.com/Vantaloom/plugin-acp-codex/releases/download/v1.2.2/plugin-acp-codex-v1.2.2-windows-arm64.vtlx",
+        "linux-amd64": "https://github.com/Vantaloom/plugin-acp-codex/releases/download/v1.2.2/plugin-acp-codex-v1.2.2-linux-amd64.vtlx",
+        "linux-arm64": "https://github.com/Vantaloom/plugin-acp-codex/releases/download/v1.2.2/plugin-acp-codex-v1.2.2-linux-arm64.vtlx",
+        "darwin-amd64": "https://github.com/Vantaloom/plugin-acp-codex/releases/download/v1.2.2/plugin-acp-codex-v1.2.2-darwin-amd64.vtlx",
+        "darwin-arm64": "https://github.com/Vantaloom/plugin-acp-codex/releases/download/v1.2.2/plugin-acp-codex-v1.2.2-darwin-arm64.vtlx"
+      },
+      "platformSha256": {
+        "windows-amd64": "89e095dc7193ae8e315e23c4bd0540c3bbe8c972cbd6bc46b1c8d2f4468db89c",
+        "windows-arm64": "73077901f7657a497ee7542415a5222b16083498857441ec22c90b2249ae5b53",
+        "linux-amd64": "e83e092757a7a69c99cf1ccc82376d57eac576cd59cb23e511c5f6f39bb4cd3e",
+        "linux-arm64": "9725f11e5dd300c604be6e6934d787a1d2fddcbc0d8ecaad7fba89bcfc987273",
+        "darwin-amd64": "da8b306214c3df99bb458a884a9fbe2c4b8bf912fd4ce4eb3c06658ca29150ca",
+        "darwin-arm64": "081ac0a22cbd89d44bf06015b4fc53c6e4b9c8e6a1be9d2b483e2abf6bf2b3a8"
+      },
+      "platformBytes": {
+        "windows-amd64": 6764200,
+        "windows-arm64": 5924260,
+        "linux-amd64": 6562865,
+        "linux-arm64": 5821603,
+        "darwin-amd64": 6660736,
+        "darwin-arm64": 6061986
+      }
+    },
+    {
+      "id": "official.acp-pi",
+      "name": "pi",
+      "version": "1.1.3",
+      "author": "Vantaloom",
+      "official": true,
+      "category": "expert",
+      "summary": "在工作台里使用 pi 智能体",
+      "description": "把 pi 接进工作台。模型网关里的模型都能用，子代理由 Vantaloom 编排。已有的 pi 会话可以导入后接着聊。",
+      "permissions": [
+        "process",
+        "filesystem",
+        "network"
+      ],
+      "contributes": [
+        "acp.adapter.pi"
+      ],
+      "api": "1.5",
+      "requires": {
+        "official.conversations": "3.2.0"
+      },
+      "translations": {
+        "en": {
+          "name": "pi",
+          "summary": "Use the pi agent in the workbench",
+          "description": "Connects pi to the workbench. Every model in the model gateway works with it, and Vantaloom runs its subagents. Existing pi conversations can be imported and continued."
+        }
+      },
+      "frontendEntry": "web/index.mjs",
+      "repositoryUrl": "https://github.com/Vantaloom/plugin-acp-pi",
+      "releaseTag": "v1.1.3",
+      "updatedAt": "2027-01-01T09:58:53Z",
+      "bytes": 6225769,
+      "platformAssets": {
+        "windows-amd64": "https://github.com/Vantaloom/plugin-acp-pi/releases/download/v1.1.3/plugin-acp-pi-v1.1.3-windows-amd64.vtlx",
+        "windows-arm64": "https://github.com/Vantaloom/plugin-acp-pi/releases/download/v1.1.3/plugin-acp-pi-v1.1.3-windows-arm64.vtlx",
+        "linux-amd64": "https://github.com/Vantaloom/plugin-acp-pi/releases/download/v1.1.3/plugin-acp-pi-v1.1.3-linux-amd64.vtlx",
+        "linux-arm64": "https://github.com/Vantaloom/plugin-acp-pi/releases/download/v1.1.3/plugin-acp-pi-v1.1.3-linux-arm64.vtlx",
+        "darwin-amd64": "https://github.com/Vantaloom/plugin-acp-pi/releases/download/v1.1.3/plugin-acp-pi-v1.1.3-darwin-amd64.vtlx",
+        "darwin-arm64": "https://github.com/Vantaloom/plugin-acp-pi/releases/download/v1.1.3/plugin-acp-pi-v1.1.3-darwin-arm64.vtlx"
+      },
+      "platformSha256": {
+        "windows-amd64": "1a2b825797e386039b6f957b4001c39c950a96530973aaad018028e7f422c131",
+        "windows-arm64": "a60494665774da6cf34996f984492d61d486de438bd00027a0601de9dee5f3c2",
+        "linux-amd64": "234d6d6b82f29f2f857b484bb1ac00c79ee9f692508d3879d9c63ff16c5a6917",
+        "linux-arm64": "da15366ef16455170715319986cf2030bcdbbfa7b4455c7e16c06ff240112ae5",
+        "darwin-amd64": "aafba97ac7b2c44c99969d7c96063431b443381ba5ee8906fa478096036143d1",
+        "darwin-arm64": "1bce4eb82a566e4633d2dfdfc98f49a23a918a16015433fba875d97dd388ede0"
+      },
+      "platformBytes": {
+        "windows-amd64": 6225769,
+        "windows-arm64": 5449519,
+        "linux-amd64": 6038722,
+        "linux-arm64": 5356917,
+        "darwin-amd64": 6133770,
+        "darwin-arm64": 5579641
+      }
+    },
+    {
+      "id": "official.agent-capabilities",
+      "name": "智能体能力",
+      "version": "3.1.3",
+      "author": "Vantaloom",
+      "official": true,
+      "category": "tool",
+      "summary": "给所有智能体共用的技能、规则、记忆、MCP 服务和插件工具",
+      "description": "给所有智能体共用的技能、规则、记忆和 MCP 服务，还有申请装插件、调试插件的工具。一起安装和更新，各自可以单独停用。",
+      "permissions": [
+        "filesystem",
+        "network",
+        "process"
+      ],
+      "contributes": [
+        "agent.mcp",
+        "agent.memory",
+        "agent.rules",
+        "agent.skills",
+        "agent.turn-context.memory",
+        "agent.turn-context.rules",
+        "agent.turn-context.skills",
+        "harness.capability.agent-mcp",
+        "harness.capability.agent-memory",
+        "harness.capability.agent-plugins",
+        "resources.processes.agent-mcp"
+      ],
+      "api": "1.5",
+      "kind": "suite",
+      "plugins": [
+        "builtin.agent-skills",
+        "builtin.agent-rules",
+        "builtin.agent-memory",
+        "builtin.agent-mcp",
+        "builtin.agent-plugins",
+        "builtin.agent-hooks",
+        "builtin.language-servers"
+      ],
+      "requires": {
+        "official.conversations": "3.2.0"
+      },
+      "translations": {
+        "en": {
+          "name": "Agent capabilities",
+          "summary": "Skills, rules, memory, MCP servers and plugin tools shared by all agents",
+          "description": "Skills, rules, memory and MCP servers shared by all agents, and tools to ask for plugins and debug them. They are installed and updated together, and each can be turned off on its own."
+        }
+      },
+      "pluginInfo": {
+        "builtin.agent-skills": {
+          "name": "技能",
+          "summary": "智能体按需使用的技能",
+          "translations": {
+            "en": {
+              "name": "Skills",
+              "summary": "Skills agents use when needed"
+            }
+          }
+        },
+        "builtin.agent-rules": {
+          "name": "规则",
+          "summary": "写给智能体的长期规矩",
+          "translations": {
+            "en": {
+              "name": "Rules",
+              "summary": "Lasting instructions for agents"
+            }
+          }
+        },
+        "builtin.agent-memory": {
+          "name": "记忆",
+          "summary": "智能体记下的长期记忆",
+          "translations": {
+            "en": {
+              "name": "Memory",
+              "summary": "What agents remember for the long term"
+            }
+          }
+        },
+        "builtin.agent-mcp": {
+          "name": "MCP 服务",
+          "summary": "接入 MCP 服务器的工具",
+          "translations": {
+            "en": {
+              "name": "MCP servers",
+              "summary": "Tools from MCP servers"
+            }
+          }
+        },
+        "builtin.agent-plugins": {
+          "name": "插件工具",
+          "summary": "智能体可以申请装插件，调试正在写的插件",
+          "translations": {
+            "en": {
+              "name": "Plugin tools",
+              "summary": "Agents can ask to install plugins and debug the ones they write"
+            }
+          }
+        },
+        "builtin.agent-hooks": {
+          "name": "Hook",
+          "summary": "在事件发生时跑命令",
+          "translations": {
+            "en": {
+              "name": "Hooks",
+              "summary": "Run commands when something happens"
+            }
+          }
+        },
+        "builtin.language-servers": {
+          "name": "语言服务",
+          "summary": "把语言服务器接进智能体",
+          "translations": {
+            "en": {
+              "name": "Language servers",
+              "summary": "Connects language servers to agents"
+            }
+          }
+        }
+      },
+      "repositoryUrl": "https://github.com/Vantaloom/plugin-agent-capabilities",
+      "releaseTag": "v3.1.3",
+      "updatedAt": "2027-01-01T09:58:40Z",
+      "bytes": 7605120,
+      "platformAssets": {
+        "windows-amd64": "https://github.com/Vantaloom/plugin-agent-capabilities/releases/download/v3.1.3/plugin-agent-capabilities-v3.1.3-windows-amd64.vtlx",
+        "windows-arm64": "https://github.com/Vantaloom/plugin-agent-capabilities/releases/download/v3.1.3/plugin-agent-capabilities-v3.1.3-windows-arm64.vtlx",
+        "linux-amd64": "https://github.com/Vantaloom/plugin-agent-capabilities/releases/download/v3.1.3/plugin-agent-capabilities-v3.1.3-linux-amd64.vtlx",
+        "linux-arm64": "https://github.com/Vantaloom/plugin-agent-capabilities/releases/download/v3.1.3/plugin-agent-capabilities-v3.1.3-linux-arm64.vtlx",
+        "darwin-amd64": "https://github.com/Vantaloom/plugin-agent-capabilities/releases/download/v3.1.3/plugin-agent-capabilities-v3.1.3-darwin-amd64.vtlx",
+        "darwin-arm64": "https://github.com/Vantaloom/plugin-agent-capabilities/releases/download/v3.1.3/plugin-agent-capabilities-v3.1.3-darwin-arm64.vtlx"
+      },
+      "platformSha256": {
+        "windows-amd64": "07b4e325d01dc1724264f8ca21067c287f796ac74b0b3091418c134652792ccf",
+        "windows-arm64": "ddc6f1d79a56e723248ab59175bbfb6745c0ee9b83545c9332f116a9007b5336",
+        "linux-amd64": "2d94d6e8db67f23bac79196cdd2913e9bff5f7f4a56f53ee16fe3ea04269a4a5",
+        "linux-arm64": "65301880e2d7c277bdc06764a15d07c5df53fd9db4224bb25228cfc20811fe59",
+        "darwin-amd64": "68ba6a702659d36e69e418512ac0f84f4a2cfbf472b629e7f81aceefb378bd13",
+        "darwin-arm64": "a679d0205f5152141feb8801177d8f521621411e4cf98d493708c325c7b7a987"
+      },
+      "platformBytes": {
+        "windows-amd64": 7605120,
+        "windows-arm64": 6635301,
+        "linux-amd64": 7382467,
+        "linux-arm64": 6527821,
+        "darwin-amd64": 7532031,
+        "darwin-arm64": 6845580
+      }
+    },
+    {
+      "id": "official.approval",
+      "name": "命令审批",
+      "version": "3.3.1",
+      "author": "Vantaloom",
+      "official": true,
+      "category": "tool",
+      "summary": "自动判断智能体的命令能不能执行",
+      "description": "智能体要执行的命令先在这里判断风险，安全的放行，有风险的再问你或拦下。自动审批和语义护栏各是一个插件，可以单独停用。",
+      "permissions": [
+        "model",
+        "filesystem",
+        "process"
+      ],
+      "contributes": [
+        "auto-approval",
+        "jev",
+        "storage.usage.auto-approval"
+      ],
+      "api": "1.5",
+      "kind": "suite",
+      "plugins": [
+        "builtin.auto-approval",
+        "builtin.jev"
+      ],
+      "requires": {
+        "official.models": "3.2.0",
+        "official.conversations": "3.2.0"
+      },
+      "translations": {
+        "en": {
+          "name": "Command approval",
+          "summary": "Decides whether an agent's command may run",
+          "description": "Commands an agent wants to run are judged here first: safe ones go through, risky ones are asked about or stopped. Auto approval and the semantic guardrail are separate plugins and can be turned off on their own."
+        }
+      },
+      "pluginInfo": {
+        "builtin.auto-approval": {
+          "name": "自动审批",
+          "summary": "智能体的命令先判断风险，再放行、询问或拦下",
+          "translations": {
+            "en": {
+              "name": "Auto approval",
+              "summary": "Judges the risk of an agent's command, then allows it, asks you or stops it"
+            }
+          }
+        },
+        "builtin.jev": {
+          "name": "语义护栏",
+          "summary": "用 JEV 模型给命令打风险分",
+          "translations": {
+            "en": {
+              "name": "Semantic guardrail",
+              "summary": "Scores the risk of commands with a JEV model"
+            }
+          }
+        }
+      },
+      "repositoryUrl": "https://github.com/Vantaloom/plugin-approval",
+      "releaseTag": "v3.3.1",
+      "updatedAt": "2027-01-01T09:58:24Z",
+      "bytes": 6218170,
+      "platformAssets": {
+        "windows-amd64": "https://github.com/Vantaloom/plugin-approval/releases/download/v3.3.1/plugin-approval-v3.3.1-windows-amd64.vtlx",
+        "windows-arm64": "https://github.com/Vantaloom/plugin-approval/releases/download/v3.3.1/plugin-approval-v3.3.1-windows-arm64.vtlx",
+        "linux-amd64": "https://github.com/Vantaloom/plugin-approval/releases/download/v3.3.1/plugin-approval-v3.3.1-linux-amd64.vtlx",
+        "linux-arm64": "https://github.com/Vantaloom/plugin-approval/releases/download/v3.3.1/plugin-approval-v3.3.1-linux-arm64.vtlx",
+        "darwin-amd64": "https://github.com/Vantaloom/plugin-approval/releases/download/v3.3.1/plugin-approval-v3.3.1-darwin-amd64.vtlx",
+        "darwin-arm64": "https://github.com/Vantaloom/plugin-approval/releases/download/v3.3.1/plugin-approval-v3.3.1-darwin-arm64.vtlx"
+      },
+      "platformSha256": {
+        "windows-amd64": "6475d2f7b8868eb4f8dd69e432bf8c7b2f4d9865921739d60077e72706def1ea",
+        "windows-arm64": "c2bd3bc67eaba1344b817aeb060c55de2d02fd23558a8a1da2567b524f2272c0",
+        "linux-amd64": "c8c47200d624d74b5d8660898195b38cd0e3bde519082ce8a0fe39795c3fcb73",
+        "linux-arm64": "05dccf8e07967f66664ab30d6bb88fdbfbda77ee1e71b1fd101d68525e3048ee",
+        "darwin-amd64": "67ac9a1bf690ba6c33b11eee22ae0a99ba1424630631f68cc0df35f1ba097ac0",
+        "darwin-arm64": "2b983d18e82893c851c54bbd8334b573272336c26420910b009ec071554868f8"
+      },
+      "platformBytes": {
+        "windows-amd64": 6218170,
+        "windows-arm64": 5468879,
+        "linux-amd64": 5948146,
+        "linux-arm64": 5302588,
+        "darwin-amd64": 6070995,
+        "darwin-arm64": 5558134
+      }
+    },
+    {
+      "id": "official.community",
+      "name": "社区与问题反馈",
+      "version": "1.0.1",
+      "author": "Vantaloom",
+      "official": true,
+      "category": "panel",
+      "summary": "向 Vantaloom 提交问题和建议，查看回复",
+      "description": "登录 Hub 账号后提交问题报告和功能建议，查看处理状态和官方回复。",
+      "permissions": [
+        "network"
+      ],
+      "contributes": [
+        "official.community"
+      ],
+      "api": "1.0",
+      "translations": {
+        "en": {
+          "name": "Community and feedback",
+          "summary": "Send problems and ideas to Vantaloom and read the replies",
+          "description": "Sign in with a Hub account to report problems and suggest features, and to see their status and the official replies."
+        }
+      },
+      "frontendEntry": "web/index.mjs",
+      "repositoryUrl": "https://github.com/Vantaloom/plugin-community",
+      "releaseTag": "v1.0.1",
+      "updatedAt": "2026-12-23T04:13:04Z",
+      "bytes": 4466076,
+      "platformAssets": {
+        "windows-amd64": "https://github.com/Vantaloom/plugin-community/releases/download/v1.0.1/plugin-community-v1.0.1-windows-amd64.vtlx",
+        "windows-arm64": "https://github.com/Vantaloom/plugin-community/releases/download/v1.0.1/plugin-community-v1.0.1-windows-arm64.vtlx",
+        "linux-amd64": "https://github.com/Vantaloom/plugin-community/releases/download/v1.0.1/plugin-community-v1.0.1-linux-amd64.vtlx",
+        "linux-arm64": "https://github.com/Vantaloom/plugin-community/releases/download/v1.0.1/plugin-community-v1.0.1-linux-arm64.vtlx",
+        "darwin-amd64": "https://github.com/Vantaloom/plugin-community/releases/download/v1.0.1/plugin-community-v1.0.1-darwin-amd64.vtlx",
+        "darwin-arm64": "https://github.com/Vantaloom/plugin-community/releases/download/v1.0.1/plugin-community-v1.0.1-darwin-arm64.vtlx"
+      },
+      "platformSha256": {
+        "windows-amd64": "e09a151dcbaa48941877962d77989368f26698f6ec71a40567167b679f508586",
+        "windows-arm64": "cf99b0357a0b4d442c0be7af965b3209022b2fa69e3395d81111a70a09baf667",
+        "linux-amd64": "75f9f013a739d0a86919bb2d2914eb6d28fb08c20ddf2a9ef859db8ddfbe4fad",
+        "linux-arm64": "c63074e6702c18b14aa29a6ca356e0ea8076aa683e546270471396018e3b4a6a",
+        "darwin-amd64": "24d4c46c72bbc854b7d8c004ee2d263f4871151d0ea940fb751f87a54d2bfea2",
+        "darwin-arm64": "6e6dfb867c2067252f2652589838d39395f695d9eb065e8a26783256027f56af"
+      },
+      "platformBytes": {
+        "windows-amd64": 4466076,
+        "windows-arm64": 3974850,
+        "linux-amd64": 4355843,
+        "linux-arm64": 3927294,
+        "darwin-amd64": 4419032,
+        "darwin-arm64": 4073936
+      }
+    },
+    {
+      "id": "official.context-guardian",
+      "name": "上下文守护",
+      "version": "1.0.3",
+      "author": "Vantaloom",
+      "official": true,
+      "category": "expert",
+      "summary": "上下文快用完时提醒智能体，并自动压缩",
+      "description": "只看模型或智能体上报的实际用量。剩余约 20% 时提醒智能体收尾，再高就自动压缩，压缩后由 JEV 判断要重读哪些关键文件。",
+      "permissions": [
+        "network"
+      ],
+      "contributes": [
+        "agent.context-guardian",
+        "harness.capability.context-guardian",
+        "agent.turn-context.context-guardian"
+      ],
+      "api": "1.0",
+      "requires": {
+        "official.conversations": "3.2.0"
+      },
+      "translations": {
+        "en": {
+          "name": "Context guardian",
+          "summary": "Reminds agents when the context runs low, and compacts it",
+          "description": "Goes only by the usage the model or the agent reports. With about 20% left it reminds the agent to wrap up; further on it compacts automatically, and JEV then decides which key files to read again."
+        }
+      },
+      "frontendEntry": "web/index.mjs",
+      "repositoryUrl": "https://github.com/Vantaloom/plugin-context-guardian",
+      "releaseTag": "v1.0.3",
+      "updatedAt": "2026-12-23T23:40:16Z",
+      "bytes": 6405167,
+      "platformAssets": {
+        "windows-amd64": "https://github.com/Vantaloom/plugin-context-guardian/releases/download/v1.0.3/plugin-context-guardian-v1.0.3-windows-amd64.vtlx",
+        "windows-arm64": "https://github.com/Vantaloom/plugin-context-guardian/releases/download/v1.0.3/plugin-context-guardian-v1.0.3-windows-arm64.vtlx",
+        "linux-amd64": "https://github.com/Vantaloom/plugin-context-guardian/releases/download/v1.0.3/plugin-context-guardian-v1.0.3-linux-amd64.vtlx",
+        "linux-arm64": "https://github.com/Vantaloom/plugin-context-guardian/releases/download/v1.0.3/plugin-context-guardian-v1.0.3-linux-arm64.vtlx",
+        "darwin-amd64": "https://github.com/Vantaloom/plugin-context-guardian/releases/download/v1.0.3/plugin-context-guardian-v1.0.3-darwin-amd64.vtlx",
+        "darwin-arm64": "https://github.com/Vantaloom/plugin-context-guardian/releases/download/v1.0.3/plugin-context-guardian-v1.0.3-darwin-arm64.vtlx"
+      },
+      "platformSha256": {
+        "windows-amd64": "fc83f842641aab2c63a70663ab7b573cede020e49dbbd0302f8e2648316b9a5a",
+        "windows-arm64": "8ce3fc44ca120e3635c7220d7e4a841c11c31af492bc0a182648e3525a7ee3b6",
+        "linux-amd64": "72e2b8ed87053e03a3c3b24e2b0fd11a8a6ce706d2ffba7513fa2afa353724aa",
+        "linux-arm64": "524834d5b89a4878639650da32cbdd7a3b0f8945f262688bd7ab500600d0b18c",
+        "darwin-amd64": "226c55b0b23e1975180897b3cbb0092ed86f2b3ed26a6eaad54b7d4ce19207cb",
+        "darwin-arm64": "72ba5e9db887fd68476c929d20ad96d40567bab5d8bbc7423268b5612200535e"
+      },
+      "platformBytes": {
+        "windows-amd64": 6405167,
+        "windows-arm64": 5577527,
+        "linux-amd64": 6255751,
+        "linux-arm64": 5521088,
+        "darwin-amd64": 6383042,
+        "darwin-arm64": 5796807
+      }
+    },
+    {
+      "id": "official.conversations",
+      "name": "对话",
+      "version": "3.4.6",
+      "author": "Vantaloom",
+      "official": true,
+      "category": "chat",
+      "summary": "和智能体对话",
+      "description": "会话、对话流、输入框和智能体宿主，以及工程、任务模式、临时会话、收件箱等。智能体各自是单独的插件，装上后在这里使用。",
+      "permissions": [
+        "filesystem",
+        "network",
+        "process"
+      ],
+      "contributes": [
+        "acp-host",
+        "agent.turn-context.project",
+        "agent.turn-context.task-mode",
+        "agentRuntimes",
+        "conversations",
+        "harness",
+        "harness.capability.acp-host",
+        "harness.capability.artifacts",
+        "harness.capability.orchestration",
+        "harness.capability.projects",
+        "harness.capability.task-mode",
+        "projects",
+        "resources.processes.acp-host",
+        "session.file-history",
+        "session.files",
+        "storage.usage.acp-host",
+        "storage.usage.conversations",
+        "storage.usage.projects",
+        "storage.usage.session-files",
+        "storage.usage.task-mode",
+        "task-mode",
+        "temporary-conversations"
+      ],
+      "api": "1.5",
+      "kind": "suite",
+      "plugins": [
+        "builtin.conversations",
+        "builtin.acp",
+        "core.harness",
+        "core.orchestration",
+        "builtin.session-files",
+        "builtin.projects",
+        "builtin.task-mode",
+        "builtin.artifacts",
+        "builtin.temporary-conversations",
+        "builtin.companion-trace",
+        "builtin.inbox",
+        "builtin.conversation-timeline",
+        "builtin.conversation-avatars",
+        "builtin.composer-mascot",
+        "builtin.syntax-highlight"
+      ],
+      "requires": {
+        "official.models": "3.2.0"
+      },
+      "translations": {
+        "en": {
+          "name": "Conversations",
+          "summary": "Talk to agents",
+          "description": "Conversations, their flow, the composer and the agent host, with projects, task mode, temporary conversations, the inbox and more. Each agent is a plugin of its own; once installed, you use it here."
+        }
+      },
+      "pluginInfo": {
+        "builtin.conversations": {
+          "name": "对话",
+          "summary": "会话列表、对话流和输入框",
+          "translations": {
+            "en": {
+              "name": "Conversations",
+              "summary": "Conversation list, flow and composer"
+            }
+          }
+        },
+        "builtin.acp": {
+          "name": "智能体宿主",
+          "summary": "运行和管理各个智能体",
+          "translations": {
+            "en": {
+              "name": "Agent host",
+              "summary": "Runs and manages agents"
+            }
+          }
+        },
+        "core.harness": {
+          "name": "工具总线",
+          "summary": "把各插件的工具交给智能体",
+          "translations": {
+            "en": {
+              "name": "Tool bus",
+              "summary": "Hands the tools of all plugins to agents"
+            }
+          }
+        },
+        "core.orchestration": {
+          "name": "会话调度",
+          "summary": "会话之间派活与协作",
+          "translations": {
+            "en": {
+              "name": "Orchestration",
+              "summary": "Conversations hand work to each other"
+            }
+          }
+        },
+        "builtin.session-files": {
+          "name": "会话文件夹",
+          "summary": "附件、草稿和文件历史",
+          "translations": {
+            "en": {
+              "name": "Conversation folders",
+              "summary": "Attachments, drafts and file history"
+            }
+          }
+        },
+        "builtin.projects": {
+          "name": "工程",
+          "summary": "把会话归到工程里",
+          "translations": {
+            "en": {
+              "name": "Projects",
+              "summary": "Group conversations into projects"
+            }
+          }
+        },
+        "builtin.task-mode": {
+          "name": "任务模式",
+          "summary": "让智能体按计划和验收表做事",
+          "translations": {
+            "en": {
+              "name": "Task mode",
+              "summary": "Agents work from a plan and a checklist"
+            }
+          }
+        },
+        "builtin.artifacts": {
+          "name": "产物",
+          "summary": "智能体交付的文件",
+          "translations": {
+            "en": {
+              "name": "Artifacts",
+              "summary": "Files agents deliver"
+            }
+          }
+        },
+        "builtin.temporary-conversations": {
+          "name": "临时会话",
+          "summary": "一段时间不用就自动清理的会话",
+          "translations": {
+            "en": {
+              "name": "Temporary conversations",
+              "summary": "Conversations that are cleared after a while"
+            }
+          }
+        },
+        "builtin.companion-trace": {
+          "name": "轨迹",
+          "summary": "对话里的每一次工具调用",
+          "translations": {
+            "en": {
+              "name": "Trace",
+              "summary": "Every tool call in a conversation"
+            }
+          }
+        },
+        "builtin.inbox": {
+          "name": "收件箱",
+          "summary": "等你处理的事都在这里",
+          "translations": {
+            "en": {
+              "name": "Inbox",
+              "summary": "Everything waiting for you"
+            }
+          }
+        },
+        "builtin.conversation-timeline": {
+          "name": "时间轴",
+          "summary": "对话右侧的轮次时间轴",
+          "translations": {
+            "en": {
+              "name": "Timeline",
+              "summary": "The turns of a conversation at a glance"
+            }
+          }
+        },
+        "builtin.conversation-avatars": {
+          "name": "会话头像",
+          "summary": "每个会话一个几何头像",
+          "translations": {
+            "en": {
+              "name": "Avatars",
+              "summary": "A geometric avatar for every conversation"
+            }
+          }
+        },
+        "builtin.composer-mascot": {
+          "name": "桌宠",
+          "summary": "输入框角上的桌宠",
+          "translations": {
+            "en": {
+              "name": "Mascot",
+              "summary": "A mascot on the composer"
+            }
+          }
+        },
+        "builtin.syntax-highlight": {
+          "name": "语法高亮",
+          "summary": "给代码上色，可以换主题",
+          "translations": {
+            "en": {
+              "name": "Syntax highlighting",
+              "summary": "Colours code, with themes to choose from"
+            }
+          }
+        }
+      },
+      "repositoryUrl": "https://github.com/Vantaloom/plugin-conversations",
+      "releaseTag": "v3.4.6",
+      "updatedAt": "2027-01-01T12:57:29Z",
+      "bytes": 23638080,
+      "platformAssets": {
+        "windows-amd64": "https://github.com/Vantaloom/plugin-conversations/releases/download/v3.4.6/plugin-conversations-v3.4.6-windows-amd64.vtlx",
+        "windows-arm64": "https://github.com/Vantaloom/plugin-conversations/releases/download/v3.4.6/plugin-conversations-v3.4.6-windows-arm64.vtlx",
+        "linux-amd64": "https://github.com/Vantaloom/plugin-conversations/releases/download/v3.4.6/plugin-conversations-v3.4.6-linux-amd64.vtlx",
+        "linux-arm64": "https://github.com/Vantaloom/plugin-conversations/releases/download/v3.4.6/plugin-conversations-v3.4.6-linux-arm64.vtlx",
+        "darwin-amd64": "https://github.com/Vantaloom/plugin-conversations/releases/download/v3.4.6/plugin-conversations-v3.4.6-darwin-amd64.vtlx",
+        "darwin-arm64": "https://github.com/Vantaloom/plugin-conversations/releases/download/v3.4.6/plugin-conversations-v3.4.6-darwin-arm64.vtlx"
+      },
+      "platformSha256": {
+        "windows-amd64": "033ed101e0c0d7f61d1ac45689af888e63875e8936411d42a5bc7554d73a1b40",
+        "windows-arm64": "b4bb714adedf7c79f91b13b4fca080296eef182a5975cb92db6e387c962c3824",
+        "linux-amd64": "e0c6fc94086e1d2c6b5378f6517c5bdce4c4bb997a8622ed97100060142f01b7",
+        "linux-arm64": "c706e3d19a50a15d7e458fb5f5fcf8e6a5de7a47c2b1ae638bc50e9d72b50c9f",
+        "darwin-amd64": "2de6468677f55be9ce5aad58524246861e924dd0833c8503bf2e7582900c71b5",
+        "darwin-arm64": "cc4db607313e90ce598ec0eb98aaeb6f9deb0c9549efa1923a7459b6b11b471b"
+      },
+      "platformBytes": {
+        "windows-amd64": 23638080,
+        "windows-arm64": 21840868,
+        "linux-amd64": 23230245,
+        "linux-arm64": 21672838,
+        "darwin-amd64": 23546371,
+        "darwin-arm64": 22327550
+      }
+    },
+    {
+      "id": "official.desktop-shell",
+      "name": "独立桌面窗口壳",
+      "version": "2.0.3",
+      "author": "Vantaloom",
+      "official": true,
+      "category": "panel",
+      "summary": "基于 Wails v2 的原生无边框桌面窗口壳（含八边缩放、原生拖拽、主题同步、多窗口与冷启动反向唤醒，不含系统托盘）",
+      "description": "提供基于 Wails v2 的原生无边框桌面应用窗口，支持标题栏拖拽与 Aero Snap、八边无边框缩放、亮/暗主题首帧同步、单实例唤醒、多窗口（--route）以及主进程未启动时的自动冷启动反向唤醒。系统托盘由独立插件 official.system-tray 提供，本插件不重复创建托盘。",
+      "permissions": [
+        "process",
+        "filesystem"
+      ],
+      "contributes": [
+        "official.desktop-shell"
+      ],
+      "api": "1.5",
+      "translations": {
+        "en": {
+          "name": "Desktop shell",
+          "summary": "Native Vantaloom windows with Wails v2",
+          "description": "Provides frameless desktop windows, theme-aware startup, native resizing, multiple windows and automatic kernel startup. The system tray is a separate plugin."
+        }
+      },
+      "frontendEntry": "web/index.mjs",
+      "repositoryUrl": "https://github.com/Vantaloom/plugin-desktop-shell",
+      "releaseTag": "v2.0.3",
+      "updatedAt": "2027-01-01T12:52:39Z",
+      "bytes": 6849114,
+      "platformAssets": {
+        "windows-amd64": "https://github.com/Vantaloom/plugin-desktop-shell/releases/download/v2.0.3/plugin-desktop-shell-v2.0.3-windows-amd64.vtlx",
+        "windows-arm64": "https://github.com/Vantaloom/plugin-desktop-shell/releases/download/v2.0.3/plugin-desktop-shell-v2.0.3-windows-arm64.vtlx",
+        "linux-amd64": "https://github.com/Vantaloom/plugin-desktop-shell/releases/download/v2.0.3/plugin-desktop-shell-v2.0.3-linux-amd64.vtlx",
+        "linux-arm64": "https://github.com/Vantaloom/plugin-desktop-shell/releases/download/v2.0.3/plugin-desktop-shell-v2.0.3-linux-arm64.vtlx",
+        "darwin-amd64": "https://github.com/Vantaloom/plugin-desktop-shell/releases/download/v2.0.3/plugin-desktop-shell-v2.0.3-darwin-amd64.vtlx",
+        "darwin-arm64": "https://github.com/Vantaloom/plugin-desktop-shell/releases/download/v2.0.3/plugin-desktop-shell-v2.0.3-darwin-arm64.vtlx"
+      },
+      "platformSha256": {
+        "windows-amd64": "f72cc8ef231728f52ddf39dcda3383527f9eb99293b90f43390fa7d6e89f61b7",
+        "windows-arm64": "e21951261a820790daddc485e118658dba6cf27d2fce169894db2cc60530d8ca",
+        "linux-amd64": "c21403a8df0f65b9e144247d7a3b38d2b613284ef3d3c1dcd6ecf81291a710e9",
+        "linux-arm64": "ebeb5363bcf5582c6a0d756dbbf51168923dc413e83dc393735fbb067c38c730",
+        "darwin-amd64": "980e14f6212fc133fec4dcb88365bddf5c878b9711898a46db5cde90c1ec66ac",
+        "darwin-arm64": "00ec3bf9e5db002a37250da47a95acba72b0e30978b55866779352ccfbeeedd2"
+      },
+      "platformBytes": {
+        "windows-amd64": 6849114,
+        "windows-arm64": 6113503,
+        "linux-amd64": 6381351,
+        "linux-arm64": 5783981,
+        "darwin-amd64": 6232045,
+        "darwin-arm64": 5770790
+      }
+    },
+    {
+      "id": "official.files",
+      "name": "文件与 Git",
+      "version": "3.3.9",
+      "author": "Vantaloom",
+      "official": true,
+      "category": "workspace",
+      "summary": "看文件、改动和 Git 仓库",
+      "description": "工作区文件、各台机器上的文件、Git 仓库和拉取请求，各是一个插件，可以单独停用。智能体读写文件的工具也在这里。",
+      "permissions": [
+        "filesystem",
+        "process"
+      ],
+      "contributes": [
+        "gitRepos",
+        "harness.capability.workspace",
+        "machineFiles",
+        "workspaceFiles"
+      ],
+      "api": "1.5",
+      "kind": "suite",
+      "plugins": [
+        "builtin.workspace-files",
+        "builtin.machine-files",
+        "builtin.git-repos",
+        "builtin.pull-requests",
+        "builtin.mounts"
+      ],
+      "requires": {
+        "official.conversations": "3.3.7"
+      },
+      "translations": {
+        "en": {
+          "name": "Files and Git",
+          "summary": "Files, changes and Git repositories",
+          "description": "Workspace files, the files of every machine, Git repositories and pull requests, each a plugin that can be turned off on its own. The tools agents read and write files with are here too."
+        }
+      },
+      "pluginInfo": {
+        "builtin.workspace-files": {
+          "name": "工作区文件",
+          "summary": "文件树、文件标签和改动对比",
+          "translations": {
+            "en": {
+              "name": "Workspace files",
+              "summary": "File tree, file tabs and changes"
+            }
+          }
+        },
+        "builtin.machine-files": {
+          "name": "机器文件",
+          "summary": "浏览各台机器上的文件，选文件和文件夹",
+          "translations": {
+            "en": {
+              "name": "Machine files",
+              "summary": "Browse files on any machine, pick files and folders"
+            }
+          }
+        },
+        "builtin.git-repos": {
+          "name": "Git",
+          "summary": "找仓库，看改动、提交和分支",
+          "translations": {
+            "en": {
+              "name": "Git",
+              "summary": "Repositories, changes, history and branches"
+            }
+          }
+        },
+        "builtin.pull-requests": {
+          "name": "拉取请求",
+          "summary": "拉取请求的标签页和审查列表",
+          "translations": {
+            "en": {
+              "name": "Pull requests",
+              "summary": "Pull request tabs and the review list"
+            }
+          }
+        },
+        "builtin.mounts": {
+          "name": "挂载磁盘",
+          "summary": "把远端服务器挂成磁盘",
+          "translations": {
+            "en": {
+              "name": "Mounts",
+              "summary": "Mounts remote servers as drives"
+            }
+          }
+        }
+      },
+      "repositoryUrl": "https://github.com/Vantaloom/plugin-files",
+      "releaseTag": "v3.3.9",
+      "updatedAt": "2027-01-01T11:22:43Z",
+      "bytes": 6568856,
+      "platformAssets": {
+        "windows-amd64": "https://github.com/Vantaloom/plugin-files/releases/download/v3.3.9/plugin-files-v3.3.9-windows-amd64.vtlx",
+        "windows-arm64": "https://github.com/Vantaloom/plugin-files/releases/download/v3.3.9/plugin-files-v3.3.9-windows-arm64.vtlx",
+        "linux-amd64": "https://github.com/Vantaloom/plugin-files/releases/download/v3.3.9/plugin-files-v3.3.9-linux-amd64.vtlx",
+        "linux-arm64": "https://github.com/Vantaloom/plugin-files/releases/download/v3.3.9/plugin-files-v3.3.9-linux-arm64.vtlx",
+        "darwin-amd64": "https://github.com/Vantaloom/plugin-files/releases/download/v3.3.9/plugin-files-v3.3.9-darwin-amd64.vtlx",
+        "darwin-arm64": "https://github.com/Vantaloom/plugin-files/releases/download/v3.3.9/plugin-files-v3.3.9-darwin-arm64.vtlx"
+      },
+      "platformSha256": {
+        "windows-amd64": "53d7827d5993fa262fb6e894c5da2774d48c434f251c26b980adcf2e0548b5d8",
+        "windows-arm64": "8811677cb14e041975b88c0df1bdb78de958bc719a6e13c8318be8a6d2c37966",
+        "linux-amd64": "64cacd56e591a3ae0e0c7056636d8566d226f10aac09d5538c65e3ea07a50e3a",
+        "linux-arm64": "6289b338641466b847b3d92c6c64d9634163fdf5f125078218e9d296b4291f7c",
+        "darwin-amd64": "1b02f0a08544a861fe907f91eeb2e131a0b87e9f18d95c17d97e145958714c65",
+        "darwin-arm64": "4f04f24532e929e5093da237eb28d6c9c943443998c0044d2b86e0b6dabd4723"
+      },
+      "platformBytes": {
+        "windows-amd64": 6568856,
+        "windows-arm64": 5802736,
+        "linux-amd64": 6361882,
+        "linux-arm64": 5697143,
+        "darwin-amd64": 6476958,
+        "darwin-arm64": 5949189
+      }
+    },
+    {
+      "id": "official.loomnet",
+      "name": "多机互联",
+      "version": "3.1.10",
+      "author": "Vantaloom",
+      "official": true,
+      "category": "network",
+      "summary": "把几台电脑连起来用",
+      "description": "把几台电脑连起来，在一台上用另一台的会话、终端、文件和智能体。局域网、跨网打洞和公网直连各是一个插件，可以单独停用。",
+      "permissions": [
+        "network"
+      ],
+      "contributes": [
+        "loomnet",
+        "loomnet.remote-transport",
+        "loomnet.transport.lan",
+        "loomnet.transport.p2p",
+        "loomnet.transport.public"
+      ],
+      "api": "1.5",
+      "kind": "suite",
+      "plugins": [
+        "builtin.loomnet",
+        "builtin.loomnet-lan",
+        "builtin.loomnet-p2p",
+        "builtin.loomnet-public"
+      ],
+      "translations": {
+        "en": {
+          "name": "LoomNet",
+          "summary": "Use several computers as one",
+          "description": "Connects your computers, so that one can use the conversations, terminals, files and agents of another. The local network, connections across networks and public addresses are separate plugins and can be turned off on their own."
+        }
+      },
+      "pluginInfo": {
+        "builtin.loomnet": {
+          "name": "多机互联",
+          "summary": "连接几台电脑",
+          "translations": {
+            "en": {
+              "name": "LoomNet",
+              "summary": "Connects your computers"
+            }
+          }
+        },
+        "builtin.loomnet-lan": {
+          "name": "同一局域网与直连",
+          "summary": "同一网段自动发现，输入配对码连接",
+          "translations": {
+            "en": {
+              "name": "LAN and direct",
+              "summary": "Finds computers on the same network and pairs them with a code"
+            }
+          }
+        },
+        "builtin.loomnet-p2p": {
+          "name": "跨网 P2P 打洞",
+          "summary": "没有公网 IP 也能跨网直连",
+          "translations": {
+            "en": {
+              "name": "P2P across networks",
+              "summary": "Direct connections across networks without a public IP"
+            }
+          }
+        },
+        "builtin.loomnet-public": {
+          "name": "公网直连",
+          "summary": "同账号电脑之间的公网直连和转发",
+          "translations": {
+            "en": {
+              "name": "Public address",
+              "summary": "Direct and relayed connections over a public address"
+            }
+          }
+        }
+      },
+      "repositoryUrl": "https://github.com/Vantaloom/plugin-loomnet",
+      "releaseTag": "v3.1.10",
+      "updatedAt": "2027-01-01T09:56:46Z",
+      "bytes": 6880133,
+      "platformAssets": {
+        "windows-amd64": "https://github.com/Vantaloom/plugin-loomnet/releases/download/v3.1.10/plugin-loomnet-v3.1.10-windows-amd64.vtlx",
+        "windows-arm64": "https://github.com/Vantaloom/plugin-loomnet/releases/download/v3.1.10/plugin-loomnet-v3.1.10-windows-arm64.vtlx",
+        "linux-amd64": "https://github.com/Vantaloom/plugin-loomnet/releases/download/v3.1.10/plugin-loomnet-v3.1.10-linux-amd64.vtlx",
+        "linux-arm64": "https://github.com/Vantaloom/plugin-loomnet/releases/download/v3.1.10/plugin-loomnet-v3.1.10-linux-arm64.vtlx",
+        "darwin-amd64": "https://github.com/Vantaloom/plugin-loomnet/releases/download/v3.1.10/plugin-loomnet-v3.1.10-darwin-amd64.vtlx",
+        "darwin-arm64": "https://github.com/Vantaloom/plugin-loomnet/releases/download/v3.1.10/plugin-loomnet-v3.1.10-darwin-arm64.vtlx"
+      },
+      "platformSha256": {
+        "windows-amd64": "e66c799522ec87d44b4fdc6b6b4370016395fb1830e617b2c4f6b3d312854097",
+        "windows-arm64": "beb93b8582ff0135db028721c77571bf7b26a3a26950698b740dfb3a7f9d7807",
+        "linux-amd64": "1c8f216c5ad6f407e3026bb9b820fcd3ce2e9ee065ec2f197e86e943ed3bf094",
+        "linux-arm64": "59fc5eb2d9f35632eaacb9bd1fe13821f292f79a51b4139504d119452184bc32",
+        "darwin-amd64": "e8a522a03d4a45d5264b49133e47db15cb7253438036d99d3249b2f698f28ce4",
+        "darwin-arm64": "2a2fd54f85d5acde65d788747e739592949621923a85dd71252a72acd2670ccb"
+      },
+      "platformBytes": {
+        "windows-amd64": 6846482,
+        "windows-arm64": 6096746,
+        "linux-amd64": 6703123,
+        "linux-arm64": 6047028,
+        "darwin-amd64": 6880133,
+        "darwin-arm64": 6361448
+      }
+    },
+    {
+      "id": "official.models",
+      "name": "模型",
+      "version": "3.2.6",
+      "author": "Vantaloom",
+      "official": true,
+      "category": "channel",
+      "summary": "连接大模型",
+      "description": "模型渠道和路由网关，以及 OpenAI、Anthropic 两种协议。别的协议是单独的插件，装上后网关自动识别。",
+      "permissions": [
+        "network"
+      ],
+      "contributes": [
+        "llm.dialect.anthropic-messages",
+        "llm.dialect.anthropic-v1",
+        "llm.dialect.openai-chat",
+        "llm.dialect.openai-responses",
+        "llm.dialect.openai-v1",
+        "model-gateway"
+      ],
+      "api": "1.5",
+      "kind": "suite",
+      "plugins": [
+        "core.model-gateway",
+        "builtin.llm-openai",
+        "builtin.llm-anthropic"
+      ],
+      "translations": {
+        "en": {
+          "name": "Models",
+          "summary": "Connects to large language models",
+          "description": "Model channels and the routing gateway, with the OpenAI and Anthropic protocols. Other protocols are separate plugins, which the gateway picks up once installed."
+        }
+      },
+      "pluginInfo": {
+        "core.model-gateway": {
+          "name": "模型渠道",
+          "summary": "多协议模型渠道与模型目录管理",
+          "translations": {
+            "en": {
+              "name": "Model channels",
+              "summary": "Model channels of several protocols and the model catalog"
+            }
+          }
+        },
+        "builtin.llm-openai": {
+          "name": "OpenAI 协议",
+          "summary": "OpenAI Chat 与 Responses 接口",
+          "translations": {
+            "en": {
+              "name": "OpenAI protocol",
+              "summary": "The OpenAI Chat and Responses APIs"
+            }
+          }
+        },
+        "builtin.llm-anthropic": {
+          "name": "Anthropic 协议",
+          "summary": "Anthropic Messages 接口",
+          "translations": {
+            "en": {
+              "name": "Anthropic protocol",
+              "summary": "The Anthropic Messages API"
+            }
+          }
+        }
+      },
+      "repositoryUrl": "https://github.com/Vantaloom/plugin-models",
+      "releaseTag": "v3.2.6",
+      "updatedAt": "2027-01-01T09:56:42Z",
+      "bytes": 6531980,
+      "platformAssets": {
+        "windows-amd64": "https://github.com/Vantaloom/plugin-models/releases/download/v3.2.6/plugin-models-v3.2.6-windows-amd64.vtlx",
+        "windows-arm64": "https://github.com/Vantaloom/plugin-models/releases/download/v3.2.6/plugin-models-v3.2.6-windows-arm64.vtlx",
+        "linux-amd64": "https://github.com/Vantaloom/plugin-models/releases/download/v3.2.6/plugin-models-v3.2.6-linux-amd64.vtlx",
+        "linux-arm64": "https://github.com/Vantaloom/plugin-models/releases/download/v3.2.6/plugin-models-v3.2.6-linux-arm64.vtlx",
+        "darwin-amd64": "https://github.com/Vantaloom/plugin-models/releases/download/v3.2.6/plugin-models-v3.2.6-darwin-amd64.vtlx",
+        "darwin-arm64": "https://github.com/Vantaloom/plugin-models/releases/download/v3.2.6/plugin-models-v3.2.6-darwin-arm64.vtlx"
+      },
+      "platformSha256": {
+        "windows-amd64": "b8d6650cc6b3c2c032148ece6278c7c3a4659774e90089e3aa7122cea24c48bc",
+        "windows-arm64": "064a282e9672f11d6b819ba9687d0c507affd8f6b6e3080e8693745974680c79",
+        "linux-amd64": "bebfa8fc53dad83145ee37e55a3b6166d230991fff341b488689cc56428d5775",
+        "linux-arm64": "cc29f9ee4cdecdf2458dfe477e460e4e84dd02da65168c943eda9e664b7fe99c",
+        "darwin-amd64": "4ddf26407f9450b9ba294ffba097f404f8e6d697d8a0343732847eaed2de4745",
+        "darwin-arm64": "2e641869e10e9a508ad20f31d08c9c55a3816560a8a1c08744e4e6a108bde96e"
+      },
+      "platformBytes": {
+        "windows-amd64": 6531980,
+        "windows-arm64": 5776084,
+        "linux-amd64": 6391662,
+        "linux-arm64": 5721767,
+        "darwin-amd64": 6502091,
+        "darwin-arm64": 5964895
+      }
+    },
+    {
+      "id": "official.system-tray",
+      "name": "系统托盘",
+      "version": "1.1.2",
+      "author": "Vantaloom",
+      "official": true,
+      "category": "panel",
+      "summary": "系统托盘图标和快捷菜单",
+      "description": "Vantaloom 运行时在系统托盘显示图标，菜单里可以打开工作台、打开存储目录、重启和退出。支持 Windows、macOS 和 Linux。",
+      "permissions": [
+        "process"
+      ],
+      "contributes": [
+        "official.system-tray"
+      ],
+      "api": "1.5",
+      "translations": {
+        "en": {
+          "name": "System tray",
+          "summary": "A tray icon with a quick menu",
+          "description": "Shows an icon in the system tray while Vantaloom runs. Its menu opens the workbench or the storage folder, restarts and quits. Works on Windows, macOS and Linux."
+        }
+      },
+      "frontendEntry": "web/index.mjs",
+      "repositoryUrl": "https://github.com/Vantaloom/plugin-system-tray",
+      "releaseTag": "v1.1.2",
+      "updatedAt": "2027-01-01T09:56:22Z",
+      "bytes": 5574158,
+      "platformAssets": {
+        "windows-amd64": "https://github.com/Vantaloom/plugin-system-tray/releases/download/v1.1.2/plugin-system-tray-v1.1.2-windows-amd64.vtlx",
+        "windows-arm64": "https://github.com/Vantaloom/plugin-system-tray/releases/download/v1.1.2/plugin-system-tray-v1.1.2-windows-arm64.vtlx",
+        "linux-amd64": "https://github.com/Vantaloom/plugin-system-tray/releases/download/v1.1.2/plugin-system-tray-v1.1.2-linux-amd64.vtlx",
+        "linux-arm64": "https://github.com/Vantaloom/plugin-system-tray/releases/download/v1.1.2/plugin-system-tray-v1.1.2-linux-arm64.vtlx",
+        "darwin-amd64": "https://github.com/Vantaloom/plugin-system-tray/releases/download/v1.1.2/plugin-system-tray-v1.1.2-darwin-amd64.vtlx",
+        "darwin-arm64": "https://github.com/Vantaloom/plugin-system-tray/releases/download/v1.1.2/plugin-system-tray-v1.1.2-darwin-arm64.vtlx"
+      },
+      "platformSha256": {
+        "windows-amd64": "cc47631f252a555e3d1652369c89fc4ccba59904cfa89526f2648bf6afb48af9",
+        "windows-arm64": "3d6438d713d55b4065e6939cd77c257d7001cf3124e099f4b016c68e87328b47",
+        "linux-amd64": "e2413cc36fbc7666440c4c3127b682eb01809a8ec9685980043f2559db10c3e2",
+        "linux-arm64": "1c43939b3ddec45b0674c2c217861906359a239097a0f4f964ddd9a47907b4f8",
+        "darwin-amd64": "b518a9c0787c741c919e643c2b7866aaa5c0e91fc035606e7df32ea5775dbc3f",
+        "darwin-arm64": "f95444b2bddaab29f4927cd61639ad46a76245d673d0679e4ecf184ca017c167"
+      },
+      "platformBytes": {
+        "windows-amd64": 4699138,
+        "windows-arm64": 4183570,
+        "linux-amd64": 5574158,
+        "linux-arm64": 5025553,
+        "darwin-amd64": 4687167,
+        "darwin-arm64": 4336084
+      }
+    },
+    {
+      "id": "official.vmh",
+      "name": "VMH 云端聚合",
+      "version": "1.0.1",
+      "author": "Vantaloom",
+      "official": true,
+      "category": "channel",
+      "summary": "登录 Hub 后使用 VMH 的模型、联网搜索和风险判断",
+      "description": "登录 Hub 账号后，模型网关里多出 VMH 渠道，联网搜索和语义护栏也能选用 VMH。停用、卸载或退出账号后立即撤下。",
+      "permissions": [
+        "network",
+        "model"
+      ],
+      "contributes": [
+        "vmh.cloud"
+      ],
+      "api": "1.0",
+      "translations": {
+        "en": {
+          "name": "VMH",
+          "summary": "VMH models, web search and risk checks with a Hub account",
+          "description": "Sign in with a Hub account, and the model gateway gets VMH channels, with web search and the semantic guardrail able to use VMH too. They go away as soon as you turn it off, uninstall it or sign out."
+        }
+      },
+      "frontendEntry": "web/index.mjs",
+      "repositoryUrl": "https://github.com/Vantaloom/plugin-vmh",
+      "releaseTag": "v1.0.1",
+      "updatedAt": "2026-12-23T04:12:25Z",
+      "bytes": 4593571,
+      "platformAssets": {
+        "windows-amd64": "https://github.com/Vantaloom/plugin-vmh/releases/download/v1.0.1/plugin-vmh-v1.0.1-windows-amd64.vtlx",
+        "windows-arm64": "https://github.com/Vantaloom/plugin-vmh/releases/download/v1.0.1/plugin-vmh-v1.0.1-windows-arm64.vtlx",
+        "linux-amd64": "https://github.com/Vantaloom/plugin-vmh/releases/download/v1.0.1/plugin-vmh-v1.0.1-linux-amd64.vtlx",
+        "linux-arm64": "https://github.com/Vantaloom/plugin-vmh/releases/download/v1.0.1/plugin-vmh-v1.0.1-linux-arm64.vtlx",
+        "darwin-amd64": "https://github.com/Vantaloom/plugin-vmh/releases/download/v1.0.1/plugin-vmh-v1.0.1-darwin-amd64.vtlx",
+        "darwin-arm64": "https://github.com/Vantaloom/plugin-vmh/releases/download/v1.0.1/plugin-vmh-v1.0.1-darwin-arm64.vtlx"
+      },
+      "platformSha256": {
+        "windows-amd64": "0c41c3f362d183d53fe8554d2e3e25a26772bcd41dcc23516bd0a4677a99a469",
+        "windows-arm64": "b9ccd0d45a72b1909657d2d6c55bfe7c205836695df182f677c754c327575f86",
+        "linux-amd64": "6856290f59040c2bfd8908e0657a65db1ec04bf2d1f11a81bdb9ca75fd5a814b",
+        "linux-arm64": "58ada7a097bffe94756c950cfb3093f926245ec6b7bcf436bc810060f9d8e709",
+        "darwin-amd64": "4b68236eea4dd936bfb41b6563c8a1bfd648f82e3cb4ce93ef44d5a9cb6cc1ca",
+        "darwin-arm64": "0223ccc3a934f84b79fd5e8cd0e76babd3d7950f18a636cf1023842c8959b788"
+      },
+      "platformBytes": {
+        "windows-amd64": 4593571,
+        "windows-arm64": 4091147,
+        "linux-amd64": 4478570,
+        "linux-arm64": 4041141,
+        "darwin-amd64": 4549252,
+        "darwin-arm64": 4197227
+      }
+    }
+  ]
+}
